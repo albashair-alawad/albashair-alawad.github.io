@@ -697,7 +697,7 @@
       const ok = it.value >= it.target;
       const r = el("rect", {
         x: lw, y: y + 4, width: Math.max(2, w), height: 15, rx: 4,
-        fill: ok ? cssv("--ok", "#1C7A4A") : it.value >= it.target * .9 ? cssv("--accent", "#E8702A") : cssv("--bad", "#B23A2E")
+        fill: ok ? cssv("--ok", "#1C7A4A") : it.value >= it.target * .9 ? cssv("--accent", "#0B7A6F") : cssv("--bad-2", "#E08C83")
       }, s);
       title(r, `${it.label}: ${nf(it.value, 1)}${opt.unit || ""} / ${t_(it.target)}`);
       const tx = lw + ((x1 - lw) * it.target) / max;

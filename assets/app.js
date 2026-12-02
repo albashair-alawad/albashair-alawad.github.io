@@ -133,7 +133,7 @@
   /* ------------------------------------------------------------------ theme */
   function setTheme(th) {
     document.documentElement.dataset.theme = th;
-    store.set("theme", th);
+    store.set("theme-v2", th);
     const i = $("#themeIcon");
     if (i) i.innerHTML = `<use href="#${th === "dark" ? "i-sun" : "i-moon"}"/>`;
     document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: th } }));
@@ -154,8 +154,9 @@
     $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
     addEventListener("scroll", () => $("#totop").classList.toggle("show", scrollY > 500));
 
-    setTheme(store.get("theme",
-      matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+    /* the design is built light-first; the toggle still offers a soft evening mode,
+       but nothing opts the visitor into it automatically */
+    setTheme(store.get("theme-v2", "light"));
 
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
