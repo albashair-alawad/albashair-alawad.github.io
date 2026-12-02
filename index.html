@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البشير العوض | استشاري جودة وحوكمة البيانات وذكاء الأعمال</title>
+<meta name="description" content="البشير العوض محمد أحمد — استشاري إدارة البيانات والتحليلات. أربعة نماذج عمل تفاعلية، ومرجع عربي عملي لجودة البيانات وحوكمتها بأدوات تقييم تفاعلية.">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta property="og:title" content="البشير العوض | جودة البيانات وحوكمتها وذكاء الأعمال">
+<meta property="og:description" content="أربعة نماذج عمل تفاعلية + مرجع عربي عملي لجودة البيانات وحوكمتها بأدوات تقييم تفاعلية.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="assets/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* page-specific: hero + hub */
+.hero{position:relative;padding:76px 0 64px;overflow:hidden}
+.hero .glow:first-of-type{width:460px;height:460px;background:var(--accent);inset-inline-start:-120px;top:-180px;opacity:.16}
+.hero .glow:nth-of-type(2){width:380px;height:380px;background:var(--teal);inset-inline-end:-100px;top:60px;opacity:.1}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;margin-bottom:18px;
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.35)}}
+.h1-accent{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.lead{font-size:16.5px;color:var(--muted);max-width:56ch;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.portrait-wrap{position:relative;display:grid;place-items:center}
+.ring{position:absolute;width:320px;height:320px;border-radius:50%;
+  background:conic-gradient(from 210deg,var(--accent),var(--accent-2),var(--teal),var(--accent));
+  animation:spin 18s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{position:relative;width:292px;height:292px;border-radius:50%;overflow:hidden;background:var(--surface-2);
+  display:grid;place-items:center;border:8px solid var(--bg);box-shadow:var(--shadow-l)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .mono{font-size:76px;font-weight:700;color:var(--muted);opacity:.32;font-family:var(--fe)}
+.portrait .hint{position:absolute;bottom:32px;font-size:10.5px;color:var(--muted);text-align:center;padding:0 34px;line-height:1.5}
+.float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:10px 14px;box-shadow:var(--shadow-m);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.float svg{width:18px;height:18px;color:var(--accent)}
+.f1{top:6%;inset-inline-start:-6%;animation:bob 5s ease-in-out infinite}
+.f2{bottom:12%;inset-inline-end:-8%;animation:bob 6.5s ease-in-out infinite .6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .portrait-wrap{order:-1}
+  .ring{width:252px;height:252px}.portrait{width:228px;height:228px}
+  .f1{inset-inline-start:0}.f2{inset-inline-end:0}
+}
+.stats{position:relative;margin-top:56px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-l);padding:28px;box-shadow:var(--shadow-m);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.stat{text-align:center;position:relative;padding:4px 10px}
+.stat+.stat::before{content:"";position:absolute;inset-inline-start:0;top:14%;height:72%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;font-family:var(--fe)}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:500}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr);gap:10px;padding:18px}
+  .stat+.stat::before{display:none}}
+
+.about{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:start}
+.about p{color:var(--ink-2);margin-bottom:16px;font-size:15.5px}
+.pillars{display:grid;gap:12px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px;
+  display:flex;gap:14px;box-shadow:var(--shadow-s);transition:.22s}
+.pillar:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);
+  border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.pi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--accent-soft);color:var(--accent)}
+.pi svg{width:21px;height:21px}
+.pillar h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.pillar p{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+
+.tl{position:relative;padding-inline-start:30px}
+.tl::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 18%,transparent))}
+.tl-item{position:relative;margin-bottom:22px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:20px 22px;box-shadow:var(--shadow-s);transition:.22s}
+.tl-item:hover{box-shadow:var(--shadow-m)}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-30px;top:26px;width:16px;height:16px;
+  border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-item.now::before{background:var(--accent)}
+.tl-date{font-size:12.5px;font-weight:600;color:var(--accent);font-family:var(--fe);margin-bottom:5px}
+.tl-item h4{font-size:16.5px;font-weight:600;margin-bottom:3px}
+.tl-org{font-size:13.5px;color:var(--muted);margin-bottom:9px}
+.tl-item ul{list-style:none;display:grid;gap:5px}
+.tl-item li{font-size:13.8px;color:var(--ink-2);padding-inline-start:16px;position:relative}
+.tl-item li::before{content:"";position:absolute;inset-inline-start:0;top:10px;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);opacity:.55}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:20px 16px;
+  text-align:center;box-shadow:var(--shadow-s);transition:.24s;position:relative;overflow:hidden}
+.cert::after{content:"";position:absolute;inset-inline:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transition:.3s}
+.cert:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+.cert:hover::after{transform:scaleX(1)}
+.badge{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent-soft),transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent)}
+.badge svg{width:25px;height:25px}
+.cert b{display:block;font-size:15px;font-weight:700;margin-bottom:3px;font-family:var(--fe)}
+.cert span{font-size:12px;color:var(--muted);display:block}
+
+/* other-projects cards */
+.oproj{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.op{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;
+  box-shadow:var(--shadow-s);transition:.24s;display:flex;flex-direction:column}
+.op:hover{transform:translateY(-4px);box-shadow:var(--shadow-m);
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.op-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:12px}
+.op h4{font-size:15.5px;line-height:1.45;margin-bottom:4px}
+.op .org{font-size:12.3px;color:var(--accent);font-weight:600}
+.op .yr{font-size:11.5px;color:var(--muted);font-family:var(--fe)}
+.op p{font-size:13.6px;color:var(--ink-2);margin-bottom:12px;flex:1}
+.op ul{list-style:none;display:grid;gap:5px;margin-bottom:12px}
+.op li{font-size:12.9px;color:var(--muted);padding-inline-start:15px;position:relative}
+.op li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:4px;height:4px;
+  border-radius:50%;background:var(--accent);opacity:.6}
+.op .tags{display:flex;flex-wrap:wrap;gap:5px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* compact project list */
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}
+.pl{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-s);padding:14px 16px;transition:.2s}
+.pl:hover{border-color:color-mix(in srgb,var(--accent) 32%,var(--line));box-shadow:var(--shadow-s)}
+.pl .ci{width:32px;height:32px;border-radius:9px}
+.pl .ci svg{width:16px;height:16px}
+.pl h4{font-size:14.5px;line-height:1.45;margin-bottom:3px}
+.pl .meta{font-size:12.2px;color:var(--muted)}
+.pl .meta b{color:var(--accent);font-weight:600}
+.pl .yr{font-family:var(--fe);font-size:11.5px;color:var(--muted);white-space:nowrap;margin-inline-start:auto;padding-top:2px}
+@media(max-width:600px){.plist{grid-template-columns:1fr}}
+
+/* hub */
+.hub-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
+.search{position:relative;min-width:290px;flex:1;max-width:400px}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;color:var(--muted)}
+.search input{width:100%;padding:13px 44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--ink);font-family:inherit;font-size:14.5px;outline:none;transition:.2s;box-shadow:var(--shadow-s)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tab{padding:11px 16px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:14.5px;
+  font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;transition:.2s;
+  display:inline-flex;align-items:center;gap:8px}
+.tab svg{width:17px;height:17px}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-color:var(--accent)}
+.hpanel{display:none;animation:fade .3s ease}
+.hpanel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.star{position:absolute;top:16px;inset-inline-end:16px;background:none;border:none;cursor:pointer;
+  color:var(--line);transition:.2s;padding:3px}
+.star:hover{color:var(--accent-2)}
+.star.on{color:var(--accent)}
+.star svg{width:19px;height:19px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:26px;
+  box-shadow:var(--shadow-m);margin-bottom:20px}
+.tool-head{display:flex;gap:14px;align-items:center;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tool-head .ci{width:46px;height:46px;border-radius:13px}
+.tool-head .ci svg{width:23px;height:23px}
+.tool-head p{font-size:13.5px;color:var(--muted)}
+.q{display:grid;grid-template-columns:1fr 210px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border:none}
+.q label{font-size:14.3px;color:var(--ink-2)}
+.q select{width:100%}
+@media(max-width:700px){.q{grid-template-columns:1fr;gap:8px}}
+.gauge-row{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;margin-top:22px;
+  padding-top:22px;border-top:1px solid var(--line)}
+.gauge{position:relative;width:180px;height:180px;margin:0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge-val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge-val b{font-size:38px;font-weight:700;font-family:var(--fe);line-height:1;letter-spacing:-.03em}
+.gauge-val span{font-size:12px;color:var(--muted)}
+#matLevel{font-size:19px;font-weight:700;margin-bottom:8px}
+#matAdvice{font-size:14.2px;color:var(--ink-2)}
+.levels{display:flex;gap:4px;margin-top:14px}
+.lv{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.lv.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+@media(max-width:700px){.gauge-row{grid-template-columns:1fr}}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.field input{width:100%}
+.result{background:linear-gradient(135deg,var(--accent-soft),transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:var(--r-m);padding:18px;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.result b{font-size:34px;font-weight:700;font-family:var(--fe);color:var(--accent);letter-spacing:-.03em}
+.result .verdict{font-size:14px;color:var(--ink-2);max-width:44ch}
+.bar{height:9px;background:var(--surface-2);border-radius:5px;overflow:hidden;width:100%;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  width:0;transition:width .7s cubic-bezier(.22,1,.36,1)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);
+  border-radius:var(--r-s);background:var(--bg);margin-bottom:8px;cursor:pointer;transition:.2s}
+.check:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.check input{width:19px;height:19px;accent-color:var(--accent);margin-top:2px;flex:0 0 auto;cursor:pointer}
+.check span{font-size:14.2px;color:var(--ink-2)}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.ck-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:16px}
+.gloss{display:grid;gap:10px}
+.gl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 18px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:baseline;transition:.2s}
+.gl:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--surface-2)}
+.gl b{font-size:15px;font-weight:600}
+.gl .tt{font-size:13.5px;color:var(--accent);font-family:var(--fe);font-weight:600}
+.gl p{grid-column:1/-1;font-size:13.5px;color:var(--muted);margin:0}
+@media(max-width:600px){.gl{grid-template-columns:1fr}}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:24px;
+  box-shadow:var(--shadow-s);transition:.24s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+  background:var(--accent);opacity:.05;transition:.4s}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+.svc:hover::before{transform:scale(1.5);opacity:.09}
+.svc .ci{width:46px;height:46px;border-radius:13px;margin-bottom:14px}
+.svc .ci svg{width:23px;height:23px}
+.svc p{font-size:14px;color:var(--muted)}
+.contact{background:linear-gradient(150deg,var(--surface),var(--surface-2));border:1px solid var(--line);
+  border-radius:var(--r-l);padding:44px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
+.contact .glow{width:300px;height:300px;background:var(--accent);inset-inline-end:-80px;bottom:-140px;opacity:.14}
+.cgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.clist{display:grid;gap:11px}
+@media(max-width:800px){.cgrid{grid-template-columns:1fr;gap:26px}.contact{padding:28px}}
+</style>
+</head>
+<body>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="dots"></div><div class="glow"></div><div class="glow"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><i class="pulse"></i><span data-ar="متاح لفرص استشارية وقيادية في البيانات والتحليلات" data-en="Open to consulting & leadership roles in data and analytics">متاح لفرص استشارية وقيادية في البيانات والتحليلات</span></span>
+        <h1><span data-ar="أبنِ قراراتك على بيانات" data-en="Build your decisions on data">أبنِ قراراتك على بيانات</span> <span class="h1-accent" data-ar="تستحق الثقة" data-en="you can trust">تستحق الثقة</span></h1>
+        <div class="roles">
+          <span class="chip"><svg><use href="#i-shield"/></svg><span data-ar="جودة وحوكمة البيانات" data-en="Data Quality & Governance">جودة وحوكمة البيانات</span></span>
+          <span class="chip"><svg><use href="#i-chart"/></svg><span data-ar="ذكاء الأعمال" data-en="Business Intelligence">ذكاء الأعمال</span></span>
+          <span class="chip"><svg><use href="#i-flow"/></svg><span data-ar="تحليل الأعمال وإدارة المشاريع" data-en="Business Analysis & Project Management">تحليل الأعمال وإدارة المشاريع</span></span>
+          <span class="chip"><svg><use href="#i-sigma"/></svg><span data-ar="الإحصاء التطبيقي" data-en="Applied Statistics">الإحصاء التطبيقي</span></span>
+        </div>
+        <p class="lead" data-ar="إحصائي واستشاري في إدارة البيانات والتحليلات، أحوّل البيانات المتفرقة إلى مؤشرات وتقارير يثق بها متخذ القرار — من ضبط الجودة والحوكمة إلى لوحات المعلومات التنفيذية. وهذا الموقع ليس سيرة ذاتية فقط: فيه أربعة نماذج عمل تفاعلية تعرض طريقة عملي، ومرجع عربي مفتوح لمن يعمل على جودة البيانات." data-en="Statistician and data management & analytics consultant. I turn scattered data into indicators and reports decision-makers trust — from quality and governance controls to executive dashboards. This site is more than a CV: it holds four interactive work samples that show how I work, and an open Arabic reference for anyone working on data quality.">إحصائي واستشاري في إدارة البيانات والتحليلات، أحوّل البيانات المتفرقة إلى مؤشرات وتقارير يثق بها متخذ القرار — من ضبط الجودة والحوكمة إلى لوحات المعلومات التنفيذية. وهذا الموقع ليس سيرة ذاتية فقط: فيه أربعة نماذج عمل تفاعلية تعرض طريقة عملي، ومرجع عربي مفتوح لمن يعمل على جودة البيانات.</p>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#work"><svg><use href="#i-grid"/></svg><span data-ar="استعرض لوحات المعلومات" data-en="Explore the dashboards">استعرض لوحات المعلومات</span></a>
+          <a class="btn btn-g" href="#hub"><svg><use href="#i-book"/></svg><span data-ar="مركز المرجع" data-en="Reference Hub">مركز المرجع</span></a>
+          <a class="btn btn-g" href="assets/cv.pdf" download><svg><use href="#i-dl"/></svg><span data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</span></a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="ring"></div>
+        <div class="portrait">
+          <img src="assets/profile.jpg" alt="البشير العوض محمد أحمد" width="400" height="400" loading="eager" decoding="async">
+        </div>
+        <div class="float f1"><svg><use href="#i-shield"/></svg><span>CDMP · PMP</span></div>
+        <div class="float f2"><svg><use href="#i-chart"/></svg><span data-ar="معتمد Power BI" data-en="Power BI certified">معتمد Power BI</span></div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b data-count="11" data-suffix="+">0</b><span data-ar="سنة خبرة مهنية" data-en="Years of experience">سنة خبرة مهنية</span></div>
+      <div class="stat"><b data-count="5">0</b><span data-ar="شهادة مهنية دولية" data-en="Professional certifications">شهادة مهنية دولية</span></div>
+      <div class="stat"><b data-count="4">0</b><span data-ar="نموذج عمل تفاعلي" data-en="Interactive work samples">نموذج عمل تفاعلي</span></div>
+      <div class="stat"><b data-count="20" data-suffix="+">0</b><span data-ar="باحثاً ومستشاراً في فريق" data-en="Researchers & consultants led">باحثاً ومستشاراً في فريق</span></div>
+      <div class="stat"><b data-count="14">0</b><span data-ar="مجال إدارة بيانات يغطيه المرجع" data-en="Data domains in the hub">مجال إدارة بيانات يغطيه المرجع</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+<div class="wrap">
+  <div class="about">
+    <div class="reveal">
+      <div class="sec-eyebrow" data-ar="نبذة" data-en="About">نبذة</div>
+      <h2 data-ar="البيانات لا تصنع القرار… الثقة بها هي ما يصنعه" data-en="Data doesn't make the decision — trust in it does">البيانات لا تصنع القرار… الثقة بها هي ما يصنعه</h2>
+      <p data-ar="بدأت مساري إحصائياً عام ٢٠١٥، وانتقلت عبر التحليل الإحصائي والقياس والتقويم إلى إدارة البيانات وحوكمتها وذكاء الأعمال. أعمل اليوم مدير مشاريع واستشاري تحليلات وحوكمة بيانات في شركة رؤى البيان للاستشارات المهنية، بعد قيادة مشروع الدراسات والبحوث الصناعية لوزارة الصناعة والثروة المعدنية." data-en="I started as a statistician in 2015 and moved through statistical analysis, measurement and evaluation into data management, governance and business intelligence. Today I work as a project manager and data analytics & governance consultant at Ruya Al-Bayan Professional Consulting, after leading the industrial studies and research engagement for the Ministry of Industry and Mineral Resources.">بدأت مساري إحصائياً عام ٢٠١٥، وانتقلت عبر التحليل الإحصائي والقياس والتقويم إلى إدارة البيانات وحوكمتها وذكاء الأعمال. أعمل اليوم مدير مشاريع واستشاري تحليلات وحوكمة بيانات في شركة رؤى البيان للاستشارات المهنية، بعد قيادة مشروع الدراسات والبحوث الصناعية لوزارة الصناعة والثروة المعدنية.</p>
+      <p data-ar="تخصصي الأكاديمي إحصاء تطبيقي — بكالوريوس وماجستير من جامعة السودان للعلوم والتكنولوجيا، ودكتوراه قيد الإكمال — وهذا ما يجعل مقاربتي لجودة البيانات قياسية لا وصفية: نعرّف البعد، نحدد المقياس، نحسب النسبة، نتفق على الحد المقبول، ثم نحكم على الجاهزية." data-en="My academic background is applied statistics — BSc and MSc from Sudan University of Science and Technology, with a doctorate in progress — which is why my approach to data quality is measurable rather than descriptive: define the dimension, set the metric, compute the rate, agree the threshold, then judge readiness.">تخصصي الأكاديمي إحصاء تطبيقي — بكالوريوس وماجستير من جامعة السودان للعلوم والتكنولوجيا، ودكتوراه قيد الإكمال — وهذا ما يجعل مقاربتي لجودة البيانات قياسية لا وصفية: نعرّف البعد، نحدد المقياس، نحسب النسبة، نتفق على الحد المقبول، ثم نحكم على الجاهزية.</p>
+      
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="pi"><svg><use href="#i-shield"/></svg></div><div><h4 data-ar="جودة البيانات" data-en="Data Quality">جودة البيانات</h4><p data-ar="أبعاد قابلة للقياس، عتبات متفق عليها، تحليل جذري، ودورة تحسين مستمرة" data-en="Measurable dimensions, agreed thresholds, root-cause analysis, continuous improvement">أبعاد قابلة للقياس، عتبات متفق عليها، تحليل جذري، ودورة تحسين مستمرة</p></div></div>
+      <div class="pillar"><div class="pi"><svg><use href="#i-db"/></svg></div><div><h4 data-ar="الحوكمة والامتثال" data-en="Governance & Compliance">الحوكمة والامتثال</h4><p data-ar="سياسات وإجراءات، أدوار الملكية والإشراف، وأدلة إثبات الامتثال" data-en="Policies and procedures, ownership and stewardship roles, compliance evidence">سياسات وإجراءات، أدوار الملكية والإشراف، وأدلة إثبات الامتثال</p></div></div>
+      <div class="pillar"><div class="pi"><svg><use href="#i-chart"/></svg></div><div><h4 data-ar="ذكاء الأعمال" data-en="Business Intelligence">ذكاء الأعمال</h4><p data-ar="أطر مؤشرات الأداء، لوحات Power BI تنفيذية، وأتمتة التقارير" data-en="KPI frameworks, executive Power BI dashboards, report automation">أطر مؤشرات الأداء، لوحات Power BI تنفيذية، وأتمتة التقارير</p></div></div>
+      <div class="pillar"><div class="pi"><svg><use href="#i-sigma"/></svg></div><div><h4 data-ar="القياس والتحليل الإحصائي" data-en="Measurement & Statistical Analysis">القياس والتحليل الإحصائي</h4><p data-ar="تحليل المسوح والمعاينة، جودة الاختبارات، ونمذجة المعادلات الهيكلية" data-en="Survey analysis and sampling, exam quality, structural equation modelling">تحليل المسوح والمعاينة، جودة الاختبارات، ونمذجة المعادلات الهيكلية</p></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="exp">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow" data-ar="المسار المهني" data-en="Career">المسار المهني</div>
+    <h2 data-ar="من الإحصاء التطبيقي إلى حوكمة البيانات" data-en="From applied statistics to data governance">من الإحصاء التطبيقي إلى حوكمة البيانات</h2>
+    <p class="sec-sub" data-ar="أحد عشر عاماً في القطاعين الحكومي والاستشاري في المملكة العربية السعودية والسودان." data-en="Eleven years across the government and consulting sectors in Saudi Arabia and Sudan.">أحد عشر عاماً في القطاعين الحكومي والاستشاري في المملكة العربية السعودية والسودان.</p>
+  </div>
+  <div class="tl">
+    <div class="tl-item now reveal">
+      <div class="tl-date">2025 — <span data-ar="الآن" data-en="Present">الآن</span></div>
+      <h4 data-ar="مدير مشاريع واستشاري تحليلات وحوكمة بيانات" data-en="Project Manager & Data Analytics / Governance Consultant">مدير مشاريع واستشاري تحليلات وحوكمة بيانات</h4>
+      <div class="tl-org" data-ar="رؤى البيان للاستشارات المهنية — الرياض" data-en="Ruya Al-Bayan Professional Consulting — Riyadh">رؤى البيان للاستشارات المهنية — الرياض</div>
+      <ul>
+        <li data-ar="قيادة مشروع الدراسات والبحوث الصناعية لوزارة الصناعة والثروة المعدنية بفريق يضم أكثر من ٢٠ باحثاً ومستشاراً خارجياً" data-en="Led the Industrial Studies & Research engagement for the Ministry of Industry and Mineral Resources with a team of 20+ researchers and external consultants">قيادة مشروع الدراسات والبحوث الصناعية لوزارة الصناعة والثروة المعدنية بفريق يضم أكثر من ٢٠ باحثاً ومستشاراً خارجياً</li>
+        <li data-ar="تسليم ١٢ تقريراً آلياً، وربط مخرجات الدراسات بمتطلبات مكتب إدارة البيانات في الجهة" data-en="Delivered 12 automated reports and aligned study outputs with the entity's Data Management Office requirements">تسليم ١٢ تقريراً آلياً، وربط مخرجات الدراسات بمتطلبات مكتب إدارة البيانات في الجهة</li>
+        <li data-ar="دراسات استراتيجية وبرامج تطوير أعمال للمركز الوطني للنخيل والتمور وجهات أخرى" data-en="Strategic studies and business development programmes for the National Center for Palm & Dates and other entities">دراسات استراتيجية وبرامج تطوير أعمال للمركز الوطني للنخيل والتمور وجهات أخرى</li>
+        
+      </ul>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">2021 — 2025</div>
+      <h4 data-ar="مشرف القياس والتقويم · محلل ذكاء أعمال" data-en="Measurement & Evaluation Supervisor · BI Analyst">مشرف القياس والتقويم · محلل ذكاء أعمال</h4>
+      <div class="tl-org" data-ar="جامعة الملك سعود — عمادة السنة الأولى المشتركة" data-en="King Saud University — Deanship of Common First Year">جامعة الملك سعود — عمادة السنة الأولى المشتركة</div>
+      <ul>
+        <li data-ar="بناء إطار مؤشرات أداء غطى ٦ أقسام و٤ إدارات" data-en="Built a KPI framework covering 6 departments and 4 sections">بناء إطار مؤشرات أداء غطى ٦ أقسام و٤ إدارات</li>
+        <li data-ar="تطوير لوحة Power BI لأربعة مقررات استُخدمت على مستوى العمادة" data-en="Developed a Power BI dashboard for four courses, adopted across the deanship">تطوير لوحة Power BI لأربعة مقررات استُخدمت على مستوى العمادة</li>
+        <li data-ar="تحليل جودة الاختبارات وبنوك الأسئلة ومعالجة الاعتراضات على أساس إحصائي" data-en="Exam and item-bank quality analysis, and handling grade appeals on a statistical basis">تحليل جودة الاختبارات وبنوك الأسئلة ومعالجة الاعتراضات على أساس إحصائي</li>
+        
+      </ul>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">2021</div>
+      <h4 data-ar="محلل إحصائي" data-en="Statistical Analyst">محلل إحصائي</h4>
+      <div class="tl-org" data-ar="عاصم العربية للاستشارات الاقتصادية" data-en="Assim Arab Economic Consulting">عاصم العربية للاستشارات الاقتصادية</div>
+      <ul>
+        <li data-ar="تحليل المسوح الاقتصادية: المعاينة، الترجيح، اختبارات الدلالة، وتقارير النتائج" data-en="Economic survey analysis: sampling, weighting, significance testing and results reporting">تحليل المسوح الاقتصادية: المعاينة، الترجيح، اختبارات الدلالة، وتقارير النتائج</li>
+        <li data-ar="مراجعة جودة العمل الميداني وبناء مؤشرات مركبة من بيانات الاستبانات" data-en="Fieldwork quality review and construction of composite indices from questionnaire data">مراجعة جودة العمل الميداني وبناء مؤشرات مركبة من بيانات الاستبانات</li>
+      </ul>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">2017 — 2020</div>
+      <h4 data-ar="محلل إحصائي" data-en="Statistical Analyst">محلل إحصائي</h4>
+      <div class="tl-org" data-ar="شركة سيلا للطباعة الرقمية" data-en="Sila Digital Printing Co.">شركة سيلا للطباعة الرقمية</div>
+      <ul>
+        <li data-ar="تقارير أداء تشغيلية دورية وتحليل بيانات الإنتاج والمبيعات" data-en="Periodic operational performance reporting and analysis of production and sales data">تقارير أداء تشغيلية دورية وتحليل بيانات الإنتاج والمبيعات</li>
+      </ul>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">2016 — 2017</div>
+      <h4 data-ar="محلل إحصائي" data-en="Statistical Analyst">محلل إحصائي</h4>
+      <div class="tl-org" data-ar="مركز ماجد الجيري" data-en="Majid Al-Jeri Center">مركز ماجد الجيري</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">2015</div>
+      <h4 data-ar="إحصائي" data-en="Statistician">إحصائي</h4>
+      <div class="tl-org" data-ar="مستشفى شرق النيل — الخرطوم" data-en="East Nile Hospital — Khartoum">مستشفى شرق النيل — الخرطوم</div>
+      <ul>
+        <li data-ar="إعداد الإحصاءات الصحية الدورية وتقارير الحركة التشغيلية" data-en="Prepared periodic health statistics and operational activity reports">إعداد الإحصاءات الصحية الدورية وتقارير الحركة التشغيلية</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="certs" class="alt">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow" data-ar="الاعتمادات" data-en="Credentials">الاعتمادات</div>
+    <h2 data-ar="الشهادات المهنية والمؤهلات الأكاديمية" data-en="Professional certifications & academic qualifications">الشهادات المهنية والمؤهلات الأكاديمية</h2>
+  </div>
+
+  <h3 class="reveal" style="margin-bottom:14px;display:flex;align-items:center;gap:10px">
+    <span class="ci" style="width:30px;height:30px;border-radius:8px"><svg style="width:16px;height:16px"><use href="#i-award"/></svg></span>
+    <span data-ar="الشهادات المهنية" data-en="Professional certifications">الشهادات المهنية</span>
+  </h3>
+  <div class="certs reveal" style="margin-bottom:34px">
+    <div class="cert"><div class="badge"><svg><use href="#i-db"/></svg></div><b>CDMP</b><span data-ar="DAMA — إدارة البيانات" data-en="DAMA — Data Management">DAMA — إدارة البيانات</span></div>
+    <div class="cert"><div class="badge"><svg><use href="#i-flow"/></svg></div><b>PMP</b><span data-ar="PMI — إدارة المشاريع" data-en="PMI — Project Management">PMI — إدارة المشاريع</span></div>
+    <div class="cert"><div class="badge"><svg><use href="#i-target"/></svg></div><b>PMO-CP</b><span data-ar="مكتب إدارة المشاريع" data-en="PMO Certified Practitioner">مكتب إدارة المشاريع</span></div>
+    <div class="cert"><div class="badge"><svg><use href="#i-chart"/></svg></div><b>PL-300</b><span data-ar="Microsoft Power BI" data-en="Microsoft Power BI">Microsoft Power BI</span></div>
+    <div class="cert"><div class="badge"><svg><use href="#i-check"/></svg></div><b>Six Sigma</b><span data-ar="الحزام الأصفر" data-en="Yellow Belt">الحزام الأصفر</span></div>
+  </div>
+
+  <h3 class="reveal" style="margin-bottom:14px;display:flex;align-items:center;gap:10px">
+    <span class="ci" style="width:30px;height:30px;border-radius:8px"><svg style="width:16px;height:16px"><use href="#i-cap"/></svg></span>
+    <span data-ar="المؤهلات الأكاديمية" data-en="Academic qualifications">المؤهلات الأكاديمية</span>
+  </h3>
+  <div class="certs reveal">
+    <div class="cert"><div class="badge"><svg><use href="#i-sigma"/></svg></div><b data-ar="دكتوراه" data-en="PhD">دكتوراه</b><span data-ar="إحصاء تطبيقي — قيد الإكمال" data-en="Applied Statistics — in progress">إحصاء تطبيقي — قيد الإكمال</span></div>
+    <div class="cert"><div class="badge"><svg><use href="#i-cap"/></svg></div><b data-ar="ماجستير" data-en="MSc">ماجستير</b><span data-ar="إحصاء تطبيقي — جامعة السودان للعلوم والتكنولوجيا" data-en="Applied Statistics — Sudan University of Science and Technology">إحصاء تطبيقي — جامعة السودان للعلوم والتكنولوجيا</span></div>
+    <div class="cert"><div class="badge"><svg><use href="#i-book"/></svg></div><b data-ar="بكالوريوس" data-en="BSc">بكالوريوس</b><span data-ar="إحصاء تطبيقي (مرتبة الشرف) — جامعة السودان" data-en="Applied Statistics (Hons) — Sudan University">إحصاء تطبيقي (مرتبة الشرف) — جامعة السودان</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow" data-ar="الأعمال" data-en="Work">الأعمال</div>
+    <h2 data-ar="أربعة نماذج عمل تفاعلية" data-en="Four interactive work samples">أربعة نماذج عمل تفاعلية</h2>
+    <p class="sec-sub" data-ar="كل نموذج مبني على سياق مشروع فعلي من مساري المهني أو الأكاديمي، وتعمل ببيانات تجريبية مولّدة — لا تحتوي أي بيانات لجهة أو عميل. الغرض منها أن ترى طريقة التفكير والقياس والعرض، لا الأرقام." data-en="Each sample is built on the context of a real engagement from my professional or academic work, and runs on generated synthetic data — it contains no entity or client data. The point is to show the thinking, the measurement and the presentation, not the numbers.">كل نموذج مبني على سياق مشروع فعلي من مساري المهني أو الأكاديمي، وتعمل ببيانات تجريبية مولّدة — لا تحتوي أي بيانات لجهة أو عميل. الغرض منها أن ترى طريقة التفكير والقياس والعرض، لا الأرقام.</p>
+  </div>
+
+  <div class="projects reveal" id="projGrid"></div>
+
+  <div class="note reveal" style="margin-top:26px">
+    <b data-ar="ملاحظة على المنهجية:" data-en="A note on method:">ملاحظة على المنهجية:</b>
+    <span data-ar="لا يمكن لأي استشاري نشر بيانات عملائه. ولهذا فإن ما تراه هنا نماذج تطبيقية ببيانات تجريبية: البنية والمنطق والمؤشرات والقراءة التحليلية كلها من عملي، والأرقام مولّدة. وكل لوحة تذكر في أعلاها مصدرها التنظيمي أو المنهجي صراحةً." data-en="No consultant can publish client data. What you see here are demonstration models on synthetic data: the structure, logic, indicators and analytical reading are mine; the numbers are generated. Each dashboard states its regulatory or methodological source explicitly at the top.">لا يمكن لأي استشاري نشر بيانات عملائه. ولهذا فإن ما تراه هنا نماذج تطبيقية ببيانات تجريبية: البنية والمنطق والمؤشرات والقراءة التحليلية كلها من عملي، والأرقام مولّدة. وكل لوحة تذكر في أعلاها مصدرها التنظيمي أو المنهجي صراحةً.</span>
+  </div>
+</div>
+</section>
+
+<section id="projects" class="alt">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow" data-ar="مشاريع ودراسات" data-en="Projects & studies">مشاريع ودراسات</div>
+    <h2 data-ar="أعمال أخرى من المسار المهني والأكاديمي" data-en="Further work from my professional and academic track">أعمال أخرى من المسار المهني والأكاديمي</h2>
+    <p class="sec-sub" data-ar="مشاريع ودراسات وبرامج تدريبية عملت عليها — من الأحدث إلى الأقدم." data-en="Projects, studies and training programmes I have worked on — newest first.">مشاريع ودراسات وبرامج تدريبية عملت عليها — من الأحدث إلى الأقدم.</p>
+  </div>
+  <div class="plist reveal" id="otherGrid"></div>
+</div>
+</section>
+
+<!-- ================= HUB ================= -->
+<section id="hub">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow" data-ar="مركز المرجع" data-en="Reference Hub">مركز المرجع</div>
+    <h2 data-ar="مرجع عملي لجودة البيانات وحوكمتها" data-en="A practical reference for data quality & governance">مرجع عملي لجودة البيانات وحوكمتها</h2>
+    <p class="sec-sub" data-ar="أبعاد الجودة ومقاييسها، الأدوات التنظيمية الوطنية، أدوات تقييم تفاعلية، وقاموس مصطلحات عربي–إنجليزي. مجاني ومفتوح، ويعمل بالكامل داخل متصفحك — لا يُرسل أي شيء إلى أي جهة." data-en="Quality dimensions and their metrics, national regulatory instruments, interactive assessment tools, and an Arabic–English glossary. Free and open, running entirely in your browser — nothing is sent anywhere.">أبعاد الجودة ومقاييسها، الأدوات التنظيمية الوطنية، أدوات تقييم تفاعلية، وقاموس مصطلحات عربي–إنجليزي. مجاني ومفتوح، ويعمل بالكامل داخل متصفحك — لا يُرسل أي شيء إلى أي جهة.</p>
+  </div>
+
+  <div class="hub-head reveal">
+    <div class="search">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" data-ph-ar="ابحث في الأبعاد والمصطلحات…" data-ph-en="Search dimensions and terms…">
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-p="dims"><svg><use href="#i-shield"/></svg><span data-ar="أبعاد الجودة" data-en="Quality Dimensions">أبعاد الجودة</span></button>
+    <button class="tab" data-p="reg"><svg><use href="#i-link"/></svg><span data-ar="الأدوات التنظيمية" data-en="Regulatory">الأدوات التنظيمية</span></button>
+    <button class="tab" data-p="tools"><svg><use href="#i-gauge"/></svg><span data-ar="أدوات تفاعلية" data-en="Tools">أدوات تفاعلية</span></button>
+    <button class="tab" data-p="gloss"><svg><use href="#i-book"/></svg><span data-ar="قاموس المصطلحات" data-en="Glossary">قاموس المصطلحات</span></button>
+    <button class="tab" data-p="saved"><svg><use href="#i-star"/></svg><span data-ar="المحفوظات" data-en="Saved">المحفوظات</span></button>
+  </div>
+
+  <div class="hpanel active" id="p-dims"><div class="cards" id="dimGrid"></div>
+    <div class="note" data-ar="الأبعاد مبنية على إطار DMBOK من DAMA ومراجع جودة البيانات المعتمدة. الأهم ليس عدد الأبعاد، بل أن يكون لكل بعد مقياس ومالك وحدّ مقبول متفق عليه مع صاحب العمل." data-en="The dimensions follow DAMA's DMBOK framework and established data quality literature. What matters is not the count of dimensions but that each has a metric, an owner, and a threshold agreed with the business owner.">الأبعاد مبنية على إطار DMBOK من DAMA ومراجع جودة البيانات المعتمدة. الأهم ليس عدد الأبعاد، بل أن يكون لكل بعد مقياس ومالك وحدّ مقبول متفق عليه مع صاحب العمل.</div>
+  </div>
+
+  <div class="hpanel" id="p-reg">
+    <div class="cards" style="margin-bottom:20px">
+      <div class="card card-static"><div class="card-top"><div class="ci"><svg><use href="#i-shield"/></svg></div><div><h4 data-ar="ضوابط ومواصفات إدارة البيانات الوطنية" data-en="National Data Management Standards">ضوابط ومواصفات إدارة البيانات الوطنية</h4><div class="en">NDMO Standards</div></div></div><p data-ar="تصدر عن مكتب إدارة البيانات الوطنية في «سدايا»، وتسري على الجهات العامة وشركائها. تغطي مجالات إدارة البيانات من الحوكمة والجودة والنمذجة إلى التصنيف والمشاركة والبيانات المفتوحة وحماية البيانات الشخصية." data-en="Issued by the National Data Management Office at SDAIA; they apply to public entities and their partners, covering governance, quality and modelling through to classification, sharing, open data and personal data protection.">تصدر عن مكتب إدارة البيانات الوطنية في «سدايا»، وتسري على الجهات العامة وشركائها. تغطي مجالات إدارة البيانات من الحوكمة والجودة والنمذجة إلى التصنيف والمشاركة والبيانات المفتوحة وحماية البيانات الشخصية.</p><div class="metric" data-ar="<b>عملياً:</b> حوّل كل ضابط إلى دليل إثبات محدد — سياسة، سجل، تقرير، أو لقطة نظام. الضابط بلا دليل لا يُحتسب." data-en="<b>In practice:</b> turn every control into a specific piece of evidence — a policy, a register, a report, or a system screenshot. A control with no evidence does not count."><b>عملياً:</b> حوّل كل ضابط إلى دليل إثبات محدد — سياسة، سجل، تقرير، أو لقطة نظام. الضابط بلا دليل لا يُحتسب.</div></div>
+      <div class="card card-static"><div class="card-top"><div class="ci"><svg><use href="#i-gauge"/></svg></div><div><h4 data-ar="المؤشر الوطني للبيانات" data-en="National Data Index">المؤشر الوطني للبيانات</h4><div class="en">National Data Index</div></div></div><p data-ar="مؤشر وطني أطلقته «سدايا» لقياس نضج إدارة البيانات في الجهات الحكومية، ويغطي أربعة عشر مجالاً من مجالات إدارة البيانات عبر ثلاثة مكونات: قياس النضج، وقياس الامتثال للضوابط الوطنية، والمؤشرات التشغيلية." data-en="A national index launched by SDAIA to measure data management maturity in government entities, covering fourteen data management domains through three components: maturity assessment, compliance with the national standards, and operational indicators.">مؤشر وطني أطلقته «سدايا» لقياس نضج إدارة البيانات في الجهات الحكومية، ويغطي أربعة عشر مجالاً من مجالات إدارة البيانات عبر ثلاثة مكونات: قياس النضج، وقياس الامتثال للضوابط الوطنية، والمؤشرات التشغيلية.</p><div class="metric" data-ar="<b>عملياً:</b> المكوّن التشغيلي هو ما يسقط فيه كثيرون — لأنه يطلب أرقاماً من أنظمة فعلية لا إجابات استبيان." data-en="<b>In practice:</b> the operational component is where most entities lose points — it asks for numbers from live systems, not survey answers."><b>عملياً:</b> المكوّن التشغيلي هو ما يسقط فيه كثيرون — لأنه يطلب أرقاماً من أنظمة فعلية لا إجابات استبيان.</div></div>
+      <div class="card card-static"><div class="card-top"><div class="ci"><svg><use href="#i-doc"/></svg></div><div><h4 data-ar="السياسات الوطنية لحوكمة البيانات" data-en="National Data Governance Policies">السياسات الوطنية لحوكمة البيانات</h4><div class="en">Classification · Sharing · Open Data · FOI · PDPL</div></div></div><p data-ar="حزمة سياسات وطنية تشمل تصنيف البيانات، ومشاركة البيانات، والبيانات المفتوحة، وحرية المعلومات، وتحقيق الإيرادات من البيانات، إضافة إلى نظام حماية البيانات الشخصية ولوائحه التنفيذية." data-en="A national policy set covering data classification, data sharing, open data, freedom of information and data monetisation, alongside the Personal Data Protection Law and its implementing regulations.">حزمة سياسات وطنية تشمل تصنيف البيانات، ومشاركة البيانات، والبيانات المفتوحة، وحرية المعلومات، وتحقيق الإيرادات من البيانات، إضافة إلى نظام حماية البيانات الشخصية ولوائحه التنفيذية.</p><div class="metric" data-ar="<b>عملياً:</b> لا تكتب سياسة من الصفر — اشتقّها من السياسة الوطنية ثم أضف الخصوصية التشغيلية لجهتك." data-en="<b>In practice:</b> don't write a policy from scratch — derive it from the national policy, then add your entity's operational specifics."><b>عملياً:</b> لا تكتب سياسة من الصفر — اشتقّها من السياسة الوطنية ثم أضف الخصوصية التشغيلية لجهتك.</div></div>
+    </div>
+    <h3 style="margin-bottom:14px" data-ar="روابط رسمية" data-en="Official links">روابط رسمية</h3>
+    <div class="linklist">
+      <a class="lnk" href="https://sdaia.gov.sa" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-db"/></svg></div><div><b data-ar="الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)" data-en="Saudi Data & AI Authority (SDAIA)">الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</b><span>sdaia.gov.sa</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="lnk" href="https://dgp.sdaia.gov.sa" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-shield"/></svg></div><div><b data-ar="منصة حوكمة البيانات الوطنية" data-en="National Data Governance Platform">منصة حوكمة البيانات الوطنية</b><span>dgp.sdaia.gov.sa</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="lnk" href="https://open.data.gov.sa" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-chart"/></svg></div><div><b data-ar="منصة البيانات المفتوحة" data-en="Open Data Platform">منصة البيانات المفتوحة</b><span>open.data.gov.sa</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="lnk" href="https://www.dama.org" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-book"/></svg></div><div><b data-ar="DAMA International — إطار DMBOK وشهادة CDMP" data-en="DAMA International — DMBOK & CDMP">DAMA International — إطار DMBOK وشهادة CDMP</b><span>dama.org</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="lnk" href="https://saso.gov.sa" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-check"/></svg></div><div><b data-ar="الهيئة السعودية للمواصفات والمقاييس والجودة" data-en="Saudi Standards (SASO)">الهيئة السعودية للمواصفات والمقاييس والجودة</b><span>saso.gov.sa</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="note" data-ar="هذا المرجع تجميع شخصي لروابط رسمية ومفاهيم مهنية، وليس بديلاً عن النصوص الرسمية الصادرة عن الجهات المختصة. يُرجى التحقق من المصدر الرسمي قبل أي التزام تنظيمي." data-en="This hub is a personal compilation of official links and professional concepts, not a substitute for the official texts issued by the competent authorities. Verify with the official source before any regulatory commitment.">هذا المرجع تجميع شخصي لروابط رسمية ومفاهيم مهنية، وليس بديلاً عن النصوص الرسمية الصادرة عن الجهات المختصة. يُرجى التحقق من المصدر الرسمي قبل أي التزام تنظيمي.</div>
+  </div>
+
+  <div class="hpanel" id="p-tools">
+    <div class="tool">
+      <div class="tool-head"><div class="ci"><svg><use href="#i-gauge"/></svg></div><div><h3 data-ar="أداة تقييم نضج جودة البيانات" data-en="Data Quality Maturity Assessment">أداة تقييم نضج جودة البيانات</h3><p data-ar="ثمانية أسئلة تشخيصية — النتيجة تُحسب في متصفحك ولا تُرسل إلى أي جهة." data-en="Eight diagnostic questions — scored in your browser; nothing is sent anywhere.">ثمانية أسئلة تشخيصية — النتيجة تُحسب في متصفحك ولا تُرسل إلى أي جهة.</p></div></div>
+      <div id="matQs"></div>
+      <div class="gauge-row">
+        <div class="gauge">
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <circle cx="90" cy="90" r="74" fill="none" stroke="var(--line)" stroke-width="15"/>
+            <circle id="arc" cx="90" cy="90" r="74" fill="none" stroke="url(#gr)" stroke-width="15" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)"/>
+            <defs><linearGradient id="gr"><stop offset="0%" stop-color="#E8702A"/><stop offset="100%" stop-color="#FF9A52"/></linearGradient></defs>
+          </svg>
+          <div class="gauge-val"><b id="matPct">0%</b><span data-ar="مستوى النضج" data-en="Maturity">مستوى النضج</span></div>
+        </div>
+        <div>
+          <div id="matLevel" data-ar="أجب على الأسئلة لعرض النتيجة" data-en="Answer the questions to see your result">أجب على الأسئلة لعرض النتيجة</div>
+          <div id="matAdvice" data-ar="ستظهر هنا أولوية التحسين المقترحة بناءً على إجاباتك." data-en="Your suggested improvement priority will appear here, based on your answers.">ستظهر هنا أولوية التحسين المقترحة بناءً على إجاباتك.</div>
+          <div class="levels"><i class="lv"></i><i class="lv"></i><i class="lv"></i><i class="lv"></i><i class="lv"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head"><div class="ci"><svg><use href="#i-calc"/></svg></div><div><h3 data-ar="حاسبة مقاييس جودة البيانات" data-en="Data Quality Metric Calculator">حاسبة مقاييس جودة البيانات</h3><p data-ar="احسب نسبة الاكتمال أو الصحة أو التفرّد لأي حقل، واحكم عليها مقابل الحد المقبول." data-en="Compute completeness, validity or uniqueness for any field, and judge it against your threshold.">احسب نسبة الاكتمال أو الصحة أو التفرّد لأي حقل، واحكم عليها مقابل الحد المقبول.</p></div></div>
+      <div class="calc-grid">
+        <div class="field"><label data-ar="إجمالي السجلات" data-en="Total records">إجمالي السجلات</label><input type="number" id="cTotal" value="10000" min="1"></div>
+        <div class="field"><label data-ar="السجلات المطابقة للقاعدة" data-en="Records meeting the rule">السجلات المطابقة للقاعدة</label><input type="number" id="cPass" value="9120" min="0"></div>
+        <div class="field"><label data-ar="الحد المقبول ٪" data-en="Acceptance threshold %">الحد المقبول ٪</label><input type="number" id="cThr" value="95" min="0" max="100"></div>
+      </div>
+      <div class="result"><div><b id="cPct">—</b><div class="bar"><i id="cBar"></i></div></div><div class="verdict" id="cVerdict" data-ar="أدخل القيم لحساب النسبة." data-en="Enter values to compute the rate.">أدخل القيم لحساب النسبة.</div></div>
+      <div class="note" data-ar="القاعدة الذهبية: أي مقياس جودة بلا حدّ مقبول متفق عليه هو رقم للعرض لا للقرار." data-en="The golden rule: any quality metric without an agreed threshold is a number for display, not for decision-making.">القاعدة الذهبية: أي مقياس جودة بلا حدّ مقبول متفق عليه هو رقم للعرض لا للقرار.</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head"><div class="ci"><svg><use href="#i-check"/></svg></div><div><h3 data-ar="قائمة تحقق قبل إصدار أي تقرير" data-en="Pre-release report checklist">قائمة تحقق قبل إصدار أي تقرير</h3><p data-ar="تُحفظ تلقائياً في متصفحك." data-en="Saved automatically in your browser.">تُحفظ تلقائياً في متصفحك.</p></div></div>
+      <div id="ckList"></div>
+      <div class="ck-foot"><span id="ckCount" style="font-size:14px;font-weight:600;color:var(--accent)"></span><button class="btn btn-g btn-s" id="ckReset"><span data-ar="إعادة التعيين" data-en="Reset">إعادة التعيين</span></button></div>
+    </div>
+  </div>
+
+  <div class="hpanel" id="p-gloss"><div class="gloss" id="glossList"></div></div>
+  <div class="hpanel" id="p-saved"><div class="cards" id="savedGrid"></div></div>
+</div>
+</section>
+
+<section id="services" class="alt">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow" data-ar="الخدمات" data-en="Services">الخدمات</div>
+    <h2 data-ar="كيف أعمل مع الجهات والفرق" data-en="How I work with entities and teams">كيف أعمل مع الجهات والفرق</h2>
+  </div>
+  <div class="svcs reveal">
+    <div class="svc"><div class="ci"><svg><use href="#i-shield"/></svg></div><h3 data-ar="تقييم وتحسين جودة البيانات" data-en="Data quality assessment & improvement">تقييم وتحسين جودة البيانات</h3><p data-ar="تعريف الأبعاد والمقاييس والعتبات، تحليل خصائص البيانات، تحليل الأسباب الجذرية، وخطة تحسين بدورة PDCA." data-en="Defining dimensions, metrics and thresholds, data profiling, root-cause analysis, and a PDCA improvement plan.">تعريف الأبعاد والمقاييس والعتبات، تحليل خصائص البيانات، تحليل الأسباب الجذرية، وخطة تحسين بدورة PDCA.</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-db"/></svg></div><h3 data-ar="حوكمة البيانات والامتثال" data-en="Data governance & compliance">حوكمة البيانات والامتثال</h3><p data-ar="سياسات وإجراءات، أدوار الملكية والإشراف، وإعداد تقارير الامتثال وأدلة الإثبات للمتطلبات الوطنية." data-en="Policies and procedures, ownership and stewardship roles, compliance reporting and evidence packs for national requirements.">سياسات وإجراءات، أدوار الملكية والإشراف، وإعداد تقارير الامتثال وأدلة الإثبات للمتطلبات الوطنية.</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-chart"/></svg></div><h3 data-ar="لوحات ذكاء الأعمال" data-en="BI dashboards">لوحات ذكاء الأعمال</h3><p data-ar="تصميم أطر مؤشرات الأداء، بناء لوحات Power BI تنفيذية، وأتمتة التقارير الدورية." data-en="KPI framework design, executive Power BI dashboards, and automation of periodic reporting.">تصميم أطر مؤشرات الأداء، بناء لوحات Power BI تنفيذية، وأتمتة التقارير الدورية.</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-people"/></svg></div><h3 data-ar="تدريب Power BI" data-en="Power BI training">تدريب Power BI</h3><p data-ar="برنامج من البيانات الخام إلى لوحة تنفيذية، بنسخ ١٠ و١٥ و٣٠ ساعة، بالعربية وبتمارين تطبيقية ومشروع ختامي." data-en="A programme from raw data to an executive dashboard, in 10, 15 and 30-hour versions, in Arabic with hands-on exercises and a capstone.">برنامج من البيانات الخام إلى لوحة تنفيذية، بنسخ ١٠ و١٥ و٣٠ ساعة، بالعربية وبتمارين تطبيقية ومشروع ختامي.</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-sigma"/></svg></div><h3 data-ar="تحليل المسوح والقياس" data-en="Survey analysis & measurement">تحليل المسوح والقياس</h3><p data-ar="تصميم المعاينة والترجيح، اختبارات الدلالة، بناء المؤشرات المركبة، وتحليل جودة الاختبارات وبنوك الأسئلة." data-en="Sampling design and weighting, significance testing, composite index construction, and exam/item-bank quality analysis.">تصميم المعاينة والترجيح، اختبارات الدلالة، بناء المؤشرات المركبة، وتحليل جودة الاختبارات وبنوك الأسئلة.</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-flow"/></svg></div><h3 data-ar="دراسات وتحليل أعمال" data-en="Studies & business analysis">دراسات وتحليل أعمال</h3><p data-ar="دراسات قطاعية واستراتيجية، تحليل الوضع القائم، ومتطلبات الأعمال لمشاريع البيانات والتحول." data-en="Sector and strategic studies, as-is analysis, and business requirements for data and transformation initiatives.">دراسات قطاعية واستراتيجية، تحليل الوضع القائم، ومتطلبات الأعمال لمشاريع البيانات والتحول.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+  <div class="contact reveal">
+    <div class="glow"></div>
+    <div class="cgrid">
+      <div>
+        <div class="sec-eyebrow" data-ar="تواصل" data-en="Contact">تواصل</div>
+        <h2 data-ar="لنعمل معاً" data-en="Let's work together">لنعمل معاً</h2>
+        <p class="sec-sub" data-ar="مرحّب بالنقاش حول الفرص الوظيفية، المشاريع الاستشارية في جودة البيانات وحوكمتها وذكاء الأعمال، أو تنظيم دورة Power BI أو محاضرة لفريقك." data-en="Happy to discuss career opportunities, consulting engagements in data quality, governance and BI, or running a Power BI course or lecture for your team.">مرحّب بالنقاش حول الفرص الوظيفية، المشاريع الاستشارية في جودة البيانات وحوكمتها وذكاء الأعمال، أو تنظيم دورة Power BI أو محاضرة لفريقك.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+          <a class="btn btn-p" href="https://wa.me/966548416461" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
+          <a class="btn btn-g" href="assets/cv.pdf" download><svg><use href="#i-dl"/></svg><span data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</span></a>
+        </div>
+      </div>
+      <div class="clist">
+        <a class="lnk" href="mailto:albashair.alawad@gmail.com"><div class="ci"><svg><use href="#i-mail"/></svg></div><div><b data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</b><span>albashair.alawad@gmail.com</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="lnk" href="https://wa.me/966548416461" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-wa"/></svg></div><div><b data-ar="الجوال · واتساب" data-en="Mobile · WhatsApp">الجوال · واتساب</b><span style="direction:ltr;display:inline-block">+966 54 841 6461</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="lnk" href="https://www.linkedin.com/in/albashair-alawad" target="_blank" rel="noopener"><div class="ci"><svg><use href="#i-in"/></svg></div><div><b>LinkedIn</b><span>Albashair Alawad</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+        <div class="lnk" style="cursor:default"><div class="ci"><svg><use href="#i-pin"/></svg></div><div><b data-ar="الموقع" data-en="Location">الموقع</b><span data-ar="الرياض، المملكة العربية السعودية" data-en="Riyadh, Saudi Arabia">الرياض، المملكة العربية السعودية</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+Site.init({ base: "" });
+(function () {
+  "use strict";
+  const $ = Site.$, $$ = Site.$$, t = Site.t, store = Site.store;
+
+  /* ---------------- dashboards ---------------- */
+  const DASH = [
+    { f: "governance.html", kind: "compliance", icon: "i-shield",
+      ar: "حوكمة البيانات والامتثال", en: "Data Governance & Compliance",
+      dAr: "امتثال ونضج ١٤ مجالاً لإدارة البيانات (٤٧٨ متطلباً، ٥ مستويات)، وإتاحة البيانات ومشاركتها وجاهزية النشر المفتوح.",
+      dEn: "Compliance and maturity across 14 data management domains (478 requirements, 5 levels), plus data availability, sharing and open-data readiness.",
+      ctxAr: "السياق: مكتب إدارة البيانات — وزارة الصناعة والثروة المعدنية",
+      ctxEn: "Context: Data Management Office — Ministry of Industry and Mineral Resources",
+      tags: ["NDMO", "الامتثال", "النضج", "المشاركة"], tagsEn: ["NDMO", "Compliance", "Maturity", "Sharing"] },
+    { f: "data-quality.html", kind: "quality", icon: "i-check",
+      ar: "جودة البيانات التشغيلية", en: "Operational Data Quality",
+      dAr: "أبعاد الجودة الستة على ثماني مجموعات بيانات حرجة، بالعتبات وتحليل الأسباب الجذرية بباريتو وزمن المعالجة وتغطية القياس.",
+      dEn: "The six quality dimensions across eight critical datasets, with thresholds, Pareto root-cause analysis, resolution time and measurement coverage.",
+      ctxAr: "السياق: ممارسة جودة البيانات · CDMP · DMBOK",
+      ctxEn: "Context: data quality practice · CDMP · DMBOK",
+      tags: ["جودة البيانات", "DMBOK", "العتبات", "باريتو"], tagsEn: ["Data Quality", "DMBOK", "Thresholds", "Pareto"] },
+    { f: "business-intelligence.html", kind: "kpi", icon: "i-chart",
+      ar: "ذكاء الأعمال والأداء", en: "Business Intelligence & Performance",
+      dAr: "إطار ١٨ مؤشر أداء عبر ٦ أقسام و٤ إدارات، ومحفظة ٨٦ دراسة صناعية بزمن دورة مُقاس لكل مرحلة واستغلال فريق من ٢٣ شخصاً.",
+      dEn: "An 18-KPI framework across 6 departments and 4 sections, and a portfolio of 86 industrial studies with per-stage cycle time and 23-person team utilisation.",
+      ctxAr: "السياق: جامعة الملك سعود · وزارة الصناعة والثروة المعدنية",
+      ctxEn: "Context: King Saud University · Ministry of Industry and Mineral Resources",
+      tags: ["مؤشرات الأداء", "Power BI", "إدارة المحافظ", "زمن الدورة"], tagsEn: ["KPIs", "Power BI", "Portfolio", "Cycle time"] },
+    { f: "statistics.html", kind: "sem", icon: "i-sigma",
+      ar: "التحليل الإحصائي والقياس", en: "Statistical Analysis & Measurement",
+      dAr: "مسح بعينة ٢٥٢٤ منشأة بالمعاينة والترجيح وفترات الثقة، وتحليل جودة اختبار بـ٤٠ سؤالاً، ودراسة محاكاة لخمسة مُقدِّرات عبر ١٥٠ سيناريو.",
+      dEn: "A 2,524-establishment survey with sampling, weighting and confidence intervals; a 40-item exam quality analysis; and a five-estimator simulation across 150 scenarios.",
+      ctxAr: "السياق: عاصم العربية · القياس والتقويم · أطروحة الدكتوراه",
+      ctxEn: "Context: Assim Arab · measurement & evaluation · doctoral dissertation",
+      tags: ["المسوح", "نظرية القياس", "SEM", "مونت كارلو"], tagsEn: ["Surveys", "Test theory", "SEM", "Monte Carlo"] }
+  ];
+
+  $("#projGrid").innerHTML = DASH.map((d, i) => `
+    <a class="proj" href="dashboards/${d.f}">
+      <div class="proj-thumb" id="th-${i}"></div>
+      <div class="proj-body">
+        <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
+          <div class="ci" style="width:34px;height:34px;border-radius:9px"><svg style="width:17px;height:17px"><use href="#${d.icon}"/></svg></div>
+          <h3 data-ar="${d.ar}" data-en="${d.en}" style="flex:1">${d.ar}</h3>
+        </div>
+        <p data-ar="${d.dAr}" data-en="${d.dEn}">${d.dAr}</p>
+        <div class="proj-tags">${d.tags.map((x, k) =>
+          `<span class="tag" data-ar="${x}" data-en="${d.tagsEn[k]}">${x}</span>`).join("")}</div>
+        <div class="proj-foot">
+          <span class="proj-ctx" data-ar="${d.ctxAr}" data-en="${d.ctxEn}">${d.ctxAr}</span>
+          <span class="proj-go"><span data-ar="افتح" data-en="Open">افتح</span><svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </div>
+    </a>`).join("");
+  function drawThumbs() { DASH.forEach((d, i) => Chart.thumb($("#th-" + i), d.kind)); }
+  drawThumbs();
+
+  /* ---------------- other projects ---------------- */
+  const OTHER = [
+    { icon: "i-cap", yr: "2024 — " + t("الآن", "now"),
+      orgAr: "جامعة شندي · إشراف أكاديمي", orgEn: "University of Shendi · academic supervision",
+      ar: "أطروحة الدكتوراه — مقارنة مُقدِّرات نمذجة المعادلات الهيكلية",
+      en: "Doctoral dissertation — comparing SEM estimators",
+      dAr: "دراسة محاكاة مقارنة لمُقدِّرات نمذجة المعادلات الهيكلية تحت شروط بيانات معقدة، لتحديد المُقدِّر الأنسب بحسب حجم العينة وطبيعة التوزيع.",
+      dEn: "A comparative simulation study of SEM estimators under complex data conditions, to determine the most suitable estimator by sample size and distributional form.",
+      li: [["تصميم سيناريوهات المحاكاة ومعايير التقييم", "Designing simulation scenarios and evaluation criteria"],
+           ["مقارنة الأرجحية العظمى والبيزية وPLS وGSCA والشبكات العصبية", "Comparing ML, Bayesian, PLS, GSCA and neural-network approaches"],
+           ["تحليل التحيز والتغطية والتقارب والكلفة الحسابية", "Analysing bias, coverage, convergence and computational cost"]],
+      tags: [["SEM", "SEM"], ["محاكاة", "Simulation"], ["R / Mplus", "R / Mplus"]] },
+    { icon: "i-bulb", yr: "2026",
+      orgAr: "رؤى البيان للاستشارات المهنية", orgEn: "Ruya Al-Bayan Professional Consulting",
+      ar: "مبادرة المعرفة الاقتصادية والتفكير الاستراتيجي",
+      en: "Economic Knowledge & Strategic Thinking initiative",
+      dAr: "مبادرة داخلية تُنتج ورقة تحليلية شهرية في موضوع اقتصادي أو استراتيجي، بهدف بناء ذاكرة معرفية للشركة ورفع جاهزية الفريق التحليلية.",
+      dEn: "An internal initiative producing a monthly analytical paper on an economic or strategic topic, to build the firm's knowledge memory and raise the team's analytical readiness.",
+      li: [["تحديد الموضوع وبناء الهيكل التحليلي للورقة", "Selecting the topic and building the paper's analytical structure"],
+           ["المراجعة المنهجية والتحقق من المصادر", "Methodological review and source verification"]],
+      tags: [["التفكير الاستراتيجي", "Strategic thinking"], ["ورقة تحليلية", "Analytical paper"]] },
+    { icon: "i-factory", yr: "2026",
+      orgAr: "المركز الوطني للنخيل والتمور", orgEn: "National Center for Palm & Dates",
+      ar: "دراسات استراتيجية وبرامج تطوير أعمال لقطاع النخيل والتمور",
+      en: "Strategic studies and business development for the palm & dates sector",
+      dAr: "إعداد دراسات استراتيجية وبرامج تطوير أعمال لقطاع النخيل والتمور، تربط الفرص الاستثمارية بسلاسل القيمة ومستهدفات القطاع.",
+      dEn: "Developing strategic studies and business development programmes for the palm and dates sector, linking investment opportunities to value chains and sector targets.",
+      li: [["تحليل سلسلة القيمة وتحديد فرص التدخل", "Value-chain analysis and identification of intervention opportunities"],
+           ["بناء الخط القصصي للدراسة ومؤشرات النجاح", "Building the study storyline and success indicators"]],
+      tags: [["دراسات قطاعية", "Sector studies"], ["تطوير أعمال", "Business development"]] },
+    { icon: "i-award", yr: "2026",
+      orgAr: "رؤى البيان ضمن تحالف — عرض تنافسي", orgEn: "Ruya Al-Bayan within an alliance — competitive bid",
+      ar: "عرض تنافسي لتشغيل أكاديمية وطنية متخصصة",
+      en: "Competitive bid to operate a specialised national academy",
+      dAr: "المشاركة في إعداد عرض تنافسي لتشغيل أكاديمية وطنية: النموذج التشغيلي، ودراسة الحالة، ومؤشرات الأداء، والتزامات الأطراف.",
+      dEn: "Contributing to a competitive bid to operate a national academy: the operating model, the business case, performance indicators and the parties' obligations.",
+      li: [["بناء النموذج التشغيلي ومؤشرات الأداء", "Building the operating model and performance indicators"],
+           ["المواءمة مع معايير المراجعة التنافسية", "Alignment with competitive review standards"]],
+      tags: [["عرض تنافسي", "Competitive bid"], ["نموذج تشغيلي", "Operating model"]] },
+    { icon: "i-chart", yr: "2024 — " + t("الآن", "now"),
+      orgAr: "عمادة تطوير المهارات — جامعة الملك سعود، ومراكز تدريب وشركات",
+      orgEn: "Deanship of Skills Development — King Saud University, training centres and companies",
+      ar: "برنامج تدريبي: Power BI من البيانات الخام إلى لوحة تنفيذية",
+      en: "Training programme: Power BI from raw data to an executive dashboard",
+      dAr: "تصميم وتقديم دورات Power BI بالعربية بثلاث نسخ (١٠ و١٥ و٣٠ ساعة)، تشمل Power Query وDAX والنمذجة والتصميم البصري ومشروعاً ختامياً.",
+      dEn: "Designing and delivering Arabic Power BI courses in three versions (10, 15 and 30 hours), covering Power Query, DAX, modelling, visual design and a capstone project.",
+      li: [["بناء الحقيبة التدريبية والتمارين وبيانات التدريب", "Building the training pack, exercises and practice datasets"],
+           ["التقديم لجهات حكومية وخاصة ومراكز تدريب", "Delivery to government, private sector and training centres"]],
+      tags: [["Power BI", "Power BI"], ["DAX", "DAX"], ["تدريب", "Training"], ["PL-300", "PL-300"]] },
+    { icon: "i-shield", yr: "2026",
+      orgAr: "محتوى توعوي شخصي", orgEn: "Personal awareness content",
+      ar: "محاضرة توعوية: جودة البيانات من المفهوم إلى المؤشر الوطني",
+      en: "Awareness lecture: data quality from concept to the national index",
+      dAr: "محاضرة تربط مفاهيم جودة البيانات العالمية بالأدوات التنظيمية الوطنية، موجهة لجمهور عربي مهتم بالبيانات من غير المتخصصين.",
+      dEn: "A lecture linking global data quality concepts to national regulatory instruments, aimed at a non-specialist Arabic audience interested in data.",
+      li: [["تبسيط أبعاد الجودة لجمهور غير متخصص", "Simplifying quality dimensions for a non-specialist audience"],
+           ["ربط المفاهيم بالمتطلبات التنظيمية المحلية", "Linking concepts to local regulatory requirements"]],
+      tags: [["جودة البيانات", "Data quality"], ["محتوى توعوي", "Awareness content"]] },
+    { icon: "i-grid", yr: "2025",
+      orgAr: "رؤى البيان — مبادرة داخلية", orgEn: "Ruya Al-Bayan — internal initiative",
+      ar: "تصميم منصة استبيانات وتجربة عميل",
+      en: "Survey and customer-experience platform design",
+      dAr: "تحليل متطلبات وتصميم مفاهيمي لمنصة استبيانات وقياس تجربة العميل: دورة حياة الاستبانة، وبناء المؤشرات، ولوحات النتائج.",
+      dEn: "Requirements analysis and conceptual design for a survey and customer-experience platform: questionnaire lifecycle, index construction and results dashboards.",
+      li: [["تحليل متطلبات الأعمال وحالات الاستخدام", "Business requirements and use-case analysis"],
+           ["تصميم منطق المؤشرات ولوحات العرض", "Designing the index logic and presentation dashboards"]],
+      tags: [["تحليل أعمال", "Business analysis"], ["تجربة العميل", "Customer experience"]] },
+    { icon: "i-people", yr: "2021",
+      orgAr: "عاصم العربية للاستشارات الاقتصادية", orgEn: "Assim Arab Economic Consulting",
+      ar: "تحليل المسوح الاقتصادية وبناء المؤشرات المركبة",
+      en: "Economic survey analysis and composite index construction",
+      dAr: "تحليل مسوح اقتصادية ميدانية: تصميم المعاينة والترجيح، فحص جودة العمل الميداني، اختبارات الدلالة، وبناء مؤشرات مركبة لتقارير العملاء.",
+      dEn: "Analysing field economic surveys: sampling design and weighting, fieldwork quality checks, significance testing, and building composite indices for client reports.",
+      li: [["المعاينة الطبقية بالحصص وأوزان ما بعد التطبيق", "Stratified quota sampling and post-stratification weights"],
+           ["اختبار الفروق بين الطبقات وتوثيق حدود النتائج", "Testing differences between strata and documenting the limits of findings"]],
+      tags: [["المسوح", "Surveys"], ["SPSS", "SPSS"], ["الإحصاء التطبيقي", "Applied statistics"]] },
+    { icon: "i-sigma", yr: "2015",
+      orgAr: "جامعة السودان للعلوم والتكنولوجيا", orgEn: "Sudan University of Science and Technology",
+      ar: "رسالة الماجستير في الإحصاء التطبيقي",
+      en: "MSc dissertation in applied statistics",
+      dAr: "رسالة ماجستير في الإحصاء التطبيقي: بناء النموذج الإحصائي، وتقدير المعالم، واختبار الفرضيات، وتفسير النتائج في سياق تطبيقي.",
+      dEn: "An MSc dissertation in applied statistics: model construction, parameter estimation, hypothesis testing and interpretation in an applied context.",
+      li: [["التحليل الإحصائي المتقدم وتقدير المعالم", "Advanced statistical analysis and parameter estimation"],
+           ["المعدل التراكمي ٣٫٨٧ من ٤", "Cumulative GPA 3.87 of 4"]],
+      tags: [["الإحصاء التطبيقي", "Applied statistics"], ["ماجستير", "MSc"]] },
+    { icon: "i-chart", yr: "2017 — 2020",
+      orgAr: "شركة سيلا للطباعة الرقمية", orgEn: "Sila Digital Printing Co.",
+      ar: "تقارير الأداء التشغيلي وتحليل الإنتاج والمبيعات",
+      en: "Operational performance reporting and production/sales analysis",
+      dAr: "بناء تقارير أداء دورية وتحليل بيانات الإنتاج والمبيعات لدعم قرارات التشغيل والتسعير.",
+      dEn: "Building periodic performance reports and analysing production and sales data to support operational and pricing decisions.",
+      li: [["تقارير دورية ومؤشرات تشغيلية", "Periodic reports and operational indicators"]],
+      tags: [["تحليل تشغيلي", "Operational analysis"], ["Excel", "Excel"]] },
+    { icon: "i-db", yr: "2015 — 2017",
+      orgAr: "مركز ماجد الجيري · مستشفى شرق النيل — الخرطوم",
+      orgEn: "Majid Al-Jeri Center · East Nile Hospital — Khartoum",
+      ar: "الإحصاءات الصحية والتقارير الدورية",
+      en: "Health statistics and periodic reporting",
+      dAr: "إعداد الإحصاءات الصحية الدورية وتقارير الحركة التشغيلية، وتنظيم جمع البيانات وضبط اكتمالها عند المصدر.",
+      dEn: "Preparing periodic health statistics and operational activity reports, organising data collection and enforcing completeness at source.",
+      li: [["تصميم نماذج جمع البيانات وضبط الاكتمال", "Designing collection forms and enforcing completeness"],
+           ["التقارير الإحصائية الدورية", "Periodic statistical reporting"]],
+      tags: [["الإحصاء الصحي", "Health statistics"], ["جمع البيانات", "Data collection"]] }
+  ];
+
+  function drawOther() {
+    $("#otherGrid").innerHTML = OTHER.map(o => `
+      <div class="pl">
+        <div class="ci"><svg><use href="#${o.icon}"/></svg></div>
+        <div style="flex:1;min-width:0">
+          <h4 data-ar="${o.ar}" data-en="${o.en}">${o.ar}</h4>
+          <div class="meta"><b data-ar="${o.orgAr}" data-en="${o.orgEn}">${o.orgAr}</b></div>
+        </div>
+        <span class="yr">${o.yr}</span>
+      </div>`).join("");
+    Site.applyLangTo($("#otherGrid"));
+  }
+  drawOther();
+
+  /* ---------------- hub data ---------------- */
+  const DIMS = [
+    { id: "completeness", icon: "i-check", ar: "الاكتمال", en: "Completeness",
+      dAr: "نسبة القيم المتوفرة فعلياً في الحقول المطلوبة مقارنة بما يجب أن يكون متوفراً. الحقل الفارغ ليس دائماً خطأً — الخطأ أن يكون فارغاً وهو إلزامي للعملية.",
+      dEn: "The share of values actually present in required fields versus what should be present. An empty field is not always an error — the error is it being empty while mandatory for the process.",
+      mAr: "<b>المقياس:</b> (عدد السجلات غير الفارغة ÷ إجمالي السجلات) × ١٠٠",
+      mEn: "<b>Metric:</b> (non-empty records ÷ total records) × 100" },
+    { id: "accuracy", icon: "i-target", ar: "الدقة", en: "Accuracy",
+      dAr: "مدى تمثيل القيمة للواقع الذي تصفه. وهو أصعب الأبعاد قياساً لأنه يحتاج مصدراً مرجعياً موثوقاً للمقارنة، لا مجرد قاعدة شكلية.",
+      dEn: "How well a value represents the reality it describes. The hardest dimension to measure because it needs a trusted reference source, not just a format rule.",
+      mAr: "<b>المقياس:</b> نسبة السجلات المطابقة لمصدر مرجعي موثوق، على عيّنة إحصائية ممثلة",
+      mEn: "<b>Metric:</b> share of records matching a trusted reference source, on a representative statistical sample" },
+    { id: "validity", icon: "i-shield", ar: "الصحة", en: "Validity",
+      dAr: "التزام القيمة بالقواعد المعرّفة: النطاق، النمط، القائمة المسموحة، نوع البيانات. قيمة صحيحة شكلياً قد تكون غير دقيقة واقعياً — لذلك لا يُستبدل هذا البعد بالدقة.",
+      dEn: "Conformance of a value to defined rules: range, pattern, allowed list, data type. A formally valid value can still be factually inaccurate — so this never substitutes for accuracy.",
+      mAr: "<b>المقياس:</b> نسبة القيم المطابقة لقواعد التحقق المعرّفة لكل حقل",
+      mEn: "<b>Metric:</b> share of values conforming to the defined validation rules per field" },
+    { id: "consistency", icon: "i-flow", ar: "الاتساق", en: "Consistency",
+      dAr: "عدم تناقض القيمة عبر الأنظمة والسجلات والفترات الزمنية. أكثر مظاهره ضرراً: رقم واحد يُنشر بقيمتين مختلفتين من نظامين، فيفقد متخذ القرار الثقة في الاثنين.",
+      dEn: "Absence of contradiction across systems, records and time periods. Its most damaging form: one figure published with two different values from two systems, costing the decision-maker trust in both.",
+      mAr: "<b>المقياس:</b> نسبة السجلات المتطابقة بين نظامين أو أكثر لنفس الكيان",
+      mEn: "<b>Metric:</b> share of records matching across two or more systems for the same entity" },
+    { id: "uniqueness", icon: "i-db", ar: "التفرّد", en: "Uniqueness",
+      dAr: "ألّا يُمثَّل الكيان الواحد بأكثر من سجل. التكرار يضخّم الأعداد ويفسد كل مؤشر مبني على العدّ، وغالباً سببه غياب مفتاح تعريف موحّد لا خطأ إدخال.",
+      dEn: "A single real-world entity represented by exactly one record. Duplication inflates counts and corrupts every count-based indicator; the usual cause is a missing unified identifier, not data entry.",
+      mAr: "<b>المقياس:</b> ١٠٠ − (عدد السجلات المكررة ÷ إجمالي السجلات × ١٠٠)",
+      mEn: "<b>Metric:</b> 100 − (duplicate records ÷ total records × 100)" },
+    { id: "timeliness", icon: "i-gauge", ar: "التوقيت", en: "Timeliness",
+      dAr: "توفّر البيانات محدّثة في الوقت الذي تُحتاج فيه للقرار. تقرير صحيح يصل بعد القرار قيمته صفر — لذلك يُقاس التوقيت مقابل حاجة العملية لا مقابل جدول تحديث النظام.",
+      dEn: "Data being available and current when it is needed for the decision. A correct report arriving after the decision has zero value — so timeliness is measured against the process need, not the system refresh schedule.",
+      mAr: "<b>المقياس:</b> متوسط الفارق الزمني بين حدوث الواقعة وتوفّرها في التقرير، مقابل الحد المتفق عليه",
+      mEn: "<b>Metric:</b> average lag between the event occurring and appearing in the report, versus the agreed limit" }
+  ];
+
+  const MAT = [
+    ["هل لديكم سياسة جودة بيانات معتمدة ومنشورة؟", "Do you have an approved, published data quality policy?"],
+    ["هل لكل حقل حرج مالك بيانات محدد بالاسم؟", "Does every critical field have a named data owner?"],
+    ["هل تُقاس أبعاد الجودة دورياً بأرقام من النظام؟", "Are quality dimensions measured periodically with numbers from the system?"],
+    ["هل هناك حدود مقبولة متفق عليها لكل مقياس؟", "Are there agreed acceptance thresholds for each metric?"],
+    ["هل تُحلَّل الأسباب الجذرية للأخطاء بدل تصحيحها فقط؟", "Are root causes analysed rather than errors merely corrected?"],
+    ["هل توجد ضوابط جودة آلية عند الإدخال أو التحميل؟", "Are there automated quality controls at entry or load time?"],
+    ["هل تُرفع تقارير جودة البيانات إلى مستوى إداري يتخذ قرارات؟", "Are data quality reports escalated to a management level that acts on them?"],
+    ["هل يوجد قاموس بيانات محدّث ومتاح للمستخدمين؟", "Is there an up-to-date data dictionary available to users?"]
+  ];
+  const OPTS = [[0, "غير موجود", "Not in place"], [1, "مبادرات فردية", "Ad-hoc efforts"],
+    [2, "موجود جزئياً", "Partially in place"], [3, "موجود وموثّق", "In place and documented"],
+    [4, "مُطبَّق ومُقاس ومُحسَّن", "Applied, measured and improved"]];
+  const LEVELS = [
+    ["المستوى ١ — بدائي", "Level 1 — Initial", "لا توجد ممارسة مؤسسية بعد. ابدأ بخطوة واحدة: سياسة جودة مختصرة معتمدة، وتسمية مالك لكل حقل حرج.", "No institutional practice yet. Start with one step: a short approved quality policy, and a named owner for every critical field."],
+    ["المستوى ٢ — متكرر", "Level 2 — Repeatable", "الممارسات تعتمد على الأفراد. أولويتك: تحويل الجهد الفردي إلى إجراء موثّق ومقياس دوري ثابت.", "Practices depend on individuals. Your priority: convert individual effort into a documented procedure and a fixed periodic metric."],
+    ["المستوى ٣ — مُعرَّف", "Level 3 — Defined", "الأساس موجود لكن القياس غير مُلزم. أولويتك: حدود مقبولة متفق عليها، وضوابط آلية عند الإدخال.", "The foundation exists but measurement is not binding. Your priority: agreed thresholds and automated controls at entry."],
+    ["المستوى ٤ — مُقاس", "Level 4 — Measured", "تقيس وتعرف وضعك. أولويتك: تحليل الأسباب الجذرية بشكل منهجي، وربط تقارير الجودة بقرارات إدارية فعلية.", "You measure and know where you stand. Your priority: systematic root-cause analysis, and linking quality reports to real management decisions."],
+    ["المستوى ٥ — مُحسَّن", "Level 5 — Optimised", "ممارسة ناضجة. حافظ عليها بمراجعة سنوية للأبعاد والحدود، ووسّع النطاق إلى بيانات الشركاء ومصادر التكامل.", "A mature practice. Sustain it with an annual review of dimensions and thresholds, and extend scope to partner data and integration sources."]
+  ];
+  const CK = [
+    ["مصدر كل رقم في التقرير موثّق ويمكن تتبعه", "Every figure has a documented, traceable source"],
+    ["تاريخ قطع البيانات مذكور بوضوح", "The data cut-off date is clearly stated"],
+    ["الإجماليات متطابقة مع النظام المصدر", "Totals reconcile with the source system"],
+    ["السجلات المكررة والاختبارية مُستبعدة", "Duplicate and test records are excluded"],
+    ["طريقة التعامل مع القيم المفقودة موضّحة", "The treatment of missing values is explained"],
+    ["تعريف كل مؤشر مكتوب ولا يحتمل تأويلين", "Each indicator has a written definition with no second reading"],
+    ["المقارنات الزمنية على أساس واحد ونطاق واحد", "Time comparisons use one basis and one scope"],
+    ["التقرير مراجَع من شخص لم يُعدّه", "The report was reviewed by someone who did not produce it"],
+    ["تصنيف البيانات وحساسيتها مُحدد قبل المشاركة", "Classification and sensitivity are set before sharing"]
+  ];
+  const GLOSS = [
+    ["جودة البيانات", "Data Quality", "درجة ملاءمة البيانات للغرض الذي تُستخدم فيه، مقيسة عبر أبعاد محددة.", "The degree to which data is fit for the purpose it is used for, measured across defined dimensions."],
+    ["حوكمة البيانات", "Data Governance", "ممارسة السلطة والرقابة على إدارة أصول البيانات: من يقرر، ومن ينفّذ، وكيف يُحاسب.", "The exercise of authority and control over data asset management: who decides, who executes, and how accountability works."],
+    ["مالك البيانات", "Data Owner", "المسؤول المعتمد عن مجموعة بيانات: يقرر قواعدها وصلاحيات الوصول إليها ويعتمد حدود جودتها.", "The accountable authority for a data set: decides its rules and access rights and approves its quality thresholds."],
+    ["مشرف البيانات", "Data Steward", "المنفّذ التشغيلي لقواعد المالك: يتابع الجودة والتعريفات والسجلات يوماً بيوم.", "The operational executor of the owner's rules: monitors quality, definitions and registers day to day."],
+    ["تحليل خصائص البيانات", "Data Profiling", "فحص البيانات الفعلية لاستخراج أنماطها وتوزيعاتها وشواذها قبل وضع قواعد الجودة.", "Examining actual data to discover its patterns, distributions and anomalies before setting quality rules."],
+    ["قاموس البيانات", "Data Dictionary", "مرجع يعرّف كل حقل: معناه ونوعه وقواعده ومالكه ومصدره.", "A reference defining every field: its meaning, type, rules, owner and source."],
+    ["البيانات الوصفية", "Metadata", "بيانات تصف بيانات أخرى: مصدرها، بنيتها، آخر تحديث، ونسب الثقة فيها.", "Data describing other data: its source, structure, last update, and confidence levels."],
+    ["البيانات المرجعية", "Reference Data", "قوائم القيم المعتمدة (الدول، المهن، التصنيفات) التي تُقاس الصحة مقابلها.", "Approved value lists (countries, occupations, classifications) against which validity is measured."],
+    ["البيانات الرئيسية", "Master Data", "بيانات الكيانات الجوهرية المشتركة بين الأنظمة: العميل، المنتج، الموظف، الجهة.", "Core entity data shared across systems: customer, product, employee, organisation."],
+    ["تصنيف البيانات", "Data Classification", "تحديد مستوى حساسية البيانات (عام، مقيد، سري، سري للغاية) لضبط مشاركتها وحمايتها.", "Assigning a sensitivity level (public, restricted, confidential, top secret) to control sharing and protection."],
+    ["تحليل السبب الجذري", "Root Cause Analysis", "الوصول إلى السبب الذي يمنع تكرار الخطأ، لا الاكتفاء بتصحيح القيمة الخاطئة.", "Reaching the cause whose removal prevents recurrence, rather than only correcting the wrong value."],
+    ["دورة التحسين المستمر", "PDCA", "خطّط ← نفّذ ← افحص ← تصرّف: الدورة التي تحوّل تحسين الجودة من حملة إلى ممارسة.", "Plan → Do → Check → Act: the cycle that turns quality improvement from a campaign into a practice."],
+    ["اتفاقية مستوى خدمة البيانات", "Data SLA", "التزام مكتوب بمستوى جودة وتوقيت محدد لمجموعة بيانات بين مُنتِجها ومستهلكها.", "A written commitment to a specific quality and timeliness level for a data set, between its producer and consumer."],
+    ["نسب تتبع البيانات", "Data Lineage", "تتبّع مسار البيانات من منشئها إلى التقرير النهائي وكل تحويل مرّت به.", "Tracing data from its origin to the final report, including every transformation it passed through."],
+    ["أثر التصميم", "Design Effect", "مقدار الفقد في الكفاءة الإحصائية الناتج عن المعاينة المعقدة والترجيح، ويحدد حجم العينة الفعلي.", "The loss in statistical efficiency caused by complex sampling and weighting; it determines the effective sample size."],
+    ["معامل الثبات", "Reliability (Alpha)", "مدى اتساق المقياس داخلياً، أي ثبات ترتيب الأفراد لو أُعيد القياس بأدوات مكافئة.", "The internal consistency of a scale — how stable the ranking of individuals would be if measured again with equivalent items."]
+  ];
+
+  /* ---------------- hub render ---------------- */
+  let saved = store.get("saved", []);
+  const dimCard = d => {
+    const on = saved.includes(d.id) ? "on" : "";
+    return `<div class="card" data-s="${d.ar} ${d.en} ${d.dAr} ${d.dEn}">
+      <button class="star ${on}" data-id="${d.id}" aria-label="save"><svg><use href="#${on ? "i-star-f" : "i-star"}"/></svg></button>
+      <div class="card-top"><div class="ci"><svg><use href="#${d.icon}"/></svg></div>
+        <div><h4 data-ar="${d.ar}" data-en="${d.en}">${d.ar}</h4><div class="en">${d.en}</div></div></div>
+      <p data-ar="${d.dAr}" data-en="${d.dEn}">${d.dAr}</p>
+      <div class="metric" data-ar="${d.mAr}" data-en="${d.mEn}">${d.mAr}</div></div>`;
+  };
+  function renderDims() { $("#dimGrid").innerHTML = DIMS.map(dimCard).join(""); bindStars(); Site.applyLangTo($("#dimGrid")); }
+  function renderSaved() {
+    const list = DIMS.filter(d => saved.includes(d.id));
+    $("#savedGrid").innerHTML = list.length ? list.map(dimCard).join("")
+      : `<div class="empty" style="grid-column:1/-1"><svg><use href="#i-star"/></svg>
+         <span data-ar="لا توجد عناصر محفوظة بعد — اضغط النجمة على أي بعد لحفظه هنا." data-en="Nothing saved yet — tap the star on any dimension to keep it here.">لا توجد عناصر محفوظة بعد — اضغط النجمة على أي بعد لحفظه هنا.</span></div>`;
+    bindStars(); Site.applyLangTo($("#savedGrid"));
+  }
+  function bindStars() {
+    $$(".star").forEach(b => b.onclick = e => {
+      e.preventDefault();
+      const id = b.dataset.id;
+      saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
+      store.set("saved", saved); renderDims(); renderSaved();
+    });
+  }
+  $("#glossList").innerHTML = GLOSS.map(g => `<div class="gl" data-s="${g[0]} ${g[1]} ${g[2]} ${g[3]}">
+    <b data-ar="${g[0]}" data-en="${g[1]}">${g[0]}</b><span class="tt">${g[1]}</span>
+    <p data-ar="${g[2]}" data-en="${g[3]}">${g[2]}</p></div>`).join("");
+  $("#matQs").innerHTML = MAT.map((q, i) => `<div class="q">
+    <label data-ar="${q[0]}" data-en="${q[1]}">${q[0]}</label>
+    <select data-i="${i}">${OPTS.map(o => `<option value="${o[0]}" data-ar="${o[1]}" data-en="${o[2]}">${o[1]}</option>`).join("")}</select></div>`).join("");
+  let ckState = store.get("ck", {});
+  $("#ckList").innerHTML = CK.map((c, i) => `<label class="check ${ckState[i] ? "done" : ""}">
+    <input type="checkbox" data-i="${i}" ${ckState[i] ? "checked" : ""}>
+    <span data-ar="${c[0]}" data-en="${c[1]}">${c[0]}</span></label>`).join("");
+
+  function scoreMat() {
+    const vals = $$("#matQs select").map(s => +s.value);
+    const pct = Math.round(vals.reduce((a, b) => a + b, 0) / (vals.length * 4) * 100);
+    const li = Math.min(4, Math.floor(pct / 20.01));
+    $("#matPct").textContent = pct + "%";
+    $("#arc").style.strokeDashoffset = 465 - (465 * pct / 100);
+    const L = LEVELS[li], lv = $("#matLevel"), ad = $("#matAdvice");
+    lv.dataset.ar = L[0]; lv.dataset.en = L[1]; ad.dataset.ar = L[2]; ad.dataset.en = L[3];
+    $$(".lv").forEach((e, i) => e.classList.toggle("on", i <= li));
+    Site.applyLangTo($("#p-tools"));
+  }
+  $$("#matQs select").forEach(s => s.onchange = scoreMat);
+
+  function calc() {
+    const tot = +$("#cTotal").value || 0, p = +$("#cPass").value || 0, thr = +$("#cThr").value || 0;
+    if (!tot) { $("#cPct").textContent = "—"; return; }
+    const pct = Math.min(100, p / tot * 100);
+    $("#cPct").textContent = pct.toFixed(2) + "%";
+    $("#cBar").style.width = pct + "%";
+    const gap = Math.max(0, Math.ceil((thr / 100) * tot - p));
+    const v = $("#cVerdict");
+    if (pct >= thr) {
+      v.dataset.ar = `مطابق للحد المقبول (${thr}٪). حافظ على الضوابط الحالية وراقب الانحراف شهرياً.`;
+      v.dataset.en = `Meets the acceptance threshold (${thr}%). Sustain current controls and monitor drift monthly.`;
+    } else {
+      v.dataset.ar = `أقل من الحد المقبول (${thr}٪) بفارق ${(thr - pct).toFixed(2)} نقطة — يلزم تصحيح أو استكمال ${gap.toLocaleString("en")} سجل للوصول إلى الحد.`;
+      v.dataset.en = `Below the ${thr}% threshold by ${(thr - pct).toFixed(2)} points — ${gap.toLocaleString("en")} records need correction or completion to reach it.`;
+    }
+    Site.applyLangTo(v.parentElement);
+  }
+  ["cTotal", "cPass", "cThr"].forEach(id => $("#" + id).oninput = calc);
+
+  function ckUpdate() {
+    const n = Object.values(ckState).filter(Boolean).length;
+    const c = $("#ckCount");
+    c.dataset.ar = `${n} من ${CK.length} مكتملة`;
+    c.dataset.en = `${n} of ${CK.length} complete`;
+    Site.applyLangTo(c.parentElement);
+  }
+  $$("#ckList input").forEach(inp => inp.onchange = () => {
+    ckState[inp.dataset.i] = inp.checked; store.set("ck", ckState);
+    inp.closest(".check").classList.toggle("done", inp.checked); ckUpdate();
+  });
+  $("#ckReset").onclick = () => {
+    ckState = {}; store.set("ck", {});
+    $$("#ckList input").forEach(i => { i.checked = false; i.closest(".check").classList.remove("done"); });
+    ckUpdate();
+  };
+
+  $$(".tab").forEach(tb => tb.onclick = () => {
+    $$(".tab").forEach(x => x.classList.remove("active")); tb.classList.add("active");
+    $$(".hpanel").forEach(p => p.classList.remove("active"));
+    $("#p-" + tb.dataset.p).classList.add("active");
+  });
+  $("#q").oninput = e => {
+    const v = e.target.value.trim().toLowerCase();
+    $$("#dimGrid .card, #glossList .gl, #savedGrid .card").forEach(el => {
+      el.style.display = !v || (el.dataset.s || "").toLowerCase().includes(v) ? "" : "none";
+    });
+    if (v && !$("#p-dims").classList.contains("active")) {
+      const tb = $$(".tab").find(x => x.dataset.p === "dims");
+      if (tb) tb.click();
+    }
+  };
+
+  document.addEventListener("themechange", () => { drawThumbs(); });
+  document.addEventListener("langchange", () => { drawOther(); });
+
+  renderDims(); renderSaved(); scoreMat(); calc(); ckUpdate();
+  Site.applyLang();
+})();
+</script>
+</body>
+</html>
