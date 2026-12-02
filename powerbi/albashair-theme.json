@@ -1,0 +1,108 @@
+{
+  "name": "Albashair Alawad — Identity",
+  "dataColors": [
+    "#E8702A",
+    "#1C6B72",
+    "#1E3A5F",
+    "#FF9A52",
+    "#6B3A6E",
+    "#5B6B2A",
+    "#C4551A",
+    "#4FB3BB",
+    "#8A94A3",
+    "#B23A2E"
+  ],
+  "good": "#1C7A4A",
+  "neutral": "#B8860B",
+  "bad": "#B23A2E",
+  "maximum": "#C4551A",
+  "center": "#FF9A52",
+  "minimum": "#FFF1E7",
+  "null": "#EDF0F3",
+  "background": "#FAFBFC",
+  "secondaryBackground": "#F4F6F8",
+  "foreground": "#14181F",
+  "secondaryForeground": "#6B7480",
+  "tableAccent": "#E8702A",
+  "textClasses": {
+    "title": { "fontFace": "IBM Plex Sans Arabic", "fontSize": 15, "color": "#14181F" },
+    "header": { "fontFace": "IBM Plex Sans Arabic", "fontSize": 12, "color": "#2B323D" },
+    "label": { "fontFace": "IBM Plex Sans Arabic", "fontSize": 10, "color": "#6B7480" },
+    "callout": { "fontFace": "IBM Plex Sans Arabic", "fontSize": 30, "color": "#14181F" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E6E9ED" } }, "radius": 10 }],
+        "dropShadow": [{
+          "show": true, "color": { "solid": { "color": "#14181F" } },
+          "position": "Outer", "preset": "BottomRight", "shadowSpread": 4,
+          "shadowBlur": 12, "transparency": 92, "angle": 90, "shadowDistance": 2
+        }],
+        "visualHeader": [{ "show": true, "background": { "solid": { "color": "#FFFFFF" } }, "transparency": 0, "border": { "solid": { "color": "#FFFFFF" } } }],
+        "title": [{
+          "show": true, "fontColor": { "solid": { "color": "#14181F" } },
+          "background": { "solid": { "color": "#FFFFFF" } },
+          "alignment": "right", "fontSize": 13, "fontFamily": "IBM Plex Sans Arabic",
+          "bold": true
+        }],
+        "categoryAxis": [{
+          "show": true, "showAxisTitle": false,
+          "labelColor": { "solid": { "color": "#6B7480" } }, "fontSize": 10,
+          "fontFamily": "IBM Plex Sans Arabic",
+          "gridlineShow": false, "lineColor": { "solid": { "color": "#E6E9ED" } }
+        }],
+        "valueAxis": [{
+          "show": true, "showAxisTitle": false,
+          "labelColor": { "solid": { "color": "#6B7480" } }, "fontSize": 10,
+          "fontFamily": "IBM Plex Sans Arabic",
+          "gridlineShow": true, "gridlineColor": { "solid": { "color": "#E6E9ED" } },
+          "gridlineThickness": 1, "gridlineStyle": "solid"
+        }],
+        "legend": [{
+          "show": true, "position": "TopCenter", "showTitle": false,
+          "labelColor": { "solid": { "color": "#6B7480" } }, "fontSize": 10,
+          "fontFamily": "IBM Plex Sans Arabic"
+        }],
+        "labels": [{
+          "show": false, "color": { "solid": { "color": "#2B323D" } }, "fontSize": 10,
+          "fontFamily": "IBM Plex Sans Arabic"
+        }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#14181F" } }, "fontSize": 30, "fontFamily": "IBM Plex Sans Arabic", "bold": true }],
+        "categoryLabels": [{ "show": true, "color": { "solid": { "color": "#6B7480" } }, "fontSize": 10, "fontFamily": "IBM Plex Sans Arabic" }]
+      }
+    },
+    "kpi": {
+      "*": {
+        "indicator": [{ "fontSize": 28, "fontFamily": "IBM Plex Sans Arabic" }],
+        "trendline": [{ "show": true }],
+        "goals": [{ "show": true, "label": true }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "show": true, "fontColor": { "solid": { "color": "#14181F" } }, "fontSize": 11, "fontFamily": "IBM Plex Sans Arabic", "bold": true }],
+        "items": [{ "fontColor": { "solid": { "color": "#2B323D" } }, "background": { "solid": { "color": "#FFFFFF" } }, "fontSize": 10, "fontFamily": "IBM Plex Sans Arabic" }],
+        "selection": [{ "singleSelect": false }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{ "gridVertical": false, "gridHorizontal": true, "gridHorizontalColor": { "solid": { "color": "#E6E9ED" } }, "rowPadding": 4, "outlineColor": { "solid": { "color": "#E6E9ED" } } }],
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#6B7480" } }, "backColor": { "solid": { "color": "#F4F6F8" } }, "fontSize": 10, "bold": true, "fontFamily": "IBM Plex Sans Arabic" }],
+        "values": [{ "fontColor": { "solid": { "color": "#2B323D" } }, "backColor": { "solid": { "color": "#FFFFFF" } }, "fontSize": 10, "fontFamily": "IBM Plex Sans Arabic" }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FAFBFC" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F4F6F8" } }, "transparency": 0 }]
+      }
+    }
+  }
+}
