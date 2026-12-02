@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Albashair Alawad — shared shell: icon sprite, header, footer, i18n, theme
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  };
+
+  /* ------------------------------------------------------------------ icons */
+  const ICONS = `
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+<symbol id="i-star-f" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14 16 9"/><path d="M3.5 18a10 10 0 1 1 17 0"/><circle cx="12" cy="14" r="1.6"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 16h2m4 0h2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.1-.3 0-.4.1-.6.1-.1.4-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.6-.9-2.1-.2-.5-.4-.4-.6-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.4-.3zM12 21.5c-1.7 0-3.3-.5-4.7-1.3L3 21.5l1.4-4.1A9.4 9.4 0 0 1 2.5 12 9.5 9.5 0 1 1 12 21.5z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05C21.3 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.52-2.45-1.82-2.45-1 0-1.6.67-1.86 1.32-.1.23-.12.56-.12.89V21h-4V9z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16.5 3.6a3.5 3.5 0 0 1 0 6.8"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M6 8v3h12V8M12 11v5"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V18h5.4v-3.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.7 7.2-4.2M8.4 13.3l7.2 4.2"/></symbol>
+<symbol id="i-sigma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V10l5 3v8z"/><path d="M3 21h18M6 7V3h3v4"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+</svg>`;
+
+  /* ----------------------------------------------------------------- config */
+  const NAV = [
+    { href: "#about", ar: "نبذة", en: "About" },
+    { href: "#exp", ar: "الخبرة", en: "Experience" },
+    { href: "#work", ar: "الأعمال", en: "Work" },
+    { href: "#hub", ar: "مركز المرجع", en: "Reference Hub" },
+    { href: "#services", ar: "الخدمات", en: "Services" },
+    { href: "#contact", ar: "تواصل", en: "Contact" }
+  ];
+  const LINKEDIN = "https://www.linkedin.com/in/albashair-alawad";
+  const WHATSAPP = "https://wa.me/966548416461";
+  const EMAIL = "albashair.alawad@gmail.com";
+
+  let lang = store.get("lang", "ar");
+
+  /* -------------------------------------------------------------- rendering */
+  function header(base, isDash) {
+    const links = isDash
+      ? `<a href="${base}index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+         <a href="${base}index.html#work" data-ar="كل الأعمال" data-en="All work">كل الأعمال</a>
+         <a href="${base}index.html#hub" data-ar="مركز المرجع" data-en="Reference Hub">مركز المرجع</a>
+         <a href="${base}index.html#contact" data-ar="تواصل" data-en="Contact">تواصل</a>`
+      : NAV.map(n => `<a href="${n.href}" data-ar="${n.ar}" data-en="${n.en}">${n.ar}</a>`).join("");
+    return `<header><div class="${isDash ? "wrap-wide" : "wrap"}"><nav>
+  <a class="brand" href="${base}index.html">
+    <span class="mark">BA</span>
+    <span>البشير العوض<small data-ar="جودة البيانات · الحوكمة · ذكاء الأعمال" data-en="Data Quality · Governance · BI">جودة البيانات · الحوكمة · ذكاء الأعمال</small></span>
+  </a>
+  <div class="navlinks" id="nav">${links}</div>
+  <button class="iconbtn langbtn" id="lang" aria-label="Language">EN</button>
+  <button class="iconbtn" id="theme" aria-label="Theme"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
+  <button class="iconbtn" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+</nav></div></header>`;
+  }
+
+  function footer(isDash) {
+    return `<footer><div class="${isDash ? "wrap-wide" : "wrap"}"><div class="fgrid">
+  <span>© <span id="yr"></span> <span data-ar="البشير العوض محمد أحمد — جميع الحقوق محفوظة" data-en="Albashair Alawad Mohammed Ahmed — All rights reserved">البشير العوض محمد أحمد — جميع الحقوق محفوظة</span></span>
+  <span style="display:flex;gap:14px;align-items:center">
+    <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:${EMAIL}">${EMAIL}</a>
+  </span>
+</div>
+<div class="fgrid" style="margin-top:10px;font-size:12.2px">
+  <span data-ar="اللوحات المنشورة نماذج تطبيقية ببيانات تجريبية، ولا تتضمن أي بيانات لجهة أو عميل. المحتوى المرجعي جهد شخصي للتوعية ولا يُعد استشارة تنظيمية رسمية." data-en="The published dashboards are demonstration models built on synthetic data and contain no entity or client data. The reference content is a personal awareness effort and is not formal regulatory advice.">اللوحات المنشورة نماذج تطبيقية ببيانات تجريبية، ولا تتضمن أي بيانات لجهة أو عميل. المحتوى المرجعي جهد شخصي للتوعية ولا يُعد استشارة تنظيمية رسمية.</span>
+</div></div></footer>
+<button class="totop" id="totop" aria-label="Top"><svg><use href="#i-up"/></svg></button>`;
+  }
+
+  /* ------------------------------------------------------------------- i18n */
+  /* translate a subtree without firing langchange — safe to call from a
+     langchange handler that has just rebuilt some markup */
+  function applyLangTo(root) {
+    const en = lang === "en";
+    const scope = root || document;
+    $$("[data-ar]", scope).forEach(el => {
+      const v = en ? el.dataset.en : el.dataset.ar;
+      if (v === undefined) return;
+      if (/<[a-z]/i.test(v)) el.innerHTML = v; else el.textContent = v;
+    });
+    $$("[data-ph-ar]", scope).forEach(el => { el.placeholder = en ? el.dataset.phEn : el.dataset.phAr; });
+  }
+
+  function applyLang() {
+    const en = lang === "en";
+    document.documentElement.lang = en ? "en" : "ar";
+    document.documentElement.dir = en ? "ltr" : "rtl";
+    const lb = $("#lang"); if (lb) lb.textContent = en ? "ع" : "EN";
+    applyLangTo(document);
+    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+  }
+  const t = (ar, en) => (lang === "en" ? en : ar);
+
+  /* ------------------------------------------------------------------ theme */
+  function setTheme(th) {
+    document.documentElement.dataset.theme = th;
+    store.set("theme", th);
+    const i = $("#themeIcon");
+    if (i) i.innerHTML = `<use href="#${th === "dark" ? "i-sun" : "i-moon"}"/>`;
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: th } }));
+  }
+
+  /* ------------------------------------------------------------------- init */
+  function init(opt = {}) {
+    const base = opt.base || "";
+    const isDash = !!opt.dash;
+    document.body.insertAdjacentHTML("afterbegin", ICONS + header(base, isDash));
+    document.body.insertAdjacentHTML("beforeend", footer(isDash));
+
+    $("#lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("lang", lang); applyLang(); };
+    $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    $("#burger").onclick = () => $("#nav").classList.toggle("open");
+    $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+    $("#yr").textContent = new Date().getFullYear();
+    $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    addEventListener("scroll", () => $("#totop").classList.toggle("show", scrollY > 500));
+
+    setTheme(store.get("theme",
+      matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .1 });
+    $$(".reveal").forEach(e => io.observe(e));
+
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      co.unobserve(e.target);
+      const el = e.target, to = parseFloat(el.dataset.count), sfx = el.dataset.suffix || "";
+      const dec = +(el.dataset.dec || 0);
+      let s = null;
+      const step = ts => {
+        s = s ?? ts;
+        const p = Math.min(1, (ts - s) / 1100);
+        el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec) + sfx;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .5 });
+    $$("[data-count]").forEach(e => co.observe(e));
+
+    applyLang();
+  }
+
+  global.Site = { init, applyLang, applyLangTo, t, store, get lang() { return lang; }, LINKEDIN, WHATSAPP, EMAIL, $, $$ };
+})(window);
