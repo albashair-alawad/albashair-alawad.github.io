@@ -12,36 +12,39 @@
 <meta property="og:image" content="assets/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* page-specific: hero + hub */
 .hero{position:relative;padding:76px 0 64px;overflow:hidden}
-.hero .glow:first-of-type{width:460px;height:460px;background:var(--accent);inset-inline-start:-120px;top:-180px;opacity:.16}
-.hero .glow:nth-of-type(2){width:380px;height:380px;background:var(--teal);inset-inline-end:-100px;top:60px;opacity:.1}
+.hero .glow:first-of-type{width:480px;height:480px;background:var(--mint);inset-inline-start:-130px;top:-190px;opacity:.34}
+.hero .glow:nth-of-type(2){width:400px;height:400px;background:var(--plum);inset-inline-end:-110px;top:60px;opacity:.14}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;margin-bottom:18px;
-  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
+  background:color-mix(in srgb,var(--accent-soft) 80%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  color:var(--accent);font-size:12.5px;font-weight:600;margin-bottom:18px;
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:var(--glass-hi)}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.35)}}
 .h1-accent{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;
   background-clip:text;-webkit-text-fill-color:transparent}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
-.lead{font-size:16.5px;color:var(--muted);max-width:56ch;margin-bottom:28px}
+.lead{font-size:16.5px;color:var(--ink-2);max-width:56ch;margin-bottom:28px;line-height:1.9}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .portrait-wrap{position:relative;display:grid;place-items:center}
 .ring{position:absolute;width:320px;height:320px;border-radius:50%;
-  background:conic-gradient(from 210deg,var(--accent),var(--accent-2),var(--teal),var(--accent));
+  background:conic-gradient(from 210deg,var(--accent),var(--mint),var(--teal),var(--plum),var(--accent));
   animation:spin 18s linear infinite;opacity:.9}
 @keyframes spin{to{transform:rotate(360deg)}}
 .portrait{position:relative;width:292px;height:292px;border-radius:50%;overflow:hidden;background:var(--surface-2);
-  display:grid;place-items:center;border:8px solid var(--bg);box-shadow:var(--shadow-l)}
+  display:grid;place-items:center;border:8px solid rgba(255,255,255,.8);box-shadow:var(--shadow-l)}
 .portrait img{width:100%;height:100%;object-fit:cover}
 .portrait .mono{font-size:76px;font-weight:700;color:var(--muted);opacity:.32;font-family:var(--fe)}
 .portrait .hint{position:absolute;bottom:32px;font-size:10.5px;color:var(--muted);text-align:center;padding:0 34px;line-height:1.5}
-.float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:10px 14px;box-shadow:var(--shadow-m);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.float{position:absolute;background:var(--surface-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:15px;
+  padding:11px 15px;box-shadow:var(--shadow-m),var(--glass-hi);display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;font-family:var(--fe)}
 .float svg{width:18px;height:18px;color:var(--accent)}
 .f1{top:6%;inset-inline-start:-6%;animation:bob 5s ease-in-out infinite}
 .f2{bottom:22%;inset-inline-end:-8%;animation:bob 6.5s ease-in-out infinite .6s}
@@ -51,10 +54,12 @@
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .portrait-wrap{order:-1}
   .ring{width:252px;height:252px}.portrait{width:228px;height:228px}
-  .f1{inset-inline-start:0}.f2{inset-inline-end:0}.f3{inset-inline-start:0;bottom:-2%}
+  .f1{inset-inline-start:0;top:2%}.f2{inset-inline-end:0;bottom:26%}
+  .f3{inset-inline-start:0;bottom:0}
 }
-.stats{position:relative;margin-top:56px;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-l);padding:28px;box-shadow:var(--shadow-m);
+.stats{position:relative;margin-top:56px;background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);
+  border-radius:var(--r-l);padding:30px;box-shadow:var(--shadow-m),var(--glass-hi);
   display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .stat{text-align:center;position:relative;padding:4px 10px}
 .stat+.stat::before{content:"";position:absolute;inset-inline-start:0;top:14%;height:72%;width:1px;background:var(--line)}
@@ -68,12 +73,15 @@
 .about{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:start}
 .about p{color:var(--ink-2);margin-bottom:16px;font-size:15.5px}
 .pillars{display:grid;gap:12px}
-.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px;
-  display:flex;gap:14px;box-shadow:var(--shadow-s);transition:.22s}
-.pillar:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);
-  border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-.pi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
-  background:var(--accent-soft);color:var(--accent)}
+.pillar{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-m);padding:19px;
+  display:flex;gap:14px;box-shadow:var(--shadow-s),var(--glass-hi);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-m),var(--glass-hi);
+  border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.pi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--mint) 26%,transparent));
+  color:var(--accent);box-shadow:var(--glass-hi)}
 .pi svg{width:21px;height:21px}
 .pillar h4{font-size:15px;font-weight:600;margin-bottom:3px}
 .pillar p{font-size:13px;color:var(--muted);margin:0}
@@ -82,11 +90,13 @@
 .tl{position:relative;padding-inline-start:30px}
 .tl::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;
   background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 18%,transparent))}
-.tl-item{position:relative;margin-bottom:22px;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-m);padding:20px 22px;box-shadow:var(--shadow-s);transition:.22s}
-.tl-item:hover{box-shadow:var(--shadow-m)}
+.tl-item{position:relative;margin-bottom:22px;background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);
+  border-radius:var(--r-m);padding:21px 23px;box-shadow:var(--shadow-s),var(--glass-hi);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease}
+.tl-item:hover{box-shadow:var(--shadow-m),var(--glass-hi);transform:translateY(-3px)}
 .tl-item::before{content:"";position:absolute;inset-inline-start:-30px;top:26px;width:16px;height:16px;
-  border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+  border-radius:50%;background:var(--surface-solid);border:3px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
 .tl-item.now::before{background:var(--accent)}
 .tl-date{font-size:12.5px;font-weight:600;color:var(--accent);font-family:var(--fe);margin-bottom:5px}
 .tl-item h4{font-size:16.5px;font-weight:600;margin-bottom:3px}
@@ -97,25 +107,30 @@
   border-radius:50%;background:var(--accent);opacity:.55}
 
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
-.cert{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:20px 16px;
-  text-align:center;box-shadow:var(--shadow-s);transition:.24s;position:relative;overflow:hidden}
+.cert{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-m);padding:22px 16px;
+  text-align:center;box-shadow:var(--shadow-s),var(--glass-hi);position:relative;overflow:hidden;
+  transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease}
 .cert::after{content:"";position:absolute;inset-inline:0;top:0;height:3px;
   background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transition:.3s}
-.cert:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+.cert:hover{transform:translateY(-6px);box-shadow:var(--shadow-m),var(--glass-hi)}
 .cert:hover::after{transform:scaleX(1)}
 .badge{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--accent-soft),transparent);
-  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent)}
+  background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--mint) 22%,transparent));
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);
+  box-shadow:var(--glass-hi)}
 .badge svg{width:25px;height:25px}
 .cert b{display:block;font-size:15px;font-weight:700;margin-bottom:3px;font-family:var(--fe)}
 .cert span{font-size:12px;color:var(--muted);display:block}
 
 /* other-projects cards */
 .oproj{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
-.op{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;
-  box-shadow:var(--shadow-s);transition:.24s;display:flex;flex-direction:column}
-.op:hover{transform:translateY(-4px);box-shadow:var(--shadow-m);
-  border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.op{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-m);padding:23px;
+  box-shadow:var(--shadow-s),var(--glass-hi);display:flex;flex-direction:column;
+  transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.op:hover{transform:translateY(-5px);box-shadow:var(--shadow-m),var(--glass-hi);
+  border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
 .op-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:12px}
 .op h4{font-size:15.5px;line-height:1.45;margin-bottom:4px}
 .op .org{font-size:12.3px;color:var(--accent);font-weight:600}
@@ -129,15 +144,36 @@
 
 /* compact project list */
 .plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}
-.pl{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-s);padding:14px 16px;transition:.2s}
-.pl:hover{border-color:color-mix(in srgb,var(--accent) 32%,var(--line));box-shadow:var(--shadow-s)}
+.pl{display:flex;gap:13px;align-items:flex-start;background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);
+  border-radius:var(--r-s);padding:15px 17px;box-shadow:var(--glass-hi);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease}
+.pl:hover{border-color:color-mix(in srgb,var(--accent) 34%,transparent);
+  box-shadow:var(--shadow-m),var(--glass-hi);transform:translateY(-2px)}
 .pl .ci{width:32px;height:32px;border-radius:9px}
 .pl .ci svg{width:16px;height:16px}
 .pl h4{font-size:14.5px;line-height:1.45;margin-bottom:3px}
 .pl .meta{font-size:12.2px;color:var(--muted)}
 .pl .meta b{color:var(--accent);font-weight:600}
 .pl .yr{font-family:var(--fe);font-size:11.5px;color:var(--muted);white-space:nowrap;margin-inline-start:auto;padding-top:2px}
+.fprojs{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;margin-bottom:40px}
+.fp{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-m);padding:23px;
+  box-shadow:var(--shadow-s),var(--glass-hi);display:flex;flex-direction:column;
+  transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.fp:hover{transform:translateY(-5px);box-shadow:var(--shadow-m),var(--glass-hi);
+  border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+.fp-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px;
+  padding-bottom:15px;border-bottom:1px solid var(--line-2)}
+.fp-head h3{font-size:16px;margin-bottom:3px;line-height:1.5}
+.fp-org{font-size:12.3px;color:var(--accent);font-weight:600;line-height:1.6}
+.fp-head .yr{font-family:var(--fe);font-size:11.5px;color:var(--muted);white-space:nowrap;
+  margin-inline-start:auto;padding-top:3px}
+.fp dl{display:grid;gap:4px}
+.fp dt{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.03em;
+  font-family:var(--fd);margin-top:9px}
+.fp dt:first-child{margin-top:0}
+.fp dd{font-size:13.4px;color:var(--ink-2);line-height:1.85}
 .pgroup{margin-bottom:30px}
 .pgroup:last-child{margin-bottom:0}
 .pgh{display:flex;align-items:center;gap:11px;margin-bottom:13px;font-size:16px;letter-spacing:-.01em}
@@ -146,7 +182,7 @@
 .pgh .cnt{font-family:var(--fe);font-style:normal;font-size:11.5px;font-weight:600;color:var(--accent);
   background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);
   border-radius:999px;padding:2px 9px}
-.pgh .rule{flex:1;height:1px;background:var(--line)}
+.pgh .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 @media(max-width:600px){.plist{grid-template-columns:1fr}}
 
 /* hub */
@@ -154,10 +190,12 @@
 .search{position:relative;min-width:290px;flex:1;max-width:400px}
 .search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);
   width:18px;height:18px;color:var(--muted)}
-.search input{width:100%;padding:13px 44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
-  color:var(--ink);font-family:inherit;font-size:14.5px;outline:none;transition:.2s;box-shadow:var(--shadow-s)}
+.search input{width:100%;padding:14px 44px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  color:var(--ink);font-family:inherit;font-size:14.5px;outline:none;transition:.2s;
+  box-shadow:var(--shadow-s),var(--glass-hi)}
 .search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line-2);margin-bottom:26px}
 .tab{padding:11px 16px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:14.5px;
   font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;transition:.2s;
   display:inline-flex;align-items:center;gap:8px}
@@ -168,12 +206,13 @@
 .hpanel.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .star{position:absolute;top:16px;inset-inline-end:16px;background:none;border:none;cursor:pointer;
-  color:var(--line);transition:.2s;padding:3px}
+  color:var(--surface-3);transition:.2s;padding:3px}
 .star:hover{color:var(--accent-2)}
 .star.on{color:var(--accent)}
 .star svg{width:19px;height:19px}
-.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:26px;
-  box-shadow:var(--shadow-m);margin-bottom:20px}
+.tool{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-l);padding:28px;
+  box-shadow:var(--shadow-m),var(--glass-hi);margin-bottom:20px}
 .tool-head{display:flex;gap:14px;align-items:center;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .tool-head .ci{width:46px;height:46px;border-radius:13px}
 .tool-head .ci svg{width:23px;height:23px}
@@ -193,13 +232,13 @@
 #matLevel{font-size:19px;font-weight:700;margin-bottom:8px}
 #matAdvice{font-size:14.2px;color:var(--ink-2)}
 .levels{display:flex;gap:4px;margin-top:14px}
-.lv{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.lv{flex:1;height:7px;border-radius:4px;background:var(--surface-3)}
 .lv.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 @media(max-width:700px){.gauge-row{grid-template-columns:1fr}}
 .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
 .field input{width:100%}
-.result{background:linear-gradient(135deg,var(--accent-soft),transparent);
+.result{background:linear-gradient(135deg,var(--accent-soft),rgba(255,255,255,.35));
   border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:var(--r-m);padding:18px;
   display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .result b{font-size:34px;font-weight:700;font-family:var(--fe);color:var(--accent);letter-spacing:-.03em}
@@ -207,9 +246,10 @@
 .bar{height:9px;background:var(--surface-2);border-radius:5px;overflow:hidden;width:100%;margin-top:12px}
 .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
   width:0;transition:width .7s cubic-bezier(.22,1,.36,1)}
-.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);
-  border-radius:var(--r-s);background:var(--bg);margin-bottom:8px;cursor:pointer;transition:.2s}
-.check:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);
+  border-radius:var(--r-s);background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  margin-bottom:9px;cursor:pointer;transition:.2s;box-shadow:var(--glass-hi)}
+.check:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:var(--shadow-s)}
 .check input{width:19px;height:19px;accent-color:var(--accent);margin-top:2px;flex:0 0 auto;cursor:pointer}
 .check span{font-size:14.2px;color:var(--ink-2)}
 .check.done span{text-decoration:line-through;color:var(--muted)}
@@ -256,7 +296,7 @@
           <span class="chip"><svg><use href="#i-flow"/></svg><span data-ar="تحليل الأعمال وإدارة المشاريع" data-en="Business Analysis & Project Management">تحليل الأعمال وإدارة المشاريع</span></span>
           <span class="chip"><svg><use href="#i-sigma"/></svg><span data-ar="الإحصاء التطبيقي" data-en="Applied Statistics">الإحصاء التطبيقي</span></span>
         </div>
-        <p class="lead" data-ar="استشاري في البيانات والتحليلات، أعمل مع الجهات على تعزيز موثوقية البيانات وتحويلها إلى رؤى ومؤشرات تدعم القرار المؤسسي. تمتد خبرتي عبر دورة العمل من تقييم جودة البيانات وتصميم ممارسات الحوكمة والامتثال، إلى بناء التحليلات ولوحات المعلومات التنفيذية وربط المخرجات باحتياجات أصحاب المصلحة.<br><br>تستعرض هذه الصفحة خبراتي ومشاريعي ونماذج تطبيقية توضح منهجية العمل، إلى جانب مرجع عربي مفتوح لممارسي جودة البيانات." data-en="A data and analytics consultant working with organizations to strengthen the trustworthiness of their data and turn it into the insights and indicators that support institutional decisions. My experience spans the full cycle — from assessing data quality and designing governance and compliance practices, to building analytics and executive dashboards and tying outputs to what stakeholders actually need.<br><br>This page sets out my experience, my projects and working samples that show the method, alongside an open Arabic reference for data quality practitioners.">استشاري في البيانات والتحليلات، أعمل مع الجهات على تعزيز موثوقية البيانات وتحويلها إلى رؤى ومؤشرات تدعم القرار المؤسسي. تمتد خبرتي عبر دورة العمل من تقييم جودة البيانات وتصميم ممارسات الحوكمة والامتثال، إلى بناء التحليلات ولوحات المعلومات التنفيذية وربط المخرجات باحتياجات أصحاب المصلحة.<br><br>تستعرض هذه الصفحة خبراتي ومشاريعي ونماذج تطبيقية توضح منهجية العمل، إلى جانب مرجع عربي مفتوح لممارسي جودة البيانات.</p>
+        <p class="lead" data-ar="أعمل مع الجهات الحكومية والمؤسسات على جودة بياناتها وحوكمتها: أقيس الجودة بالأرقام، وأبني الحوكمة التي تحفظها، ولوحات القرار التي تُظهر أثرها — وأقود ذلك كله كمشاريع لها نطاق وجدول ومخرجات.<br><br>تستعرض هذه الصفحة خبراتي ومشاريعي ونماذج تطبيقية توضح منهجية العمل، إلى جانب مكتبة معرفية عربية مفتوحة لممارسي جودة البيانات." data-en="I work with government entities and organizations on the quality and governance of their data: measuring quality in numbers, building the governance that keeps it, and the decision dashboards that show its effect — and running all of it as projects with a scope, a schedule and deliverables.<br><br>This page sets out my experience, my projects and working samples that show the method, alongside an open Arabic knowledge library for data quality practitioners.">أعمل مع الجهات الحكومية والمؤسسات على جودة بياناتها وحوكمتها: أقيس الجودة بالأرقام، وأبني الحوكمة التي تحفظها، ولوحات القرار التي تُظهر أثرها — وأقود ذلك كله كمشاريع لها نطاق وجدول ومخرجات.<br><br>تستعرض هذه الصفحة خبراتي ومشاريعي ونماذج تطبيقية توضح منهجية العمل، إلى جانب مكتبة معرفية عربية مفتوحة لممارسي جودة البيانات.</p>
         <div class="hero-cta">
           <a class="btn btn-p" href="#work"><svg><use href="#i-grid"/></svg><span data-ar="استعرض نماذج الأعمال" data-en="Explore the work samples">استعرض نماذج الأعمال</span></a>
           <a class="btn btn-g" href="#hub"><svg><use href="#i-book"/></svg><span data-ar="افتح المكتبة المعرفية" data-en="Open the Knowledge Library">افتح المكتبة المعرفية</span></a>
@@ -289,8 +329,9 @@
     <div class="reveal">
       <div class="sec-eyebrow" data-ar="نبذة" data-en="About">نبذة</div>
       <h2 data-ar="حوكمة البيانات وجودتها ركيزة لقرارات مؤسسية موثوقة" data-en="Data governance and quality: the foundation of trustworthy institutional decisions">حوكمة البيانات وجودتها ركيزة لقرارات مؤسسية موثوقة</h2>
-      <p data-ar="منذ عام ٢٠١٥، تطورت خبرتي من الإحصاء والتحليل الكمي والقياس والتقويم إلى إدارة البيانات وحوكمتها وذكاء الأعمال. أشغل حالياً دور مدير مشاريع واستشاري تحليلات وحوكمة بيانات لدى شركة رؤى البيان للاستشارات المهنية، حيث أقود وأدعم أعمالاً استشارية تشمل الدراسات والبحوث الصناعية، ومواءمة المخرجات مع متطلبات إدارة البيانات، وتطوير الرؤى التي تستند إليها الجهات في التخطيط واتخاذ القرار." data-en="Since 2015 my experience has moved from statistics, quantitative analysis and measurement &amp; evaluation into data management, governance and business intelligence. I currently work as a project manager and data analytics &amp; governance consultant at Ruya Al-Bayan Professional Consulting, leading and supporting consulting work that spans industrial studies and research, aligning outputs with data management requirements, and developing the insights organizations rely on when planning and deciding.">منذ عام ٢٠١٥، تطورت خبرتي من الإحصاء والتحليل الكمي والقياس والتقويم إلى إدارة البيانات وحوكمتها وذكاء الأعمال. أشغل حالياً دور مدير مشاريع واستشاري تحليلات وحوكمة بيانات لدى شركة رؤى البيان للاستشارات المهنية، حيث أقود وأدعم أعمالاً استشارية تشمل الدراسات والبحوث الصناعية، ومواءمة المخرجات مع متطلبات إدارة البيانات، وتطوير الرؤى التي تستند إليها الجهات في التخطيط واتخاذ القرار.</p>
-      <p data-ar="أحمل درجتي البكالوريوس والماجستير في الإحصاء التطبيقي من جامعة السودان للعلوم والتكنولوجيا، وأتابع استكمال الدكتوراه. ويمنحني هذا الأساس الكمي قدرة على تحويل المفاهيم إلى منهجيات قابلة للقياس: تعريف الأبعاد، واختيار المقاييس والعتبات، وتقييم الوضع الراهن، وتحليل الفجوات، ثم ترتيب الأولويات وصياغة مبادرات تحسين قابلة للمتابعة." data-en="I hold a BSc and an MSc in applied statistics from Sudan University of Science and Technology and am completing a doctorate. That quantitative foundation lets me turn concepts into measurable methods: define the dimensions, choose the metrics and thresholds, assess the current state, analyse the gaps, then rank priorities and frame improvement initiatives that can actually be tracked.">أحمل درجتي البكالوريوس والماجستير في الإحصاء التطبيقي من جامعة السودان للعلوم والتكنولوجيا، وأتابع استكمال الدكتوراه. ويمنحني هذا الأساس الكمي قدرة على تحويل المفاهيم إلى منهجيات قابلة للقياس: تعريف الأبعاد، واختيار المقاييس والعتبات، وتقييم الوضع الراهن، وتحليل الفجوات، ثم ترتيب الأولويات وصياغة مبادرات تحسين قابلة للمتابعة.</p>
+      <p data-ar="معظم مشكلات التقارير في الجهات ليست مشكلة أدوات، بل مشكلة ثقة: لا أحد يعرف إن كان الرقم صحيحاً، ولا من يملكه، ولا متى تغيّر. وأعمل على هذه الطبقة تحديداً." data-en="Most reporting problems inside organizations are not a tooling problem but a trust problem: nobody knows whether the figure is right, who owns it, or when it last changed. That is the layer I work on.">معظم مشكلات التقارير في الجهات ليست مشكلة أدوات، بل مشكلة ثقة: لا أحد يعرف إن كان الرقم صحيحاً، ولا من يملكه، ولا متى تغيّر. وأعمل على هذه الطبقة تحديداً.</p>
+      <p data-ar="بدأت من الإحصاء التطبيقي عام ٢٠١٥ — بكالوريوس وماجستير من جامعة السودان للعلوم والتكنولوجيا، ودكتوراه قيد الإكمال — ثم انتقلت إلى إدارة البيانات وحوكمتها وذكاء الأعمال في القطاعين الحكومي والاستشاري بالمملكة. وهذه الخلفية هي الفرق العملي: قياس جودة البيانات مسألة أبعاد وقواعد تحقق وعيّنات وحدود ضبط إحصائي، لا مسألة رأي أو قائمة تحقق. أستطيع أن أُثبت بالأرقام أن الجودة تحسّنت، لا أن أؤكد ذلك فحسب." data-en="I started in applied statistics in 2015 — a BSc and an MSc from Sudan University of Science and Technology, with a doctorate under way — then moved into data management, governance and business intelligence across the government and consulting sectors in Saudi Arabia. That background is the practical difference: measuring data quality is a matter of dimensions, validation rules, samples and statistical control limits, not of opinion or a checklist. I can prove with numbers that quality improved, rather than merely assert it.">بدأت من الإحصاء التطبيقي عام ٢٠١٥ — بكالوريوس وماجستير من جامعة السودان للعلوم والتكنولوجيا، ودكتوراه قيد الإكمال — ثم انتقلت إلى إدارة البيانات وحوكمتها وذكاء الأعمال في القطاعين الحكومي والاستشاري بالمملكة. وهذه الخلفية هي الفرق العملي: قياس جودة البيانات مسألة أبعاد وقواعد تحقق وعيّنات وحدود ضبط إحصائي، لا مسألة رأي أو قائمة تحقق. أستطيع أن أُثبت بالأرقام أن الجودة تحسّنت، لا أن أؤكد ذلك فحسب.</p>
+      <p data-ar="وأشغل حالياً دور مدير مشاريع ومستشار تحليلات وحوكمة بيانات في رؤى البيان للاستشارات المهنية — الرياض، حيث تُدار هذه الأعمال كمشاريع: نطاق واضح، وجدول زمني، وأصحاب مصلحة، ومخرجات متفق عليها." data-en="I currently work as a project manager and data analytics &amp; governance consultant at Ruya Al-Bayan Professional Consulting in Riyadh, where this work is run as projects: a defined scope, a schedule, stakeholders and agreed deliverables.">وأشغل حالياً دور مدير مشاريع ومستشار تحليلات وحوكمة بيانات في رؤى البيان للاستشارات المهنية — الرياض، حيث تُدار هذه الأعمال كمشاريع: نطاق واضح، وجدول زمني، وأصحاب مصلحة، ومخرجات متفق عليها.</p>
     </div>
     <div class="pillars reveal">
       <div class="pillar"><div class="pi"><svg><use href="#i-shield"/></svg></div><div><h4 data-ar="جودة البيانات" data-en="Data Quality">جودة البيانات</h4><p data-ar="تحديد أبعاد الجودة ومقاييسها وعتباتها، وتحليل أسباب المشكلات، وبناء خطط تحسين مستمرة." data-en="Defining quality dimensions, metrics and thresholds, analysing the causes of issues, and building continuous improvement plans.">تحديد أبعاد الجودة ومقاييسها وعتباتها، وتحليل أسباب المشكلات، وبناء خطط تحسين مستمرة.</p></div></div>
@@ -428,6 +469,65 @@
     <h2 data-ar="خبرات استشارية وبحثية وتدريبية مختارة" data-en="Selected consulting, research and training experience">خبرات استشارية وبحثية وتدريبية مختارة</h2>
     <p class="sec-sub" data-ar="تستعرض هذه المحاور نماذج من الأعمال التي تعكس تنوع الخبرة بين تقديم المشورة، وتحليل البيانات، وتطوير الحلول، وبناء القدرات. رُتبت الأعمال من الأحدث إلى الأقدم ضمن كل محور." data-en="These tracks present work that reflects the range of the experience: advising, analysing data, developing solutions and building capability. Within each track, items are ordered newest first.">تستعرض هذه المحاور نماذج من الأعمال التي تعكس تنوع الخبرة بين تقديم المشورة، وتحليل البيانات، وتطوير الحلول، وبناء القدرات. رُتبت الأعمال من الأحدث إلى الأقدم ضمن كل محور.</p>
   </div>
+  <div class="fprojs reveal">
+    <article class="fp">
+      <div class="fp-head">
+        <div class="ci"><svg><use href="#i-factory"/></svg></div>
+        <div>
+          <h3 data-ar="مشروع الدراسات الصناعية" data-en="The industrial studies programme">مشروع الدراسات الصناعية</h3>
+          <div class="fp-org" data-ar="وزارة الصناعة والثروة المعدنية · عبر رؤى البيان — الرياض" data-en="Ministry of Industry &amp; Mineral Resources · via Ruya Al-Bayan — Riyadh">وزارة الصناعة والثروة المعدنية · عبر رؤى البيان — الرياض</div>
+        </div>
+        <span class="yr">2025 — 2026</span>
+      </div>
+      <dl>
+        <dt data-ar="التحدي" data-en="The challenge">التحدي</dt>
+        <dd data-ar="محفظة دراسات صناعية واسعة بفريق موزّع، وتقارير دورية تُعدّ يدوياً، ومخرجات تحتاج أن تتوافق مع متطلبات إدارة البيانات في الجهة." data-en="A broad portfolio of industrial studies with a distributed team, periodic reports produced by hand, and outputs that had to align with the entity's data management requirements.">محفظة دراسات صناعية واسعة بفريق موزّع، وتقارير دورية تُعدّ يدوياً، ومخرجات تحتاج أن تتوافق مع متطلبات إدارة البيانات في الجهة.</dd>
+        <dt data-ar="ما قمت به" data-en="What I did">ما قمت به</dt>
+        <dd data-ar="قيادة المشروع بفريق يضم أكثر من ٢٠ باحثاً ومستشاراً خارجياً، وأتمتة التقارير الدورية، ومواءمة المخرجات مع متطلبات مكتب إدارة البيانات، والمساهمة في إعداد تقارير المؤشر الوطني للبيانات وأدلتها الثبوتية وفي صياغة سياسات وإجراءات إدارة البيانات." data-en="Leading the project with a team of more than 20 external researchers and consultants, automating the periodic reports, aligning outputs with the Data Management Office's requirements, and contributing to the National Data Index reports and their evidence, and to drafting data management policies and procedures.">قيادة المشروع بفريق يضم أكثر من ٢٠ باحثاً ومستشاراً خارجياً، وأتمتة التقارير الدورية، ومواءمة المخرجات مع متطلبات مكتب إدارة البيانات، والمساهمة في إعداد تقارير المؤشر الوطني للبيانات وأدلتها الثبوتية وفي صياغة سياسات وإجراءات إدارة البيانات.</dd>
+        <dt data-ar="الأثر" data-en="The effect">الأثر</dt>
+        <dd data-ar="١٢ تقريراً مؤتمتاً بدل الإعداد اليدوي · مخرجات دراسات متوافقة مع متطلبات إدارة البيانات · ملف أدلة قابل للتقديم في التقييم السنوي." data-en="12 automated reports in place of manual preparation · study outputs aligned with data management requirements · an evidence file ready for the annual assessment.">١٢ تقريراً مؤتمتاً بدل الإعداد اليدوي · مخرجات دراسات متوافقة مع متطلبات إدارة البيانات · ملف أدلة قابل للتقديم في التقييم السنوي.</dd>
+      </dl>
+    </article>
+
+    <article class="fp">
+      <div class="fp-head">
+        <div class="ci"><svg><use href="#i-target"/></svg></div>
+        <div>
+          <h3 data-ar="إطار قياس الأداء وجودة الاختبارات" data-en="Performance measurement and exam quality framework">إطار قياس الأداء وجودة الاختبارات</h3>
+          <div class="fp-org" data-ar="جامعة الملك سعود — عمادة السنة الأولى المشتركة" data-en="King Saud University — Deanship of the Common First Year">جامعة الملك سعود — عمادة السنة الأولى المشتركة</div>
+        </div>
+        <span class="yr">2021 — 2025</span>
+      </div>
+      <dl>
+        <dt data-ar="التحدي" data-en="The challenge">التحدي</dt>
+        <dd data-ar="قرارات أكاديمية وإدارية تُتخذ على تقارير متفرقة، دون إطار مؤشرات موحّد ولا تحليل مُمنهج لجودة أدوات القياس." data-en="Academic and administrative decisions taken on scattered reports, with no unified indicator framework and no systematic analysis of the quality of the measurement instruments.">قرارات أكاديمية وإدارية تُتخذ على تقارير متفرقة، دون إطار مؤشرات موحّد ولا تحليل مُمنهج لجودة أدوات القياس.</dd>
+        <dt data-ar="ما قمت به" data-en="What I did">ما قمت به</dt>
+        <dd data-ar="بناء إطار مؤشرات أداء غطّى ٦ أقسام و٤ إدارات بتعريفات ومصادر بيانات موحّدة، وتطوير لوحة Power BI، وتحليل جودة الاختبارات وبنوك الأسئلة بالأساليب الإحصائية، ومراجعة الاعتراضات إحصائياً." data-en="Building a KPI framework covering 6 departments and 4 administrations with unified definitions and data sources, developing a Power BI dashboard, analysing exam and item-bank quality with statistical methods, and reviewing grade appeals statistically.">بناء إطار مؤشرات أداء غطّى ٦ أقسام و٤ إدارات بتعريفات ومصادر بيانات موحّدة، وتطوير لوحة Power BI، وتحليل جودة الاختبارات وبنوك الأسئلة بالأساليب الإحصائية، ومراجعة الاعتراضات إحصائياً.</dd>
+        <dt data-ar="الأثر" data-en="The effect">الأثر</dt>
+        <dd data-ar="إطار مؤشرات مرجعي واحد للعمادة · لوحة غطّت ٤ مقررات واستُخدمت على مستوى العمادة · قرارات تقييم مسنودة بتحليل جودة الأداة لا بالتقدير." data-en="One reference indicator framework for the deanship · a dashboard covering 4 courses, used across the deanship · assessment decisions grounded in instrument-quality analysis rather than judgement.">إطار مؤشرات مرجعي واحد للعمادة · لوحة غطّت ٤ مقررات واستُخدمت على مستوى العمادة · قرارات تقييم مسنودة بتحليل جودة الأداة لا بالتقدير.</dd>
+      </dl>
+    </article>
+
+    <article class="fp">
+      <div class="fp-head">
+        <div class="ci"><svg><use href="#i-people"/></svg></div>
+        <div>
+          <h3 data-ar="تحليل المسوح الاقتصادية" data-en="Economic survey analysis">تحليل المسوح الاقتصادية</h3>
+          <div class="fp-org" data-ar="عاصم عرب للاستشارات الاقتصادية" data-en="Assim Arab Economic Consulting">عاصم عرب للاستشارات الاقتصادية</div>
+        </div>
+        <span class="yr">2021</span>
+      </div>
+      <dl>
+        <dt data-ar="التحدي" data-en="The challenge">التحدي</dt>
+        <dd data-ar="استخلاص نتائج يُعتمد عليها من مسوح ميدانية، مع ضبط تمثيل العيّنة وجودة العمل الميداني." data-en="Drawing dependable findings from field surveys while controlling sample representativeness and fieldwork quality.">استخلاص نتائج يُعتمد عليها من مسوح ميدانية، مع ضبط تمثيل العيّنة وجودة العمل الميداني.</dd>
+        <dt data-ar="ما قمت به" data-en="What I did">ما قمت به</dt>
+        <dd data-ar="تصميم العيّنات والترجيح، واختبارات الدلالة الإحصائية، وبناء مؤشرات مركّبة من بيانات الاستبانات، ومراجعة جودة العمل الميداني." data-en="Sampling design and weighting, statistical significance testing, building composite indices from questionnaire data, and reviewing fieldwork quality.">تصميم العيّنات والترجيح، واختبارات الدلالة الإحصائية، وبناء مؤشرات مركّبة من بيانات الاستبانات، ومراجعة جودة العمل الميداني.</dd>
+        <dt data-ar="الأثر" data-en="The effect">الأثر</dt>
+        <dd data-ar="نتائج قابلة للتعميم بحدود ثقة معلنة · مؤشرات مركّبة تُلخّص المسح في أرقام قابلة للمتابعة." data-en="Generalizable findings with stated confidence limits · composite indices that summarise the survey into figures that can be tracked.">نتائج قابلة للتعميم بحدود ثقة معلنة · مؤشرات مركّبة تُلخّص المسح في أرقام قابلة للمتابعة.</dd>
+      </dl>
+    </article>
+  </div>
+
   <div class="reveal" id="otherGrid"></div>
 </div>
 </section>
@@ -486,7 +586,7 @@
           <svg width="180" height="180" viewBox="0 0 180 180">
             <circle cx="90" cy="90" r="74" fill="none" stroke="var(--line)" stroke-width="15"/>
             <circle id="arc" cx="90" cy="90" r="74" fill="none" stroke="url(#gr)" stroke-width="15" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)"/>
-            <defs><linearGradient id="gr"><stop offset="0%" stop-color="#8A5A2B"/><stop offset="100%" stop-color="#B5854F"/></linearGradient></defs>
+            <defs><linearGradient id="gr"><stop offset="0%" stop-color="#0B7A6F"/><stop offset="100%" stop-color="#3FBFAE"/></linearGradient></defs>
           </svg>
           <div class="gauge-val"><b id="matPct">0%</b><span data-ar="مستوى النضج" data-en="Maturity">مستوى النضج</span></div>
         </div>
@@ -526,14 +626,17 @@
   <div class="sec-head reveal">
     <div class="sec-eyebrow" data-ar="الخدمات" data-en="Services">الخدمات</div>
     <h2 data-ar="حلول استشارية وتطويرية مصممة لاحتياجات الجهات" data-en="Consulting and development solutions built around each organization's needs">حلول استشارية وتطويرية مصممة لاحتياجات الجهات</h2>
+    <p class="sec-sub" data-ar="مجالات أعمل عليها مع الجهات الحكومية والمؤسسات — من إدارة المشاريع إلى قياس جودة البيانات إلى الحوكمة إلى لوحات القرار." data-en="The areas I work on with government entities and organizations — from project management to measuring data quality, to governance, to decision dashboards.">مجالات أعمل عليها مع الجهات الحكومية والمؤسسات — من إدارة المشاريع إلى قياس جودة البيانات إلى الحوكمة إلى لوحات القرار.</p>
   </div>
   <div class="svcs reveal">
+    <div class="svc"><div class="ci"><svg><use href="#i-flow"/></svg></div><h3 data-ar="إدارة مشاريع البيانات والدراسات" data-en="Managing data and study projects">إدارة مشاريع البيانات والدراسات</h3><p data-ar="قيادة مشاريع البيانات والدراسات من التخطيط إلى التسليم: تحديد النطاق والمخرجات، وبناء الجدول الزمني وخطة الموارد، وإدارة فرق الباحثين والمستشارين، ومتابعة المخاطر والتقدم، وإدارة أصحاب المصلحة حتى الإغلاق. (PMP · PMO-CP)" data-en="Leading data and study projects from planning to delivery: defining scope and deliverables, building the schedule and resource plan, managing teams of researchers and consultants, tracking risks and progress, and managing stakeholders through to closure. (PMP · PMO-CP)">قيادة مشاريع البيانات والدراسات من التخطيط إلى التسليم: تحديد النطاق والمخرجات، وبناء الجدول الزمني وخطة الموارد، وإدارة فرق الباحثين والمستشارين، ومتابعة المخاطر والتقدم، وإدارة أصحاب المصلحة حتى الإغلاق. (PMP · PMO-CP)</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-award"/></svg></div><h3 data-ar="جاهزية المؤشر الوطني للبيانات وملف الأدلة" data-en="National Data Index readiness and the evidence file">جاهزية المؤشر الوطني للبيانات وملف الأدلة</h3><p data-ar="التقييم السنوي لا يقيس ما لديك، بل ما تستطيع إثباته. أراجع الوضع الحالي مقابل ضوابط ومواصفات إدارة البيانات الوطنية (NDMO) ومتطلبات حماية البيانات الشخصية (PDPL)، وأحدد الفجوات بأولوياتها، وأُعِدّ ملف الأدلة الثبوتية ومسار رفع النضج." data-en="The annual assessment does not measure what you have, but what you can evidence. I review the current state against the national data management controls and specifications (NDMO) and the personal data protection requirements (PDPL), rank the gaps by priority, and prepare the evidence file and the maturity path.">التقييم السنوي لا يقيس ما لديك، بل ما تستطيع إثباته. أراجع الوضع الحالي مقابل ضوابط ومواصفات إدارة البيانات الوطنية (NDMO) ومتطلبات حماية البيانات الشخصية (PDPL)، وأحدد الفجوات بأولوياتها، وأُعِدّ ملف الأدلة الثبوتية ومسار رفع النضج.</p></div>
     <div class="svc"><div class="ci"><svg><use href="#i-shield"/></svg></div><h3 data-ar="تقييم جودة البيانات وتحسينها" data-en="Data quality assessment and improvement">تقييم جودة البيانات وتحسينها</h3><p data-ar="تحديد الأبعاد والمقاييس والعتبات المناسبة، وتحليل خصائص البيانات وأسباب مشكلاتها، ثم إعداد خطة تحسين قابلة للتنفيذ والمتابعة وفق دورة PDCA." data-en="Defining the right dimensions, metrics and thresholds, profiling the data and diagnosing the causes of its issues, then setting an improvement plan that can be executed and tracked on a PDCA cycle.">تحديد الأبعاد والمقاييس والعتبات المناسبة، وتحليل خصائص البيانات وأسباب مشكلاتها، ثم إعداد خطة تحسين قابلة للتنفيذ والمتابعة وفق دورة PDCA.</p></div>
     <div class="svc"><div class="ci"><svg><use href="#i-db"/></svg></div><h3 data-ar="حوكمة البيانات والامتثال" data-en="Data governance and compliance">حوكمة البيانات والامتثال</h3><p data-ar="تطوير السياسات والإجراءات، وتحديد أدوار الملكية والإشراف، وإعداد تقارير الامتثال وأدلة الإثبات للمتطلبات الوطنية." data-en="Developing policies and procedures, defining ownership and stewardship roles, and preparing compliance reports and evidence for national requirements.">تطوير السياسات والإجراءات، وتحديد أدوار الملكية والإشراف، وإعداد تقارير الامتثال وأدلة الإثبات للمتطلبات الوطنية.</p></div>
     <div class="svc"><div class="ci"><svg><use href="#i-chart"/></svg></div><h3 data-ar="لوحات ذكاء الأعمال" data-en="Business intelligence dashboards">لوحات ذكاء الأعمال</h3><p data-ar="تصميم أطر مؤشرات الأداء، وبناء لوحات Power BI التي تدعم المتابعة والقرار، وأتمتة التقارير الدورية." data-en="Designing KPI frameworks, building Power BI dashboards that support monitoring and decisions, and automating periodic reporting.">تصميم أطر مؤشرات الأداء، وبناء لوحات Power BI التي تدعم المتابعة والقرار، وأتمتة التقارير الدورية.</p></div>
     <div class="svc"><div class="ci"><svg><use href="#i-people"/></svg></div><h3 data-ar="تدريب Power BI" data-en="Power BI training">تدريب Power BI</h3><p data-ar="برنامج تدريبي ينتقل بالمشاركين من البيانات الخام إلى لوحة تنفيذية، بخيارات ١٠ أو ١٥ أو ٣٠ ساعة، باللغة العربية، ويتضمن تمارين تطبيقية ومشروعاً ختامياً." data-en="A programme taking participants from raw data to an executive dashboard, in 10, 15 or 30-hour options, in Arabic, with hands-on exercises and a capstone project.">برنامج تدريبي ينتقل بالمشاركين من البيانات الخام إلى لوحة تنفيذية، بخيارات ١٠ أو ١٥ أو ٣٠ ساعة، باللغة العربية، ويتضمن تمارين تطبيقية ومشروعاً ختامياً.</p></div>
     <div class="svc"><div class="ci"><svg><use href="#i-sigma"/></svg></div><h3 data-ar="تحليل المسوح والقياس" data-en="Survey analysis and measurement">تحليل المسوح والقياس</h3><p data-ar="تصميم العينات والترجيح، وإجراء اختبارات الدلالة، وبناء المؤشرات المركبة، وتحليل جودة الاختبارات وبنوك الأسئلة." data-en="Sampling design and weighting, significance testing, composite index construction, and exam and item-bank quality analysis.">تصميم العينات والترجيح، وإجراء اختبارات الدلالة، وبناء المؤشرات المركبة، وتحليل جودة الاختبارات وبنوك الأسئلة.</p></div>
-    <div class="svc"><div class="ci"><svg><use href="#i-flow"/></svg></div><h3 data-ar="الدراسات وتحليل الأعمال" data-en="Studies and business analysis">الدراسات وتحليل الأعمال</h3><p data-ar="إعداد الدراسات القطاعية والاستراتيجية، وتحليل الوضع القائم، وتوثيق متطلبات الأعمال لمشاريع البيانات والتحول." data-en="Preparing sector and strategic studies, analysing the current state, and documenting business requirements for data and transformation projects.">إعداد الدراسات القطاعية والاستراتيجية، وتحليل الوضع القائم، وتوثيق متطلبات الأعمال لمشاريع البيانات والتحول.</p></div>
+    <div class="svc"><div class="ci"><svg><use href="#i-factory"/></svg></div><h3 data-ar="الدراسات وتحليل الأعمال" data-en="Studies and business analysis">الدراسات وتحليل الأعمال</h3><p data-ar="إعداد الدراسات القطاعية والاستراتيجية، وتحليل الوضع القائم، وتوثيق متطلبات الأعمال لمشاريع البيانات والتحول." data-en="Preparing sector and strategic studies, analysing the current state, and documenting business requirements for data and transformation projects.">إعداد الدراسات القطاعية والاستراتيجية، وتحليل الوضع القائم، وتوثيق متطلبات الأعمال لمشاريع البيانات والتحول.</p></div>
   </div>
 </div>
 </section>
@@ -625,7 +728,7 @@ Site.init({ base: "" });
 
   /* ---------------- other projects ---------------- */
   const OTHER = [
-    { grp: "res", icon: "i-cap", yr: "2024 — " + t("الآن", "now"),
+    { grp: "acad", icon: "i-cap", yr: "2024 — " + t("الآن", "now"),
       orgAr: "جامعة شندي · إشراف أكاديمي", orgEn: "University of Shendi · academic supervision",
       ar: "أطروحة الدكتوراه — مقارنة مُقدِّرات نمذجة المعادلات الهيكلية",
       en: "Doctoral dissertation — comparing SEM estimators",
@@ -699,7 +802,7 @@ Site.init({ base: "" });
       li: [["المعاينة الطبقية بالحصص وأوزان ما بعد التطبيق", "Stratified quota sampling and post-stratification weights"],
            ["اختبار الفروق بين الطبقات وتوثيق حدود النتائج", "Testing differences between strata and documenting the limits of findings"]],
       tags: [["المسوح", "Surveys"], ["SPSS", "SPSS"], ["الإحصاء التطبيقي", "Applied statistics"]] },
-    { grp: "res", icon: "i-sigma", yr: "2015",
+    { grp: "acad", icon: "i-sigma", yr: "2015",
       orgAr: "جامعة السودان للعلوم والتكنولوجيا", orgEn: "Sudan University of Science and Technology",
       ar: "رسالة الماجستير في الإحصاء التطبيقي",
       en: "MSc dissertation in applied statistics",
@@ -740,7 +843,8 @@ Site.init({ base: "" });
     { id: "adv", icon: "i-bulb",    ar: "الاستشارات والاستراتيجية", en: "Consulting & strategy" },
     { id: "trn", icon: "i-cap",     ar: "التدريب وبناء القدرات",     en: "Training & capability building" },
     { id: "dig", icon: "i-grid",    ar: "الحلول الرقمية والتوعية",   en: "Digital solutions & awareness" },
-    { id: "res", icon: "i-sigma",   ar: "البحوث والتحليل الإحصائي",  en: "Research & statistical analysis" }
+    { id: "res", icon: "i-sigma",   ar: "التحليل الإحصائي والمسوح",   en: "Statistical analysis & surveys" },
+    { id: "acad", icon: "i-book",   ar: "البحوث الأكاديمية",          en: "Academic research" }
   ];
 
   function drawOther() {
