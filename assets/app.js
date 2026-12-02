@@ -59,11 +59,13 @@
   const NAV = [
     { href: "#about", ar: "نبذة", en: "About" },
     { href: "#exp", ar: "الخبرة", en: "Experience" },
-    { href: "#work", ar: "الأعمال", en: "Work" },
-    { href: "#hub", ar: "مركز المرجع", en: "Reference Hub" },
+    { href: "#work", ar: "نماذج الأعمال", en: "Work samples" },
+    { href: "#projects", ar: "المشاريع والدراسات", en: "Projects & studies" },
+    { href: "#hub", ar: "المكتبة المعرفية", en: "Knowledge Library" },
     { href: "#services", ar: "الخدمات", en: "Services" },
     { href: "#contact", ar: "تواصل", en: "Contact" }
   ];
+
   const LINKEDIN = "https://www.linkedin.com/in/albashair-alawad";
   const WHATSAPP = "https://wa.me/966548416461";
   const EMAIL = "albashair.alawad@gmail.com";
@@ -74,8 +76,8 @@
   function header(base, isDash) {
     const links = isDash
       ? `<a href="${base}index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-         <a href="${base}index.html#work" data-ar="كل الأعمال" data-en="All work">كل الأعمال</a>
-         <a href="${base}index.html#hub" data-ar="مركز المرجع" data-en="Reference Hub">مركز المرجع</a>
+         <a href="${base}index.html#work" data-ar="نماذج الأعمال" data-en="Work samples">نماذج الأعمال</a>
+         <a href="${base}index.html#hub" data-ar="المكتبة المعرفية" data-en="Knowledge Library">المكتبة المعرفية</a>
          <a href="${base}index.html#contact" data-ar="تواصل" data-en="Contact">تواصل</a>`
       : NAV.map(n => `<a href="${n.href}" data-ar="${n.ar}" data-en="${n.en}">${n.ar}</a>`).join("");
     return `<header><div class="${isDash ? "wrap-wide" : "wrap"}"><nav>
@@ -99,7 +101,7 @@
   </span>
 </div>
 <div class="fgrid" style="margin-top:10px;font-size:12.2px">
-  <span data-ar="اللوحات المنشورة نماذج تطبيقية ببيانات تجريبية، ولا تتضمن أي بيانات لجهة أو عميل. المحتوى المرجعي جهد شخصي للتوعية ولا يُعد استشارة تنظيمية رسمية." data-en="The published dashboards are demonstration models built on synthetic data and contain no entity or client data. The reference content is a personal awareness effort and is not formal regulatory advice.">اللوحات المنشورة نماذج تطبيقية ببيانات تجريبية، ولا تتضمن أي بيانات لجهة أو عميل. المحتوى المرجعي جهد شخصي للتوعية ولا يُعد استشارة تنظيمية رسمية.</span>
+  <span data-ar="النماذج التفاعلية المنشورة توضيحية وتستخدم بيانات تجريبية مولّدة، ولا تتضمن بيانات تخص أي جهة أو عميل. والمحتوى المرجعي للتوعية والمعرفة، ولا يُعد استشارة تنظيمية رسمية." data-en="The published interactive samples are illustrative and use generated synthetic data; they contain no data belonging to any entity or client. The reference content is for awareness and knowledge and does not constitute formal regulatory advice.">النماذج التفاعلية المنشورة توضيحية وتستخدم بيانات تجريبية مولّدة، ولا تتضمن بيانات تخص أي جهة أو عميل. والمحتوى المرجعي للتوعية والمعرفة، ولا يُعد استشارة تنظيمية رسمية.</span>
 </div></div></footer>
 <button class="totop" id="totop" aria-label="Top"><svg><use href="#i-up"/></svg></button>`;
   }
