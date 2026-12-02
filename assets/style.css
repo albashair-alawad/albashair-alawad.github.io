@@ -441,3 +441,55 @@ html[dir="rtl"] .lnk .go svg{transform:scaleX(-1)}
   body::before{display:none}
   .panel,.kpi,.card{break-inside:avoid;box-shadow:none;backdrop-filter:none;background:#fff}
 }
+
+/* ==========================================================================
+   MULTI-PAGE SHELL
+   ========================================================================== */
+.pghero{padding:56px 0 10px;position:relative}
+.pghero h1{font-size:clamp(27px,3.6vw,42px);margin-bottom:14px}
+.pghero .sec-sub{max-width:70ch}
+.pghero + section{padding-top:34px}
+
+/* home: section cards */
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.hubcard{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-m);padding:24px;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-s),var(--glass-hi);
+  transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.hubcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-m),var(--glass-hi);
+  border-color:color-mix(in srgb,var(--accent) 36%,transparent)}
+.hubcard h3{margin:14px 0 8px;font-size:17px}
+.hubcard p{font-size:13.8px;color:var(--muted);line-height:1.85;flex:1}
+.hubcard .go{margin-top:15px;font-size:13.5px;font-weight:600;color:var(--accent);
+  display:inline-flex;align-items:center;gap:7px}
+.hubcard .go::after{content:"←";font-family:var(--fe);transition:transform .22s ease}
+html[dir="ltr"] .hubcard .go::after{content:"→"}
+.hubcard:hover .go::after{transform:translateX(-4px)}
+html[dir="ltr"] .hubcard:hover .go::after{transform:translateX(4px)}
+
+/* ---------- modal (CV request) ---------- */
+.modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:20px;
+  background:color-mix(in srgb,var(--ink) 34%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.modal-card{width:100%;max-width:460px;max-height:92vh;overflow:auto;position:relative;
+  background:var(--surface-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--line);border-radius:var(--r-l);padding:28px;
+  box-shadow:var(--shadow-l),var(--glass-hi);
+  animation:popin .26s cubic-bezier(.22,1,.36,1)}
+html[data-theme="dark"] .modal-card{background:var(--surface-solid)}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-card h3{font-size:19px;margin-bottom:8px}
+.modal-sub{font-size:13.8px;color:var(--muted);line-height:1.85;margin-bottom:20px}
+.modal-x{position:absolute;top:16px;inset-inline-end:16px;width:34px;height:34px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;
+  display:grid;place-items:center;transition:.2s}
+.modal-x:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.modal-x svg{width:16px;height:16px}
+.modal-card .field{margin-bottom:14px}
+.modal-card .field label{display:block;font-size:12.8px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.modal-card .field input{width:100%}
+.modal-err{font-size:12.8px;color:var(--bad);background:var(--bad-soft);border-radius:var(--r-s);
+  padding:9px 12px;margin-bottom:12px}
+.modal-note{font-size:12px;color:var(--muted);line-height:1.75;margin-top:14px;text-align:center}
+@media(max-width:560px){.modal-card{padding:22px}}
