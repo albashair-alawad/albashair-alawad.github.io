@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حوكمة البيانات والامتثال | البشير العوض</title>
+<meta name="description" content="نموذج عمل: لوحة امتثال ونضج إدارة البيانات عبر ١٤ مجالاً، ولوحة إتاحة البيانات ومشاركتها والنشر المفتوح.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="db-hero">
+  <div class="glow"></div>
+  <div class="wrap-wide">
+    <div class="crumb">
+      <a href="../index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <svg><use href="#i-arrow"/></svg>
+      <a href="../index.html#work" data-ar="نماذج الأعمال" data-en="Work samples">نماذج الأعمال</a>
+      <svg><use href="#i-arrow"/></svg>
+      <span data-ar="حوكمة البيانات والامتثال" data-en="Data governance & compliance">حوكمة البيانات والامتثال</span>
+    </div>
+    <div class="db-title">
+      <div>
+        <h1 data-ar="حوكمة البيانات والامتثال" data-en="Data Governance & Compliance">حوكمة البيانات والامتثال</h1>
+        <div class="db-meta">
+          <span class="tag tag-a" data-ar="١٤ مجالاً · ٤٧٨ متطلباً" data-en="14 domains · 478 requirements">١٤ مجالاً · ٤٧٨ متطلباً</span>
+          <span class="tag" data-ar="٥ مستويات نضج" data-en="5 maturity levels">٥ مستويات نضج</span>
+          <span class="tag" data-ar="٤٦ طلب مشاركة · ١٦ مجموعة للنشر" data-en="46 sharing requests · 16 datasets">٤٦ طلب مشاركة · ١٦ مجموعة للنشر</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-g btn-s" onclick="window.print()"><svg><use href="#i-print"/></svg><span data-ar="طباعة" data-en="Print">طباعة</span></button>
+        <a class="btn btn-g btn-s" href="../index.html#work"><svg><use href="#i-grid"/></svg><span data-ar="نماذج أخرى" data-en="Other samples">نماذج أخرى</span></a>
+      </div>
+    </div>
+    <div class="demo-banner">
+      <svg><use href="#i-warn"/></svg>
+      <div><b data-ar="نموذج تطبيقي ببيانات تجريبية." data-en="Demonstration model with synthetic data.">نموذج تطبيقي ببيانات تجريبية.</b>
+      <span data-ar="البنية مستمدة من النموذج المعلن لضوابط ومواصفات إدارة البيانات الوطنية والسياسات الوطنية لحوكمة البيانات. الأرقام مولّدة للعرض ولا تمثل أي جهة أو عميل." data-en="The structure follows the published National Data Management Standards and the national data governance policies. All figures are generated for demonstration and represent no entity or client.">البنية مستمدة من النموذج المعلن لضوابط ومواصفات إدارة البيانات الوطنية والسياسات الوطنية لحوكمة البيانات. الأرقام مولّدة للعرض ولا تمثل أي جهة أو عميل.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="db-body">
+<div class="wrap-wide">
+
+  <div class="toolbar">
+    <span class="tb-label" data-ar="النموذج" data-en="Sample">النموذج</span>
+    <div class="seg" id="vSeg">
+      <button class="on" data-v="a" data-ar="الامتثال والنضج" data-en="Compliance & maturity">الامتثال والنضج</button>
+      <button data-v="b" data-ar="الإتاحة والمشاركة والنشر المفتوح" data-en="Availability, sharing & open data">الإتاحة والمشاركة والنشر المفتوح</button>
+    </div>
+    <span class="tb-label" style="margin-inline-start:12px" id="tgtLbl" data-ar="الحد المستهدف" data-en="Target">الحد المستهدف</span>
+    <select id="target">
+      <option value="70">٧٠٪</option><option value="80" selected>٨٠٪</option><option value="90">٩٠٪</option>
+    </select>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ============ A: compliance & maturity ============ -->
+  <div class="va">
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="حالة المتطلبات لكل مجال" data-en="Requirement status by domain">حالة المتطلبات لكل مجال</h3>
+        </div>
+        <div class="panel-body"><div id="chStacked"></div><div class="legend" id="lgStatus"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="نسبة الامتثال لكل مجال" data-en="Compliance rate by domain">نسبة الامتثال لكل مجال</h3>
+          <span class="hint" id="tgtHint"></span>
+        </div>
+        <div class="panel-body"><div id="chPct"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g-21">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="نسبة الإنجاز حسب مستوى النضج" data-en="Completion by maturity level">نسبة الإنجاز حسب مستوى النضج</h3>
+          <span class="hint" data-ar="البناء ← الريادة" data-en="Initial → Leading">البناء ← الريادة</span>
+        </div>
+        <div class="panel-body"><div id="chLadder"></div></div>
+        <div class="panel-foot" data-ar="المستوى يُعد محققاً عند إنجاز ٨٥٪ من متطلباته، ولا يُحتسب مستوى أعلى قبل استكمال ما قبله." data-en="A level counts as achieved at 85% of its requirements; no higher level counts before the one below it is complete.">المستوى يُعد محققاً عند إنجاز ٨٥٪ من متطلباته، ولا يُحتسب مستوى أعلى قبل استكمال ما قبله.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="تطور الامتثال العام" data-en="Overall compliance trend">تطور الامتثال العام</h3></div>
+        <div class="panel-body"><div id="chTrend"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="المستوى المحقق لكل مجال" data-en="Achieved level by domain">المستوى المحقق لكل مجال</h3></div>
+        <div class="panel-body"><div class="rings" id="chRings"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="خريطة الإنجاز: المجالات × المستويات" data-en="Completion map: domains × levels">خريطة الإنجاز: المجالات × المستويات</h3>
+          <span class="hint" data-ar="القيمة = نسبة الإنجاز ٪" data-en="value = completion %">القيمة = نسبة الإنجاز ٪</span>
+        </div>
+        <div class="panel-body"><div id="chHeat"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ B: sharing & open data ============ -->
+  <div class="vb">
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="مسار طلبات مشاركة البيانات" data-en="Data sharing request pipeline">مسار طلبات مشاركة البيانات</h3>
+          <span class="hint" data-ar="المتجاوز للمهلة بالأحمر" data-en="past-SLA shown in red">المتجاوز للمهلة بالأحمر</span>
+        </div>
+        <div class="panel-body"><div class="pipe" id="pipe"></div></div>
+        <div class="panel-foot" data-ar="«بانتظار مسؤول الأعمال» و«بانتظار التوقيع» مرحلتا انتظار خارج سيطرة مكتب البيانات — وتراكمهما يُفسَّر خطأً كبطء في المكتب نفسه." data-en="“Awaiting business owner” and “awaiting signature” are waiting stages outside the data office's control — their build-up gets misread as slowness in the office itself.">«بانتظار مسؤول الأعمال» و«بانتظار التوقيع» مرحلتا انتظار خارج سيطرة مكتب البيانات — وتراكمهما يُفسَّر خطأً كبطء في المكتب نفسه.</div>
+      </div>
+    </div>
+
+    <div class="grid g-3">
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="الطلبات حسب النوع" data-en="Requests by type">الطلبات حسب النوع</h3></div>
+        <div class="panel-body" style="display:grid;place-items:center">
+          <div id="chType" style="max-width:195px"></div>
+          <div class="legend" id="lgType" style="justify-content:center"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="الطلبات حسب مستوى التصنيف" data-en="Requests by classification">الطلبات حسب مستوى التصنيف</h3></div>
+        <div class="panel-body"><div id="chCls"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="الالتزام بمهلة القرار" data-en="Decision SLA compliance">الالتزام بمهلة القرار</h3></div>
+        <div class="panel-body" style="display:grid;place-items:center">
+          <div id="chSla"></div>
+          <div class="src" style="text-align:center;margin-top:10px" data-ar="١٠ أيام عمل للطلبات الخارجية · ٥ للداخلية" data-en="10 working days external · 5 internal">١٠ أيام عمل للطلبات الخارجية · ٥ للداخلية</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="خطة النشر المفتوح: المستهدف مقابل المنشور" data-en="Open data plan: target vs. published">خطة النشر المفتوح: المستهدف مقابل المنشور</h3></div>
+        <div class="panel-body"><div id="chQ"></div><div class="legend" id="lgQ"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="جاهزية النشر: المجموعات × الشروط السبعة" data-en="Publication readiness: datasets × seven conditions">جاهزية النشر: المجموعات × الشروط السبعة</h3>
+        </div>
+        <div class="panel-body"><div id="chReady"></div></div>
+        <div class="panel-foot" data-ar="النشر لا يسبق استيفاء الشروط السبعة: نشر مجموعة ناقصة البيانات الوصفية أو الترخيص يُنشئ مخاطرة أكبر من عدم النشر." data-en="Publication never precedes all seven conditions: releasing a dataset without metadata or a licence creates more risk than not releasing it.">النشر لا يسبق استيفاء الشروط السبعة: نشر مجموعة ناقصة البيانات الوصفية أو الترخيص يُنشئ مخاطرة أكبر من عدم النشر.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <svg><use href="#i-bulb"/></svg>
+    <div>
+      <h4 data-ar="القراءة التحليلية" data-en="The analytical read">القراءة التحليلية</h4>
+      <p id="insightText"></p>
+    </div>
+  </div>
+
+  <p class="src"><b data-ar="المصدر التنظيمي للبنية:" data-en="Regulatory source:">المصدر التنظيمي للبنية:</b>
+    <span data-ar="النموذج المعلن لضوابط ومواصفات إدارة البيانات الوطنية والسياسات الوطنية لحوكمة البيانات — سدايا." data-en="The published National Data Management Standards and the national data governance policies — SDAIA.">النموذج المعلن لضوابط ومواصفات إدارة البيانات الوطنية والسياسات الوطنية لحوكمة البيانات — سدايا.</span>
+    <a href="https://sdaia.gov.sa" target="_blank" rel="noopener" style="color:var(--accent)">sdaia.gov.sa</a>
+  </p>
+
+</div>
+</div>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/data-ndmo.js"></script>
+<script src="../assets/data-share.js"></script>
+<script>
+Site.init({ base: "../", dash: true });
+(function () {
+  "use strict";
+  const $ = Site.$, $$ = Site.$$, t = Site.t, N = window.NDMO, H = window.SHR;
+  const S = () => Chart.status();
+  let view = "a", target = 80, stage = -1;
+
+  const SK = [
+    { k: "done", ar: "مكتمل", en: "Complete", c: () => S().ok },
+    { k: "wip", ar: "قيد التنفيذ", en: "In progress", c: () => S().accent },
+    { k: "late", ar: "متأخر", en: "Overdue", c: () => S().bad },
+    { k: "ns", ar: "لم يبدأ", en: "Not started", c: () => S().idle }
+  ];
+  const dName = d => t(d.ar, d.en);
+
+  function kpis() {
+    let items;
+    if (view === "a") {
+      const done = N.domains.reduce((a, b) => a + b.done, 0);
+      const late = N.domains.reduce((a, b) => a + b.late, 0);
+      const pct = done / N.totalReq * 100;
+      const below = N.domains.filter(d => d.pct < target).length;
+      const wavg = N.domains.reduce((a, b) => a + b.achieved, 0) / N.domains.length;
+      const prev = N.trend[N.trend.length - 2].v;
+      items = [
+        { lbl: t("نسبة الامتثال العامة", "Overall compliance"), val: pct.toFixed(1), u: "%",
+          cls: pct >= target ? "k-ok" : "k-warn", icon: "i-shield",
+          delta: (pct - prev).toFixed(1), sub: t("مقابل الدورة السابقة", "vs. previous cycle"), spark: N.trend.map(x => x.v) },
+        { lbl: t("المتطلبات المكتملة", "Completed requirements"), val: Chart.nf(done), u: " / " + N.totalReq,
+          cls: "", icon: "i-check", sub: t("عبر المجالات الأربعة عشر", "across all 14 domains") },
+        { lbl: t("متوسط مستوى النضج", "Mean achieved maturity"), val: wavg.toFixed(2), u: " / 5",
+          cls: wavg >= 3 ? "k-ok" : wavg >= 1.5 ? "k-warn" : "k-bad", icon: "i-gauge",
+          sub: t("متوسط المستويات المحققة", "mean of achieved levels") },
+        { lbl: t("مجالات دون الحد", "Domains below target"), val: below, u: " / 14",
+          cls: below > 7 ? "k-bad" : "k-warn", icon: "i-warn",
+          sub: t("عند حد " + target + "٪", "at the " + target + "% target") },
+        { lbl: t("متطلبات متأخرة", "Overdue requirements"), val: late, u: "",
+          cls: late > 40 ? "k-bad" : "k-warn", icon: "i-clock",
+          sub: t("تجاوزت تاريخ الالتزام المخطط", "past their planned date") }
+      ];
+    } else {
+      const open = H.requests.filter(r => r.stage < 6);
+      const ot = H.requests.filter(r => r.onTime).length / H.requests.length * 100;
+      const expired = H.agreements.filter(a => a.remaining < 0 && a.renewed === "لا").length;
+      const expSoon = H.agreements.filter(a => a.remaining >= 0 && a.remaining <= 60).length;
+      const pub = H.quarters.reduce((a, b) => a + b.published, 0);
+      const tgt = H.quarters.reduce((a, b) => a + b.target, 0);
+      const ready = H.open.filter(o => o.ready === 100).length;
+      items = [
+        { lbl: t("طلبات جارية", "Open requests"), val: open.length, u: " / " + H.requests.length,
+          cls: "", icon: "i-share",
+          sub: t(open.filter(r => !r.onTime).length + " منها تجاوزت المهلة", open.filter(r => !r.onTime).length + " past SLA") },
+        { lbl: t("الالتزام بمهلة القرار", "Decision SLA compliance"), val: ot.toFixed(0), u: "%",
+          cls: ot >= 80 ? "k-ok" : ot >= 60 ? "k-warn" : "k-bad", icon: "i-clock",
+          sub: t("على كل الطلبات المسجلة", "across all registered requests") },
+        { lbl: t("اتفاقيات منتهية بلا تجديد", "Expired, not renewed"), val: expired, u: "",
+          cls: expired ? "k-bad" : "k-ok", icon: "i-warn",
+          sub: t(expSoon + " تنتهي خلال ٦٠ يوماً", expSoon + " expiring within 60 days") },
+        { lbl: t("النشر المفتوح", "Open data published"), val: pub, u: " / " + tgt,
+          cls: pub / tgt >= .8 ? "k-ok" : "k-warn", icon: "i-db",
+          sub: t("مقابل خطة السنة", "against the annual plan") },
+        { lbl: t("مستوفية للشروط السبعة", "Meeting all 7 conditions"), val: ready, u: " / " + H.open.length,
+          cls: ready / H.open.length >= .5 ? "k-ok" : "k-warn", icon: "i-check",
+          sub: t("جاهزة للنشر دون معالجة", "publishable with no remediation") }
+      ];
+    }
+    $("#kpis").innerHTML = items.map(i => `
+      <div class="kpi ${i.cls}">
+        <div class="lbl"><svg><use href="#${i.icon}"/></svg>${i.lbl}</div>
+        <div class="val">${i.val}<span class="u">${i.u}</span>
+          ${i.delta ? `<span class="delta ${+i.delta > 0 ? "up" : "down"}">${+i.delta > 0 ? "▲" : "▼"} ${Math.abs(i.delta)}</span>` : ""}</div>
+        <div class="sub">${i.sub}</div>
+        ${i.spark ? `<div class="spark" id="spk"></div>` : ""}
+      </div>`).join("");
+    if ($("#spk")) Chart.spark($("#spk"), N.trend.map(x => x.v));
+  }
+
+  function renderA() {
+    const doms = [...N.domains].sort((a, b) => a.pct - b.pct);
+    Chart.stacked($("#chStacked"),
+      doms.map(d => ({ label: `${d.code} · ${dName(d)}`, parts: SK.map(k => d[k.k]) })),
+      SK.map(k => ({ name: t(k.ar, k.en), color: k.c() })),
+      { w: 660, rowH: 32, labelW: 205, labelChars: 22 });
+    $("#lgStatus").innerHTML = SK.map(k => `<span><i style="background:${k.c()}"></i>${t(k.ar, k.en)}</span>`).join("");
+
+    Chart.hbars($("#chPct"),
+      doms.map(d => ({ label: d.code, value: d.pct,
+        color: d.pct >= target ? S().ok : d.pct >= target - 20 ? S().accent : S().bad })),
+      { w: 460, rowH: 26, labelW: 48, valueW: 52, h: 14 * 26 + 24, max: 100,
+        unit: "%", dec: 0, threshold: target, thresholdLabel: target + "%" });
+    $("#tgtHint").textContent = t("الخط المتقطع = الحد " + target + "٪", "dashed = " + target + "% target");
+
+    const lv = N.levels.map((nm, i) => {
+      const tot = N.domains.reduce((a, b) => a + b.levels[i].total, 0);
+      const dn = N.domains.reduce((a, b) => a + b.levels[i].done, 0);
+      return { name: `${i + 1} · ${t(nm, N.levelsEn[i])}`, pct: dn / tot * 100, done: dn, total: tot };
+    });
+    Chart.ladder($("#chLadder"), lv, { w: 760, h: 215 });
+
+    Chart.lines($("#chTrend"), N.trend.map(x => x.q),
+      [{ name: t("الامتثال العام", "Overall compliance"), values: N.trend.map(x => x.v) }],
+      { w: 420, h: 258, area: true, max: 100, unit: "%", dec: 1,
+        threshold: target, thresholdLabel: t("المستهدف", "target"), maxXLabels: 5 });
+
+    $("#chRings").innerHTML = doms.map(d =>
+      `<div class="ring-item"><div id="rg-${d.code}"></div><div class="cap">${d.code}</div></div>`).join("");
+    doms.forEach(d => Chart.ring($("#rg-" + d.code), d.achieved / 5 * 100, {
+      size: 86, sw: 9, fs: 18, label: d.achieved, sub: t("من ٥", "of 5"),
+      color: d.achieved >= 3 ? S().ok : d.achieved >= 2 ? S().accent : S().bad,
+      tip: `${dName(d)} — ${d.achieved}/5`
+    }));
+
+    Chart.heatmap($("#chHeat"), doms.map(d => d.code), N.levels.map((n, i) => `${i + 1}`),
+      doms.map(d => d.levels.map(l => l.total ? Math.round(l.done / l.total * 100) : 0)),
+      { max: 100, min: 0, unit: "%" });
+  }
+
+  function renderB() {
+    $("#pipe").innerHTML = H.stages.map((s, i) => {
+      const inS = H.requests.filter(r => r.stage === i);
+      const br = inS.filter(r => !r.onTime).length;
+      return `<div class="pipe-step" style="${i === stage ? "border-color:var(--accent);background:var(--surface)" : ""}" data-i="${i}">
+        <b>${inS.length}</b><span>${t(s.ar, s.en)}</span>
+        ${br && i < 6 ? `<em>${t(br + " تجاوز المهلة", br + " past SLA")}</em>` : ""}</div>`;
+    }).join("");
+    $$("#pipe .pipe-step").forEach(e => e.onclick = () => {
+      stage = (stage === +e.dataset.i) ? -1 : +e.dataset.i; renderB();
+    });
+
+    Chart.donut($("#chType"),
+      H.types.map((x, i) => ({ label: t(x.ar, x.en),
+        value: H.requests.filter(r => r.type === i).length, color: Chart.palette()[i] })),
+      { size: 185, center: H.requests.length, centerSize: 25, centerSub: t("طلباً", "requests") });
+    $("#lgType").innerHTML = H.types.map((x, i) =>
+      `<span><i style="background:${Chart.palette()[i]}"></i>${t(x.ar, x.en)}</span>`).join("");
+
+    Chart.hbars($("#chCls"),
+      H.cls.map((x, i) => ({ label: t(x.ar, x.en),
+        value: H.requests.filter(r => r.cls === i).length,
+        color: [S().ok, S().accent, S().bad, Chart.cssv("--plum", "#6B3A6E")][i] })),
+      { w: 330, rowH: 34, labelW: 100, valueW: 30, h: 4 * 34 + 12, dec: 0 });
+
+    Chart.ring($("#chSla"), H.requests.filter(r => r.onTime).length / H.requests.length * 100,
+      { size: 150, sw: 14, fs: 28, sub: t("ضمن المهلة", "within SLA"), good: 80, mid: 60 });
+
+    Chart.bars($("#chQ"), H.quarters.map(q => ({ label: t(q.q, q.qe), values: [q.target, q.published] })),
+      { w: 520, h: 272, valueLabels: true, boldLabels: true,
+        series: [{ name: t("المستهدف", "Target"), color: Chart.cssv("--navy", "#1E3A5F") },
+                 { name: t("المنشور", "Published"), color: S().accent }] });
+    $("#lgQ").innerHTML =
+      `<span><i style="background:${Chart.cssv("--navy", "#1E3A5F")}"></i>${t("المستهدف", "Target")}</span>
+       <span><i style="background:${S().accent}"></i>${t("المنشور", "Published")}</span>`;
+
+    Chart.heatmap($("#chReady"),
+      H.open.map(o => o.name.length > 22 ? o.name.slice(0, 21) + "…" : o.name),
+      H.cond.map((c, i) => String(i + 1)),
+      H.open.map(o => o.checks),
+      { max: 1, min: 0, fmt: v => v ? "✓" : "—" });
+  }
+
+  function insight() {
+    if (view === "a") {
+      const done = N.domains.reduce((a, b) => a + b.done, 0);
+      const pct = done / N.totalReq * 100;
+      const wavg = N.domains.reduce((a, b) => a + b.achieved, 0) / N.domains.length;
+      let best = null;
+      N.domains.forEach(d => {
+        const nx = d.levels[d.achieved]; if (!nx) return;
+        const need = Math.max(0, Math.ceil(nx.total * 0.85) - nx.done);
+        if (!best || need < best.need) best = { d, need, lv: nx };
+      });
+      const worst = [...N.domains].sort((a, b) => a.pct - b.pct)[0];
+      $("#insightText").innerHTML = t(
+        `الامتثال العام <b>${pct.toFixed(1)}٪</b> بينما متوسط النضج <b>${wavg.toFixed(2)} من ٥</b> — الفجوة بين الرقمين هي الرسالة: الإنجاز متراكم في المستويات الدنيا. أسرع أثر متاح: مجال <b>${dName(best.d)}</b> يفصله <b>${best.need}</b> متطلباً عن إغلاق مستوى كامل. و<b>${dName(worst)}</b> الأدنى عند ${worst.pct.toFixed(0)}٪ يحتاج قراراً تنظيمياً قبل أي جهد توثيقي.`,
+        `Overall compliance is <b>${pct.toFixed(1)}%</b> while mean maturity is <b>${wavg.toFixed(2)} of 5</b> — the gap between the two is the message: completion is piled up in the lower levels. Fastest available effect: <b>${dName(best.d)}</b>, just <b>${best.need}</b> requirements from closing a full level. <b>${dName(worst)}</b>, lowest at ${worst.pct.toFixed(0)}%, needs an organizational decision before any documentation effort.`);
+    } else {
+      const waiting = [1, 2, 5].reduce((a, i) => a + H.requests.filter(r => r.stage === i).length, 0);
+      const openN = H.requests.filter(r => r.stage < 6).length;
+      const expired = H.agreements.filter(a => a.remaining < 0 && a.renewed === "لا").length;
+      const worstCond = H.cond.map((c, j) => ({ c, miss: H.open.filter(o => !o.checks[j]).length }))
+        .sort((a, b) => b.miss - a.miss)[0];
+      $("#insightText").innerHTML = t(
+        `من <b>${openN}</b> طلباً جارياً، <b>${waiting}</b> (${Math.round(waiting / openN * 100)}٪) عالقة في انتظار قرار خارج مكتب البيانات — فالإتاحة مشكلة تفويض لا مشكلة تقنية. وهناك <b>${expired}</b> اتفاقية منتهية بلا تجديد ولا إقفال موثق، وهي أعلى مخاطرة هنا. وأكثر شرط نشر مفقود: <b>${worstCond.c.ar}</b> (ناقص في ${worstCond.miss} مجموعة).`,
+        `Of <b>${openN}</b> open requests, <b>${waiting}</b> (${Math.round(waiting / openN * 100)}%) are waiting on a decision outside the data office — availability is a delegation problem, not a technical one. <b>${expired}</b> agreements are expired with neither renewal nor documented closure: the highest risk here. The most frequently missing publication condition: <b>${worstCond.c.en}</b> (absent in ${worstCond.miss} datasets).`);
+    }
+  }
+
+  function render() {
+    $$(".va").forEach(e => e.style.display = view === "a" ? "" : "none");
+    $$(".vb").forEach(e => e.style.display = view === "b" ? "" : "none");
+    $("#tgtLbl").style.display = $("#target").style.display = view === "a" ? "" : "none";
+    kpis();
+    if (view === "a") renderA(); else renderB();
+    insight();
+  }
+
+  $$("#vSeg button").forEach(b => b.onclick = () => {
+    $$("#vSeg button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); view = b.dataset.v; render();
+  });
+  $("#target").onchange = e => { target = +e.target.value; render(); };
+  document.addEventListener("themechange", render);
+  document.addEventListener("langchange", render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة جودة البيانات التشغيلية | البشير العوض</title>
+<meta name="description" content="نموذج تطبيقي ببيانات تجريبية: قياس أبعاد جودة البيانات الستة على ثماني مجموعات بيانات حرجة، مع العتبات والأسباب الجذرية وزمن المعالجة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="db-hero">
+  <div class="glow"></div>
+  <div class="wrap-wide">
+    <div class="crumb">
+      <a href="../index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <svg><use href="#i-arrow"/></svg>
+      <a href="../index.html#work" data-ar="الأعمال" data-en="Work">الأعمال</a>
+      <svg><use href="#i-arrow"/></svg>
+      <span data-ar="جودة البيانات التشغيلية" data-en="Operational data quality">جودة البيانات التشغيلية</span>
+    </div>
+    <div class="db-title">
+      <div>
+        <h1 data-ar="لوحة جودة البيانات التشغيلية" data-en="Operational Data Quality Dashboard">لوحة جودة البيانات التشغيلية</h1>
+        <div class="db-meta">
+          <span class="tag tag-a" data-ar="٦ أبعاد" data-en="6 dimensions">٦ أبعاد</span>
+          <span class="tag" data-ar="٨ مجموعات بيانات حرجة" data-en="8 critical datasets">٨ مجموعات بيانات حرجة</span>
+          <span class="tag" data-ar="١٤ حقلاً مُقاساً" data-en="14 measured fields">١٤ حقلاً مُقاساً</span>
+          <span class="tag" data-ar="السياق: ممارسة جودة البيانات · CDMP" data-en="Context: data quality practice · CDMP">السياق: ممارسة جودة البيانات · CDMP</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-g btn-s" onclick="window.print()"><svg><use href="#i-print"/></svg><span data-ar="طباعة" data-en="Print">طباعة</span></button>
+        <a class="btn btn-g btn-s" href="../index.html#work"><svg><use href="#i-grid"/></svg><span data-ar="لوحات أخرى" data-en="Other dashboards">لوحات أخرى</span></a>
+      </div>
+    </div>
+    <div class="demo-banner">
+      <svg><use href="#i-warn"/></svg>
+      <div><b data-ar="نموذج تطبيقي ببيانات تجريبية." data-en="Demonstration model with synthetic data.">نموذج تطبيقي ببيانات تجريبية.</b>
+      <span data-ar="الأبعاد ومنطق القياس مبنيان على إطار DMBOK من DAMA وممارسات جودة البيانات المعتمدة. كل الأرقام والحقول والمالكين مولّدة لأغراض العرض ولا تمثل أي جهة أو عميل." data-en="The dimensions and measurement logic follow DAMA's DMBOK framework and established data quality practice. All figures, fields and owners are generated for demonstration and represent no entity or client.">الأبعاد ومنطق القياس مبنيان على إطار DMBOK من DAMA وممارسات جودة البيانات المعتمدة. كل الأرقام والحقول والمالكين مولّدة لأغراض العرض ولا تمثل أي جهة أو عميل.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="db-body">
+<div class="wrap-wide">
+
+  <div class="toolbar">
+    <span class="tb-label" data-ar="تصفية حسب مجموعة البيانات" data-en="Filter by dataset">تصفية حسب مجموعة البيانات</span>
+    <select id="dsSel"><option value="-1" data-ar="كل المجموعات" data-en="All datasets">كل المجموعات</option></select>
+    <span class="tb-label" style="margin-inline-start:12px" data-ar="البعد" data-en="Dimension">البعد</span>
+    <select id="dimSel"><option value="-1" data-ar="كل الأبعاد" data-en="All dimensions">كل الأبعاد</option></select>
+    <span class="tb-label" style="margin-inline-start:12px" data-ar="إظهار" data-en="Show">إظهار</span>
+    <div class="seg" id="onlyFail">
+      <button class="on" data-v="0" data-ar="كل الحقول" data-en="All fields">كل الحقول</button>
+      <button data-v="1" data-ar="المخالفة للحد فقط" data-en="Below threshold only">المخالفة للحد فقط</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid g-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-ar="أداء كل بعد مقابل حدّه المقبول" data-en="Each dimension against its acceptance threshold">أداء كل بعد مقابل حدّه المقبول</h3>
+        <span class="hint" data-ar="الخط الرأسي = الحد" data-en="Vertical line = threshold">الخط الرأسي = الحد</span>
+      </div>
+      <div class="panel-body"><div id="chDims"></div></div>
+      <div class="panel-foot" data-ar="الدقة والتوقيت هما البعدان الأصعب دائماً: الأول يحتاج مصدراً مرجعياً، والثاني يحتاج تكاملاً لحظياً." data-en="Accuracy and timeliness are always the hardest: the first needs a reference source, the second needs near-real-time integration.">الدقة والتوقيت هما البعدان الأصعب دائماً: الأول يحتاج مصدراً مرجعياً، والثاني يحتاج تكاملاً لحظياً.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-ar="خريطة الجودة: مجموعات البيانات × الأبعاد" data-en="Quality map: datasets × dimensions">خريطة الجودة: مجموعات البيانات × الأبعاد</h3>
+        <span class="hint" data-ar="القيمة = نسبة المطابقة ٪" data-en="Value = conformance %">القيمة = نسبة المطابقة ٪</span>
+      </div>
+      <div class="panel-body"><div id="chHeat"></div></div>
+      <div class="panel-foot" data-ar="الصف الأغمق يحدد أولوية المعالجة، لا العمود — فالمعالجة تُدار على مستوى مجموعة البيانات ومالكها." data-en="The darkest row — not column — sets the remediation priority: remediation is managed per dataset and its owner.">الصف الأغمق يحدد أولوية المعالجة، لا العمود — فالمعالجة تُدار على مستوى مجموعة البيانات ومالكها.</div>
+    </div>
+  </div>
+
+  <div class="grid g-21">
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-ar="تطور المؤشر المركب للجودة — ١٢ شهراً" data-en="Composite quality index — 12 months">تطور المؤشر المركب للجودة — ١٢ شهراً</h3>
+      </div>
+      <div class="panel-body"><div id="chTrend"></div></div>
+      <div class="panel-foot" data-ar="المؤشر المركب = المتوسط المرجح لنسب المطابقة. وحده لا يكفي: ارتفاعه قد يخفي تدهور بعد واحد حرج." data-en="The composite index is the weighted mean of conformance rates. On its own it is not enough: a rise can hide the deterioration of one critical dimension.">المؤشر المركب = المتوسط المرجح لنسب المطابقة. وحده لا يكفي: ارتفاعه قد يخفي تدهور بعد واحد حرج.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3 data-ar="تغطية القياس" data-en="Measurement coverage">تغطية القياس</h3></div>
+      <div class="panel-body" style="display:grid;place-items:center">
+        <div id="chAuto" style="max-width:200px"></div>
+        <div class="legend" id="lgAuto" style="justify-content:center"></div>
+      </div>
+      <div class="panel-foot" data-ar="أي حقل حرج غير مُقاس آلياً هو مخاطرة مفتوحة — لأن تدهوره لا يُكتشف إلا بعد صدور تقرير خاطئ." data-en="Any critical field not measured automatically is an open risk — its deterioration surfaces only after a wrong report has shipped.">أي حقل حرج غير مُقاس آلياً هو مخاطرة مفتوحة — لأن تدهوره لا يُكتشف إلا بعد صدور تقرير خاطئ.</div>
+    </div>
+  </div>
+
+  <div class="grid g-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-ar="الأسباب الجذرية لمشاكل الجودة" data-en="Root causes of quality issues">الأسباب الجذرية لمشاكل الجودة</h3>
+        <span class="hint" data-ar="الخط = النسبة التراكمية" data-en="Line = cumulative share">الخط = النسبة التراكمية</span>
+      </div>
+      <div class="panel-body"><div id="chPareto"></div></div>
+      <div class="panel-foot" data-ar="سببان فقط يفسران أكثر من نصف المشاكل — وكلاهما لا يُعالج بتصحيح البيانات بل بتغيير في النظام أو في التعريف." data-en="Two causes alone explain more than half the issues — and neither is fixed by correcting data, but by changing a system or a definition.">سببان فقط يفسران أكثر من نصف المشاكل — وكلاهما لا يُعالج بتصحيح البيانات بل بتغيير في النظام أو في التعريف.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-ar="المشاكل المُبلَّغ عنها مقابل المُغلقة" data-en="Reported vs. resolved issues">المشاكل المُبلَّغ عنها مقابل المُغلقة</h3>
+      </div>
+      <div class="panel-body"><div id="chIssues"></div><div class="legend" id="lgIssues"></div></div>
+      <div class="panel-foot" data-ar="المؤشر الحقيقي ليس عدد المشاكل بل الفارق المتراكم بين المُبلَّغ والمُغلق — فهو الذي يقيس قدرة الجهة لا نشاطها." data-en="The real indicator is not the issue count but the accumulating gap between reported and resolved — that is what measures capacity, not activity.">المؤشر الحقيقي ليس عدد المشاكل بل الفارق المتراكم بين المُبلَّغ والمُغلق — فهو الذي يقيس قدرة الجهة لا نشاطها.</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <svg><use href="#i-bulb"/></svg>
+    <div>
+      <h4 data-ar="القراءة التحليلية" data-en="The analytical read">القراءة التحليلية</h4>
+      <p id="insightText"></p>
+      <ul>
+        <li data-ar="<b>لا تُدار الجودة بالمؤشر المركب:</b> يُدار بها الاتصال مع الإدارة العليا فقط. القرار التشغيلي يُتخذ على مستوى الحقل وقاعدته ومالكه." data-en="<b>Quality is not managed by the composite index:</b> that is for communicating upward only. Operational decisions are made at field, rule and owner level."><b>لا تُدار الجودة بالمؤشر المركب:</b> يُدار بها الاتصال مع الإدارة العليا فقط. القرار التشغيلي يُتخذ على مستوى الحقل وقاعدته ومالكه.</li>
+        <li data-ar="<b>العتبة قرار إداري لا فني:</b> حدّ ٩٩٪ لحقل مالي وحدّ ٩٠٪ لحقل أرشيفي ليسا تناقضاً — بل انعكاس لأثر الخطأ على القرار." data-en="<b>A threshold is a management decision, not a technical one:</b> 99% for a financial field and 90% for an archival one is not inconsistency — it reflects the impact of the error on the decision."><b>العتبة قرار إداري لا فني:</b> حدّ ٩٩٪ لحقل مالي وحدّ ٩٠٪ لحقل أرشيفي ليسا تناقضاً — بل انعكاس لأثر الخطأ على القرار.</li>
+        <li data-ar="<b>التصحيح بلا ضابط إدخال إهدار:</b> تنظيف دفعة واحدة يعود إلى ما كان عليه خلال دورتين إذا بقي باب الإدخال مفتوحاً بلا تحقق." data-en="<b>Cleansing without an entry control is waste:</b> a one-off clean-up reverts within two cycles if the entry path stays open with no validation."><b>التصحيح بلا ضابط إدخال إهدار:</b> تنظيف دفعة واحدة يعود إلى ما كان عليه خلال دورتين إذا بقي باب الإدخال مفتوحاً بلا تحقق.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src"><b data-ar="الإطار المرجعي:" data-en="Reference framework:">الإطار المرجعي:</b>
+    <span data-ar="DAMA-DMBOK — فصل جودة البيانات (أبعاد الجودة، قواعد الجودة، تحليل الأسباب الجذرية، دورة التحسين المستمر)." data-en="DAMA-DMBOK — Data Quality chapter (dimensions, quality rules, root-cause analysis, continuous improvement cycle).">DAMA-DMBOK — فصل جودة البيانات (أبعاد الجودة، قواعد الجودة، تحليل الأسباب الجذرية، دورة التحسين المستمر).</span>
+    <a href="https://www.dama.org" target="_blank" rel="noopener" style="color:var(--accent)">dama.org</a>
+  </p>
+
+</div>
+</div>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/data-dq.js"></script>
+<script>
+Site.init({ base: "../", dash: true });
+(function () {
+  "use strict";
+  const $ = Site.$, $$ = Site.$$, t = Site.t, D = window.DQ;
+  const S = () => Chart.status();
+  const BASE_RECORDS = 100000;
+  let dsFilter = -1, dimFilter = -1, onlyFail = 0, query = "";
+
+  const dsName = i => t(D.datasets[i].ar, D.datasets[i].en);
+  const dimName = i => t(D.dims[i].ar, D.dims[i].en);
+
+  function fillSelects() {
+    const ds = $("#dsSel"), dm = $("#dimSel");
+    ds.querySelectorAll("option:not(:first-child)").forEach(o => o.remove());
+    dm.querySelectorAll("option:not(:first-child)").forEach(o => o.remove());
+    D.datasets.forEach((x, i) => {
+      const o = document.createElement("option"); o.value = i; o.textContent = dsName(i); ds.appendChild(o);
+    });
+    D.dims.forEach((x, i) => {
+      const o = document.createElement("option"); o.value = i; o.textContent = dimName(i); dm.appendChild(o);
+    });
+    ds.value = dsFilter; dm.value = dimFilter;
+  }
+
+  /* dimension average over the active dataset filter */
+  const dimAvg = j => {
+    const rows = dsFilter < 0 ? D.matrix : [D.matrix[dsFilter]];
+    return rows.reduce((a, r) => a + r[j], 0) / rows.length;
+  };
+  const composite = () => {
+    const rows = dsFilter < 0 ? D.matrix : [D.matrix[dsFilter]];
+    const cols = dimFilter < 0 ? D.dims.map((_, j) => j) : [dimFilter];
+    let s = 0, n = 0;
+    rows.forEach(r => cols.forEach(j => { s += r[j]; n++; }));
+    return s / n;
+  };
+
+  function kpis() {
+    const comp = composite();
+    const prev = D.composite[D.composite.length - 2];
+    const fields = activeFields();
+    const fail = fields.filter(f => f.pct < f.thr).length;
+    const openGap = D.opened.reduce((a, b) => a + b, 0) - D.closed.reduce((a, b) => a + b, 0);
+    const mttr = D.mttr[D.mttr.length - 1];
+    const auto = D.automation[0].n, totF = D.automation.reduce((a, b) => a + b.n, 0);
+    const items = [
+      { lbl: t("المؤشر المركب للجودة", "Composite quality index"), val: comp.toFixed(1), u: "%",
+        cls: comp >= 95 ? "k-ok" : comp >= 85 ? "k-warn" : "k-bad", icon: "i-shield",
+        delta: (D.composite[D.composite.length - 1] - prev).toFixed(1),
+        sub: t("مقابل الشهر السابق", "vs. previous month"), spark: true },
+      { lbl: t("حقول تحت الحد المقبول", "Fields below threshold"), val: fail, u: " / " + fields.length,
+        cls: fail > fields.length / 2 ? "k-bad" : fail ? "k-warn" : "k-ok", icon: "i-warn",
+        sub: t("ضمن التصفية الحالية", "within the current filter") },
+      { lbl: t("فارق متراكم: مُبلَّغ − مُغلق", "Cumulative gap: reported − resolved"), val: openGap, u: "",
+        cls: openGap > 60 ? "k-bad" : openGap > 25 ? "k-warn" : "k-ok", icon: "i-layers",
+        sub: t("مشكلة مفتوحة عبر ١٢ شهراً", "open issues over 12 months") },
+      { lbl: t("متوسط زمن المعالجة", "Mean time to resolve"), val: mttr, u: t(" يوم", " d"),
+        cls: mttr <= 7 ? "k-ok" : mttr <= 12 ? "k-warn" : "k-bad", icon: "i-clock",
+        sub: t("انخفض من " + D.mttr[0] + " يوماً", "down from " + D.mttr[0] + " days") },
+      { lbl: t("قياس آلي للحقول الحرجة", "Automated measurement"), val: auto, u: " / " + totF,
+        cls: auto / totF >= .8 ? "k-ok" : auto / totF >= .5 ? "k-warn" : "k-bad", icon: "i-gauge",
+        sub: t("الباقي يدوي أو غير مُقاس", "the rest is manual or unmeasured") }
+    ];
+    $("#kpis").innerHTML = items.map(i => `
+      <div class="kpi ${i.cls}">
+        <div class="lbl"><svg><use href="#${i.icon}"/></svg>${i.lbl}</div>
+        <div class="val">${i.val}<span class="u">${i.u}</span>
+          ${i.delta ? `<span class="delta ${+i.delta > 0 ? "up" : +i.delta < 0 ? "down" : "flat"}">${+i.delta > 0 ? "▲" : "▼"} ${Math.abs(i.delta)}</span>` : ""}</div>
+        <div class="sub">${i.sub}</div>
+        ${i.spark ? `<div class="spark" id="spq"></div>` : ""}
+      </div>`).join("");
+    if ($("#spq")) Chart.spark($("#spq"), D.composite);
+  }
+
+  const activeFields = () => D.fields.filter(f => {
+    if (dsFilter >= 0 && f.ds !== D.datasets[dsFilter].ar) return false;
+    if (dimFilter >= 0 && f.dim !== D.dims[dimFilter].ar) return false;
+    return true;
+  });
+
+  function render() {
+    kpis();
+
+    /* dimensions bullet */
+    Chart.bullet($("#chDims"),
+      D.dims.map((d, j) => ({
+        label: t(d.ar, d.en), value: dimAvg(j), target: d.thr, max: 100,
+        note: t("الحد " + d.thr + "٪ · الفجوة " + Math.max(0, (d.thr - dimAvg(j))).toFixed(1) + " نقطة",
+                "threshold " + d.thr + "% · gap " + Math.max(0, (d.thr - dimAvg(j))).toFixed(1) + " pts")
+      })),
+      { w: 520, rowH: 46, labelW: 118, unit: "%" });
+
+    /* heatmap */
+    Chart.heatmap($("#chHeat"),
+      D.datasets.map((x, i) => dsName(i)),
+      D.dims.map((x, j) => dimName(j)),
+      D.matrix.map(r => r.map(v => Math.round(v))),
+      { max: 100, min: 40, unit: "%" });
+
+    /* composite trend */
+    Chart.lines($("#chTrend"),
+      D.months.map((m, i) => t(m, D.monthsEn[i])),
+      [{ name: t("المؤشر المركب", "Composite index"), values: D.composite }],
+      { w: 620, h: 266, area: true, min: 70, max: 100, unit: "%", dec: 1,
+        threshold: 95, thresholdLabel: t("الحد المؤسسي ٩٥٪", "institutional target 95%") });
+
+    /* automation donut */
+    const pal = Chart.palette();
+    Chart.donut($("#chAuto"),
+      D.automation.map((a, i) => ({
+        label: t(a.ar, a.en), value: a.n,
+        color: [S().ok, S().accent, S().idle][i]
+      })),
+      { size: 190, center: D.automation[0].n + "/" + D.automation.reduce((a, b) => a + b.n, 0),
+        centerSize: 22, centerSub: t("آلي", "automated") });
+    $("#lgAuto").innerHTML = D.automation.map((a, i) =>
+      `<span><i style="background:${[S().ok, S().accent, S().idle][i]}"></i>${t(a.ar, a.en)}</span>`).join("");
+
+    /* pareto */
+    Chart.pareto($("#chPareto"),
+      D.causes.map(c => ({ label: t(c.ar, c.en), value: c.n })),
+      { w: 620, h: 300, labelLines: 2, rule80: true });
+
+    /* issues */
+    Chart.lines($("#chIssues"),
+      D.months.map((m, i) => t(m, D.monthsEn[i])),
+      [{ name: t("مُبلَّغ عنها", "Reported"), values: D.opened, color: S().bad },
+       { name: t("مُغلقة", "Resolved"), values: D.closed, color: S().ok }],
+      { w: 620, h: 250, dec: 0 });
+    $("#lgIssues").innerHTML =
+      `<span><i style="background:${S().bad}"></i>${t("مُبلَّغ عنها", "Reported")}</span>
+       <span><i style="background:${S().ok}"></i>${t("مُغلقة", "Resolved")}</span>`;
+
+    table();
+    insight();
+  }
+
+  function table() {
+    /* detail table removed — kept as a no-op so filters stay wired */
+    return;
+    let rows = activeFields();
+    if (onlyFail) rows = rows.filter(f => f.pct < f.thr);
+    if (query) rows = rows.filter(f =>
+      (f.ar + " " + f.en + " " + f.ds + " " + f.dim + " " + f.owner + " " + f.rule).toLowerCase().includes(query));
+    rows = [...rows].sort((a, b) => (a.pct - a.thr) - (b.pct - b.thr));
+    $("#tbl tbody").innerHTML = rows.map(f => {
+      const gap = f.thr - f.pct;
+      const need = gap > 0 ? Math.ceil(BASE_RECORDS * gap / 100) : 0;
+      const st = gap <= 0 ? ["p-ok", t("مطابق", "Conforming")]
+        : gap <= 5 ? ["p-warn", t("قريب من الحد", "Near threshold")]
+        : ["p-bad", t("مخالف", "Breach")];
+      return `<tr>
+        <td><b>${t(f.ar, f.en)}</b></td>
+        <td style="color:var(--muted)">${f.ds}</td>
+        <td><span class="tag">${f.dim}</span></td>
+        <td style="color:var(--muted);font-size:12.5px">${f.rule}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="num" style="min-width:48px;font-weight:600">${f.pct.toFixed(1)}%</span>
+          <div class="mini-bar" style="flex:1"><i style="width:${f.pct}%;background:${gap <= 0 ? "var(--ok)" : gap <= 5 ? "linear-gradient(90deg,var(--accent),var(--accent-2))" : "var(--bad)"}"></i></div></div></td>
+        <td class="n">${f.thr}%</td>
+        <td class="n" style="color:${gap > 0 ? "var(--bad)" : "var(--ok)"};font-weight:600">${gap > 0 ? "−" + gap.toFixed(1) : "+" + (-gap).toFixed(1)}</td>
+        <td class="n">${need ? Chart.nf(need) : "—"}</td>
+        <td style="color:var(--muted)">${f.owner}</td>
+        <td><span class="pill ${st[0]}"><i></i>${st[1]}</span></td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--muted)">${t("لا نتائج", "No results")}</td></tr>`;
+  }
+
+  function insight() {
+    const worstDim = D.dims.map((d, j) => ({ d, j, v: dimAvg(j), gap: d.thr - dimAvg(j) }))
+      .sort((a, b) => b.gap - a.gap)[0];
+    const worstDs = D.matrix.map((r, i) => ({ i, v: r.reduce((a, b) => a + b, 0) / r.length }))
+      .sort((a, b) => a.v - b.v)[0];
+    const top2 = D.causes.slice(0, 2).reduce((a, b) => a + b.n, 0);
+    const allC = D.causes.reduce((a, b) => a + b.n, 0);
+    $("#insightText").innerHTML = t(
+      `أضعف بعد هو <b>${dimName(worstDim.j)}</b> عند ${worstDim.v.toFixed(1)}٪ مقابل حد ${worstDim.d.thr}٪ — فجوة ${worstDim.gap.toFixed(1)} نقطة. وأضعف مجموعة بيانات هي <b>${dsName(worstDs.i)}</b> بمتوسط ${worstDs.v.toFixed(1)}٪. وسببان جذريان فقط يفسران <b>${Math.round(top2 / allC * 100)}٪</b> من المشاكل، وكلاهما خارج نطاق تصحيح البيانات: ضابط إدخال مفقود ومفتاح تعريف غير موحّد. الاستثمار في هذين يُغلق أكثر مما يُغلقه أي مشروع تنظيف.`,
+      `The weakest dimension is <b>${dimName(worstDim.j)}</b> at ${worstDim.v.toFixed(1)}% against a ${worstDim.d.thr}% threshold — a ${worstDim.gap.toFixed(1)}-point gap. The weakest dataset is <b>${dsName(worstDs.i)}</b> averaging ${worstDs.v.toFixed(1)}%. Just two root causes explain <b>${Math.round(top2 / allC * 100)}%</b> of all issues, and neither lies within data correction: a missing entry control and a non-unified identifier. Investing in those two closes more than any cleansing project.`);
+  }
+
+  $("#dsSel").onchange = e => { dsFilter = +e.target.value; render(); };
+  $("#dimSel").onchange = e => { dimFilter = +e.target.value; render(); };
+  $$("#onlyFail button").forEach(b => b.onclick = () => {
+    $$("#onlyFail button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); onlyFail = +b.dataset.v; table();
+  });
+
+  document.addEventListener("themechange", render);
+  document.addEventListener("langchange", () => { fillSelects(); render(); });
+
+  fillSelects();
+  render();
+})();
+</script>
+</body>
+</html>

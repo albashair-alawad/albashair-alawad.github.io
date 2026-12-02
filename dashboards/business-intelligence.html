@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ذكاء الأعمال والأداء | البشير العوض</title>
+<meta name="description" content="نموذج عمل: إطار ١٨ مؤشر أداء لعمادة أكاديمية، ومحفظة ٨٦ دراسة صناعية بزمن الدورة واستغلال الفريق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="db-hero">
+  <div class="glow"></div>
+  <div class="wrap-wide">
+    <div class="crumb">
+      <a href="../index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <svg><use href="#i-arrow"/></svg>
+      <a href="../index.html#work" data-ar="نماذج الأعمال" data-en="Work samples">نماذج الأعمال</a>
+      <svg><use href="#i-arrow"/></svg>
+      <span data-ar="ذكاء الأعمال والأداء" data-en="Business intelligence & performance">ذكاء الأعمال والأداء</span>
+    </div>
+    <div class="db-title">
+      <div>
+        <h1 data-ar="ذكاء الأعمال والأداء" data-en="Business Intelligence & Performance">ذكاء الأعمال والأداء</h1>
+        <div class="db-meta">
+          <span class="tag tag-a" data-ar="١٨ مؤشر أداء · ٦ أقسام" data-en="18 KPIs · 6 departments">١٨ مؤشر أداء · ٦ أقسام</span>
+          <span class="tag" data-ar="٨٦ دراسة · ١٠ قطاعات" data-en="86 studies · 10 sectors">٨٦ دراسة · ١٠ قطاعات</span>
+          <span class="tag" data-ar="٢٣ باحثاً ومستشاراً" data-en="23 researchers & consultants">٢٣ باحثاً ومستشاراً</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-g btn-s" onclick="window.print()"><svg><use href="#i-print"/></svg><span data-ar="طباعة" data-en="Print">طباعة</span></button>
+        <a class="btn btn-g btn-s" href="../index.html#work"><svg><use href="#i-grid"/></svg><span data-ar="نماذج أخرى" data-en="Other samples">نماذج أخرى</span></a>
+      </div>
+    </div>
+    <div class="demo-banner">
+      <svg><use href="#i-warn"/></svg>
+      <div><b data-ar="نموذج تطبيقي ببيانات تجريبية." data-en="Demonstration model with synthetic data.">نموذج تطبيقي ببيانات تجريبية.</b>
+      <span data-ar="الهياكل (إطار المؤشرات، مراحل المحفظة) تعكس أطراً بُنيت فعلياً في عمادة سنة أولى مشتركة وفي إدارة دراسات وبحوث صناعية. كل الأرقام مولّدة للعرض ولا تمثل أي جهة أو طالب أو دراسة." data-en="The structures (KPI framework, portfolio stages) reflect frameworks actually built in a common first-year deanship and in an industrial studies and research function. All figures are generated for demonstration and represent no entity, student or study.">الهياكل (إطار المؤشرات، مراحل المحفظة) تعكس أطراً بُنيت فعلياً في عمادة سنة أولى مشتركة وفي إدارة دراسات وبحوث صناعية. كل الأرقام مولّدة للعرض ولا تمثل أي جهة أو طالب أو دراسة.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="db-body">
+<div class="wrap-wide">
+
+  <div class="toolbar">
+    <span class="tb-label" data-ar="النموذج" data-en="Sample">النموذج</span>
+    <div class="seg" id="vSeg">
+      <button class="on" data-v="a" data-ar="مؤشرات أداء عمادة أكاديمية" data-en="Academic deanship KPIs">مؤشرات أداء عمادة أكاديمية</button>
+      <button data-v="b" data-ar="محفظة الدراسات الصناعية" data-en="Industrial studies portfolio">محفظة الدراسات الصناعية</button>
+    </div>
+    <span class="tb-label" style="margin-inline-start:12px" id="pLbl" data-ar="المنظور" data-en="Perspective">المنظور</span>
+    <select id="pSel"><option value="-1" data-ar="كل المنظورات" data-en="All perspectives">كل المنظورات</option></select>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ===== A: academic KPIs ===== -->
+  <div class="va">
+    <div class="grid g-21">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="المؤشرات مقابل مستهدفاتها" data-en="KPIs against their targets">المؤشرات مقابل مستهدفاتها</h3>
+          <span class="hint" data-ar="١٠٠٪ = تحقق المستهدف" data-en="100% = target met">١٠٠٪ = تحقق المستهدف</span>
+        </div>
+        <div class="panel-body"><div id="chKpi"></div></div>
+        <div class="panel-foot" data-ar="المؤشرات العكسية (الانسحاب، زمن الإصدار، الكلفة) مُحوّلة إلى نسبة تحقق لتُقارن على مقياس واحد." data-en="Inverse KPIs (withdrawal, release time, cost) are converted to an attainment ratio so they compare on one scale.">المؤشرات العكسية (الانسحاب، زمن الإصدار، الكلفة) مُحوّلة إلى نسبة تحقق لتُقارن على مقياس واحد.</div>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="حالة التحقق" data-en="Attainment">حالة التحقق</h3></div>
+          <div class="panel-body" style="display:grid;place-items:center">
+            <div id="chDonut" style="max-width:185px"></div>
+            <div class="legend" id="lgDonut" style="justify-content:center"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="التحقق حسب المنظور" data-en="Attainment by perspective">التحقق حسب المنظور</h3></div>
+          <div class="panel-body"><div id="chPersp"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="نسبة النجاح في المقررات المشتركة — ٦ فصول" data-en="Pass rate in common courses — 6 terms">نسبة النجاح في المقررات المشتركة — ٦ فصول</h3></div>
+        <div class="panel-body"><div id="chTrend"></div><div class="legend" id="lgTrend"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="gradeTitle" data-ar="توزيع التقديرات" data-en="Grade distribution">توزيع التقديرات</h3>
+          <select id="cSel" style="min-width:150px"></select>
+        </div>
+        <div class="panel-body"><div id="chGrades"></div></div>
+        <div class="panel-foot" data-ar="شكل التوزيع أهم من المتوسط: تطرّف الأطراف يشير إلى مشكلة في بناء الاختبار أو في تفاوت الشُعب، لا في الطلاب." data-en="The shape matters more than the mean: heavy tails point to exam construction or section variation, not to the students.">شكل التوزيع أهم من المتوسط: تطرّف الأطراف يشير إلى مشكلة في بناء الاختبار أو في تفاوت الشُعب، لا في الطلاب.</div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="نسبة التحقق حسب القسم" data-en="Attainment by department">نسبة التحقق حسب القسم</h3>
+          <span class="hint" data-ar="١٠٠ = تحقق المستهدف" data-en="100 = target met">١٠٠ = تحقق المستهدف</span>
+        </div>
+        <div class="panel-body"><div id="chHeat"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="المقررات المشتركة" data-en="Common courses">المقررات المشتركة</h3></div>
+        <div class="tbl-wrap" style="max-height:none"><table>
+          <thead><tr>
+            <th data-ar="المقرر" data-en="Course">المقرر</th>
+            <th class="n" data-ar="الطلاب" data-en="Students">الطلاب</th>
+            <th data-ar="نسبة النجاح" data-en="Pass rate">نسبة النجاح</th>
+            <th class="n" data-ar="الانسحاب" data-en="Withdrawal">الانسحاب</th>
+            <th class="n" data-ar="ألفا" data-en="Alpha">ألفا</th>
+          </tr></thead><tbody id="cTbody"></tbody>
+        </table></div>
+        <div class="panel-foot" data-ar="«ألفا» معامل ثبات الاختبار النهائي؛ المقبول ٠٫٧٠ وما فوق." data-en="“Alpha” is the final exam's reliability; 0.70 and above is acceptable.">«ألفا» معامل ثبات الاختبار النهائي؛ المقبول ٠٫٧٠ وما فوق.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== B: studies portfolio ===== -->
+  <div class="vb">
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="مسار الدراسات عبر المراحل السبع" data-en="Study flow across seven stages">مسار الدراسات عبر المراحل السبع</h3>
+          <span class="hint" data-ar="المتأخر بالأحمر" data-en="overdue in red">المتأخر بالأحمر</span>
+        </div>
+        <div class="panel-body"><div class="pipe" id="pipe"></div></div>
+        <div class="panel-foot" data-ar="أكبر تجمّع يقع عادةً في «جمع البيانات» — عنق الزجاجة الحقيقي لأنه يعتمد على جهات خارجية لا على الفريق." data-en="The largest cluster usually sits in “data collection” — the real bottleneck, because it depends on external parties, not the team.">أكبر تجمّع يقع عادةً في «جمع البيانات» — عنق الزجاجة الحقيقي لأنه يعتمد على جهات خارجية لا على الفريق.</div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="زمن الدورة: المخطط مقابل الفعلي" data-en="Cycle time: planned vs. actual">زمن الدورة: المخطط مقابل الفعلي</h3>
+          <span class="hint" data-ar="بالأيام" data-en="in days">بالأيام</span>
+        </div>
+        <div class="panel-body"><div id="chCycle"></div><div class="legend" id="lgCycle"></div></div>
+        <div class="panel-foot" data-ar="الانحراف لا يتوزع بالتساوي: المراجعة والاعتماد تستهلكان أكثر من ضعف ما خُطط، وهما مرحلتا انتظار لا عمل." data-en="The overrun is not evenly spread: review and approval consume more than double their plan — and both are waiting stages, not working stages.">الانحراف لا يتوزع بالتساوي: المراجعة والاعتماد تستهلكان أكثر من ضعف ما خُطط، وهما مرحلتا انتظار لا عمل.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="توزيع المحفظة على القطاعات" data-en="Portfolio spread across sectors">توزيع المحفظة على القطاعات</h3></div>
+        <div class="panel-body"><div id="chSectors"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="الالتزام بالمواعيد والتسليمات" data-en="On-time delivery and deliveries">الالتزام بالمواعيد والتسليمات</h3></div>
+        <div class="panel-body"><div id="chOntime"></div><div class="legend" id="lgOntime"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="استغلال الفريق حسب الدور" data-en="Team utilisation by role">استغلال الفريق حسب الدور</h3>
+          <span class="hint" data-ar="المستهدف ٨٥٪" data-en="target 85%">المستهدف ٨٥٪</span>
+        </div>
+        <div class="panel-body"><div id="chTeam"></div></div>
+        <div class="panel-foot" data-ar="الاستغلال فوق ٩٠٪ ليس كفاءة بل غياب سعة احتياطية: أي طلب عاجل يصبح تأخيراً في دراسة قائمة." data-en="Utilisation above 90% is not efficiency but absent spare capacity: any urgent request becomes a delay in an existing study.">الاستغلال فوق ٩٠٪ ليس كفاءة بل غياب سعة احتياطية: أي طلب عاجل يصبح تأخيراً في دراسة قائمة.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <svg><use href="#i-bulb"/></svg>
+    <div>
+      <h4 data-ar="القراءة التحليلية" data-en="The analytical read">القراءة التحليلية</h4>
+      <p id="insightText"></p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/data-kpi.js"></script>
+<script src="../assets/data-studies.js"></script>
+<script>
+Site.init({ base: "../", dash: true });
+(function () {
+  "use strict";
+  const $ = Site.$, $$ = Site.$$, t = Site.t, K = window.AKPI, T = window.STD;
+  const S = () => Chart.status();
+  let view = "a", persp = -1, course = 0, stage = -1;
+
+  const up = k => k.dir === "أعلى أفضل";
+  const att = k => up(k) ? (k.actual / k.target) * 100 : (k.target / Math.max(0.01, k.actual)) * 100;
+  const met = k => att(k) >= 100;
+  const kName = k => t(k.ar, k.en);
+  const fmtV = (k, v) => k.unit === "%" ? v.toFixed(1) + "%" : k.unit === "/5" ? v.toFixed(2) + "/5" : String(v);
+  const activeKpis = () => K.kpis.filter(k => persp < 0 || k.p === persp);
+
+  function fillSel() {
+    const p = $("#pSel");
+    p.querySelectorAll("option:not(:first-child)").forEach(o => o.remove());
+    K.persp.forEach((x, i) => {
+      const o = document.createElement("option"); o.value = i; o.textContent = t(x.ar, x.en); p.appendChild(o);
+    });
+    p.value = persp;
+    const c = $("#cSel"); c.innerHTML = "";
+    K.courses.forEach((x, i) => {
+      const o = document.createElement("option"); o.value = i; o.textContent = t(x.ar, x.en); c.appendChild(o);
+    });
+    c.value = course;
+  }
+
+  function kpis() {
+    let items;
+    if (view === "a") {
+      const ks = activeKpis();
+      const ach = ks.filter(met).length;
+      const students = K.courses.reduce((a, b) => a + b.students, 0);
+      const passW = K.courses.reduce((a, b) => a + b.pass * b.students, 0) / students;
+      const wd = K.courses.reduce((a, b) => a + b.withdraw * b.students, 0) / students;
+      const alpha = K.courses.reduce((a, b) => a + b.alpha, 0) / K.courses.length;
+      items = [
+        { lbl: t("المؤشرات المحققة", "KPIs met"), val: ach, u: " / " + ks.length,
+          cls: ach / ks.length >= .7 ? "k-ok" : ach / ks.length >= .4 ? "k-warn" : "k-bad", icon: "i-target",
+          sub: t(persp < 0 ? "على مستوى الإطار كاملاً" : "داخل المنظور المحدد",
+                 persp < 0 ? "across the whole framework" : "within the selected perspective") },
+        { lbl: t("الطلاب المشمولون", "Students covered"), val: Chart.nf(students), u: "", cls: "", icon: "i-people",
+          sub: t("في أربعة مقررات مشتركة", "across four common courses") },
+        { lbl: t("نسبة النجاح المرجحة", "Weighted pass rate"), val: passW.toFixed(1), u: "%",
+          cls: passW >= 85 ? "k-ok" : passW >= 75 ? "k-warn" : "k-bad", icon: "i-cap",
+          sub: t("مرجحة بعدد الطلاب لا بعدد المقررات", "weighted by students, not course count") },
+        { lbl: t("معدل الانسحاب المرجح", "Weighted withdrawal"), val: wd.toFixed(1), u: "%",
+          cls: wd <= 6 ? "k-ok" : wd <= 9 ? "k-warn" : "k-bad", icon: "i-warn",
+          sub: t("المستهدف ٦٪ أو أقل", "target 6% or below") },
+        { lbl: t("متوسط ثبات الاختبارات", "Mean exam reliability"), val: alpha.toFixed(3), u: " α",
+          cls: alpha >= .8 ? "k-ok" : alpha >= .7 ? "k-warn" : "k-bad", icon: "i-sigma",
+          sub: t("المقبول ٠٫٧٠ وما فوق", "acceptable at 0.70 and above") }
+      ];
+    } else {
+      const all = T.studies;
+      const act = all.filter(s => s.stage < 6).length;
+      const pub = all.filter(s => s.stage === 6).length;
+      const late = all.filter(s => s.late).length;
+      const plan = T.cycle.reduce((a, b) => a + b.plan, 0);
+      const actual = T.cycle.reduce((a, b) => a + b.actual, 0);
+      const util = T.team.reduce((a, b) => a + b.util * b.n, 0) / T.team.reduce((a, b) => a + b.n, 0);
+      items = [
+        { lbl: t("دراسات نشطة", "Active studies"), val: act, u: " / " + all.length, cls: "", icon: "i-factory",
+          sub: t(pub + " دراسة منشورة", pub + " published") },
+        { lbl: t("دراسات متأخرة", "Overdue studies"), val: late, u: "",
+          cls: late > 20 ? "k-bad" : late > 10 ? "k-warn" : "k-ok", icon: "i-warn",
+          sub: t(Math.round(late / act * 100) + "٪ من النشط", Math.round(late / act * 100) + "% of active") },
+        { lbl: t("زمن الدورة الكامل", "End-to-end cycle time"), val: actual.toFixed(0), u: t(" يوم", " d"),
+          cls: actual <= plan * 1.1 ? "k-ok" : actual <= plan * 1.35 ? "k-warn" : "k-bad", icon: "i-clock",
+          sub: t("مقابل " + plan + " يوماً مخططة", "against " + plan + " planned days"),
+          delta: (actual - plan).toFixed(0) },
+        { lbl: t("الالتزام بالمواعيد", "On-time delivery"), val: T.ontime[T.ontime.length - 1], u: "%",
+          cls: T.ontime[T.ontime.length - 1] >= 80 ? "k-ok" : "k-warn", icon: "i-check",
+          sub: t("ارتفع من " + T.ontime[0] + "٪", "up from " + T.ontime[0] + "%"), spark: T.ontime },
+        { lbl: t("متوسط استغلال الفريق", "Mean team utilisation"), val: (util * 100).toFixed(0), u: "%",
+          cls: util >= .85 ? "k-warn" : util >= .7 ? "k-ok" : "k-bad", icon: "i-people",
+          sub: t(T.team.reduce((a, b) => a + b.n, 0) + " شخصاً · " + T.autoReports + " تقريراً آلياً",
+                 T.team.reduce((a, b) => a + b.n, 0) + " people · " + T.autoReports + " automated reports") }
+      ];
+    }
+    $("#kpis").innerHTML = items.map(i => `
+      <div class="kpi ${i.cls}">
+        <div class="lbl"><svg><use href="#${i.icon}"/></svg>${i.lbl}</div>
+        <div class="val">${i.val}<span class="u">${i.u}</span>
+          ${i.delta ? `<span class="delta ${+i.delta > 0 ? "down" : "up"}">${+i.delta > 0 ? "+" : ""}${i.delta}</span>` : ""}</div>
+        <div class="sub">${i.sub}</div>
+        ${i.spark ? `<div class="spark" id="spk"></div>` : ""}
+      </div>`).join("");
+    if ($("#spk")) Chart.spark($("#spk"), T.ontime);
+  }
+
+  function renderA() {
+    const ks = [...activeKpis()].sort((a, b) => att(a) - att(b));
+    Chart.bullet($("#chKpi"),
+      ks.slice(0, 10).map(k => ({
+        label: kName(k).length > 32 ? kName(k).slice(0, 31) + "…" : kName(k),
+        value: att(k), target: 100, max: 130,
+        note: t(`المستهدف ${fmtV(k, k.target)} · الفعلي ${fmtV(k, k.actual)}`,
+                `target ${fmtV(k, k.target)} · actual ${fmtV(k, k.actual)}`)
+      })),
+      { w: 560, rowH: 46, labelW: 200, unit: "%" });
+
+    const ach = ks.filter(met).length;
+    Chart.donut($("#chDonut"), [
+      { label: t("محقق", "Met"), value: ach, color: S().ok },
+      { label: t("غير محقق", "Not met"), value: ks.length - ach, color: S().bad }
+    ], { size: 178, center: Math.round(ach / ks.length * 100) + "%", centerSize: 23, centerSub: t("تحقق", "met") });
+    $("#lgDonut").innerHTML =
+      `<span><i style="background:${S().ok}"></i>${t("محقق", "Met")} (${ach})</span>
+       <span><i style="background:${S().bad}"></i>${t("غير محقق", "Not met")} (${ks.length - ach})</span>`;
+
+    Chart.hbars($("#chPersp"),
+      K.persp.map((p, i) => {
+        const g = K.kpis.filter(k => k.p === i);
+        const v = g.filter(met).length / g.length * 100;
+        return { label: t(p.ar, p.en), value: v, color: v >= 70 ? S().ok : v >= 40 ? S().accent : S().bad };
+      }),
+      { w: 420, rowH: 34, labelW: 155, valueW: 48, h: 4 * 34 + 14, max: 100, unit: "%", dec: 0 });
+
+    Chart.lines($("#chTrend"), K.sems.map((s, i) => t(s, K.semsEn[i])),
+      K.courses.map((c, i) => ({ name: t(c.ar, c.en), values: c.trend, color: Chart.palette()[i] })),
+      { w: 600, h: 266, min: 50, max: 100, unit: "%", dec: 1,
+        threshold: 85, thresholdLabel: t("المستهدف ٨٥٪", "target 85%") });
+    $("#lgTrend").innerHTML = K.courses.map((c, i) =>
+      `<span><i style="background:${Chart.palette()[i]}"></i>${t(c.ar, c.en)}</span>`).join("");
+
+    const c = K.courses[course];
+    $("#gradeTitle").textContent = t("توزيع التقديرات", "Grade distribution");
+    Chart.bars($("#chGrades"),
+      c.gradeLabels.map((g, i) => ({
+        label: g, values: [c.grades[i]],
+        color: i >= c.gradeLabels.length - 1 ? S().bad : i >= c.gradeLabels.length - 3 ? S().accent : S().ok
+      })),
+      { w: 580, h: 262, valueLabels: true, boldLabels: true });
+
+    Chart.heatmap($("#chHeat"),
+      K.depts.map(d => t(d.ar, d.en)),
+      K.selKpi.map(i => t(K.kpis[i].ar, K.kpis[i].en).split(" ").slice(0, 2).join(" ")),
+      K.deptMatrix.map(r => r.map(v => Math.round(v))),
+      { max: 120, min: 50 });
+
+    $("#cTbody").innerHTML = K.courses.map((c, i) => `
+      <tr style="${i === course ? "background:var(--accent-soft)" : ""};cursor:pointer" data-i="${i}">
+        <td><b>${t(c.ar, c.en)}</b></td>
+        <td class="n">${Chart.nf(c.students)}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="num" style="min-width:46px;font-weight:600">${c.pass.toFixed(1)}%</span>
+          <div class="mini-bar" style="flex:1"><i style="width:${c.pass}%"></i></div></div></td>
+        <td class="n" style="color:${c.withdraw > 9 ? "var(--bad)" : c.withdraw > 6 ? "var(--warn)" : "var(--ok)"};font-weight:600">${c.withdraw}%</td>
+        <td class="n" style="color:${c.alpha >= .8 ? "var(--ok)" : c.alpha >= .7 ? "var(--accent)" : "var(--bad)"};font-weight:600">${c.alpha.toFixed(3)}</td>
+      </tr>`).join("");
+    $$("#cTbody tr").forEach(tr => tr.onclick = () => { course = +tr.dataset.i; fillSel(); render(); });
+  }
+
+  function renderB() {
+    $("#pipe").innerHTML = T.stages.map((s, i) => {
+      const inS = T.studies.filter(x => x.stage === i);
+      const lt = inS.filter(x => x.late).length;
+      return `<div class="pipe-step" style="${i === stage ? "border-color:var(--accent);background:var(--surface)" : ""}" data-i="${i}">
+        <b>${inS.length}</b><span>${t(s.ar, s.en)}</span>
+        ${lt ? `<em>${t(lt + " متأخرة", lt + " overdue")}</em>` : ""}</div>`;
+    }).join("");
+    $$("#pipe .pipe-step").forEach(e => e.onclick = () => {
+      stage = (stage === +e.dataset.i) ? -1 : +e.dataset.i; renderB();
+    });
+
+    Chart.bars($("#chCycle"), T.cycle.map(c => ({ label: t(c.ar, c.en), values: [c.plan, c.actual] })),
+      { w: 600, h: 286, labelLines: 2,
+        series: [{ name: t("المخطط", "Planned"), color: Chart.cssv("--navy", "#1E3A5F") },
+                 { name: t("الفعلي", "Actual"), color: S().accent }] });
+    $("#lgCycle").innerHTML =
+      `<span><i style="background:${Chart.cssv("--navy", "#1E3A5F")}"></i>${t("المخطط", "Planned")}</span>
+       <span><i style="background:${S().accent}"></i>${t("الفعلي", "Actual")}</span>`;
+
+    Chart.hbars($("#chSectors"),
+      T.sectors.map((x, i) => ({ label: t(x.ar, x.en), value: x.n, color: Chart.palette()[i % 7] })),
+      { w: 500, rowH: 29, labelW: 155, valueW: 32, h: 10 * 29 + 14, dec: 0 });
+
+    Chart.lines($("#chOntime"), T.months.map((m, i) => t(m, T.monthsEn[i])),
+      [{ name: t("الالتزام ٪", "On-time %"), values: T.ontime, color: S().ok },
+       { name: t("مُسلَّمة", "Delivered"), values: T.delivered.map(v => v * 6), color: S().accent, dash: "5 4" }],
+      { w: 580, h: 258, max: 100, dec: 0 });
+    $("#lgOntime").innerHTML =
+      `<span><i style="background:${S().ok}"></i>${t("الالتزام بالمواعيد ٪", "On-time %")}</span>
+       <span><i style="background:${S().accent}"></i>${t("دراسات مُسلَّمة (مقياس ×٦)", "Delivered (scaled ×6)")}</span>`;
+
+    Chart.bullet($("#chTeam"),
+      T.team.map(r => ({ label: t(r.ar, r.en), value: r.util * 100, target: 85, max: 100,
+        note: t(r.n + " أشخاص", r.n + " people") })),
+      { w: 500, rowH: 46, labelW: 170, unit: "%" });
+  }
+
+  function insight() {
+    if (view === "a") {
+      const byP = K.persp.map((p, i) => {
+        const g = K.kpis.filter(k => k.p === i);
+        return { p, r: g.filter(met).length / g.length };
+      });
+      const worst = [...byP].sort((a, b) => a.r - b.r)[0];
+      const best = [...byP].sort((a, b) => b.r - a.r)[0];
+      const align = K.kpis.find(k => k.ar.includes("تطابق الدرجات"));
+      const lowC = [...K.courses].sort((a, b) => a.pass - b.pass)[0];
+      $("#insightText").innerHTML = t(
+        `أضعف منظور هو <b>${worst.p.ar}</b> بتحقق ${Math.round(worst.r * 100)}٪ من مؤشراته، مقابل <b>${best.p.ar}</b> عند ${Math.round(best.r * 100)}٪. ومؤشر تطابق الدرجات بين الشُعب عند <b>${align.actual}٪</b> مقابل مستهدف ${align.target}٪ — وهذا الفارق وحده يفسّر جزءاً من تدني النجاح في <b>${lowC.ar}</b> (${lowC.pass.toFixed(1)}٪): المشكلة في تفاوت التطبيق بين الشُعب لا في صعوبة المقرر.`,
+        `The weakest perspective is <b>${worst.p.en}</b> with ${Math.round(worst.r * 100)}% of its KPIs met, against <b>${best.p.en}</b> at ${Math.round(best.r * 100)}%. Cross-section grade alignment stands at <b>${align.actual}%</b> against a ${align.target}% target — that gap alone explains part of the low pass rate in <b>${lowC.en}</b> (${lowC.pass.toFixed(1)}%): the problem is delivery variation across sections, not course difficulty.`);
+    } else {
+      const over = T.cycle.map(c => ({ c, d: c.actual - c.plan })).sort((a, b) => b.d - a.d);
+      const totOver = T.cycle.reduce((a, b) => a + (b.actual - b.plan), 0);
+      const top2 = over[0].d + over[1].d;
+      const lowU = [...T.team].sort((a, b) => a.util - b.util)[0];
+      const share = Math.round((T.sectors[0].n + T.sectors[1].n) / T.studies.length * 100);
+      $("#insightText").innerHTML = t(
+        `الانحراف الزمني الكلي <b>${totOver.toFixed(1)} يوماً</b> فوق الخطة، و<b>${Math.round(top2 / totOver * 100)}٪</b> منه في مرحلتي «${over[0].c.ar}» و«${over[1].c.ar}» — أي في انتظار قرار لا انتظار عمل، والعلاج تفويض صلاحيات لا زيادة باحثين. أقل الأدوار استغلالاً <b>${lowU.ar}</b> عند ${Math.round(lowU.util * 100)}٪، وقطاعان يستوعبان <b>${share}٪</b> من المحفظة — تركّز يستحق قراراً صريحاً.`,
+        `Total time overrun is <b>${totOver.toFixed(1)} days</b> above plan, <b>${Math.round(top2 / totOver * 100)}%</b> of it in “${over[0].c.en}” and “${over[1].c.en}” — waiting for a decision, not for work; the remedy is delegated authority, not more researchers. The least-utilised role is <b>${lowU.en}</b> at ${Math.round(lowU.util * 100)}%, and two sectors absorb <b>${share}%</b> of the portfolio — a concentration deserving an explicit decision.`);
+    }
+  }
+
+  function render() {
+    $$(".va").forEach(e => e.style.display = view === "a" ? "" : "none");
+    $$(".vb").forEach(e => e.style.display = view === "b" ? "" : "none");
+    $("#pLbl").style.display = $("#pSel").style.display = view === "a" ? "" : "none";
+    kpis();
+    if (view === "a") renderA(); else renderB();
+    insight();
+  }
+
+  $$("#vSeg button").forEach(b => b.onclick = () => {
+    $$("#vSeg button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); view = b.dataset.v; render();
+  });
+  $("#pSel").onchange = e => { persp = +e.target.value; render(); };
+  $("#cSel").onchange = e => { course = +e.target.value; render(); };
+  document.addEventListener("themechange", render);
+  document.addEventListener("langchange", () => { fillSel(); render(); });
+
+  fillSel(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحليل الإحصائي والقياس | البشير العوض</title>
+<meta name="description" content="نموذج عمل: تحليل مسح بعينة ٢٥٢٤ منشأة، وتحليل جودة اختبار بـ٤٠ سؤالاً، ودراسة محاكاة لخمسة مُقدِّرات عبر ١٥٠ سيناريو.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="db-hero">
+  <div class="glow"></div>
+  <div class="wrap-wide">
+    <div class="crumb">
+      <a href="../index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <svg><use href="#i-arrow"/></svg>
+      <a href="../index.html#work" data-ar="نماذج الأعمال" data-en="Work samples">نماذج الأعمال</a>
+      <svg><use href="#i-arrow"/></svg>
+      <span data-ar="التحليل الإحصائي والقياس" data-en="Statistical analysis & measurement">التحليل الإحصائي والقياس</span>
+    </div>
+    <div class="db-title">
+      <div>
+        <h1 data-ar="التحليل الإحصائي والقياس" data-en="Statistical Analysis & Measurement">التحليل الإحصائي والقياس</h1>
+        <div class="db-meta">
+          <span class="tag tag-a" data-ar="٢٥٢٤ منشأة · ٧ مناطق" data-en="2,524 establishments · 7 regions">٢٥٢٤ منشأة · ٧ مناطق</span>
+          <span class="tag" data-ar="٤٠ سؤالاً · ١٨٤٠ طالباً" data-en="40 items · 1,840 students">٤٠ سؤالاً · ١٨٤٠ طالباً</span>
+          <span class="tag" data-ar="١٥٠ سيناريو محاكاة" data-en="150 simulation scenarios">١٥٠ سيناريو محاكاة</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-g btn-s" onclick="window.print()"><svg><use href="#i-print"/></svg><span data-ar="طباعة" data-en="Print">طباعة</span></button>
+        <a class="btn btn-g btn-s" href="../index.html#work"><svg><use href="#i-grid"/></svg><span data-ar="نماذج أخرى" data-en="Other samples">نماذج أخرى</span></a>
+      </div>
+    </div>
+    <div class="demo-banner">
+      <svg><use href="#i-warn"/></svg>
+      <div><b data-ar="نموذج تطبيقي ببيانات تجريبية ومحاكاة توضيحية." data-en="Demonstration model with synthetic and illustrative simulation data.">نموذج تطبيقي ببيانات تجريبية ومحاكاة توضيحية.</b>
+      <span data-ar="المنهجيات (المعاينة والترجيح وأثر التصميم، نظرية القياس الكلاسيكية، محاكاة مونت كارلو) تعكس ممارسة تحليلية فعلية. الأرقام مولّدة للعرض، وليست نتائج منشورة ولا تُستشهد بها علمياً." data-en="The methodologies (sampling, weighting and design effect; classical test theory; Monte Carlo simulation) reflect actual analytical practice. The figures are generated for demonstration; they are not published results and must not be cited.">المنهجيات (المعاينة والترجيح وأثر التصميم، نظرية القياس الكلاسيكية، محاكاة مونت كارلو) تعكس ممارسة تحليلية فعلية. الأرقام مولّدة للعرض، وليست نتائج منشورة ولا تُستشهد بها علمياً.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="db-body">
+<div class="wrap-wide">
+
+  <div class="toolbar">
+    <span class="tb-label" data-ar="النموذج" data-en="Sample">النموذج</span>
+    <div class="seg" id="vSeg">
+      <button class="on" data-v="a" data-ar="تحليل المسوح" data-en="Survey analysis">تحليل المسوح</button>
+      <button data-v="b" data-ar="جودة الاختبارات" data-en="Exam quality">جودة الاختبارات</button>
+      <button data-v="c" data-ar="محاكاة مُقدِّرات SEM" data-en="SEM estimator simulation">محاكاة مُقدِّرات SEM</button>
+    </div>
+    <span class="tb-label" style="margin-inline-start:12px" id="xLbl"></span>
+    <div class="seg" id="xSeg"></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ===== A: survey ===== -->
+  <div class="va">
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="ciTitle" data-ar="مؤشر الثقة الاقتصادية بفترات ثقة ٩٥٪" data-en="Economic confidence index with 95% CIs">مؤشر الثقة الاقتصادية بفترات ثقة ٩٥٪</h3>
+          <span class="hint" data-ar="الخط المتقطع = المتوسط الوطني" data-en="dashed = national mean">الخط المتقطع = المتوسط الوطني</span>
+        </div>
+        <div class="panel-body"><div id="chCI"></div></div>
+        <div class="panel-foot" data-ar="النقطة وحدها تضلّل: فترتان متداخلتان تعنيان أن الفرق غير قابل للتمييز إحصائياً، مهما بدا كبيراً في الرقم." data-en="The point estimate alone misleads: two overlapping intervals mean the difference is not statistically distinguishable, however large it looks.">النقطة وحدها تضلّل: فترتان متداخلتان تعنيان أن الفرق غير قابل للتمييز إحصائياً، مهما بدا كبيراً في الرقم.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="الحصص المخططة مقابل المحققة" data-en="Planned vs. achieved quotas">الحصص المخططة مقابل المحققة</h3></div>
+        <div class="panel-body"><div id="chQuota"></div><div class="legend" id="lgQuota"></div></div>
+        <div class="panel-foot" data-ar="النقص في حصة طبقة لا يُعالَج بزيادة طبقة أخرى: هذا يرفع العدد ويزيد التحيز معاً. يُعالَج بالترجيح أو بتمديد الميدان." data-en="A shortfall in one stratum is never fixed by over-filling another: that raises the count while increasing bias. It is corrected by weighting or extended fieldwork.">النقص في حصة طبقة لا يُعالَج بزيادة طبقة أخرى: هذا يرفع العدد ويزيد التحيز معاً. يُعالَج بالترجيح أو بتمديد الميدان.</div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="مصفوفة الدلالة الإحصائية بين المناطق" data-en="Pairwise significance between regions">مصفوفة الدلالة الإحصائية بين المناطق</h3>
+          <span class="hint" data-ar="القيمة = الاحتمال p" data-en="value = p-value">القيمة = الاحتمال p</span>
+        </div>
+        <div class="panel-body"><div id="chSig"></div>
+          <div class="legend"><span id="sigLegend" style="color:var(--muted)"></span></div>
+        </div>
+        <div class="panel-foot" data-ar="هذه المصفوفة أكثر ما يُحذف من تقارير المسوح — وحذفها هو ما يسمح بكتابة «المنطقة أ أعلى من ب» دون سند إحصائي." data-en="This matrix is the most frequently omitted exhibit in survey reports — and omitting it is what allows “region A is higher than B” to be written with no statistical support.">هذه المصفوفة أكثر ما يُحذف من تقارير المسوح — وحذفها هو ما يسمح بكتابة «المنطقة أ أعلى من ب» دون سند إحصائي.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="جودة العمل الميداني" data-en="Fieldwork quality">جودة العمل الميداني</h3>
+          <span class="hint" data-ar="الخط الرأسي = الحد المتعاقد عليه" data-en="line = contracted threshold">الخط الرأسي = الحد المتعاقد عليه</span>
+        </div>
+        <div class="panel-body"><div id="chField"></div></div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="المؤشرات الفرعية حسب حجم المنشأة" data-en="Sub-indices by establishment size">المؤشرات الفرعية حسب حجم المنشأة</h3></div>
+        <div class="panel-body"><div id="chSub"></div><div class="legend" id="lgSub"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="ثبات مقاييس الاستبانة" data-en="Questionnaire scale reliability">ثبات مقاييس الاستبانة</h3></div>
+        <div class="tbl-wrap" style="max-height:none"><table>
+          <thead><tr>
+            <th data-ar="المقياس" data-en="Scale">المقياس</th>
+            <th class="n" data-ar="العبارات" data-en="Items">العبارات</th>
+            <th data-ar="معامل ألفا" data-en="Alpha">معامل ألفا</th>
+            <th data-ar="الحكم" data-en="Verdict">الحكم</th>
+          </tr></thead><tbody id="scaleTbody"></tbody>
+        </table></div>
+        <div class="panel-foot" data-ar="المقياس بأربع عبارات وألفا ٠٫٦٨ ليس سيئاً بالضرورة: الثبات يتأثر بعدد العبارات، والقرار إضافة عبارة لا حذف المقياس." data-en="A four-item scale with alpha 0.68 is not necessarily poor: reliability depends on item count, and the decision is to add an item rather than drop the scale.">المقياس بأربع عبارات وألفا ٠٫٦٨ ليس سيئاً بالضرورة: الثبات يتأثر بعدد العبارات، والقرار إضافة عبارة لا حذف المقياس.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== B: exam ===== -->
+  <div class="vb">
+    <div class="grid g-21">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="خريطة الأسئلة: الصعوبة مقابل التمييز" data-en="Item map: difficulty vs. discrimination">خريطة الأسئلة: الصعوبة مقابل التمييز</h3>
+          <span class="hint" data-ar="المنطقة الخضراء = نطاق القبول" data-en="green zone = acceptance range">المنطقة الخضراء = نطاق القبول</span>
+        </div>
+        <div class="panel-body"><div id="chScatter"></div><div class="legend" id="lgScatter"></div></div>
+        <div class="panel-foot" data-ar="السؤال السهل جداً أو الصعب جداً لا يميّز بطبيعته: لا يمكن لسؤال يجيبه الجميع — أو لا يجيبه أحد — أن يفرّق بين المستويات." data-en="A very easy or very hard item cannot discriminate by construction: an item everyone — or no one — answers correctly cannot separate ability levels.">السؤال السهل جداً أو الصعب جداً لا يميّز بطبيعته: لا يمكن لسؤال يجيبه الجميع — أو لا يجيبه أحد — أن يفرّق بين المستويات.</div>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="قرارات بنك الأسئلة" data-en="Item bank decisions">قرارات بنك الأسئلة</h3></div>
+          <div class="panel-body" style="display:grid;place-items:center">
+            <div id="chFlags" style="max-width:180px"></div>
+            <div class="legend" id="lgFlags" style="justify-content:center"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="البدائل غير العاملة" data-en="Non-functioning distractors">البدائل غير العاملة</h3></div>
+          <div class="panel-body"><div id="chNonFunc"></div></div>
+          <div class="panel-foot" data-ar="البديل الذي يختاره أقل من ٥٪ لا يعمل — فالسؤال الرباعي يصبح ثلاثياً، ويرتفع احتمال التخمين." data-en="A distractor chosen by under 5% is not working — a four-option item effectively becomes three, raising the guessing probability.">البديل الذي يختاره أقل من ٥٪ لا يعمل — فالسؤال الرباعي يصبح ثلاثياً، ويرتفع احتمال التخمين.</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="توزيع درجات الطلاب" data-en="Student score distribution">توزيع درجات الطلاب</h3>
+          <span class="hint" data-ar="فئات بعرض ٥ درجات" data-en="5-point bins">فئات بعرض ٥ درجات</span>
+        </div>
+        <div class="panel-body"><div id="chHist"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="الثبات والصعوبة والتمييز حسب مخرج التعلم" data-en="Reliability, difficulty and discrimination by outcome">الثبات والصعوبة والتمييز حسب مخرج التعلم</h3></div>
+        <div class="tbl-wrap" style="max-height:none"><table>
+          <thead><tr>
+            <th data-ar="مخرج التعلم" data-en="Learning outcome">مخرج التعلم</th>
+            <th class="n" data-ar="الأسئلة" data-en="Items">الأسئلة</th>
+            <th class="n" data-ar="ألفا" data-en="Alpha">ألفا</th>
+            <th data-ar="متوسط الصعوبة" data-en="Mean difficulty">متوسط الصعوبة</th>
+            <th class="n" data-ar="التمييز" data-en="Discrim.">التمييز</th>
+          </tr></thead><tbody id="relTbody"></tbody>
+        </table></div>
+        <div class="panel-foot" data-ar="قلة الأسئلة في مخرج «التحليل النقدي» تفسّر وحدها انخفاض ثباته: الثبات يرتفع بعدد الأسئلة لا بجودتها فقط." data-en="The small item count under “critical analysis” alone explains its low reliability: reliability rises with item count, not only with item quality.">قلة الأسئلة في مخرج «التحليل النقدي» تفسّر وحدها انخفاض ثباته: الثبات يرتفع بعدد الأسئلة لا بجودتها فقط.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== C: SEM ===== -->
+  <div class="vc">
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="semTitle" data-ar="المعيار مقابل حجم العينة" data-en="Criterion vs. sample size">المعيار مقابل حجم العينة</h3>
+          <span class="hint" data-ar="كل خط مُقدِّر" data-en="one line per estimator">كل خط مُقدِّر</span>
+        </div>
+        <div class="panel-body"><div id="chMain"></div><div class="legend" id="lgMain"></div></div>
+        <div class="panel-foot" data-ar="المقارنة العادلة لا تكون على عينة واحدة: المُقدِّر الأفضل عند ١٠٠٠ مشاهدة قد يكون الأسوأ عند ٥٠ — وهذا جوهر دراسة المحاكاة." data-en="A fair comparison is never at one sample size: the best estimator at n=1000 can be the worst at n=50 — the whole point of a simulation study.">المقارنة العادلة لا تكون على عينة واحدة: المُقدِّر الأفضل عند ١٠٠٠ مشاهدة قد يكون الأسوأ عند ٥٠ — وهذا جوهر دراسة المحاكاة.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3 data-ar="التغطية الفعلية مقابل الاسمية ٩٥٪" data-en="Empirical vs. 95% nominal coverage">التغطية الفعلية مقابل الاسمية ٩٥٪</h3></div>
+        <div class="panel-body"><div id="chCov"></div></div>
+        <div class="panel-foot" data-ar="التغطية أهم من التحيز عملياً: مُقدِّر بتغطية ٨٦٪ يعني فترات ثقة أضيق من الحقيقة — أي استنتاجات واثقة أكثر مما تستحق." data-en="Coverage matters more than bias in practice: 86% coverage means confidence intervals narrower than the truth — conclusions more confident than they deserve.">التغطية أهم من التحيز عملياً: مُقدِّر بتغطية ٨٦٪ يعني فترات ثقة أضيق من الحقيقة — أي استنتاجات واثقة أكثر مما تستحق.</div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="خريطة الأداء: المُقدِّرات × شروط المحاكاة" data-en="Performance map: estimators × conditions">خريطة الأداء: المُقدِّرات × شروط المحاكاة</h3>
+          <span class="hint" id="heatHint"></span>
+        </div>
+        <div class="panel-body"><div id="chHeat"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="المقايضة: الدقة مقابل الكلفة الحسابية" data-en="Trade-off: accuracy vs. computational cost">المقايضة: الدقة مقابل الكلفة الحسابية</h3>
+          <span class="hint" data-ar="الأفضل في الزاوية السفلية اليسرى" data-en="best is bottom-left">الأفضل في الزاوية السفلية اليسرى</span>
+        </div>
+        <div class="panel-body"><div id="chTrade"></div></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 data-ar="الملخص المقارن للمُقدِّرات" data-en="Comparative estimator summary">الملخص المقارن للمُقدِّرات</h3>
+          <span class="hint" data-ar="متوسط كل السيناريوهات" data-en="averaged over all scenarios">متوسط كل السيناريوهات</span>
+        </div>
+        <div class="tbl-wrap" style="max-height:none"><table>
+          <thead><tr>
+            <th data-ar="المُقدِّر" data-en="Estimator">المُقدِّر</th>
+            <th data-ar="الرمز" data-en="Code">الرمز</th>
+            <th data-ar="جذر متوسط الخطأ" data-en="RMSE">جذر متوسط الخطأ</th>
+            <th class="n" data-ar="التحيز المطلق" data-en="|bias|">التحيز المطلق</th>
+            <th data-ar="التغطية" data-en="Coverage">التغطية</th>
+            <th class="n" data-ar="التقارب" data-en="Convergence">التقارب</th>
+            <th class="n" data-ar="الزمن (ث)" data-en="Time (s)">الزمن (ث)</th>
+            <th data-ar="التوصية" data-en="Recommendation">التوصية</th>
+          </tr></thead><tbody id="semTbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <svg><use href="#i-bulb"/></svg>
+    <div>
+      <h4 data-ar="القراءة التحليلية" data-en="The analytical read">القراءة التحليلية</h4>
+      <p id="insightText"></p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/data-survey.js"></script>
+<script src="../assets/data-exam.js"></script>
+<script src="../assets/data-sem.js"></script>
+<script>
+Site.init({ base: "../", dash: true });
+(function () {
+  "use strict";
+  const $ = Site.$, $$ = Site.$$, t = Site.t;
+  const V = window.SRV, E = window.EXAM, M = window.SEM;
+  const S = () => Chart.status();
+  let view = "a", brk = "region", metric = "rmse";
+
+  /* ---------- survey helpers ---------- */
+  const rows = () => brk === "region" ? V.regions : V.segments;
+  const nOf = r => brk === "region" ? r.ach : r.n;
+  const national = () => {
+    const rs = rows(), tot = rs.reduce((a, b) => a + nOf(b), 0);
+    return rs.reduce((a, b) => a + b.index * nOf(b), 0) / tot;
+  };
+  /* ---------- exam helpers ---------- */
+  const FLAGS = [
+    { k: "مقبول", ar: "مقبول", en: "Accepted", c: () => S().ok },
+    { k: "مراجعة مقترحة", ar: "مراجعة مقترحة", en: "Review suggested", c: () => S().accent },
+    { k: "مراجعة إلزامية", ar: "مراجعة إلزامية", en: "Must revise", c: () => S().bad }
+  ];
+  const diag = i => i.p > 0.92 ? t("سهل جداً", "Too easy")
+    : i.p < 0.25 ? t("صعب جداً", "Too hard")
+    : i.r < 0.10 ? t("لا يميّز", "No discrimination")
+    : i.r < 0.20 ? t("تمييز ضعيف", "Weak discrimination")
+    : i.nonfunc >= 2 ? t("بدائل غير فاعلة", "Dead distractors") : t("سليم", "Sound");
+  /* ---------- sem helpers ---------- */
+  const MM = {
+    rmse: { ar: "جذر متوسط الخطأ", en: "RMSE", dec: 4 },
+    bias: { ar: "التحيز المطلق", en: "Absolute bias", dec: 4 },
+    cov: { ar: "نسبة التغطية", en: "Coverage", dec: 1, unit: "%" },
+    conv: { ar: "نسبة التقارب", en: "Convergence", dec: 1, unit: "%" }
+  };
+  const semVal = (code, n, m) => {
+    const s = M.rows.filter(r => r.est === code && r.n === n);
+    return s.reduce((a, b) => a + (m === "bias" ? Math.abs(b[m]) : b[m]), 0) / s.length;
+  };
+  const semOverall = (code, m) => {
+    const s = M.rows.filter(r => r.est === code);
+    return s.reduce((a, b) => a + (m === "bias" ? Math.abs(b[m]) : b[m]), 0) / s.length;
+  };
+
+  /* ---------- secondary control ---------- */
+  function buildX() {
+    const lbl = $("#xLbl"), seg = $("#xSeg");
+    if (view === "a") {
+      lbl.textContent = t("التقسيم", "Breakdown");
+      seg.innerHTML = `<button class="${brk === "region" ? "on" : ""}" data-kind="brk" data-x="region">${t("حسب المنطقة", "By region")}</button>
+                       <button class="${brk === "segment" ? "on" : ""}" data-kind="brk" data-x="segment">${t("حسب حجم المنشأة", "By size")}</button>`;
+      seg.style.display = lbl.style.display = "";
+    } else if (view === "c") {
+      lbl.textContent = t("المعيار", "Criterion");
+      seg.innerHTML = Object.keys(MM).map(k =>
+        `<button class="${metric === k ? "on" : ""}" data-kind="metric" data-x="${k}">${t(MM[k].ar, MM[k].en)}</button>`).join("");
+      seg.style.display = lbl.style.display = "";
+    } else {
+      seg.innerHTML = ""; seg.style.display = lbl.style.display = "none";
+    }
+    $$("#xSeg button").forEach(b => b.onclick = () => {
+      /* guard: ignore a control that no longer belongs to the active view */
+      if (b.dataset.kind === "brk") { if (view !== "a") return; brk = b.dataset.x; }
+      else if (b.dataset.kind === "metric") { if (view !== "c" || !MM[b.dataset.x]) return; metric = b.dataset.x; }
+      else return;
+      buildX(); render();
+    });
+  }
+
+  function kpis() {
+    let items;
+    if (view === "a") {
+      const fill = V.achieved / V.quota * 100;
+      items = [
+        { lbl: t("العينة المحققة", "Achieved sample"), val: Chart.nf(V.achieved), u: " / " + Chart.nf(V.quota),
+          cls: fill >= 95 ? "k-ok" : "k-warn", icon: "i-people",
+          sub: t(fill.toFixed(1) + "٪ من الحصة المخططة", fill.toFixed(1) + "% of planned quota") },
+        { lbl: t("حجم العينة الفعلي", "Effective sample size"), val: Chart.nf(V.nEff), u: "", cls: "", icon: "i-sigma",
+          sub: t("أقل بـ" + Chart.nf(V.achieved - V.nEff) + " مشاهدة بعد أثر التصميم",
+                 Chart.nf(V.achieved - V.nEff) + " observations lower after the design effect") },
+        { lbl: t("أثر التصميم", "Design effect"), val: V.deff.toFixed(2), u: "",
+          cls: V.deff <= 1.2 ? "k-ok" : V.deff <= 1.5 ? "k-warn" : "k-bad", icon: "i-layers",
+          sub: t("١٫٠٠ = معاينة عشوائية بسيطة", "1.00 = simple random sampling") },
+        { lbl: t("هامش الخطأ", "Margin of error"), val: "±" + V.moe, u: "%",
+          cls: V.moe <= 2.5 ? "k-ok" : "k-warn", icon: "i-target",
+          sub: t("عند ثقة ٩٥٪ على العينة الفعلية", "at 95% confidence on the effective sample") },
+        { lbl: t("معدل الاستجابة", "Response rate"), val: V.field[0].val, u: "%",
+          cls: V.field[0].val >= 70 ? "k-ok" : "k-warn", icon: "i-check",
+          sub: t("الحد المتعاقد عليه ٧٠٪", "contracted threshold 70%") }
+      ];
+    } else if (view === "b") {
+      const its = E.items;
+      const mp = its.reduce((a, b) => a + b.p, 0) / its.length;
+      const okR = its.filter(i => i.r >= 0.20).length / its.length * 100;
+      const must = its.filter(i => i.flag === "مراجعة إلزامية").length;
+      items = [
+        { lbl: t("معامل الثبات (ألفا)", "Reliability (alpha)"), val: E.alpha.toFixed(3), u: "",
+          cls: E.alpha >= .8 ? "k-ok" : E.alpha >= .7 ? "k-warn" : "k-bad", icon: "i-sigma",
+          sub: t("المقبول ٠٫٧٠ · الجيد ٠٫٨٠", "acceptable 0.70 · good 0.80") },
+        { lbl: t("الخطأ المعياري للقياس", "Standard error of measurement"), val: "±" + E.sem, u: t(" درجة", " pts"),
+          cls: "", icon: "i-target",
+          sub: t("نطاق عدم التمييز بين طالبين", "the band where two students are indistinguishable") },
+        { lbl: t("متوسط معامل الصعوبة", "Mean difficulty"), val: mp.toFixed(3), u: "",
+          cls: mp >= .4 && mp <= .75 ? "k-ok" : "k-warn", icon: "i-gauge",
+          sub: t("النطاق الأمثل ٠٫٤٠ – ٠٫٧٥", "optimal range 0.40 – 0.75") },
+        { lbl: t("أسئلة بتمييز مقبول", "Acceptable discrimination"), val: okR.toFixed(0), u: "%",
+          cls: okR >= 80 ? "k-ok" : okR >= 65 ? "k-warn" : "k-bad", icon: "i-check",
+          sub: t("معيار القبول r ≥ ٠٫٢٠", "criterion r ≥ 0.20") },
+        { lbl: t("تحتاج مراجعة إلزامية", "Requiring revision"), val: must, u: " / " + its.length,
+          cls: must > 6 ? "k-bad" : must > 3 ? "k-warn" : "k-ok", icon: "i-warn",
+          sub: t("تُعاد إلى بنك الأسئلة للتعديل", "returned to the item bank") }
+      ];
+    } else {
+      const byR = M.estimators.map(e => ({ e, v: semOverall(e.code, "rmse") })).sort((a, b) => a.v - b.v);
+      const byB = M.estimators.map(e => ({ e, v: semOverall(e.code, "bias") })).sort((a, b) => a.v - b.v);
+      const byC = M.estimators.map(e => ({ e, v: semOverall(e.code, "cov") }))
+        .sort((a, b) => Math.abs(b.v - 95) - Math.abs(a.v - 95));
+      const fast = M.estimators.map(e => ({ e, v: semOverall(e.code, "time") })).sort((a, b) => a.v - b.v)[0];
+      items = [
+        { lbl: t("السيناريوهات المُنفَّذة", "Scenarios executed"), val: M.scenarios, u: "", cls: "", icon: "i-grid",
+          sub: t("٥ مُقدِّرات × ٥ أحجام × ٦ شروط", "5 estimators × 5 sizes × 6 conditions") },
+        { lbl: t("الأدق (أقل جذر خطأ)", "Most accurate"), val: byR[0].e.code, u: "", cls: "k-ok", icon: "i-award",
+          sub: t(byR[0].v.toFixed(4) + " مقابل " + byR[byR.length - 1].v.toFixed(4) + " للأسوأ",
+                 byR[0].v.toFixed(4) + " vs. " + byR[byR.length - 1].v.toFixed(4) + " worst") },
+        { lbl: t("الأقل تحيزاً", "Least biased"), val: byB[0].e.code, u: "", cls: "k-ok", icon: "i-target",
+          sub: t("تحيز مطلق " + byB[0].v.toFixed(4), "absolute bias " + byB[0].v.toFixed(4)) },
+        { lbl: t("الأبعد عن التغطية الاسمية", "Furthest from nominal"), val: byC[0].e.code, u: "", cls: "k-bad", icon: "i-warn",
+          sub: t("تغطية " + byC[0].v.toFixed(1) + "٪ مقابل ٩٥٪", "coverage " + byC[0].v.toFixed(1) + "% vs. 95%") },
+        { lbl: t("الأسرع حسابياً", "Fastest"), val: fast.e.code, u: "", cls: "", icon: "i-clock",
+          sub: t(fast.v.toFixed(2) + " ثانية لكل نموذج", fast.v.toFixed(2) + " s per model") }
+      ];
+    }
+    $("#kpis").innerHTML = items.map(i => `
+      <div class="kpi ${i.cls}">
+        <div class="lbl"><svg><use href="#${i.icon}"/></svg>${i.lbl}</div>
+        <div class="val" style="font-size:${String(i.val).length > 5 ? 22 : 30}px">${i.val}<span class="u">${i.u}</span></div>
+        <div class="sub">${i.sub}</div>
+      </div>`).join("");
+  }
+
+  function renderA() {
+    const rs = rows(), nat = national();
+    $("#ciTitle").textContent = t(
+      "مؤشر الثقة الاقتصادية بفترات ثقة ٩٥٪ — " + (brk === "region" ? "حسب المنطقة" : "حسب حجم المنشأة"),
+      "Economic confidence index with 95% CIs — " + (brk === "region" ? "by region" : "by size"));
+    Chart.ci($("#chCI"),
+      [...rs].sort((a, b) => b.index - a.index).map(r => ({
+        label: t(r.ar, r.en), value: r.index, lo: r.lo, hi: r.hi, n: nOf(r) })),
+      { w: 560, rowH: 40, labelW: 150, unit: "%", dec: 1, ref: nat });
+
+    Chart.bars($("#chQuota"), V.regions.map(r => ({ label: t(r.ar, r.en), values: [r.quota, r.ach] })),
+      { w: 580, h: 286, labelLines: 2,
+        series: [{ name: t("المخطط", "Planned"), color: Chart.cssv("--navy", "#1E3A5F") },
+                 { name: t("المحقق", "Achieved"), color: S().accent }] });
+    $("#lgQuota").innerHTML =
+      `<span><i style="background:${Chart.cssv("--navy", "#1E3A5F")}"></i>${t("المخطط", "Planned")}</span>
+       <span><i style="background:${S().accent}"></i>${t("المحقق", "Achieved")}</span>`;
+
+    Chart.heatmap($("#chSig"), V.regions.map(r => t(r.ar, r.en)),
+      V.regions.map(r => t(r.ar, r.en).split(" ")[0]),
+      V.pmatrix.map(row => row.map(p => p)),
+      { max: 0.2, min: 0, fmt: v => v >= 1 ? "—" : v < 0.001 ? "<.001" : v.toFixed(3) });
+    let sig = 0, tot = 0;
+    for (let i = 0; i < V.pmatrix.length; i++)
+      for (let j = i + 1; j < V.pmatrix.length; j++) { tot++; if (V.pmatrix[i][j] < 0.05) sig++; }
+    $("#sigLegend").textContent = t(
+      `فروق دالة إحصائياً: ${sig} من ${tot} زوجاً عند α = 0.05`,
+      `Statistically significant: ${sig} of ${tot} pairs at α = 0.05`);
+
+    Chart.bullet($("#chField"),
+      V.field.map(f => ({
+        label: t(f.ar, f.en).length > 28 ? t(f.ar, f.en).slice(0, 27) + "…" : t(f.ar, f.en),
+        value: f.val, target: f.target, max: 100,
+        note: t("الحد " + f.target + "٪", "threshold " + f.target + "%") })),
+      { w: 520, rowH: 44, labelW: 190, unit: "%" });
+
+    Chart.bars($("#chSub"), V.segments.map(s => ({ label: t(s.ar, s.en), values: [s.finance, s.digital, s.barriers] })),
+      { w: 580, h: 286, labelLines: 2, max: 100,
+        series: [
+          { name: t("سهولة التمويل", "Access to finance"), color: S().accent },
+          { name: t("جاهزية التحول الرقمي", "Digital readiness"), color: Chart.cssv("--teal", "#1C6B72") },
+          { name: t("العوائق التنظيمية", "Regulatory barriers"), color: Chart.cssv("--navy", "#1E3A5F") }] });
+    $("#lgSub").innerHTML =
+      `<span><i style="background:${S().accent}"></i>${t("سهولة التمويل", "Access to finance")}</span>
+       <span><i style="background:${Chart.cssv("--teal", "#1C6B72")}"></i>${t("جاهزية التحول الرقمي", "Digital readiness")}</span>
+       <span><i style="background:${Chart.cssv("--navy", "#1E3A5F")}"></i>${t("العوائق التنظيمية", "Regulatory barriers")}</span>`;
+
+    $("#scaleTbody").innerHTML = V.scales.map(s => {
+      const v = s.alpha >= .85 ? ["p-ok", t("ثبات مرتفع", "High")]
+        : s.alpha >= .70 ? ["p-ok", t("ثبات مقبول", "Acceptable")]
+        : ["p-warn", t("حدّي — أضف عبارات", "Marginal — add items")];
+      return `<tr>
+        <td><b>${t(s.ar, s.en)}</b></td>
+        <td class="n">${s.items}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="num" style="min-width:48px;font-weight:700;color:${s.alpha >= .7 ? "var(--ok)" : "var(--accent)"}">${s.alpha.toFixed(3)}</span>
+          <div class="mini-bar" style="flex:1"><i style="width:${s.alpha * 100}%;background:${s.alpha >= .7 ? "var(--ok)" : "linear-gradient(90deg,var(--accent),var(--accent-2))"}"></i></div></div></td>
+        <td><span class="pill ${v[0]}"><i></i>${v[1]}</span></td></tr>`;
+    }).join("");
+  }
+
+  function renderB() {
+    Chart.scatter($("#chScatter"),
+      E.items.map(i => ({ x: i.p, y: i.r, label: i.id + " · " + diag(i), group: i.flag })),
+      { w: 620, h: 330, xmin: 0, xmax: 1, ymin: -0.1, ymax: 0.65, r: 6,
+        xlabel: t("معامل الصعوبة p ←", "difficulty p →"),
+        ylabel: t("معامل التمييز r", "discrimination r"),
+        xfmt: v => v.toFixed(2), yfmt: v => v.toFixed(2),
+        groups: FLAGS.map(f => ({ name: f.k, color: f.c() })),
+        zones: [
+          { x0: .40, x1: .75, y0: .30, y1: .65, color: Chart.cssv("--ok", "#1C7A4A"), opacity: .1,
+            label: t("نطاق القبول", "acceptance zone") },
+          { x0: 0, x1: 1, y0: -.1, y1: .20, color: Chart.cssv("--bad", "#B23A2E"), opacity: .07,
+            label: t("تمييز غير مقبول", "unacceptable discrimination") }] });
+    $("#lgScatter").innerHTML = FLAGS.map(f =>
+      `<span><i style="background:${f.c()}"></i>${t(f.ar, f.en)}</span>`).join("");
+
+    Chart.donut($("#chFlags"),
+      FLAGS.map(f => ({ label: t(f.ar, f.en), value: E.items.filter(i => i.flag === f.k).length, color: f.c() })),
+      { size: 172, center: E.items.length, centerSize: 24, centerSub: t("سؤالاً", "items") });
+    $("#lgFlags").innerHTML = FLAGS.map(f =>
+      `<span><i style="background:${f.c()}"></i>${t(f.ar, f.en)} (${E.items.filter(i => i.flag === f.k).length})</span>`).join("");
+
+    Chart.hbars($("#chNonFunc"),
+      [0, 1, 2, 3].map(n => ({
+        label: t(n + " بديل", n + " distractor" + (n === 1 ? "" : "s")),
+        value: E.items.filter(i => i.nonfunc === n).length,
+        color: n === 0 ? S().ok : n === 1 ? S().accent : S().bad })),
+      { w: 330, rowH: 30, labelW: 96, valueW: 30, h: 4 * 30 + 12, dec: 0 });
+
+    Chart.bars($("#chHist"),
+      E.hist.map((v, i) => ({ label: String(i * 5), values: [v],
+        color: i * 5 < 60 ? S().bad : i * 5 < 75 ? S().accent : S().ok })),
+      { w: 580, h: 272, l: 42 });
+
+    $("#relTbody").innerHTML = E.reliability.map(r => `
+      <tr>
+        <td><b>${t(r.ar, r.en)}</b></td>
+        <td class="n">${r.n}</td>
+        <td class="n" style="font-weight:700;color:${r.alpha >= .75 ? "var(--ok)" : r.alpha >= .6 ? "var(--accent)" : "var(--bad)"}">${r.alpha.toFixed(3)}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="num" style="min-width:42px">${r.meanP.toFixed(3)}</span>
+          <div class="mini-bar" style="flex:1"><i style="width:${r.meanP * 100}%"></i></div></div></td>
+        <td class="n">${r.meanR.toFixed(3)}</td></tr>`).join("");
+  }
+
+  function renderC() {
+    const m = MM[metric];
+    $("#semTitle").textContent = t(m.ar + " مقابل حجم العينة", m.en + " vs. sample size");
+    Chart.lines($("#chMain"), M.ns.map(n => "n=" + n),
+      M.estimators.map((e, i) => ({
+        name: e.code, values: M.ns.map(n => semVal(e.code, n, metric)), color: Chart.palette()[i] })),
+      { w: 580, h: 288, dec: m.dec, unit: m.unit || "",
+        min: metric === "cov" ? 60 : metric === "conv" ? 60 : 0,
+        max: (metric === "cov" || metric === "conv") ? 100 : undefined,
+        threshold: metric === "cov" ? 95 : undefined,
+        thresholdLabel: metric === "cov" ? t("الاسمية ٩٥٪", "nominal 95%") : "" });
+    $("#lgMain").innerHTML = M.estimators.map((e, i) =>
+      `<span><i style="background:${Chart.palette()[i]}"></i>${e.code} — ${t(e.ar, e.en)}</span>`).join("");
+
+    Chart.bullet($("#chCov"),
+      M.estimators.map(e => ({
+        label: e.code, value: semOverall(e.code, "cov"), target: 95, max: 100,
+        note: t("الفجوة عن الاسمية " + (95 - semOverall(e.code, "cov")).toFixed(1) + " نقطة",
+                "gap from nominal " + (95 - semOverall(e.code, "cov")).toFixed(1) + " pts") })),
+      { w: 480, rowH: 48, labelW: 90, unit: "%" });
+
+    $("#heatHint").textContent = t("القيمة = " + m.ar, "value = " + m.en);
+    const hv = M.estimators.map(e => M.conditions.map(c => {
+      const s = M.rows.filter(r => r.est === e.code && r.cond === c.ar);
+      return s.reduce((a, b) => a + (metric === "bias" ? Math.abs(b[metric]) : b[metric]), 0) / s.length;
+    }));
+    const flat = hv.flat();
+    Chart.heatmap($("#chHeat"), M.estimators.map(e => e.code),
+      M.conditions.map(c => t(c.ar, c.en).split(" ").slice(0, 2).join(" ")), hv,
+      { max: Math.max(...flat), min: Math.min(...flat), fmt: v => v.toFixed(m.dec === 4 ? 3 : 1) });
+
+    Chart.scatter($("#chTrade"),
+      M.estimators.map((e, i) => ({
+        x: semOverall(e.code, "time"), y: semOverall(e.code, "rmse"),
+        label: e.code + " — " + t(e.ar, e.en), group: e.code, r: 9 })),
+      { w: 540, h: 300, xmin: 0, ymin: 0.3,
+        xlabel: t("الزمن لكل نموذج (ثانية) ←", "time per model (s) →"),
+        ylabel: t("جذر متوسط الخطأ", "RMSE"),
+        xfmt: v => v.toFixed(0), yfmt: v => v.toFixed(2),
+        groups: M.estimators.map((e, i) => ({ name: e.code, color: Chart.palette()[i] })) });
+
+    const srt = M.estimators.map(e => ({
+      e, rmse: semOverall(e.code, "rmse"), bias: semOverall(e.code, "bias"),
+      cov: semOverall(e.code, "cov"), conv: semOverall(e.code, "conv"), time: semOverall(e.code, "time")
+    })).sort((a, b) => a.rmse - b.rmse);
+    const best = srt[0];
+    $("#semTbody").innerHTML = srt.map((r, i) => {
+      const rec = i === 0 ? ["p-ok", t("الخيار الأول للدقة", "First choice for accuracy")]
+        : r.time < 2 && r.conv >= 99 ? ["p-warn", t("عملي للعينات الصغيرة", "practical for small samples")]
+        : r.cov < 88 ? ["p-bad", t("بحذر — تغطية منخفضة", "caution — low coverage")]
+        : ["p-idle", t("بديل مقبول", "acceptable alternative")];
+      return `<tr style="${i === 0 ? "background:var(--accent-soft)" : ""}">
+        <td><b>${t(r.e.ar, r.e.en)}</b></td>
+        <td><span class="tag tag-a num">${r.e.code}</span></td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="num" style="min-width:52px;font-weight:600">${r.rmse.toFixed(4)}</span>
+          <div class="mini-bar" style="flex:1"><i style="width:${best.rmse / r.rmse * 100}%"></i></div></div></td>
+        <td class="n">${r.bias.toFixed(4)}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <span class="num" style="min-width:46px;font-weight:600;color:${r.cov >= 93 ? "var(--ok)" : r.cov >= 89 ? "var(--accent)" : "var(--bad)"}">${r.cov.toFixed(1)}%</span>
+          <div class="mini-bar" style="flex:1"><i style="width:${r.cov}%;background:${r.cov >= 93 ? "var(--ok)" : r.cov >= 89 ? "linear-gradient(90deg,var(--accent),var(--accent-2))" : "var(--bad)"}"></i></div></div></td>
+        <td class="n">${r.conv.toFixed(1)}%</td>
+        <td class="n" style="${r.time > 10 ? "color:var(--bad);font-weight:600" : ""}">${r.time.toFixed(2)}</td>
+        <td><span class="pill ${rec[0]}"><i></i>${rec[1]}</span></td></tr>`;
+    }).join("");
+  }
+
+  function insight() {
+    if (view === "a") {
+      let sig = 0, tot = 0;
+      for (let i = 0; i < V.pmatrix.length; i++)
+        for (let j = i + 1; j < V.pmatrix.length; j++) { tot++; if (V.pmatrix[i][j] < 0.05) sig++; }
+      const rs = [...rows()].sort((a, b) => b.index - a.index);
+      const top = rs[0], bot = rs[rs.length - 1];
+      const fin = [...V.segments].sort((a, b) => a.finance - b.finance);
+      $("#insightText").innerHTML = t(
+        `العينة ${Chart.nf(V.achieved)} مشاهدة، لكن حجمها الفعلي <b>${Chart.nf(V.nEff)}</b> بعد أثر تصميم ${V.deff} — وهامش الخطأ الصحيح <b>±${V.moe}٪</b>. والنتيجة الأهم ليست في الترتيب: من <b>${tot}</b> زوجاً من المناطق، <b>${sig}</b> فقط يُظهر فرقاً دالاً إحصائياً. أي أن الفارق بين <b>${top.ar}</b> و<b>${bot.ar}</b> لا يكفي لبناء توصية جغرافية. الفرق الحقيقي في حجم المنشأة: <b>${fin[0].ar}</b> عند ${fin[0].finance}٪ في سهولة التمويل مقابل <b>${fin[fin.length - 1].ar}</b> عند ${fin[fin.length - 1].finance}٪.`,
+        `The sample is ${Chart.nf(V.achieved)} observations, but its effective size is <b>${Chart.nf(V.nEff)}</b> after a design effect of ${V.deff} — making the correct margin of error <b>±${V.moe}%</b>. The key finding is not the ranking: of <b>${tot}</b> region pairs, only <b>${sig}</b> shows a statistically significant difference. The gap between <b>${top.en}</b> and <b>${bot.en}</b> cannot carry a geographic recommendation. The real difference is establishment size: <b>${fin[0].en}</b> at ${fin[0].finance}% on access to finance against <b>${fin[fin.length - 1].en}</b> at ${fin[fin.length - 1].finance}%.`);
+    } else if (view === "b") {
+      const must = E.items.filter(i => i.flag === "مراجعة إلزامية").length;
+      const dead = E.items.filter(i => i.nonfunc >= 2).length;
+      const weak = E.items.filter(i => i.r < 0.2).length;
+      const worstOc = [...E.reliability].sort((a, b) => a.alpha - b.alpha)[0];
+      $("#insightText").innerHTML = t(
+        `ثبات الاختبار <b>${E.alpha.toFixed(3)}</b> — فوق المقبول ودون الجيد، وبخطأ معياري <b>±${E.sem} درجة</b>: أي طالبين تفصلهما أقل من ${(E.sem * 2).toFixed(1)} درجة لا يمكن القول إحصائياً إن أحدهما أفضل. السبب: <b>${weak}</b> سؤالاً بتمييز أقل من ٠٫٢٠، و<b>${dead}</b> سؤالاً فقد بديلين أو أكثر. وأضعف مخرج تعلم <b>${worstOc.ar}</b> (ألفا ${worstOc.alpha.toFixed(3)} على ${worstOc.n} أسئلة فقط) — ومعالجة الأسئلة الـ<b>${must}</b> ذات المراجعة الإلزامية وحدها ترفع الثبات قبل أي تغيير في المحتوى.`,
+        `Exam reliability is <b>${E.alpha.toFixed(3)}</b> — above the floor, below good, with a standard error of <b>±${E.sem} points</b>: any two students less than ${(E.sem * 2).toFixed(1)} points apart cannot be statistically called different. The driver: <b>${weak}</b> items discriminate below 0.20 and <b>${dead}</b> have lost two or more distractors. The weakest outcome is <b>${worstOc.en}</b> (alpha ${worstOc.alpha.toFixed(3)} on only ${worstOc.n} items) — fixing the <b>${must}</b> must-revise items alone raises reliability before any content change.`);
+    } else {
+      const byR = M.estimators.map(e => ({ e, v: semOverall(e.code, "rmse"), tm: semOverall(e.code, "time") }))
+        .sort((a, b) => a.v - b.v);
+      const bestSmall = M.estimators.map(e => ({ e, v: semVal(e.code, 50, "rmse") })).sort((a, b) => a.v - b.v)[0];
+      const bestBig = M.estimators.map(e => ({ e, v: semVal(e.code, 1000, "rmse") })).sort((a, b) => a.v - b.v)[0];
+      const worstCond = M.conditions.map(c => {
+        const s = M.rows.filter(r => r.cond === c.ar);
+        return { c, v: s.reduce((a, b) => a + b.rmse, 0) / s.length };
+      }).sort((a, b) => b.v - a.v)[0];
+      const fast = byR.find(x => x.tm < 2);
+      $("#insightText").innerHTML = t(
+        `أدق المُقدِّرات إجمالاً <b>${byR[0].e.code}</b> (جذر خطأ ${byR[0].v.toFixed(4)})، لكنه يستهلك <b>${byR[0].tm.toFixed(1)} ثانية</b> لكل نموذج — فتكرار دراسة محاكاة به مكلف عملياً. وعند العينات الصغيرة (n=50) يتقدم <b>${bestSmall.e.code}</b>، وعند الكبيرة <b>${bestBig.e.code}</b> — وهذه وحدها نتيجة تستحق التوصية. أصعب شرط على كل المُقدِّرات <b>${worstCond.c.ar}</b>، وهو شرط تصميم لا شرط تقدير. والخيار العملي الموازن: <b>${fast ? fast.e.code : byR[1].e.code}</b> حين تكون الكلفة الحسابية قيداً.`,
+        `The most accurate estimator overall is <b>${byR[0].e.code}</b> (RMSE ${byR[0].v.toFixed(4)}), but it costs <b>${byR[0].tm.toFixed(1)} s</b> per model — making a replicated simulation study with it expensive. At n=50 <b>${bestSmall.e.code}</b> leads; at n=1000 <b>${bestBig.e.code}</b> does — a finding worth a recommendation on its own. The hardest condition for every estimator is <b>${worstCond.c.en}</b>, a design condition rather than an estimation one. The balanced practical choice: <b>${fast ? fast.e.code : byR[1].e.code}</b> when computational cost binds.`);
+    }
+  }
+
+  function render() {
+    $$(".va").forEach(e => e.style.display = view === "a" ? "" : "none");
+    $$(".vb").forEach(e => e.style.display = view === "b" ? "" : "none");
+    $$(".vc").forEach(e => e.style.display = view === "c" ? "" : "none");
+    kpis();
+    if (view === "a") renderA(); else if (view === "b") renderB(); else renderC();
+    insight();
+  }
+
+  $$("#vSeg button").forEach(b => b.onclick = () => {
+    $$("#vSeg button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); view = b.dataset.v; buildX(); render();
+  });
+  document.addEventListener("themechange", render);
+  document.addEventListener("langchange", () => { buildX(); render(); });
+
+  buildX(); render();
+})();
+</script>
+</body>
+</html>
