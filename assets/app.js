@@ -58,13 +58,13 @@
 
   /* ----------------------------------------------------------------- config */
   const NAV = [
-    { href: "index.html",    ar: "الرئيسية", en: "Home" },
-    { href: "about.html",    ar: "نبذة والخبرة", en: "About & experience" },
-    { href: "work.html",     ar: "نماذج الأعمال", en: "Work samples" },
-    { href: "projects.html", ar: "المشاريع", en: "Projects" },
-    { href: "library.html",  ar: "المكتبة المعرفية", en: "Knowledge Library" },
-    { href: "services.html", ar: "الخدمات", en: "Services" },
-    { href: "contact.html",  ar: "تواصل", en: "Contact" }
+    { href: "",              ar: "الرئيسية", en: "Home" },
+    { href: "about/",    ar: "نبذة والخبرة", en: "About & experience" },
+    { href: "work/",     ar: "نماذج الأعمال", en: "Work samples" },
+    { href: "projects/", ar: "المشاريع", en: "Projects" },
+    { href: "library/",  ar: "المكتبة المعرفية", en: "Knowledge Library" },
+    { href: "services/", ar: "الخدمات", en: "Services" },
+    { href: "contact/",  ar: "تواصل", en: "Contact" }
   ];
 
   const LINKEDIN = "https://www.linkedin.com/in/albashair-alawad-269454121/";
@@ -75,7 +75,11 @@
 
   /* -------------------------------------------------------------- rendering */
   function header(base, isDash) {
-    const here = (location.pathname.split("/").pop() || "index.html");
+    const seg = location.pathname.split("/").filter(Boolean);
+    const last = seg.length ? seg[seg.length - 1] : "";
+    const here = last.endsWith(".html")
+      ? (last === "index.html" ? "" : last)
+      : (last ? last + "/" : "");
     const links = NAV.map(n => {
       const on = !isDash && n.href === here ? ' class="on"' : "";
       return `<a href="${base}${n.href}"${on} data-ar="${n.ar}" data-en="${n.en}">${n.ar}</a>`;
