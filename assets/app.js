@@ -71,7 +71,9 @@
   const WHATSAPP = "https://wa.me/966548416461";
   const EMAIL = "albashair.alawad@gmail.com";
 
-  let lang = store.get("lang", "ar");
+  /* العربية فقط: زر تبديل اللغة أُزيل من الموقع */
+  let lang = "ar";
+  try { store.set("lang", "ar"); } catch (e) {}
 
   /* -------------------------------------------------------------- rendering */
   function header(base, isDash) {
@@ -90,7 +92,6 @@
     <span>البشير العوض<small data-ar="جودة البيانات · الحوكمة · ذكاء الأعمال" data-en="Data Quality · Governance · BI">جودة البيانات · الحوكمة · ذكاء الأعمال</small></span>
   </a>
   <div class="navlinks" id="nav">${links}</div>
-  <button class="iconbtn langbtn" id="lang" aria-label="Language">EN</button>
   <button class="iconbtn" id="theme" aria-label="Theme"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
   <button class="iconbtn" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
 </nav></div></header>`;
@@ -128,7 +129,6 @@
     const en = lang === "en";
     document.documentElement.lang = en ? "en" : "ar";
     document.documentElement.dir = en ? "ltr" : "rtl";
-    const lb = $("#lang"); if (lb) lb.textContent = en ? "ع" : "EN";
     applyLangTo(document);
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
   }
@@ -230,7 +230,6 @@
     document.body.insertAdjacentHTML("afterbegin", ICONS + header(base, isDash));
     document.body.insertAdjacentHTML("beforeend", footer(isDash));
 
-    $("#lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("lang", lang); applyLang(); };
     $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     $("#burger").onclick = () => $("#nav").classList.toggle("open");
     $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
