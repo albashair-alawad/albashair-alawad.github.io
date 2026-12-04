@@ -401,6 +401,10 @@ html[data-theme="dark"] .ndi{
 .ndi .qz-hub-p i{display:block;height:100%;background:var(--accent)}
 @media(max-width:640px){.ndi .qz-hub-row{grid-template-columns:1fr 1fr}.ndi .qz-hub-p{grid-column:1/-1}.ndi .qz-reset{margin-inline-start:0}}
 /* ---- الدليل داخل هيكل الموقع: جسر بين النظامين ---- */
+/* طبقة إغلاق القائمة: يُنشئها سكربت الدليل داخل body خارج حاوية .ndi */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:55;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
 /* تحييد قواعد العناصر العامة في style.css داخل الدليل فقط */
 .ndi nav{display:block;height:auto;gap:0;align-items:stretch}
 .ndi section{padding:0}
@@ -459,9 +463,9 @@ html[data-theme="dark"] .ndi{
     <main class="content" id="view"></main>
   </div>
 </div>
-</div></section>
 <div class="drawer-scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true"><header><div id="drawerHead"></div><button class="icon-btn close" id="drawerClose" aria-label="إغلاق">✕</button></header><div class="body" id="drawerBody"></div></aside>
+</div></section>
 <script>
 /* ============ TEMPLATES: shared acceptance-criteria patterns that recur across domains ============ */
 const TPL = {
