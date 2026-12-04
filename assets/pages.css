@@ -279,3 +279,24 @@
 .cgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
 .clist{display:grid;gap:11px}
 @media(max-width:800px){.cgrid{grid-template-columns:1fr;gap:26px}.contact{padding:28px}}
+/* ===== طبقات الخدمات + تصريح الحدود + سطر التدريب الإضافي ===== */
+.svcl{margin-bottom:34px}
+.svcl:last-of-type{margin-bottom:26px}
+.svclh{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.svclh .n{font-family:var(--fe);font-style:normal;font-size:12px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 8px;flex:0 0 auto}
+.svclh b{font-family:var(--fd);font-size:18px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.svcld{font-size:13.5px;color:var(--muted);margin:0 0 15px;padding-inline-start:37px;
+  border-inline-start:2px solid var(--line);padding-block:1px}
+.svcnote{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:22px 24px}
+.svcnote b{display:block;font-family:var(--fd);font-size:16px;font-weight:600;letter-spacing:-.01em;
+  color:var(--ink);margin-bottom:9px}
+.svcnote p{font-size:14px;color:var(--muted);margin:0}
+.credfoot{font-size:13.5px;color:var(--muted);margin-top:16px}
+.ctfoot{font-size:13.5px;color:var(--muted);margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:560px){.svcld{padding-inline-start:0;border:0}}
+.svcs.s1{grid-template-columns:minmax(0,560px)}
+.svclh .nx{font-size:15px;color:var(--muted);opacity:.75;min-width:26px;height:26px;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
