@@ -18,7 +18,7 @@
     <div class="crumb">
       <a href="../index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
       <svg><use href="#i-arrow"/></svg>
-      <a href="../index.html#work" data-ar="نماذج الأعمال" data-en="Work samples">نماذج الأعمال</a>
+      <a href="../work/" data-ar="نماذج الأعمال" data-en="Work samples">نماذج الأعمال</a>
       <svg><use href="#i-arrow"/></svg>
       <span data-ar="التحليل الإحصائي والقياس" data-en="Statistical analysis & measurement">التحليل الإحصائي والقياس</span>
     </div>
@@ -33,7 +33,7 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-g btn-s" onclick="window.print()"><svg><use href="#i-print"/></svg><span data-ar="طباعة" data-en="Print">طباعة</span></button>
-        <a class="btn btn-g btn-s" href="../index.html#work"><svg><use href="#i-grid"/></svg><span data-ar="نماذج أخرى" data-en="Other samples">نماذج أخرى</span></a>
+        <a class="btn btn-g btn-s" href="../work/"><svg><use href="#i-grid"/></svg><span data-ar="نماذج أخرى" data-en="Other samples">نماذج أخرى</span></a>
       </div>
     </div>
     <div class="demo-banner">
@@ -558,8 +558,8 @@ Site.init({ base: "../", dash: true });
       const top = rs[0], bot = rs[rs.length - 1];
       const fin = [...V.segments].sort((a, b) => a.finance - b.finance);
       $("#insightText").innerHTML = t(
-        `العينة ${Chart.nf(V.achieved)} مشاهدة، لكن حجمها الفعلي <b>${Chart.nf(V.nEff)}</b> بعد أثر تصميم ${V.deff} — وهامش الخطأ الصحيح <b>±${V.moe}٪</b>. والنتيجة الأهم ليست في الترتيب: من <b>${tot}</b> زوجاً من المناطق، <b>${sig}</b> فقط يُظهر فرقاً دالاً إحصائياً. أي أن الفارق بين <b>${top.ar}</b> و<b>${bot.ar}</b> لا يكفي لبناء توصية جغرافية. الفرق الحقيقي في حجم المنشأة: <b>${fin[0].ar}</b> عند ${fin[0].finance}٪ في سهولة التمويل مقابل <b>${fin[fin.length - 1].ar}</b> عند ${fin[fin.length - 1].finance}٪.`,
-        `The sample is ${Chart.nf(V.achieved)} observations, but its effective size is <b>${Chart.nf(V.nEff)}</b> after a design effect of ${V.deff} — making the correct margin of error <b>±${V.moe}%</b>. The key finding is not the ranking: of <b>${tot}</b> region pairs, only <b>${sig}</b> shows a statistically significant difference. The gap between <b>${top.en}</b> and <b>${bot.en}</b> cannot carry a geographic recommendation. The real difference is establishment size: <b>${fin[0].en}</b> at ${fin[0].finance}% on access to finance against <b>${fin[fin.length - 1].en}</b> at ${fin[fin.length - 1].finance}%.`);
+        `العينة ${Chart.nf(V.achieved)} مشاهدة، لكن حجمها الفعلي <b>${Chart.nf(V.nEff)}</b> بعد أثر تصميم ${V.deff} — وهامش الخطأ الصحيح <b>±${V.moe}٪</b>. والنتيجة الأهم ليست في الترتيب: من <b>${tot}</b> زوجاً من المناطق، ${sig === 0 ? "لا يُظهر أي زوج" : sig === 1 ? "زوج <b>واحد</b> فقط يُظهر" : sig === 2 ? "<b>زوجان</b> فقط يُظهران" : "<b>" + sig + "</b> فقط تُظهر"} فرقاً دالاً إحصائياً. أي أن الفارق بين <b>${top.ar}</b> و<b>${bot.ar}</b> لا يكفي لبناء توصية جغرافية. الفرق الحقيقي في حجم المنشأة: <b>${fin[0].ar}</b> عند ${fin[0].finance}٪ في سهولة التمويل مقابل <b>${fin[fin.length - 1].ar}</b> عند ${fin[fin.length - 1].finance}٪.`,
+        `The sample is ${Chart.nf(V.achieved)} observations, but its effective size is <b>${Chart.nf(V.nEff)}</b> after a design effect of ${V.deff} — making the correct margin of error <b>±${V.moe}%</b>. The key finding is not the ranking: of <b>${tot}</b> region pairs, only <b>${sig}</b> show${sig === 1 ? "s" : ""} a statistically significant difference. The gap between <b>${top.en}</b> and <b>${bot.en}</b> cannot carry a geographic recommendation. The real difference is establishment size: <b>${fin[0].en}</b> at ${fin[0].finance}% on access to finance against <b>${fin[fin.length - 1].en}</b> at ${fin[fin.length - 1].finance}%.`);
     } else if (view === "b") {
       const must = E.items.filter(i => i.flag === "مراجعة إلزامية").length;
       const dead = E.items.filter(i => i.nonfunc >= 2).length;
