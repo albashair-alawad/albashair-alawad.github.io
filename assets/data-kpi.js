@@ -64,8 +64,8 @@ window.AKPI={
  ],
  "kpis": [
   {
-   "ar": "نسبة النجاح في المقررات المشتركة",
-   "en": "Pass rate in common courses",
+   "ar": "نسبة النجاح في المقررات الأساسية",
+   "en": "Pass rate in core courses",
    "p": 0,
    "unit": "%",
    "target": 85,
@@ -228,8 +228,8 @@ window.AKPI={
  ],
  "courses": [
   {
-   "ar": "إحصاء عام ١٠١",
-   "en": "Statistics 101",
+   "ar": "الإحصاء العام",
+   "en": "General Statistics",
    "students": 1840,
    "trend": [
     78.5,
@@ -268,8 +268,8 @@ window.AKPI={
    ]
   },
   {
-   "ar": "رياضيات ١٠٢",
-   "en": "Mathematics 102",
+   "ar": "الرياضيات العامة",
+   "en": "General Mathematics",
    "students": 2210,
    "trend": [
     63.9,
@@ -308,8 +308,8 @@ window.AKPI={
    ]
   },
   {
-   "ar": "مهارات حاسب ١٠٣",
-   "en": "Computer Skills 103",
+   "ar": "مهارات الحاسب",
+   "en": "Computer Skills",
    "students": 1960,
    "trend": [
     82.0,
@@ -348,8 +348,8 @@ window.AKPI={
    ]
   },
   {
-   "ar": "لغة إنجليزية ١٠١",
-   "en": "English 101",
+   "ar": "اللغة الإنجليزية",
+   "en": "English Language",
    "students": 2480,
    "trend": [
     69.9,
@@ -389,20 +389,20 @@ window.AKPI={
   }
  ],
  "sems": [
-  "١٤٤٤/١",
-  "١٤٤٤/٢",
-  "١٤٤٥/١",
-  "١٤٤٥/٢",
-  "١٤٤٦/١",
-  "١٤٤٦/٢"
+  "الفصل ١",
+  "الفصل ٢",
+  "الفصل ٣",
+  "الفصل ٤",
+  "الفصل ٥",
+  "الفصل ٦"
  ],
  "semsEn": [
-  "1444/1",
-  "1444/2",
-  "1445/1",
-  "1445/2",
-  "1446/1",
-  "1446/2"
+  "Term 1",
+  "Term 2",
+  "Term 3",
+  "Term 4",
+  "Term 5",
+  "Term 6"
  ],
  "selKpi": [
   0,

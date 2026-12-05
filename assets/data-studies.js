@@ -2,59 +2,59 @@
 window.STD={
  "sectors": [
   {
-   "ar": "الصناعات الغذائية",
-   "en": "Food processing",
+   "ar": "الصحة",
+   "en": "Health",
    "n": 14
   },
   {
-   "ar": "الصناعات الكيميائية",
-   "en": "Chemicals",
+   "ar": "التعليم",
+   "en": "Education",
    "n": 11
   },
   {
-   "ar": "مواد البناء",
-   "en": "Building materials",
+   "ar": "النقل",
+   "en": "Transport",
    "n": 10
   },
   {
-   "ar": "المعادن والتعدين",
-   "en": "Metals & mining",
+   "ar": "الطاقة",
+   "en": "Energy",
    "n": 9
   },
   {
-   "ar": "الصناعات الدوائية",
-   "en": "Pharmaceuticals",
+   "ar": "السياحة",
+   "en": "Tourism",
    "n": 8
   },
   {
-   "ar": "البلاستيك والمطاط",
-   "en": "Plastics & rubber",
+   "ar": "الزراعة",
+   "en": "Agriculture",
    "n": 8
   },
   {
-   "ar": "الصناعات الكهربائية",
-   "en": "Electrical equipment",
+   "ar": "الإسكان",
+   "en": "Housing",
    "n": 7
   },
   {
-   "ar": "النسيج والملابس",
-   "en": "Textiles & apparel",
+   "ar": "التجارة",
+   "en": "Trade",
    "n": 7
   },
   {
-   "ar": "الأثاث والخشب",
-   "en": "Furniture & wood",
+   "ar": "الاتصالات",
+   "en": "Telecoms",
    "n": 6
   },
   {
-   "ar": "الورق والطباعة",
-   "en": "Paper & printing",
+   "ar": "الخدمات المالية",
+   "en": "Financial services",
    "n": 6
   }
  ],
  "stages": [
   {
-   "ar": "طلب الدراسة",
+   "ar": "طلب المشروع",
    "en": "Request"
   },
   {
@@ -93,7 +93,7 @@ window.STD={
  ],
  "cycle": [
   {
-   "ar": "طلب الدراسة",
+   "ar": "طلب المشروع",
    "en": "Request",
    "plan": 5,
    "actual": 4.2
@@ -191,8 +191,8 @@ window.STD={
    "util": 0.91
   },
   {
-   "ar": "باحث صناعي",
-   "en": "Industrial researcher",
+   "ar": "باحث قطاعي",
+   "en": "Sector researcher",
    "n": 5,
    "util": 0.86
   },
@@ -224,8 +224,8 @@ window.STD={
  "studies": [
   {
    "id": "ST-001",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 3,
@@ -237,8 +237,8 @@ window.STD={
   },
   {
    "id": "ST-002",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 3,
@@ -250,8 +250,8 @@ window.STD={
   },
   {
    "id": "ST-003",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 1,
@@ -263,8 +263,8 @@ window.STD={
   },
   {
    "id": "ST-004",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 1,
@@ -276,8 +276,8 @@ window.STD={
   },
   {
    "id": "ST-005",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 2,
@@ -289,8 +289,8 @@ window.STD={
   },
   {
    "id": "ST-006",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 4,
@@ -302,8 +302,8 @@ window.STD={
   },
   {
    "id": "ST-007",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 1,
@@ -315,8 +315,8 @@ window.STD={
   },
   {
    "id": "ST-008",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 1,
@@ -328,8 +328,8 @@ window.STD={
   },
   {
    "id": "ST-009",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 5,
@@ -341,8 +341,8 @@ window.STD={
   },
   {
    "id": "ST-010",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 3,
@@ -354,8 +354,8 @@ window.STD={
   },
   {
    "id": "ST-011",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 6,
@@ -367,8 +367,8 @@ window.STD={
   },
   {
    "id": "ST-012",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 1,
@@ -380,8 +380,8 @@ window.STD={
   },
   {
    "id": "ST-013",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 2,
@@ -393,8 +393,8 @@ window.STD={
   },
   {
    "id": "ST-014",
-   "sector": "الصناعات الغذائية",
-   "sectorEn": "Food processing",
+   "sector": "الصحة",
+   "sectorEn": "Health",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 1,
@@ -406,8 +406,8 @@ window.STD={
   },
   {
    "id": "ST-015",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 1,
@@ -419,8 +419,8 @@ window.STD={
   },
   {
    "id": "ST-016",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 2,
@@ -432,8 +432,8 @@ window.STD={
   },
   {
    "id": "ST-017",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 2,
@@ -445,8 +445,8 @@ window.STD={
   },
   {
    "id": "ST-018",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 0,
@@ -458,8 +458,8 @@ window.STD={
   },
   {
    "id": "ST-019",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 2,
@@ -471,8 +471,8 @@ window.STD={
   },
   {
    "id": "ST-020",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 3,
@@ -484,8 +484,8 @@ window.STD={
   },
   {
    "id": "ST-021",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 3,
@@ -497,8 +497,8 @@ window.STD={
   },
   {
    "id": "ST-022",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 6,
@@ -510,8 +510,8 @@ window.STD={
   },
   {
    "id": "ST-023",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 3,
@@ -523,8 +523,8 @@ window.STD={
   },
   {
    "id": "ST-024",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 3,
@@ -536,8 +536,8 @@ window.STD={
   },
   {
    "id": "ST-025",
-   "sector": "الصناعات الكيميائية",
-   "sectorEn": "Chemicals",
+   "sector": "التعليم",
+   "sectorEn": "Education",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 5,
@@ -549,8 +549,8 @@ window.STD={
   },
   {
    "id": "ST-026",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 0,
@@ -562,8 +562,8 @@ window.STD={
   },
   {
    "id": "ST-027",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 2,
@@ -575,8 +575,8 @@ window.STD={
   },
   {
    "id": "ST-028",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 1,
@@ -588,8 +588,8 @@ window.STD={
   },
   {
    "id": "ST-029",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 3,
@@ -601,8 +601,8 @@ window.STD={
   },
   {
    "id": "ST-030",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 2,
@@ -614,8 +614,8 @@ window.STD={
   },
   {
    "id": "ST-031",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 1,
@@ -627,8 +627,8 @@ window.STD={
   },
   {
    "id": "ST-032",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 1,
@@ -640,8 +640,8 @@ window.STD={
   },
   {
    "id": "ST-033",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 3,
@@ -653,8 +653,8 @@ window.STD={
   },
   {
    "id": "ST-034",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 2,
@@ -666,8 +666,8 @@ window.STD={
   },
   {
    "id": "ST-035",
-   "sector": "مواد البناء",
-   "sectorEn": "Building materials",
+   "sector": "النقل",
+   "sectorEn": "Transport",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 5,
@@ -679,8 +679,8 @@ window.STD={
   },
   {
    "id": "ST-036",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 2,
@@ -692,8 +692,8 @@ window.STD={
   },
   {
    "id": "ST-037",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 1,
@@ -705,8 +705,8 @@ window.STD={
   },
   {
    "id": "ST-038",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 4,
@@ -718,8 +718,8 @@ window.STD={
   },
   {
    "id": "ST-039",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 3,
@@ -731,8 +731,8 @@ window.STD={
   },
   {
    "id": "ST-040",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 1,
@@ -744,8 +744,8 @@ window.STD={
   },
   {
    "id": "ST-041",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 1,
@@ -757,8 +757,8 @@ window.STD={
   },
   {
    "id": "ST-042",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 2,
@@ -770,8 +770,8 @@ window.STD={
   },
   {
    "id": "ST-043",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 4,
@@ -783,8 +783,8 @@ window.STD={
   },
   {
    "id": "ST-044",
-   "sector": "المعادن والتعدين",
-   "sectorEn": "Metals & mining",
+   "sector": "الطاقة",
+   "sectorEn": "Energy",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 5,
@@ -796,8 +796,8 @@ window.STD={
   },
   {
    "id": "ST-045",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 0,
@@ -809,8 +809,8 @@ window.STD={
   },
   {
    "id": "ST-046",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 5,
@@ -822,8 +822,8 @@ window.STD={
   },
   {
    "id": "ST-047",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 6,
@@ -835,8 +835,8 @@ window.STD={
   },
   {
    "id": "ST-048",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 6,
@@ -848,8 +848,8 @@ window.STD={
   },
   {
    "id": "ST-049",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 6,
@@ -861,8 +861,8 @@ window.STD={
   },
   {
    "id": "ST-050",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 1,
@@ -874,8 +874,8 @@ window.STD={
   },
   {
    "id": "ST-051",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 3,
@@ -887,8 +887,8 @@ window.STD={
   },
   {
    "id": "ST-052",
-   "sector": "الصناعات الدوائية",
-   "sectorEn": "Pharmaceuticals",
+   "sector": "السياحة",
+   "sectorEn": "Tourism",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 6,
@@ -900,8 +900,8 @@ window.STD={
   },
   {
    "id": "ST-053",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 2,
@@ -913,8 +913,8 @@ window.STD={
   },
   {
    "id": "ST-054",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 5,
@@ -926,8 +926,8 @@ window.STD={
   },
   {
    "id": "ST-055",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 6,
@@ -939,8 +939,8 @@ window.STD={
   },
   {
    "id": "ST-056",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 2,
@@ -952,8 +952,8 @@ window.STD={
   },
   {
    "id": "ST-057",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 2,
@@ -965,8 +965,8 @@ window.STD={
   },
   {
    "id": "ST-058",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 3,
@@ -978,8 +978,8 @@ window.STD={
   },
   {
    "id": "ST-059",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 3,
@@ -991,8 +991,8 @@ window.STD={
   },
   {
    "id": "ST-060",
-   "sector": "البلاستيك والمطاط",
-   "sectorEn": "Plastics & rubber",
+   "sector": "الزراعة",
+   "sectorEn": "Agriculture",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 3,
@@ -1004,8 +1004,8 @@ window.STD={
   },
   {
    "id": "ST-061",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 3,
@@ -1017,8 +1017,8 @@ window.STD={
   },
   {
    "id": "ST-062",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 4,
@@ -1030,8 +1030,8 @@ window.STD={
   },
   {
    "id": "ST-063",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 4,
@@ -1043,8 +1043,8 @@ window.STD={
   },
   {
    "id": "ST-064",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 3,
@@ -1056,8 +1056,8 @@ window.STD={
   },
   {
    "id": "ST-065",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 2,
@@ -1069,8 +1069,8 @@ window.STD={
   },
   {
    "id": "ST-066",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 3,
@@ -1082,8 +1082,8 @@ window.STD={
   },
   {
    "id": "ST-067",
-   "sector": "الصناعات الكهربائية",
-   "sectorEn": "Electrical equipment",
+   "sector": "الإسكان",
+   "sectorEn": "Housing",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 3,
@@ -1095,8 +1095,8 @@ window.STD={
   },
   {
    "id": "ST-068",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 4,
@@ -1108,8 +1108,8 @@ window.STD={
   },
   {
    "id": "ST-069",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 5,
@@ -1121,8 +1121,8 @@ window.STD={
   },
   {
    "id": "ST-070",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 2,
@@ -1134,8 +1134,8 @@ window.STD={
   },
   {
    "id": "ST-071",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "دراسة فرص استثمارية",
    "typeEn": "Investment opportunity",
    "stage": 0,
@@ -1147,8 +1147,8 @@ window.STD={
   },
   {
    "id": "ST-072",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 0,
@@ -1160,8 +1160,8 @@ window.STD={
   },
   {
    "id": "ST-073",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 4,
@@ -1173,8 +1173,8 @@ window.STD={
   },
   {
    "id": "ST-074",
-   "sector": "النسيج والملابس",
-   "sectorEn": "Textiles & apparel",
+   "sector": "التجارة",
+   "sectorEn": "Trade",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 3,
@@ -1186,8 +1186,8 @@ window.STD={
   },
   {
    "id": "ST-075",
-   "sector": "الأثاث والخشب",
-   "sectorEn": "Furniture & wood",
+   "sector": "الاتصالات",
+   "sectorEn": "Telecoms",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 1,
@@ -1199,8 +1199,8 @@ window.STD={
   },
   {
    "id": "ST-076",
-   "sector": "الأثاث والخشب",
-   "sectorEn": "Furniture & wood",
+   "sector": "الاتصالات",
+   "sectorEn": "Telecoms",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 0,
@@ -1212,8 +1212,8 @@ window.STD={
   },
   {
    "id": "ST-077",
-   "sector": "الأثاث والخشب",
-   "sectorEn": "Furniture & wood",
+   "sector": "الاتصالات",
+   "sectorEn": "Telecoms",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 3,
@@ -1225,8 +1225,8 @@ window.STD={
   },
   {
    "id": "ST-078",
-   "sector": "الأثاث والخشب",
-   "sectorEn": "Furniture & wood",
+   "sector": "الاتصالات",
+   "sectorEn": "Telecoms",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 2,
@@ -1238,8 +1238,8 @@ window.STD={
   },
   {
    "id": "ST-079",
-   "sector": "الأثاث والخشب",
-   "sectorEn": "Furniture & wood",
+   "sector": "الاتصالات",
+   "sectorEn": "Telecoms",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 6,
@@ -1251,8 +1251,8 @@ window.STD={
   },
   {
    "id": "ST-080",
-   "sector": "الأثاث والخشب",
-   "sectorEn": "Furniture & wood",
+   "sector": "الاتصالات",
+   "sectorEn": "Telecoms",
    "type": "مقارنة معيارية",
    "typeEn": "Benchmarking",
    "stage": 2,
@@ -1264,8 +1264,8 @@ window.STD={
   },
   {
    "id": "ST-081",
-   "sector": "الورق والطباعة",
-   "sectorEn": "Paper & printing",
+   "sector": "الخدمات المالية",
+   "sectorEn": "Financial services",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 6,
@@ -1277,8 +1277,8 @@ window.STD={
   },
   {
    "id": "ST-082",
-   "sector": "الورق والطباعة",
-   "sectorEn": "Paper & printing",
+   "sector": "الخدمات المالية",
+   "sectorEn": "Financial services",
    "type": "ورقة سياسات",
    "typeEn": "Policy paper",
    "stage": 3,
@@ -1290,8 +1290,8 @@ window.STD={
   },
   {
    "id": "ST-083",
-   "sector": "الورق والطباعة",
-   "sectorEn": "Paper & printing",
+   "sector": "الخدمات المالية",
+   "sectorEn": "Financial services",
    "type": "تحليل سلسلة قيمة",
    "typeEn": "Value-chain analysis",
    "stage": 4,
@@ -1303,8 +1303,8 @@ window.STD={
   },
   {
    "id": "ST-084",
-   "sector": "الورق والطباعة",
-   "sectorEn": "Paper & printing",
+   "sector": "الخدمات المالية",
+   "sectorEn": "Financial services",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 2,
@@ -1316,8 +1316,8 @@ window.STD={
   },
   {
    "id": "ST-085",
-   "sector": "الورق والطباعة",
-   "sectorEn": "Paper & printing",
+   "sector": "الخدمات المالية",
+   "sectorEn": "Financial services",
    "type": "دراسة قطاعية",
    "typeEn": "Sector study",
    "stage": 3,
@@ -1329,8 +1329,8 @@ window.STD={
   },
   {
    "id": "ST-086",
-   "sector": "الورق والطباعة",
-   "sectorEn": "Paper & printing",
+   "sector": "الخدمات المالية",
+   "sectorEn": "Financial services",
    "type": "دراسة جدوى أولية",
    "typeEn": "Pre-feasibility",
    "stage": 6,
