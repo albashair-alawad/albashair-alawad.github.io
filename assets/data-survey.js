@@ -2,8 +2,8 @@
 window.SRV={
  "regions": [
   {
-   "ar": "الرياض",
-   "en": "Riyadh",
+   "ar": "المنطقة أ",
+   "en": "Region A",
    "quota": 760,
    "ach": 742,
    "index": 56.6,
@@ -12,8 +12,8 @@ window.SRV={
    "se": 2.14
   },
   {
-   "ar": "مكة المكرمة",
-   "en": "Makkah",
+   "ar": "المنطقة ب",
+   "en": "Region B",
    "quota": 640,
    "ach": 601,
    "index": 60.3,
@@ -22,8 +22,8 @@ window.SRV={
    "se": 2.34
   },
   {
-   "ar": "المنطقة الشرقية",
-   "en": "Eastern Province",
+   "ar": "المنطقة ج",
+   "en": "Region C",
    "quota": 470,
    "ach": 488,
    "index": 56.9,
@@ -32,8 +32,8 @@ window.SRV={
    "se": 2.63
   },
   {
-   "ar": "المدينة المنورة",
-   "en": "Madinah",
+   "ar": "المنطقة د",
+   "en": "Region D",
    "quota": 250,
    "ach": 236,
    "index": 58.4,
@@ -42,8 +42,8 @@ window.SRV={
    "se": 3.77
   },
   {
-   "ar": "عسير",
-   "en": "Asir",
+   "ar": "المنطقة هـ",
+   "en": "Region E",
    "quota": 180,
    "ach": 171,
    "index": 66.5,
@@ -52,8 +52,8 @@ window.SRV={
    "se": 4.24
   },
   {
-   "ar": "القصيم",
-   "en": "Qassim",
+   "ar": "المنطقة و",
+   "en": "Region F",
    "quota": 140,
    "ach": 148,
    "index": 56.8,

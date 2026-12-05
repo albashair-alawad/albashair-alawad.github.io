@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ذكاء الأعمال والأداء | البشير العوض</title>
-<meta name="description" content="نموذج عمل: إطار ١٨ مؤشر أداء لعمادة أكاديمية، ومحفظة ٨٦ دراسة صناعية بزمن الدورة واستغلال الفريق.">
+<meta name="description" content="قالب منهجي: إطار ١٨ مؤشر أداء لجهة أكاديمية افتراضية، ومحفظة مشاريع افتراضية بزمن الدورة واستغلال الفريق.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
         <div class="db-meta">
           <span class="tag tag-a" data-ar="١٨ مؤشر أداء · ٦ أقسام" data-en="18 KPIs · 6 departments">١٨ مؤشر أداء · ٦ أقسام</span>
           <span class="tag" data-ar="٨٦ دراسة · ١٠ قطاعات" data-en="86 studies · 10 sectors">٨٦ دراسة · ١٠ قطاعات</span>
-          <span class="tag" data-ar="٢٣ باحثاً ومستشاراً" data-en="23 researchers & consultants">٢٣ باحثاً ومستشاراً</span>
+          <span class="tag" data-ar="فريق افتراضي" data-en="Hypothetical team">فريق افتراضي</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -38,8 +38,8 @@
     </div>
     <div class="demo-banner">
       <svg><use href="#i-warn"/></svg>
-      <div><b data-ar="نموذج تطبيقي ببيانات تجريبية." data-en="Demonstration model with synthetic data.">نموذج تطبيقي ببيانات تجريبية.</b>
-      <span data-ar="الهياكل (إطار المؤشرات، مراحل المحفظة) تعكس أطراً بُنيت فعلياً في عمادة سنة أولى مشتركة وفي إدارة دراسات وبحوث صناعية. كل الأرقام مولّدة للعرض ولا تمثل أي جهة أو طالب أو دراسة." data-en="The structures (KPI framework, portfolio stages) reflect frameworks actually built in a common first-year deanship and in an industrial studies and research function. All figures are generated for demonstration and represent no entity, student or study.">الهياكل (إطار المؤشرات، مراحل المحفظة) تعكس أطراً بُنيت فعلياً في عمادة سنة أولى مشتركة وفي إدارة دراسات وبحوث صناعية. كل الأرقام مولّدة للعرض ولا تمثل أي جهة أو طالب أو دراسة.</span></div>
+      <div><b data-ar="قالب منهجي ببيانات محاكاة." data-en="Methodology template with simulated data.">قالب منهجي ببيانات محاكاة.</b>
+      <span data-ar="قالب منهجي عام: إطار مؤشرات أداء ومحفظة مشاريع مبنيان على منهجيات منشورة في قياس الأداء وإدارة المحافظ. كل الأسماء والأرقام افتراضية ومحاكاة، ولا تمثل أي جهة أو مشروع." data-en="A generic methodology template: a KPI framework and a project portfolio built on published performance measurement and portfolio management methods. All names and figures are hypothetical and simulated, and represent no organisation or project.">قالب منهجي عام: إطار مؤشرات أداء ومحفظة مشاريع مبنيان على منهجيات منشورة في قياس الأداء وإدارة المحافظ. كل الأسماء والأرقام افتراضية ومحاكاة، ولا تمثل أي جهة أو مشروع.</span></div>
     </div>
   </div>
 </section>
@@ -50,8 +50,8 @@
   <div class="toolbar">
     <span class="tb-label" data-ar="النموذج" data-en="Sample">النموذج</span>
     <div class="seg" id="vSeg">
-      <button class="on" data-v="a" data-ar="مؤشرات أداء عمادة أكاديمية" data-en="Academic deanship KPIs">مؤشرات أداء عمادة أكاديمية</button>
-      <button data-v="b" data-ar="محفظة الدراسات الصناعية" data-en="Industrial studies portfolio">محفظة الدراسات الصناعية</button>
+      <button class="on" data-v="a" data-ar="مؤشرات أداء جهة أكاديمية" data-en="Academic unit KPIs">مؤشرات أداء جهة أكاديمية</button>
+      <button data-v="b" data-ar="محفظة المشاريع" data-en="Project portfolio">محفظة المشاريع</button>
     </div>
     <span class="tb-label" style="margin-inline-start:12px" id="pLbl" data-ar="المنظور" data-en="Perspective">المنظور</span>
     <select id="pSel"><option value="-1" data-ar="كل المنظورات" data-en="All perspectives">كل المنظورات</option></select>
@@ -87,7 +87,7 @@
 
     <div class="grid g-2">
       <div class="panel">
-        <div class="panel-head"><h3 data-ar="نسبة النجاح في المقررات المشتركة — ٦ فصول" data-en="Pass rate in common courses — 6 terms">نسبة النجاح في المقررات المشتركة — ٦ فصول</h3></div>
+        <div class="panel-head"><h3 data-ar="نسبة النجاح في المقررات الأساسية — ٦ فصول" data-en="Pass rate in core courses — 6 terms">نسبة النجاح في المقررات الأساسية — ٦ فصول</h3></div>
         <div class="panel-body"><div id="chTrend"></div><div class="legend" id="lgTrend"></div></div>
       </div>
       <div class="panel">
@@ -109,7 +109,7 @@
         <div class="panel-body"><div id="chHeat"></div></div>
       </div>
       <div class="panel">
-        <div class="panel-head"><h3 data-ar="المقررات المشتركة" data-en="Common courses">المقررات المشتركة</h3></div>
+        <div class="panel-head"><h3 data-ar="المقررات الأساسية" data-en="Core courses">المقررات الأساسية</h3></div>
         <div class="tbl-wrap" style="max-height:none"><table>
           <thead><tr>
             <th data-ar="المقرر" data-en="Course">المقرر</th>
@@ -227,7 +227,7 @@ Site.init({ base: "../", dash: true });
           sub: t(persp < 0 ? "على مستوى الإطار كاملاً" : "داخل المنظور المحدد",
                  persp < 0 ? "across the whole framework" : "within the selected perspective") },
         { lbl: t("الطلاب المشمولون", "Students covered"), val: Chart.nf(students), u: "", cls: "", icon: "i-people",
-          sub: t("في أربعة مقررات مشتركة", "across four common courses") },
+          sub: t("في أربعة مقررات أساسية", "across four core courses") },
         { lbl: t("نسبة النجاح المرجحة", "Weighted pass rate"), val: passW.toFixed(1), u: "%",
           cls: passW >= 85 ? "k-ok" : passW >= 75 ? "k-warn" : "k-bad", icon: "i-cap",
           sub: t("مرجحة بعدد الطلاب لا بعدد المقررات", "weighted by students, not course count") },
