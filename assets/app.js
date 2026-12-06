@@ -59,7 +59,8 @@
   /* ----------------------------------------------------------------- config */
   const NAV = [
     { href: "",              ar: "الرئيسية", en: "Home" },
-    { href: "about/",    ar: "نبذة والخبرة", en: "About & experience" },
+    { href: "about/",    ar: "نبذة", en: "About" },
+    { href: "projects/", ar: "الخبرات العملية", en: "Experience" },
     { href: "work/",     ar: "نماذج الأعمال", en: "Work samples" },
     { href: "library/",  ar: "المكتبة المعرفية", en: "Knowledge Library" },
     { href: "services/", ar: "الخدمات", en: "Services" },
