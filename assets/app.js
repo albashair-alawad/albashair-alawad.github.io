@@ -61,7 +61,6 @@
     { href: "",              ar: "الرئيسية", en: "Home" },
     { href: "about/",    ar: "نبذة والخبرة", en: "About & experience" },
     { href: "work/",     ar: "نماذج الأعمال", en: "Work samples" },
-    { href: "projects/", ar: "المشاريع", en: "Projects" },
     { href: "library/",  ar: "المكتبة المعرفية", en: "Knowledge Library" },
     { href: "services/", ar: "الخدمات", en: "Services" },
     { href: "contact/",  ar: "تواصل", en: "Contact" }
