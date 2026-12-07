@@ -131,12 +131,17 @@
         <a class="btn btn-g" href="mailto:albashair.alawad@gmail.com"><svg><use href="#i-mail"/></svg><span data-ar="راسلني بالبريد" data-en="Email me">راسلني بالبريد</span></a>
         <a class="btn btn-g" href="#" data-cv><span data-ar="اطلب السيرة الذاتية" data-en="Request the CV">اطلب السيرة الذاتية</span></a>
       </div>
+      <p id="visits" hidden style="margin-top:28px;font-size:14px;opacity:.75"><span data-ar="زيارات الموقع حتى الآن:" data-en="Site visits so far:">زيارات الموقع حتى الآن:</span> <b id="visits-n" dir="ltr"></b></p>
     </div>
   </div>
 </section>
 <script src="assets/app.js"></script>
 <script>
 Site.init({ base: "" });
+fetch("https://albashair.goatcounter.com/counter/TOTAL.json")
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && d.count) { document.getElementById("visits-n").textContent = d.count; document.getElementById("visits").hidden = false; } })
+  .catch(() => {});
 </script>
 </body>
 </html>
