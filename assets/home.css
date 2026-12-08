@@ -170,3 +170,5 @@ nav li{flex:none}
 .pbar{width:100%;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(-90deg,var(--sky),var(--pink));transition:width 1.5s ease-in-out}
 #boot{cursor:pointer}
 .go::after{content:" ←"}
+/* أمان: تختفي المقدمة تلقائياً حتى لو تعطل السكربت */
+#boot{animation:bootoff .6s 3.2s forwards}@keyframes bootoff{to{opacity:0;visibility:hidden}}
