@@ -493,3 +493,65 @@ html[data-theme="dark"] .modal-card{background:var(--surface-solid)}
   padding:9px 12px;margin-bottom:12px}
 .modal-note{font-size:12px;color:var(--muted);line-height:1.75;margin-top:14px;text-align:center}
 @media(max-width:560px){.modal-card{padding:22px}}
+
+/* ==========================================================================
+   Navy data theme (2026-12) — same look as the home page.
+   Applies to every page that uses this stylesheet; both theme values share it.
+   ========================================================================== */
+:root,html[data-theme="dark"],html[data-theme="light"]{
+  color-scheme:dark;
+  --accent:#8fd3ff; --accent-2:#ff5c8a; --accent-3:#5fb8ec; --accent-soft:#123a5e;
+  --mint:#8fd3ff; --teal:#5fb8ec; --navy:#8fd3ff; --plum:#c3a6ff; --olive:#7fd6a8; --peach:#ffb38a;
+  --ink:#ffffff; --ink-2:#d6e4f0; --muted:#a3bfd8;
+  --bg:#0a2540;
+  --surface:#0f3456; --surface-strong:#123c63; --surface-solid:#0f3456;
+  --surface-2:#0c2b4a; --surface-3:#163f66;
+  --line:rgba(143,211,255,.16); --line-2:rgba(143,211,255,.10);
+  --glass-hi:inset 0 0 0 0 transparent; --blur:none;
+  --ok:#5fd39b; --warn:#f3c26b; --bad:#ff5c8a; --bad-2:#ff8fab;
+  --ok-soft:#123d3a; --warn-soft:#3a3420; --bad-soft:#3d1f33;
+  --shadow-s:0 1px 2px rgba(0,0,0,.25); --shadow-m:0 10px 30px -12px rgba(0,0,0,.5);
+  --shadow-l:0 30px 60px -24px rgba(0,0,0,.6); --shadow-a:0 8px 22px -8px rgba(255,92,138,.45);
+  --fd:'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --fa:'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --grid:rgba(143,211,255,.12);
+}
+body{background:var(--bg);font-size:16.5px}
+body::before,html[data-theme="dark"] body::before{
+  background:radial-gradient(ellipse 80% 50% at 70% 0%,#123f6a,transparent 70%),
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px;
+  opacity:.9}
+::selection{background:var(--accent-2);color:#fff}
+header,html[data-theme="dark"] header{background:rgba(10,37,64,.9);box-shadow:none;border-bottom:1px solid var(--line)}
+.mark{background:#0f3456 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 20 L10 17 L14 19 L18 12 L22 15 L27 7' fill='none' stroke='%238fd3ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27' cy='7' r='2.6' fill='%23ff5c8a'/%3E%3C/svg%3E") center/26px no-repeat;
+  border:1px solid rgba(143,211,255,.3);font-size:0;color:transparent;box-shadow:none;border-radius:10px}
+.brand{font-weight:700}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover,.navlinks a.on{background:transparent;color:#fff;box-shadow:inset 0 -2px 0 var(--accent-2);border-radius:0}
+.navlinks a[href$="contact/"]{background:var(--accent-2);color:#fff;border-radius:9px;margin-inline-start:8px;box-shadow:none}
+#theme{display:none}
+.iconbtn{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+.btn-p{background:var(--accent-2);color:#fff;box-shadow:none}
+.btn-p:hover{box-shadow:var(--shadow-a)}
+.btn-p:active{background:#e94a78}
+.btn-g{background:rgba(10,37,64,.5);border-color:rgba(143,211,255,.3);color:#fff;box-shadow:none}
+.btn-g:hover{color:#fff;border-color:var(--accent)}
+.sec-eyebrow{color:var(--accent-2);letter-spacing:0;font-size:14px}
+.sec-eyebrow::after{display:none}
+h1,h2,h3{font-weight:700}
+.alt,html[data-theme="dark"] .alt{background:var(--surface-2);border-block:1px solid var(--line)}
+.card{background:var(--surface);box-shadow:none;border-color:var(--line)}
+.card:hover{border-color:var(--accent)}
+.note,html[data-theme="dark"] .note,.insight,html[data-theme="dark"] .insight{background:var(--surface-2)}
+.modal-card,html[data-theme="dark"] .modal-card{background:var(--surface)}
+input,select,textarea{background:var(--bg);color:var(--ink);border-color:var(--line)}
+@media(max-width:980px){.navlinks{background:rgba(10,37,64,.97)}.navlinks a[href$="contact/"]{margin:6px 0 0}}
+/* the knowledge library app keeps its own palette: map it onto the navy theme */
+html body .ndi.ndi{
+  --bg:#0a2540; --surface:#0f3456; --surface-2:#0c2b4a; --ink:#ffffff; --ink-2:#d6e4f0; --ink-3:#a3bfd8;
+  --line:rgba(143,211,255,.18); --accent:#ff5c8a; --accent-soft:#3d1f33; --gold:#f3c26b; --gold-soft:#3a3420;
+  --dg:#8c9eff; --dg-soft:#232845; --dq:#81c784; --dq-soft:#1f3322; --mcm:#4db6ac; --mcm-soft:#173230;
+  --rmd:#ffb74d; --rmd-soft:#3a2b17; --dcm:#f48fb1; --dcm-soft:#3a1d2a; --dm:#b0bec5; --dm-soft:#262d33; --oe:#b39ddb; --oe-soft:#2c2540;
+  --warn:#ffab91; --warn-soft:#3a2219; --ok:#7bc89a; --bad:#ef9a9a; --do:#bcaaa4;--dam:#90caf9;--dsi:#80deea;--bia:#ce93d8;--dvr:#e6c35c;--od:#ffab91;--foi:#b0bec5;--dc:#ef9a9a;--pdp:#b39ddb;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}

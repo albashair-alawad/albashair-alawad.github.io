@@ -172,3 +172,4 @@ nav li{flex:none}
 .go::after{content:" ←"}
 /* أمان: تختفي المقدمة تلقائياً حتى لو تعطل السكربت */
 #boot{animation:bootoff .6s 3.2s forwards}@keyframes bootoff{to{opacity:0;visibility:hidden}}
+@media(max-width:1100px){nav{position:sticky;background:rgba(10,37,64,.94);border-color:var(--line)}.hero{padding-top:40px;min-height:calc(100svh - 110px)}}
