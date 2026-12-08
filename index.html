@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,132 +12,91 @@
 <meta property="og:image" content="assets/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/pages.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/home.css">
   <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><div class="con">
+  <div class="top"><i></i><i></i><i></i></div>
+  <pre id="out"></pre>
+  <div class="row"><span>البشير العوض</span><button id="skip" type="button">تخطَّ ←</button></div>
+</div></div>
 
-<a id="top"></a>
-<section class="hero">
-  <div class="dots"></div><div class="glow"></div><div class="glow"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f3456" stroke="rgba(143,211,255,.3)"/><path d="M5 20 L10 17 L14 19 L18 12 L22 15 L27 7" fill="none" stroke="#8fd3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="7" r="2.6" fill="#ff5c8a"/></svg><span>البشير العوض<small>جودة البيانات · الحوكمة · ذكاء الأعمال</small></span></a>
+  <ul><li><a href="#top">الرئيسية</a></li><li><a href="about/">نبذة</a></li><li><a href="projects/" data-ar="الخبرات العملية" data-en="Professional experience">الخبرات العملية</a></li><li><a href="work/">نماذج الأعمال</a></li><li><a href="library/" data-ar="المكتبة المعرفية" data-en="Knowledge Library">المكتبة المعرفية</a></li><li><a href="services/" data-ar="الخدمات" data-en="Services">الخدمات</a></li></ul>
+  <a class="cta" href="contact/" data-ar="تواصل" data-en="Contact">تواصل</a>
+</div></nav>
+
+<header class="hero" id="top">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1><span data-ar="قرارات مؤسسية أكثر ثقة" data-en="More confident institutional decisions">قرارات مؤسسية أكثر ثقة</span> <span class="h1-accent" data-ar="تبدأ من بيانات موثوقة" data-en="begin with trustworthy data">تبدأ من بيانات موثوقة</span></h1>
-        <div class="roles">
-          <span class="chip"><svg><use href="#i-shield"/></svg><span data-ar="جودة وحوكمة البيانات" data-en="Data Quality & Governance">جودة وحوكمة البيانات</span></span>
-          <span class="chip"><svg><use href="#i-chart"/></svg><span data-ar="ذكاء الأعمال" data-en="Business Intelligence">ذكاء الأعمال</span></span>
-          <span class="chip"><svg><use href="#i-flow"/></svg><span data-ar="تحليل الأعمال وإدارة المشاريع" data-en="Business Analysis & Project Management">تحليل الأعمال وإدارة المشاريع</span></span>
-          <span class="chip"><svg><use href="#i-sigma"/></svg><span data-ar="الإحصاء التطبيقي" data-en="Applied Statistics">الإحصاء التطبيقي</span></span>
-        </div>
-        <p class="lead" data-ar="لا تُشترى الثقة في الرقم بأداة. تُبنى بقياس يُظهر أين الخلل، وحوكمة تحدّد من يملكه، وأدلة تصمد أمام التقييم. أعمل على هذه الطبقة مع الجهات الحكومية والمؤسسات، وأقودها كمشاريع لها نطاق وجدول ومخرجات متفق عليها قبل البدء." data-en="Trust in a number is not bought with a tool. It is built by measurement that shows where the fault is, governance that establishes who owns it, and evidence that holds up under assessment. I work on that layer with government entities and organizations, and run it as projects with a scope, a schedule and deliverables agreed before kickoff.">لا تُشترى الثقة في الرقم بأداة. تُبنى بقياس يُظهر أين الخلل، وحوكمة تحدّد من يملكه، وأدلة تصمد أمام التقييم. أعمل على هذه الطبقة مع الجهات الحكومية والمؤسسات، وأقودها كمشاريع لها نطاق وجدول ومخرجات متفق عليها قبل البدء.</p>
-        <div class="hero-cta">
-          <a class="btn btn-p" href="contact/"><svg><use href="#i-mail"/></svg><span data-ar="ناقش جاهزية بياناتك للتقييم" data-en="Discuss your data's assessment readiness">ناقش جاهزية بياناتك للتقييم</span></a>
-          <a class="btn btn-g" href="work/"><svg><use href="#i-grid"/></svg><span data-ar="شاهد طريقة العمل" data-en="See the method">شاهد طريقة العمل</span></a>
-        </div>
-      </div>
-      <div class="portrait-wrap">
-        <div class="ring"></div>
-        <div class="portrait">
-          <img src="assets/profile.jpg" alt="البشير العوض محمد أحمد" width="400" height="400" loading="eager" decoding="async">
-        </div>
-        <div class="float f1"><svg><use href="#i-flow"/></svg><span>PMP</span></div>
-        <div class="float f2"><svg><use href="#i-db"/></svg><span>CDMP</span></div>
-        <div class="float f3"><svg><use href="#i-chart"/></svg><span>PL-300</span></div>
-        <div class="float f4"><svg><use href="#i-target"/></svg><span>PMI-PMOCP</span></div>
-      </div>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><b data-count="11" data-suffix="+">0</b><span data-ar="سنة من الخبرة المهنية" data-en="Years of professional experience">سنة من الخبرة المهنية</span></div>
-      <div class="stat"><b data-count="4">0</b><span data-ar="شهادات مهنية دولية" data-en="International certifications">شهادات مهنية دولية</span></div>
-      <div class="stat"><b data-count="4">0</b><span data-ar="نماذج عمل تفاعلية" data-en="Interactive work samples">نماذج عمل تفاعلية</span></div>
-      <div class="stat"><b data-count="20" data-suffix="+">0</b><span data-ar="باحثاً ومستشاراً ضمن فرق العمل" data-en="Researchers & consultants in the teams">باحثاً ومستشاراً ضمن فرق العمل</span></div>
-    </div>
+    <p class="role"><span data-ar="جودة وحوكمة البيانات" data-en="Data Quality & Governance">جودة وحوكمة البيانات</span><span data-ar="ذكاء الأعمال" data-en="Business Intelligence">ذكاء الأعمال</span><span data-ar="تحليل الأعمال وإدارة المشاريع" data-en="Business Analysis & Project Management">تحليل الأعمال وإدارة المشاريع</span><span data-ar="الإحصاء التطبيقي" data-en="Applied Statistics">الإحصاء التطبيقي</span></p>
+    <h1>قرارات مؤسسية أكثر ثقة <span class="soft">تبدأ من بيانات موثوقة</span></h1>
+    <p class="lead" data-ar="لا تُشترى الثقة في الرقم بأداة. تُبنى بقياس يُظهر أين الخلل، وحوكمة تحدّد من يملكه، وأدلة تصمد أمام التقييم. أعمل على هذه الطبقة مع الجهات الحكومية والمؤسسات، وأقودها كمشاريع لها نطاق وجدول ومخرجات متفق عليها قبل البدء." data-en="Trust in a number is not bought with a tool. It is built by measurement that shows where the fault is, governance that establishes who owns it, and evidence that holds up under assessment. I work on that layer with government entities and organizations, and run it as projects with a scope, a schedule and deliverables agreed before kickoff.">لا تُشترى الثقة في الرقم بأداة. تُبنى بقياس يُظهر أين الخلل، وحوكمة تحدّد من يملكه، وأدلة تصمد أمام التقييم. أعمل على هذه الطبقة مع الجهات الحكومية والمؤسسات، وأقودها كمشاريع لها نطاق وجدول ومخرجات متفق عليها قبل البدء.</p>
+    <div class="btns"><a class="btn p" href="contact/" data-ar="ناقش جاهزية بياناتك للتقييم" data-en="Discuss your data's assessment readiness">ناقش جاهزية بياناتك للتقييم</a><a class="btn" href="#how" data-ar="شاهد طريقة العمل" data-en="See the method">شاهد طريقة العمل</a></div>
+    <div class="certs"><span>PMP</span><span>CDMP</span><span>PL-300</span><span>PMI-PMOCP</span></div>
   </div>
-</section>
-
-
-<section>
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-eyebrow" data-ar="كيف أعمل" data-en="How I work">كيف أعمل</div>
-      <h2 data-ar="ثلاثة أسئلة أعمل عليها مع القيادات" data-en="Three questions I work on with leadership">ثلاثة أسئلة أعمل عليها مع القيادات</h2>
-      <p class="sec-sub" data-ar="كل مشروع يبدأ بأحد هذه الأسئلة، وينتهي بإجابة يمكن قياسها." data-en="Every engagement starts from one of these questions and ends with an answer that can be measured.">كل مشروع يبدأ بأحد هذه الأسئلة، وينتهي بإجابة يمكن قياسها.</p>
-    </div>
-    <div class="hubgrid reveal">
-      <div class="hubcard"><div class="ci"><b>١</b></div>
-        <h3 data-ar="أي أرقامنا لا نثق بها، ولماذا؟" data-en="Which of our numbers do we not trust, and why?">أي أرقامنا لا نثق بها، ولماذا؟</h3>
-        <p data-ar="قياس جودة البيانات الحرجة بالأرقام، وتتبع أسباب الخلل إلى مصدرها في النظام أو التعريف أو الإدخال." data-en="Measuring critical data quality in numbers, and tracing faults back to their source in the system, the definition or the entry point.">قياس جودة البيانات الحرجة بالأرقام، وتتبع أسباب الخلل إلى مصدرها في النظام أو التعريف أو الإدخال.</p></div>
-      <div class="hubcard"><div class="ci"><b>٢</b></div>
-        <h3 data-ar="من يملك البيانات، ومن يُسأل عنها؟" data-en="Who owns the data, and who answers for it?">من يملك البيانات، ومن يُسأل عنها؟</h3>
-        <p data-ar="حوكمة بأسماء ومسؤوليات لا بمسمّيات: سياسات وإجراءات وأدوار ملكية وإشراف تحفظ أي تحسين من التراجع." data-en="Governance with names and responsibilities, not titles: policies, procedures and ownership roles that keep any improvement from slipping back.">حوكمة بأسماء ومسؤوليات لا بمسمّيات: سياسات وإجراءات وأدوار ملكية وإشراف تحفظ أي تحسين من التراجع.</p></div>
-      <div class="hubcard"><div class="ci"><b>٣</b></div>
-        <h3 data-ar="ماذا نستطيع أن نُثبت يوم التقييم؟" data-en="What can we prove on assessment day?">ماذا نستطيع أن نُثبت يوم التقييم؟</h3>
-        <p data-ar="جاهزية المؤشر الوطني للبيانات وملف أدلة يُقبل، ولوحات تُظهر التقدم للقيادة قبل أن يسأل المقيّم." data-en="National data index readiness with an evidence file that is accepted, and dashboards that show leadership the progress before the assessor asks.">جاهزية المؤشر الوطني للبيانات وملف أدلة يُقبل، ولوحات تُظهر التقدم للقيادة قبل أن يسأل المقيّم.</p></div>
-    </div>
+  <div class="spc" id="spcbox"><svg id="spc" aria-label="مخطط ضبط إحصائي توضيحي ببيانات محاكاة" role="img"></svg><div class="tip" id="tip"></div></div>
+  <div class="hero-kpis">
+    <div class="hk"><span class="num" data-n="11">0</span><small data-ar="سنة من الخبرة المهنية" data-en="Years of professional experience">سنة من الخبرة المهنية</small></div>
+    <div class="hk"><span class="num" data-n="4">0</span><small data-ar="شهادات مهنية دولية" data-en="International certifications">شهادات مهنية دولية</small></div>
+    <div class="hk"><span class="num" data-n="4">0</span><small data-ar="نماذج عمل تفاعلية" data-en="Interactive work samples">نماذج عمل تفاعلية</small></div>
+    <div class="hk"><span class="num" data-n="20">0</span><small data-ar="باحثاً ومستشاراً ضمن فرق العمل" data-en="Researchers & consultants in the teams">باحثاً ومستشاراً ضمن فرق العمل</small></div>
   </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-eyebrow" data-ar="تصفّح الموقع" data-en="Browse the site">تصفّح الموقع</div>
-      <h2 data-ar="ابدأ من القسم الذي يهمّك" data-en="Start from the section you need">ابدأ من القسم الذي يهمّك</h2>
-      <p class="sec-sub" data-ar="كل قسم في صفحة مستقلة، حتى تصل إلى ما تبحث عنه مباشرة." data-en="Each section lives on its own page, so you reach what you are looking for directly.">كل قسم في صفحة مستقلة، حتى تصل إلى ما تبحث عنه مباشرة.</p>
-    </div>
-    <div class="hubgrid reveal">
-      <a class="hubcard" href="about/"><div class="ci"><svg><use href="#i-cap"/></svg></div>
-        <h3 data-ar="نبذة والشهادات" data-en="About and credentials">نبذة والشهادات</h3>
-        <p data-ar="من أنا، وعلى أي طبقة أعمل، والخلفية الكمية، والشهادات المهنية والمؤهلات الأكاديمية." data-en="Who I am, which layer I work on, my quantitative background, certifications and academic qualifications.">من أنا، وعلى أي طبقة أعمل، والخلفية الكمية، والشهادات المهنية والمؤهلات الأكاديمية.</p>
-        <span class="go" data-ar="اطّلع" data-en="Open">اطّلع</span></a>
-      <a class="hubcard" href="projects/"><div class="ci"><svg><use href="#i-factory"/></svg></div>
-        <h3 data-ar="الخبرات العملية" data-en="Professional experience">الخبرات العملية</h3>
-        <p data-ar="المسار المهني منذ ٢٠١٥: الأدوار والجهات والفترات، والأثر في كل مرحلة." data-en="The professional path since 2015: roles, organisations, periods and the impact at each stage.">المسار المهني منذ ٢٠١٥: الأدوار والجهات والفترات، والأثر في كل مرحلة.</p>
-        <span class="go" data-ar="اطّلع" data-en="Open">اطّلع</span></a>
-      <a class="hubcard" href="work/"><div class="ci"><svg><use href="#i-grid"/></svg></div>
-        <h3 data-ar="نماذج الأعمال التفاعلية" data-en="Interactive work samples">نماذج الأعمال التفاعلية</h3>
-        <p data-ar="أربعة نماذج تفاعلية تبيّن كيف يتحول القياس إلى قرار: الامتثال والنضج، وجودة البيانات، ومؤشرات الأداء، والتحليل الإحصائي." data-en="Four interactive samples showing how measurement turns into decisions: compliance and maturity, data quality, performance indicators, and statistical analysis.">أربعة نماذج تفاعلية تبيّن كيف يتحول القياس إلى قرار: الامتثال والنضج، وجودة البيانات، ومؤشرات الأداء، والتحليل الإحصائي.</p>
-        <span class="go" data-ar="استعرض" data-en="Open">استعرض</span></a>
-      <a class="hubcard" href="library/"><div class="ci"><svg><use href="#i-book"/></svg></div>
-        <h3 data-ar="المكتبة المعرفية" data-en="Knowledge Library">المكتبة المعرفية</h3>
-        <p data-ar="١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، وجسر إلى المؤشر الوطني بنسخته الجديدة، و٥٦٨ سؤال فهم، وصفحة تُبيّن حدود المرجع وتعارضات مصادره. مرجع عربي مفتوح، مجاناً." data-en="191 specifications from the national data management controls, a bridge to the National Data Index in its new version, 568 comprehension questions, and a page setting out the reference's limits and the conflicts between its sources. An open Arabic reference, free.">١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، وجسر إلى المؤشر الوطني بنسخته الجديدة، و٥٦٨ سؤال فهم، وصفحة تُبيّن حدود المرجع وتعارضات مصادره. مرجع عربي مفتوح، مجاناً.</p>
-        <span class="go" data-ar="افتح المكتبة" data-en="Open the library">افتح المكتبة</span></a>
-      <a class="hubcard" href="services/"><div class="ci"><svg><use href="#i-flow"/></svg></div>
-        <h3 data-ar="الخدمات" data-en="Services">الخدمات</h3>
-        <p data-ar="أربع طبقات متتابعة — تشخيص، تأسيس، تفعيل، نقل قدرة — ولكل طبقة مخرج محدد، مع تصريح بما هو خارج النطاق." data-en="Four successive layers — diagnose, establish, activate, transfer capability — each with a defined deliverable, plus a statement of what falls outside the scope.">أربع طبقات متتابعة — تشخيص، تأسيس، تفعيل، نقل قدرة — ولكل طبقة مخرج محدد، مع تصريح بما هو خارج النطاق.</p>
-        <span class="go" data-ar="اطّلع" data-en="Open">اطّلع</span></a>
-      <a class="hubcard" href="contact/"><div class="ci"><svg><use href="#i-mail"/></svg></div>
-        <h3 data-ar="تواصل" data-en="Contact">تواصل</h3>
-        <p data-ar="للمشاريع الاستشارية، وتنظيم دورة Power BI أو محاضرة لفريقكم، وللفرص الوظيفية والقيادية." data-en="For consulting engagements, arranging a Power BI course or a talk for your team, and for roles and leadership opportunities.">للمشاريع الاستشارية، وتنظيم دورة Power BI أو محاضرة لفريقكم، وللفرص الوظيفية والقيادية.</p>
-        <span class="go" data-ar="راسلني" data-en="Get in touch">راسلني</span></a>
-    </div>
-  </div>
-</section>
+</header>
 
-<section>
-  <div class="wrap">
-    <div class="note reveal">
-      <b data-ar="مرجع مجاني قبل أي حديث" data-en="A free reference before any conversation">مرجع مجاني قبل أي حديث</b>
-      <span data-ar="المكتبة المعرفية مفتوحة للجميع: ١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، و٥٦٨ سؤال فهم، وجسر إلى المؤشر الوطني بنسخته الجديدة. استخدمها لتقدير وضع جهتك بنفسك." data-en="The Knowledge Library is open to everyone: 191 specifications from the national data management controls, 568 comprehension questions, and a bridge to the new National Data Index. Use it to gauge where your organization stands on your own.">المكتبة المعرفية مفتوحة للجميع: ١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، و٥٦٨ سؤال فهم، وجسر إلى المؤشر الوطني بنسخته الجديدة. استخدمها لتقدير وضع جهتك بنفسك.</span>
-      <div style="margin-top:14px"><a class="btn btn-g" href="library/"><svg><use href="#i-book"/></svg><span data-ar="افتح المكتبة" data-en="Open the library">افتح المكتبة</span></a></div>
-    </div>
-    <div class="sec-head reveal" style="margin-top:56px;text-align:center">
-      <h2 data-ar="ما الرقم الذي لا تثق به اليوم؟" data-en="Which number do you not trust today?">ما الرقم الذي لا تثق به اليوم؟</h2>
-      <p class="sec-sub" style="margin-inline:auto" data-ar="تقرير لا يتفق مع آخر، أو مؤشر لا يعرف أحد مصدره، أو تقييم وطني يقترب موعده. أخبرني بالسياق، وأعود إليك بتصوّر أولي للنطاق والخطوة الأولى قبل أي التزام." data-en="A report that disagrees with another, an indicator nobody can source, or a national assessment drawing near. Tell me the context and I will come back with an initial view of scope and the first step, before any commitment.">تقرير لا يتفق مع آخر، أو مؤشر لا يعرف أحد مصدره، أو تقييم وطني يقترب موعده. أخبرني بالسياق، وأعود إليك بتصوّر أولي للنطاق والخطوة الأولى قبل أي التزام.</p>
-      <div class="hero-cta" style="justify-content:center;margin-top:18px">
-        <a class="btn btn-p" href="https://wa.me/966548416461" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-ar="تواصل عبر واتساب" data-en="Message on WhatsApp">تواصل عبر واتساب</span></a>
-        <a class="btn btn-g" href="mailto:albashair.alawad@gmail.com"><svg><use href="#i-mail"/></svg><span data-ar="راسلني بالبريد" data-en="Email me">راسلني بالبريد</span></a>
-        <a class="btn btn-g" href="#" data-cv><span data-ar="اطلب السيرة الذاتية" data-en="Request the CV">اطلب السيرة الذاتية</span></a>
-      </div>
-      <p id="visits" hidden style="margin-top:28px;font-size:14px;opacity:.75"><span data-ar="زيارات الموقع حتى الآن:" data-en="Site visits so far:">زيارات الموقع حتى الآن:</span> <b id="visits-n" dir="ltr"></b></p>
-    </div>
+<section class="band story" id="how"><div class="wrap sgrid">
+  <div class="steps">
+    <p class="kick" data-ar="كيف أعمل" data-en="How I work">كيف أعمل</p>
+    <h2 data-ar="ثلاثة أسئلة أعمل عليها مع القيادات" data-en="Three questions I work on with leadership">ثلاثة أسئلة أعمل عليها مع القيادات</h2>
+    <p class="sub" style="margin:0" data-ar="كل مشروع يبدأ بأحد هذه الأسئلة، وينتهي بإجابة يمكن قياسها." data-en="Every engagement starts from one of these questions and ends with an answer that can be measured.">كل مشروع يبدأ بأحد هذه الأسئلة، وينتهي بإجابة يمكن قياسها.</p>
+    <div class="step on" data-i="0"><span class="n">١</span><h3 data-ar="أي أرقامنا لا نثق بها، ولماذا؟" data-en="Which of our numbers do we not trust, and why?">أي أرقامنا لا نثق بها، ولماذا؟</h3><p data-ar="قياس جودة البيانات الحرجة بالأرقام، وتتبع أسباب الخلل إلى مصدرها في النظام أو التعريف أو الإدخال." data-en="Measuring critical data quality in numbers, and tracing faults back to their source in the system, the definition or the entry point.">قياس جودة البيانات الحرجة بالأرقام، وتتبع أسباب الخلل إلى مصدرها في النظام أو التعريف أو الإدخال.</p></div>
+    <div class="step" data-i="1"><span class="n">٢</span><h3 data-ar="من يملك البيانات، ومن يُسأل عنها؟" data-en="Who owns the data, and who answers for it?">من يملك البيانات، ومن يُسأل عنها؟</h3><p data-ar="حوكمة بأسماء ومسؤوليات لا بمسمّيات: سياسات وإجراءات وأدوار ملكية وإشراف تحفظ أي تحسين من التراجع." data-en="Governance with names and responsibilities, not titles: policies, procedures and ownership roles that keep any improvement from slipping back.">حوكمة بأسماء ومسؤوليات لا بمسمّيات: سياسات وإجراءات وأدوار ملكية وإشراف تحفظ أي تحسين من التراجع.</p></div>
+    <div class="step" data-i="3"><span class="n">٣</span><h3 data-ar="ماذا نستطيع أن نُثبت يوم التقييم؟" data-en="What can we prove on assessment day?">ماذا نستطيع أن نُثبت يوم التقييم؟</h3><p data-ar="جاهزية المؤشر الوطني للبيانات وملف أدلة يُقبل، ولوحات تُظهر التقدم للقيادة قبل أن يسأل المقيّم." data-en="National data index readiness with an evidence file that is accepted, and dashboards that show leadership the progress before the assessor asks.">جاهزية المؤشر الوطني للبيانات وملف أدلة يُقبل، ولوحات تُظهر التقدم للقيادة قبل أن يسأل المقيّم.</p></div>
   </div>
-</section>
+  <div class="stage" id="stage" data-s="0" role="img" aria-label="رسم توضيحي ببيانات محاكاة">
+    <div class="slab" id="slab"></div>
+    <svg id="ss"></svg>
+  </div>
+</div></section>
+
+<section class="band" id="browse"><div class="wrap">
+  <p class="kick">تصفّح الموقع</p>
+  <h2 data-ar="ابدأ من القسم الذي يهمّك" data-en="Start from the section you need">ابدأ من القسم الذي يهمّك</h2>
+  <p class="sub" data-ar="كل قسم في صفحة مستقلة، حتى تصل إلى ما تبحث عنه مباشرة." data-en="Each section lives on its own page, so you reach what you are looking for directly.">كل قسم في صفحة مستقلة، حتى تصل إلى ما تبحث عنه مباشرة.</p>
+  <div class="cards">
+    <a class="card wide rv" href="work/">
+      <div class="shots"><img src="dashboards/powerbi/img/ndmo.jpg" alt="" loading="lazy"><img src="dashboards/powerbi/img/college.jpg" alt="" loading="lazy"><img src="dashboards/powerbi/img/operations.jpg" alt="" loading="lazy"></div>
+      <div class="cb"><b data-ar="نماذج الأعمال التفاعلية" data-en="Interactive work samples">نماذج الأعمال التفاعلية</b><p data-ar="أربعة نماذج تفاعلية تبيّن كيف يتحول القياس إلى قرار: الامتثال والنضج، وجودة البيانات، ومؤشرات الأداء، والتحليل الإحصائي." data-en="Four interactive samples showing how measurement turns into decisions: compliance and maturity, data quality, performance indicators, and statistical analysis.">أربعة نماذج تفاعلية تبيّن كيف يتحول القياس إلى قرار: الامتثال والنضج، وجودة البيانات، ومؤشرات الأداء، والتحليل الإحصائي.</p><span class="go">استعرض ←</span></div>
+    </a>
+    <a class="card rv" href="about/"><svg viewBox="0 0 200 56" aria-hidden="true"><path d="M0 50 C60 50 70 4 100 4 S140 50 200 50" fill="rgba(143,211,255,.15)" stroke="#8fd3ff" stroke-width="2.5"/><line x1="100" y1="4" x2="100" y2="50" stroke="#ff5c8a" stroke-width="2"/></svg><b data-ar="نبذة والشهادات" data-en="About and credentials">نبذة والشهادات</b><p data-ar="من أنا، وعلى أي طبقة أعمل، والخلفية الكمية، والشهادات المهنية والمؤهلات الأكاديمية." data-en="Who I am, which layer I work on, my quantitative background, certifications and academic qualifications.">من أنا، وعلى أي طبقة أعمل، والخلفية الكمية، والشهادات المهنية والمؤهلات الأكاديمية.</p><span class="go">اطّلع ←</span></a>
+    <a class="card rv" href="projects/"><svg viewBox="0 0 200 56" aria-hidden="true"><line x1="0" y1="28" x2="200" y2="28" stroke="#1d4a73" stroke-width="2"/><g fill="#8fd3ff"><circle cx="186" cy="28" r="6"/><circle cx="130" cy="28" r="6"/><circle cx="74" cy="28" r="6"/></g><circle cx="18" cy="28" r="8" fill="#ff5c8a"/></svg><b data-ar="الخبرات العملية" data-en="Professional experience">الخبرات العملية</b><p data-ar="المسار المهني منذ ٢٠١٥: الأدوار والجهات والفترات، والأثر في كل مرحلة." data-en="The professional path since 2015: roles, organisations, periods and the impact at each stage.">المسار المهني منذ ٢٠١٥: الأدوار والجهات والفترات، والأثر في كل مرحلة.</p><span class="go">اطّلع ←</span></a>
+    <a class="card rv" href="library/"><svg viewBox="0 0 200 56" aria-hidden="true"><g fill="#8fd3ff"><rect x="176" y="6" width="14" height="46" rx="2"/><rect x="156" y="12" width="14" height="40" rx="2"/><rect x="136" y="4" width="14" height="48" rx="2"/></g><rect x="112" y="10" width="14" height="42" rx="2" fill="#ff5c8a" transform="rotate(-10 119 52)"/></svg><b data-ar="المكتبة المعرفية" data-en="Knowledge Library">المكتبة المعرفية</b><p data-ar="١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، وجسر إلى المؤشر الوطني بنسخته الجديدة، و٥٦٨ سؤال فهم، وصفحة تُبيّن حدود المرجع وتعارضات مصادره. مرجع عربي مفتوح، مجاناً." data-en="191 specifications from the national data management controls, a bridge to the National Data Index in its new version, 568 comprehension questions, and a page setting out the reference's limits and the conflicts between its sources. An open Arabic reference, free.">١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، وجسر إلى المؤشر الوطني بنسخته الجديدة، و٥٦٨ سؤال فهم، وصفحة تُبيّن حدود المرجع وتعارضات مصادره. مرجع عربي مفتوح، مجاناً.</p><span class="go">افتح المكتبة ←</span></a>
+    <a class="card rv" href="services/"><svg viewBox="0 0 200 56" aria-hidden="true"><line x1="20" y1="28" x2="180" y2="28" stroke="#8fd3ff" stroke-width="2"/><g fill="#0f3456" stroke="#8fd3ff" stroke-width="2.5"><circle cx="180" cy="28" r="9"/><circle cx="127" cy="28" r="9"/><circle cx="73" cy="28" r="9"/></g><circle cx="20" cy="28" r="9" fill="#0f3456" stroke="#ff5c8a" stroke-width="2.5"/></svg><b data-ar="الخدمات" data-en="Services">الخدمات</b><p data-ar="أربع طبقات متتابعة — تشخيص، تأسيس، تفعيل، نقل قدرة — ولكل طبقة مخرج محدد، مع تصريح بما هو خارج النطاق." data-en="Four successive layers — diagnose, establish, activate, transfer capability — each with a defined deliverable, plus a statement of what falls outside the scope.">أربع طبقات متتابعة — تشخيص، تأسيس، تفعيل، نقل قدرة — ولكل طبقة مخرج محدد، مع تصريح بما هو خارج النطاق.</p><span class="go">اطّلع ←</span></a>
+    <a class="card rv" href="contact/"><svg viewBox="0 0 200 56" aria-hidden="true"><rect x="120" y="8" width="70" height="40" rx="6" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><polyline points="120,10 155,32 190,10" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><circle cx="114" cy="12" r="6" fill="#ff5c8a"/></svg><b data-ar="تواصل" data-en="Contact">تواصل</b><p data-ar="للمشاريع الاستشارية، وتنظيم دورة Power BI أو محاضرة لفريقكم، وللفرص الوظيفية والقيادية." data-en="For consulting engagements, arranging a Power BI course or a talk for your team, and for roles and leadership opportunities.">للمشاريع الاستشارية، وتنظيم دورة Power BI أو محاضرة لفريقكم، وللفرص الوظيفية والقيادية.</p><span class="go">راسلني ←</span></a>
+  </div>
+</div></section>
+
+<section class="band lib" id="library"><div class="wrap libin rv">
+  <div><h2 data-ar="مرجع مجاني قبل أي حديث" data-en="A free reference before any conversation">مرجع مجاني قبل أي حديث</h2><p class="sub" style="margin:0" data-ar="المكتبة المعرفية مفتوحة للجميع: ١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، و٥٦٨ سؤال فهم، وجسر إلى المؤشر الوطني بنسخته الجديدة. استخدمها لتقدير وضع جهتك بنفسك." data-en="The Knowledge Library is open to everyone: 191 specifications from the national data management controls, 568 comprehension questions, and a bridge to the new National Data Index. Use it to gauge where your organization stands on your own.">المكتبة المعرفية مفتوحة للجميع: ١٩١ مواصفة من ضوابط إدارة البيانات الوطنية، و٥٦٨ سؤال فهم، وجسر إلى المؤشر الوطني بنسخته الجديدة. استخدمها لتقدير وضع جهتك بنفسك.</p></div>
+  <a class="btn p" href="library/" data-ar="افتح المكتبة" data-en="Open the library">افتح المكتبة</a>
+</div></section>
+
+<section class="band end" id="contact"><div class="wrap">
+  <h2>ما الرقم الذي لا تثق به اليوم؟</h2>
+  <p class="sub" data-ar="تقرير لا يتفق مع آخر، أو مؤشر لا يعرف أحد مصدره، أو تقييم وطني يقترب موعده. أخبرني بالسياق، وأعود إليك بتصوّر أولي للنطاق والخطوة الأولى قبل أي التزام." data-en="A report that disagrees with another, an indicator nobody can source, or a national assessment drawing near. Tell me the context and I will come back with an initial view of scope and the first step, before any commitment.">تقرير لا يتفق مع آخر، أو مؤشر لا يعرف أحد مصدره، أو تقييم وطني يقترب موعده. أخبرني بالسياق، وأعود إليك بتصوّر أولي للنطاق والخطوة الأولى قبل أي التزام.</p>
+  <div class="btns"><a class="btn p" href="https://wa.me/966548416461" target="_blank" rel="noopener" data-ar="تواصل عبر واتساب" data-en="Message on WhatsApp">تواصل عبر واتساب</a><a class="btn" href="mailto:albashair.alawad@gmail.com" data-ar="راسلني بالبريد" data-en="Email me">راسلني بالبريد</a><a class="btn" href="#" data-cv data-ar="اطلب السيرة الذاتية" data-en="Request the CV">اطلب السيرة الذاتية</a></div>
+  <div class="visits" id="visits" hidden><span data-ar="زيارات الموقع حتى الآن:" data-en="Site visits so far:">زيارات الموقع حتى الآن:</span> <b class="num" id="visits-n" dir="ltr"></b></div>
+</div></section>
+
+<footer><div class="wrap"><span data-ar="البشير العوض محمد أحمد — جميع الحقوق محفوظة" data-en="Albashair Alawad Mohammed Ahmed — All rights reserved">البشير العوض محمد أحمد — جميع الحقوق محفوظة</span><span><a href="https://www.linkedin.com/in/albashair-alawad-269454121/" target="_blank" rel="noopener">LinkedIn</a> · albashair.alawad@gmail.com</span></div>
+<p class="wrap fdisc" data-ar="النماذج التفاعلية المنشورة توضيحية وتستخدم بيانات تجريبية مولّدة، ولا تتضمن بيانات تخص أي جهة أو عميل. والمحتوى المرجعي للتوعية والمعرفة، ولا يُعد استشارة تنظيمية رسمية." data-en="The published interactive samples are illustrative and use generated synthetic data; they contain no data belonging to any entity or client. The reference content is for awareness and knowledge and does not constitute formal regulatory advice.">النماذج التفاعلية المنشورة توضيحية وتستخدم بيانات تجريبية مولّدة، ولا تتضمن بيانات تخص أي جهة أو عميل. والمحتوى المرجعي للتوعية والمعرفة، ولا يُعد استشارة تنظيمية رسمية.</p></footer>
+
 <script src="assets/app.js"></script>
+<script src="assets/home.js"></script>
 <script>
-Site.init({ base: "" });
+document.addEventListener("click", e => { const a = e.target.closest("[data-cv]"); if (!a) return; e.preventDefault(); Site.openCv(); });
 fetch("https://albashair.goatcounter.com/counter/TOTAL.json")
   .then(r => r.ok ? r.json() : null)
   .then(d => { if (d && d.count) { document.getElementById("visits-n").textContent = d.count; document.getElementById("visits").hidden = false; } })
