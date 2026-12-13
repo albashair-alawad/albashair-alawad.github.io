@@ -300,3 +300,27 @@
 .svcs.s1{grid-template-columns:minmax(0,560px)}
 .svclh .nx{font-size:15px;color:var(--muted);opacity:.75;min-width:26px;height:26px;
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+
+/* service detail pages */
+a.svc-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+a.svc-link h3{color:var(--ink)}
+a.svc-link:hover h3{color:var(--accent)}
+.svcdl{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:760px}
+.svcdl li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 20px}
+.svcdl li b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.svcdl li span{font-size:14.5px;color:var(--muted)}
+.svcrel,.svccta{display:flex;gap:10px;flex-wrap:wrap}
+.svccta{margin:40px 0 10px}
+/* contact form */
+.cform{position:relative;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform .full{grid-column:1/-1}
+.cform label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.cform input,.cform select,.cform textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cform textarea{min-height:130px;resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform-ok{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-weight:500}
+@media(max-width:640px){.cform{grid-template-columns:1fr}}
+/* language switch */
+.langsw{font-size:13px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.langsw:hover{border-color:var(--accent);color:var(--accent)}

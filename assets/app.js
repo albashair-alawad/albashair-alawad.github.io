@@ -57,23 +57,28 @@
 </svg>`;
 
   /* ----------------------------------------------------------------- config */
+  /* en: true = the page has an English copy under /en/ */
   const NAV = [
-    { href: "",              ar: "الرئيسية", en: "Home" },
-    { href: "about/",    ar: "نبذة", en: "About" },
-    { href: "projects/", ar: "الخبرات العملية", en: "Experience" },
-    { href: "work/",     ar: "نماذج الأعمال", en: "Work samples" },
-    { href: "library/",  ar: "المكتبة المعرفية", en: "Knowledge Library" },
-    { href: "services/", ar: "الخدمات", en: "Services" },
-    { href: "contact/",  ar: "تواصل", en: "Contact" }
+    { href: "",              ar: "الرئيسية", en: "Home", hasEn: true },
+    { href: "about/",    ar: "نبذة", en: "About", hasEn: true },
+    { href: "projects/", ar: "الخبرات العملية", en: "Experience", hasEn: true },
+    { href: "work/",     ar: "نماذج الأعمال", en: "Work samples", hasEn: true },
+    { href: "library/",  ar: "المكتبة المعرفية", en: "Knowledge Library (Arabic)" },
+    { href: "services/", ar: "الخدمات", en: "Services", hasEn: true },
+    { href: "contact/",  ar: "تواصل", en: "Contact", hasEn: true }
   ];
 
   const LINKEDIN = "https://www.linkedin.com/in/albashair-alawad-269454121/";
   const WHATSAPP = "https://wa.me/966548416461";
   const EMAIL = "albashair.alawad@gmail.com";
 
-  /* العربية فقط: زر تبديل اللغة أُزيل من الموقع */
-  let lang = "ar";
-  try { store.set("lang", "ar"); } catch (e) {}
+  /* each language has its own URL: Arabic at the root, English under /en/.
+     The page's <html lang> decides; the switch links to the hreflang alternate. */
+  let lang = document.documentElement.lang === "en" ? "en" : "ar";
+  function altLink() {
+    const l = document.querySelector('link[rel="alternate"][hreflang="' + (lang === "en" ? "ar" : "en") + '"]');
+    return l ? new URL(l.getAttribute("href")).pathname : "";
+  }
 
   /* -------------------------------------------------------------- rendering */
   function header(base, isDash) {
@@ -82,16 +87,22 @@
     const here = last.endsWith(".html")
       ? (last === "index.html" ? "" : last)
       : (last ? last + "/" : "");
+    /* on English pages base points at /en/; pages without an English copy link to the Arabic root */
+    const root = lang === "en" ? "/" : base;
     const links = NAV.map(n => {
       const on = !isDash && n.href === here ? ' class="on"' : "";
-      return `<a href="${base}${n.href}"${on} data-ar="${n.ar}" data-en="${n.en}">${n.ar}</a>`;
+      const href = (lang === "en" && !n.hasEn ? root : base) + n.href;
+      return `<a href="${href}"${on} data-ar="${n.ar}" data-en="${n.en}">${lang === "en" ? n.en : n.ar}</a>`;
     }).join("");
+    const alt = altLink();
+    const sw = alt ? `<a class="langsw" href="${alt}" hreflang="${lang === "en" ? "ar" : "en"}" lang="${lang === "en" ? "ar" : "en"}">${lang === "en" ? "العربية" : "English"}</a>` : "";
     return `<header><div class="${isDash ? "wrap-wide" : "wrap"}"><nav>
   <a class="brand" href="${base}index.html">
     <span class="mark">BA</span>
-    <span>البشير العوض<small data-ar="جودة البيانات · الحوكمة · ذكاء الأعمال" data-en="Data Quality · Governance · BI">جودة البيانات · الحوكمة · ذكاء الأعمال</small></span>
+    <span>${lang === "en" ? "Albashair Alawad" : "البشير العوض"}<small data-ar="جودة البيانات · الحوكمة · ذكاء الأعمال" data-en="Data Quality · Governance · BI">جودة البيانات · الحوكمة · ذكاء الأعمال</small></span>
   </a>
   <div class="navlinks" id="nav">${links}</div>
+  ${sw}
   <button class="iconbtn" id="theme" aria-label="Theme"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
   <button class="iconbtn" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
 </nav></div></header>`;
@@ -270,6 +281,8 @@
     $$("[data-count]").forEach(e => co.observe(e));
 
     applyLang();
+    /* page scripts that render after init (e.g. the work grid) get translated too */
+    if (lang === "en") document.addEventListener("DOMContentLoaded", () => applyLangTo(document));
   }
 
   global.Site = { init, applyLang, applyLangTo, openCv, t, store, get lang() { return lang; }, LINKEDIN, WHATSAPP, EMAIL, $, $$ };

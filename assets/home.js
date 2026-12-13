@@ -7,8 +7,8 @@ const gauss=()=>{let u=0;for(let k=0;k<6;k++)u+=rnd();return u-3};
 
 /* intro: logo line draws and a bar fills, no text */
 const boot=$('boot'),pb=$('pb');let started=false,timer,done=false;
-const finish=()=>{if(done)return;done=true;clearTimeout(timer);pb.style.width='100%';boot.classList.add('done');start()};
-const tick=()=>{requestAnimationFrame(()=>{boot.classList.add('go');pb.style.width='100%'});timer=setTimeout(finish,1700)};
+const finish=()=>{if(done)return;done=true;clearTimeout(timer);pb.style.width='100%';boot.classList.add('done');setTimeout(()=>{boot.style.display='none'},320);start()};
+const tick=()=>{requestAnimationFrame(()=>{boot.classList.add('go');pb.style.width='100%'});timer=setTimeout(finish,500)};
 boot.addEventListener('click',finish);
 
 /* nav */

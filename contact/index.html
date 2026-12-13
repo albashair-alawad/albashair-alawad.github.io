@@ -10,6 +10,9 @@
 <meta property="og:description" content="للتواصل بشأن المشاريع الاستشارية في جودة البيانات وحوكمتها وذكاء الأعمال، وتنظيم دورة Power BI أو محاضرة لفريقكم — مع تصوّر أولي للنطاق والمخرجات قبل أي التزام.">
 <meta property="og:type" content="profile">
 <link rel="canonical" href="https://albashairalawad.com/contact/">
+<link rel="alternate" hreflang="ar" href="https://albashairalawad.com/contact/">
+<link rel="alternate" hreflang="en" href="https://albashairalawad.com/en/contact/">
+<link rel="alternate" hreflang="x-default" href="https://albashairalawad.com/contact/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:url" content="https://albashairalawad.com/contact/">
 <meta property="og:image" content="https://albashairalawad.com/assets/profile.jpg">
@@ -22,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/pages.css?v=2">
   <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -42,7 +45,7 @@
       <div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
           <a class="btn btn-p" href="https://wa.me/966548416461" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
-          <a class="btn btn-g" href="mailto:albashair.alawad@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9" data-cv><svg><use href="#i-mail"/></svg><span data-ar="اطلب السيرة الذاتية" data-en="Request the CV">اطلب السيرة الذاتية</span></a>
+          <a class="btn btn-g" href="?type=cv#form"><svg><use href="#i-mail"/></svg><span data-ar="اطلب السيرة الذاتية" data-en="Request the CV">اطلب السيرة الذاتية</span></a>
         </div>
       </div>
       <div class="clist">
@@ -52,14 +55,36 @@
         <div class="lnk" style="cursor:default"><div class="ci"><svg><use href="#i-pin"/></svg></div><div><b data-ar="الموقع" data-en="Location">الموقع</b><span data-ar="الرياض، المملكة العربية السعودية" data-en="Riyadh, Saudi Arabia">الرياض، المملكة العربية السعودية</span></div></div>
       </div>
     </div>
+
+    <form class="cform" id="form" action="https://formsubmit.co/albashair.alawad@gmail.com" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="رسالة جديدة من الموقع albashairalawad.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="fNext" value="https://albashairalawad.com/contact/?sent=1#form">
+      <input type="hidden" name="_autoresponse" id="fAuto" value="شكراً لتواصلك. وصلتني رسالتك وسأعود إليك قريباً. — البشير العوض | Thank you for getting in touch. Your message has reached me and I will get back to you soon. — Albashair Alawad">
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <div><label for="fName" data-ar="الاسم" data-en="Name">الاسم</label><input id="fName" name="name" type="text" required autocomplete="name" maxlength="120"></div>
+      <div><label for="fMail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label><input id="fMail" name="email" type="email" required autocomplete="email" dir="ltr" maxlength="160"></div>
+      <div class="full"><label for="fType" data-ar="نوع الطلب" data-en="Request type">نوع الطلب</label><select id="fType" name="request_type" required><option value="مشروع استشاري" data-k="consult" data-ar="مشروع استشاري" data-en="Consulting engagement">مشروع استشاري</option><option value="دورة Power BI أو محاضرة" data-k="training" data-ar="دورة Power BI أو محاضرة" data-en="Power BI course or talk">دورة Power BI أو محاضرة</option><option value="طلب السيرة الذاتية" data-k="cv" data-ar="طلب السيرة الذاتية" data-en="CV request">طلب السيرة الذاتية</option><option value="فرصة وظيفية أو قيادية" data-k="job" data-ar="فرصة وظيفية أو قيادية" data-en="Role or leadership opportunity">فرصة وظيفية أو قيادية</option><option value="أخرى" data-k="other" data-ar="أخرى" data-en="Other">أخرى</option></select></div>
+      <div class="full"><label for="fMsg" data-ar="الرسالة" data-en="Message">الرسالة</label><textarea id="fMsg" name="message" required maxlength="4000"></textarea></div>
+      <div class="full"><button class="btn btn-p" type="submit"><svg><use href="#i-mail"/></svg><span data-ar="إرسال" data-en="Send">إرسال</span></button></div>
+    </form>
+    <p class="cform-ok" id="formOk" hidden data-ar="وصلتني رسالتك، شكراً لك. ستصلك رسالة تأكيد على بريدك، وسأعود إليك قريباً." data-en="Your message has reached me, thank you. A confirmation will arrive in your inbox, and I will get back to you soon.">وصلتني رسالتك، شكراً لك. ستصلك رسالة تأكيد على بريدك، وسأعود إليك قريباً.</p>
     <p class="ctfoot" data-ar="وبالنسبة للفرص الوظيفية والقيادية في مجالات البيانات والتحليلات: يسعدني النظر فيها عبر القنوات أعلاه أو عبر LinkedIn." data-en="As for roles and leadership opportunities in data and analytics: I am glad to consider them through the channels above or via LinkedIn.">وبالنسبة للفرص الوظيفية والقيادية في مجالات البيانات والتحليلات: يسعدني النظر فيها عبر القنوات أعلاه أو عبر LinkedIn.</p>
   </div>
 </div>
 </section>
 
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v=2"></script>
 <script>
 Site.init({ base: "../" });
+</script>
+<script>
+(function(){var q=new URLSearchParams(location.search),k=q.get("type"),sel=document.getElementById("fType");
+if(k){[].forEach.call(sel.options,function(o){if(o.dataset.k===k)sel.value=o.value;});}
+if(q.get("sent")==="1"){document.getElementById("formOk").hidden=false;}
+if(document.documentElement.lang==="en"){document.getElementById("fNext").value="https://albashairalawad.com/en/contact/?sent=1#form";}
+document.addEventListener("click",function(ev){var a=ev.target.closest('a[href="?type=cv#form"]');if(!a)return;ev.preventDefault();sel.value=sel.querySelector('[data-k="cv"]').value;document.getElementById("form").scrollIntoView({behavior:"smooth"});document.getElementById("fName").focus({preventScroll:true});});
+})();
 </script>
 </body>
 </html>
