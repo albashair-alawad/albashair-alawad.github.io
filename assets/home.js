@@ -13,6 +13,13 @@ if(boot)boot.addEventListener('click',finish);
 
 /* nav */
 const nav=$('nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const bg=$('burger'),menu=$('navmenu');
+if(bg&&menu){if(document.documentElement.lang==='en')bg.setAttribute('aria-label','Menu');
+ const set=o=>{menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o?'true':'false')};
+ bg.addEventListener('click',e=>{e.stopPropagation();set(!menu.classList.contains('open'))});
+ menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);bg.focus()}});}
 
 /* SPC hero chart (simulated) */
 const N=52,mu=50,sd=4;const vals=Array.from({length:N},(_,i)=>mu+gauss()*sd*.85+(i>38?(i-38)*.3:0));

@@ -227,3 +227,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .tilt-on{transform-style:preserve-3d;will-change:transform}
 .card.tilt-on,.model.tilt-on{background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(143,211,255,.18),transparent 46%),linear-gradient(160deg,rgba(255,255,255,.07),transparent 42%)}
 @media(max-width:640px){.card,.model,.stage,.out{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+
+/* mobile menu (2026-12-15): burger on the left opens a vertical list, as in the earlier version */
+.burger{display:none;width:42px;height:42px;place-items:center;flex:none;border:1px solid var(--line);border-radius:11px;
+ background:rgba(18,58,98,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;cursor:pointer;padding:0;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.burger svg{width:22px;height:22px}
+.burger:hover,.burger:focus-visible{border-color:var(--sky);color:var(--sky)}
+.burger[aria-expanded="true"] path{d:path("M6 6l12 12M18 6L6 18")}
+@media(max-width:1100px){
+ nav .wrap{flex-wrap:nowrap;position:relative;gap:10px}
+ .logo{min-width:0}
+ nav ul{display:none;order:0;position:absolute;top:100%;inset-inline:0;width:auto;flex-direction:column;gap:2px;
+  overflow:visible;white-space:normal;padding:8px max(5vw,18px) 16px;font-size:16px;
+  background:rgba(10,37,64,.9);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line);box-shadow:0 22px 44px rgba(0,0,0,.38)}
+ nav ul.open{display:flex}
+ nav ul a{display:block;padding:13px 14px;border-radius:10px}
+ nav ul a:hover,nav ul a:focus-visible{background:rgba(143,211,255,.09);color:#fff}
+ .burger{display:grid}
+}
+@media(max-width:600px){nav .wrap{gap:8px}.burger{width:40px;height:40px}}

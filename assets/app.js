@@ -110,7 +110,7 @@
   <div class="navlinks" id="nav">${links}</div>
   ${sw}
   <button class="iconbtn" id="theme" aria-label="Theme"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
-  <button class="iconbtn" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  <button class="iconbtn" id="burger" type="button" aria-label="${lang === "en" ? "Menu" : "القائمة"}" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
 </nav></div></header>`;
   }
 
@@ -251,8 +251,12 @@
     document.body.insertAdjacentHTML("beforeend", footer(base, isDash));
 
     $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    $("#burger").onclick = () => $("#nav").classList.toggle("open");
-    $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+    const bg = $("#burger"), menu = $("#nav");
+    const setMenu = o => { menu.classList.toggle("open", o); bg.setAttribute("aria-expanded", o ? "true" : "false"); };
+    bg.onclick = e => { e.stopPropagation(); setMenu(!menu.classList.contains("open")); };
+    $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("click", e => { if (!e.target.closest("header")) setMenu(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); bg.focus(); } });
     $("#yr").textContent = new Date().getFullYear();
     $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
     addEventListener("scroll", () => $("#totop").classList.toggle("show", scrollY > 500));
