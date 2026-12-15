@@ -296,3 +296,26 @@
 
   global.Site = { init, applyLang, applyLangTo, openCv, t, store, get lang() { return lang; }, LINKEDIN, WHATSAPP, EMAIL, $, $$ };
 })(window);
+
+/* 3D tilt for cards on pointer devices; off for touch and reduced motion */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const SEL = ".card:not(.card-static),.hubcard,.proj,.kpi,.cert,.op,.fp,.pillar,.model,.win,.portrait-wrap";
+  let cur = null, raf = 0, ev = null;
+  const reset = el => { el.style.transform = ""; el.classList.remove("tilt-on"); };
+  const draw = () => {
+    raf = 0; if (!cur || !ev) return;
+    const r = cur.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+    const big = cur.classList.contains("portrait-wrap"), m = big ? 10 : (r.width > 520 ? 3 : 6);
+    cur.style.transform = "perspective(900px) rotateX(" + ((.5 - y) * m).toFixed(2) + "deg) rotateY(" + ((x - .5) * m).toFixed(2) + "deg)" + (big ? "" : " translateY(-5px)");
+    cur.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); cur.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+  };
+  document.addEventListener("pointermove", e => {
+    const t = e.target.closest ? e.target.closest(SEL) : null;
+    const el = t && !t.closest(".ndi") ? t : null;
+    if (el !== cur) { if (cur) reset(cur); cur = el; if (cur) cur.classList.add("tilt-on"); }
+    ev = e; if (cur && !raf) raf = requestAnimationFrame(draw);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { if (cur) reset(cur); cur = null; });
+})();

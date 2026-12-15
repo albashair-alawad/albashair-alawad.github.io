@@ -555,3 +555,53 @@ html body .ndi.ndi{
   --rmd:#ffb74d; --rmd-soft:#3a2b17; --dcm:#f48fb1; --dcm-soft:#3a1d2a; --dm:#b0bec5; --dm-soft:#262d33; --oe:#b39ddb; --oe-soft:#2c2540;
   --warn:#ffab91; --warn-soft:#3a2219; --ok:#7bc89a; --bad:#ef9a9a; --do:#bcaaa4;--dam:#90caf9;--dsi:#80deea;--bia:#ce93d8;--dvr:#e6c35c;--od:#ffab91;--foi:#b0bec5;--dc:#ef9a9a;--pdp:#b39ddb;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}
+
+/* ==========================================================================
+   Glass & depth layer (2026-12-15) — brings back the frosted-glass surfaces
+   and the lifted, three-dimensional cards of the earlier design, on the navy
+   palette. Text stays white on dark glass, so contrast is unchanged.
+   ========================================================================== */
+:root,html[data-theme="dark"],html[data-theme="light"]{
+  --surface:rgba(18,58,98,.46); --surface-strong:rgba(22,66,110,.64);
+  --surface-2:rgba(12,43,74,.55);
+  --line:rgba(143,211,255,.18);
+  --blur:blur(18px) saturate(160%);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.11),inset 0 0 0 1px rgba(255,255,255,.015);
+  --shadow-s:0 1px 2px rgba(0,0,0,.25),0 10px 26px -14px rgba(0,0,0,.55);
+  --shadow-m:0 24px 48px -20px rgba(0,0,0,.7),0 0 0 1px rgba(143,211,255,.06);
+  --shadow-l:0 44px 90px -34px rgba(0,0,0,.8);
+}
+/* soft colour light behind the glass, so the frosting has something to blur */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(520px 420px at 92% 8%,rgba(255,92,138,.16),transparent 65%),
+    radial-gradient(620px 520px at 6% 30%,rgba(143,211,255,.14),transparent 65%),
+    radial-gradient(560px 460px at 70% 88%,rgba(124,140,255,.14),transparent 65%)}
+header,html[data-theme="dark"] header{background:rgba(10,37,64,.58);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.card{box-shadow:var(--shadow-s),var(--glass-hi);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.06),transparent 42%)}
+.card:hover{box-shadow:var(--shadow-m),var(--glass-hi);border-color:rgba(143,211,255,.42)}
+.iconbtn,.btn-g{box-shadow:var(--glass-hi)}
+.btn-p{box-shadow:0 10px 24px -10px rgba(255,92,138,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-p:hover{transform:translateY(-2px)}
+.alt,html[data-theme="dark"] .alt{background:var(--surface-2);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.note,html[data-theme="dark"] .note,.insight,html[data-theme="dark"] .insight{background:var(--surface)}
+.modal-card,html[data-theme="dark"] .modal-card{background:rgba(15,52,86,.9)}
+@media(max-width:980px){.navlinks{background:rgba(10,37,64,.88);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}}
+/* 3D tilt (pointer devices only; set by app.js) */
+.tilt-on{transform-style:preserve-3d;will-change:transform;
+  background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(143,211,255,.16),transparent 46%),
+    linear-gradient(160deg,rgba(255,255,255,.06),transparent 42%)}
+/* the library keeps its own palette: lighter glass, no blur (it has hundreds of cards) */
+html body .ndi.ndi{--surface:rgba(18,58,98,.62); --surface-2:rgba(12,43,74,.6);
+  --line:rgba(143,211,255,.2);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 12px 28px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+/* small screens and older browsers: lighter blur, or solid glass */
+@media(max-width:640px){:root,html[data-theme="dark"],html[data-theme="light"]{--blur:blur(10px) saturate(150%)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root,html[data-theme="dark"],html[data-theme="light"]{--surface:rgba(15,52,86,.94);--surface-strong:rgba(18,60,99,.96)}}
+@media print{body::after{display:none}}

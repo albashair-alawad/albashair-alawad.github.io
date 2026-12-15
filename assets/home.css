@@ -201,3 +201,29 @@ a.hk{color:inherit;text-decoration:none;transition:border-color .2s}a.hk:hover,a
 @media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}.portrait-wrap{order:-1;width:250px;height:250px;margin-top:8px}.portrait{width:226px;height:226px;border-width:6px}.float{font-size:12.5px;padding:7px 11px}.f1{inset-inline-start:-18%}.f2{inset-inline-start:-22%}.f3{inset-inline-end:-20%}.f4{inset-inline-end:-16%}}
 @media(max-width:420px){.portrait-wrap{width:210px;height:210px}.portrait{width:190px;height:190px}.f1{inset-inline-start:-14%}.f2{inset-inline-start:-16%}.f3{inset-inline-end:-16%}.f4{inset-inline-end:-12%}}
 @media(prefers-reduced-motion:reduce){.ring,.float{animation:none!important}}
+
+/* glass & depth (2026-12-15): frosted surfaces and 3D lift, navy palette kept */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px 420px at 92% 12%,rgba(255,92,138,.14),transparent 65%),
+    radial-gradient(620px 520px at 4% 40%,rgba(143,211,255,.12),transparent 65%),
+    radial-gradient(560px 460px at 70% 92%,rgba(124,140,255,.14),transparent 65%)}
+.story,.lib{background:rgba(12,43,74,.55)}
+.card,.model,.stage,.out,.feat .facts{-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.card,.model{background:rgba(18,58,98,.46) linear-gradient(160deg,rgba(255,255,255,.07),transparent 42%);
+  border-color:rgba(143,211,255,.18);
+  box-shadow:0 1px 2px rgba(0,0,0,.25),0 14px 30px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.11)}
+.card:hover,.model:hover{box-shadow:0 26px 50px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.14)}
+.stage{background:rgba(15,52,86,.55);box-shadow:0 30px 60px -28px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.out{background:rgba(18,58,98,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.con{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.p{box-shadow:0 12px 26px -12px rgba(255,92,138,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.st .dot{box-shadow:0 10px 24px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1)}
+/* 3D: the portrait and its certificates sit on separate depths */
+.portrait-wrap{perspective:1100px;transform-style:preserve-3d}
+.portrait-wrap.tilt-on{background:none}
+.portrait-wrap .portrait{translate:0 0 24px;box-shadow:0 40px 70px -30px rgba(0,0,0,.85)}
+.portrait-wrap .float{translate:0 0 60px}
+.tilt-on{transform-style:preserve-3d;will-change:transform}
+.card.tilt-on,.model.tilt-on{background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(143,211,255,.18),transparent 46%),linear-gradient(160deg,rgba(255,255,255,.07),transparent 42%)}
+@media(max-width:640px){.card,.model,.stage,.out{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
