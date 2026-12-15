@@ -7,9 +7,9 @@ const gauss=()=>{let u=0;for(let k=0;k<6;k++)u+=rnd();return u-3};
 
 /* intro: logo line draws and a bar fills, no text */
 const boot=$('boot'),pb=$('pb');let started=false,timer,done=false;
-const finish=()=>{if(done)return;done=true;clearTimeout(timer);pb.style.width='100%';boot.classList.add('done');setTimeout(()=>{boot.style.display='none'},320);start()};
+const finish=()=>{if(done)return;done=true;clearTimeout(timer);if(boot){pb.style.width='100%';boot.classList.add('done');setTimeout(()=>{boot.style.display='none'},320)}start()};
 const tick=()=>{requestAnimationFrame(()=>{boot.classList.add('go');pb.style.width='100%'});timer=setTimeout(finish,500)};
-boot.addEventListener('click',finish);
+if(boot)boot.addEventListener('click',finish);
 
 /* nav */
 const nav=$('nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
@@ -82,5 +82,5 @@ const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.rv').forEach(el=>ioR.observe(el));
 
 let seen=false;try{seen=sessionStorage.getItem('boot')==='1';sessionStorage.setItem('boot','1')}catch(e){}
-if(RM||seen)finish();else tick();
+if(RM||seen||!boot)finish();else tick();
 }

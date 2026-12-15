@@ -39,6 +39,39 @@ PAGES = {
 }
 EN_PATHS = set(PAGES)
 
+# English breadcrumb trail per page (site path -> list of (name, path)); the home page gets Person + WebSite instead
+EN_NAMES = {"/": "Home", "/about/": "About", "/projects/": "Professional experience", "/work/": "Work samples",
+            "/services/": "Services", "/services/data-governance-quality/": "Data governance and quality",
+            "/services/business-intelligence/": "Business intelligence and KPIs",
+            "/services/powerbi-training/": "Power BI training", "/contact/": "Contact", "/privacy/": "Privacy policy",
+            "/library/": "Knowledge Library"}
+
+
+def en_jsonld(path):
+    import json
+    if path == "/":
+        g = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Person", "@id": D + "/#person", "name": "Albashair Alawad Mohammed Ahmed",
+             "alternateName": ["Albashair Alawad", "البشير العوض"], "url": D + "/en/", "image": D + "/assets/profile.jpg",
+             "jobTitle": "Data Quality, Data Governance and Business Intelligence Consultant",
+             "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"},
+             "sameAs": ["https://www.linkedin.com/in/albashair-alawad-269454121/"],
+             "knowsAbout": ["Data governance", "Data quality", "NDMO", "National Data Index", "Power BI", "Business intelligence", "DAMA-DMBOK"],
+             "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
+                               ("PMP", "PMI-PMOCP", "CDMP", "Microsoft Certified: Power BI Data Analyst Associate (PL-300)")]},
+            {"@type": "WebSite", "@id": D + "/#website", "url": D + "/en/", "name": "Albashair Alawad", "inLanguage": "en",
+             "publisher": {"@id": D + "/#person"}}]}
+    else:
+        parts, acc = ["/"], "/"
+        for seg in [x for x in path.strip("/").split("/") if x]:
+            acc += seg + "/"
+            parts.append(acc)
+        items = [{"@type": "ListItem", "position": i + 1, "name": EN_NAMES.get(q, q), "item": D + "/en" + q if q in EN_PATHS else D + q}
+                 for i, q in enumerate(parts)]
+        g = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    return '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False) + '</script>'
+
+
 # Arabic texts on the home page (and numerals) that have no data-en attribute
 PLAIN = {
  "البشير العوض": "Albashair Alawad",
@@ -93,6 +126,8 @@ def build(path, title, desc):
             el.append(BeautifulSoup(v, "html.parser"))
         else:
             el.string = v
+    for el in soup.select("[data-alt-en]"):
+        el["alt"] = el["data-alt-en"]
     for el in soup.select("[data-ph-en]"):
         el["placeholder"] = el["data-ph-en"]
     for t in soup.find_all(string=True):
@@ -120,6 +155,7 @@ def build(path, title, desc):
         if sc.get("type") == "application/ld+json":
             sc.decompose()
 
+    soup.head.append(BeautifulSoup(en_jsonld(path), "html.parser"))
     # head: title, description, canonical, og
     soup.title.string = title
     url = D + "/en" + path
