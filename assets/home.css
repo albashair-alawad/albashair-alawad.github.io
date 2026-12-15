@@ -180,3 +180,24 @@ nav li{flex:none}
 
 /* evidence bar */
 a.hk{color:inherit;text-decoration:none;transition:border-color .2s}a.hk:hover,a.hk:focus-visible{border-color:var(--sky)}.hk .plus{margin-inline-start:-8px}.hk small{max-width:13em}.btn.ghost{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+
+/* hero portrait with certifications around it (restored from the earlier home design) */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero-grid h1{font-size:clamp(38px,4.7vw,72px)}
+.portrait-wrap{position:relative;display:grid;place-items:center;width:340px;height:340px;justify-self:center}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,#ff5c8a,#8fd3ff,#4fd1c5,#7c8cff,#ff5c8a);animation:spin 18s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{position:relative;width:308px;height:308px;border-radius:50%;overflow:hidden;border:7px solid #0a2540;background:#0f3456;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.float{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(15,52,86,.82);border:1px solid rgba(143,211,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.35);font:600 14px "Hanken Grotesk","IBM Plex Sans Arabic",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.float i{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 3px rgba(143,211,255,.18)}
+.float:hover{border-color:var(--sky)}
+.f1{top:2%;inset-inline-start:-10%;animation:bob 5s ease-in-out infinite}
+.f2{bottom:10%;inset-inline-start:-14%;animation:bob 6.5s ease-in-out infinite .6s}
+.f3{top:22%;inset-inline-end:-12%;animation:bob 7.5s ease-in-out infinite 1.2s}
+.f4{bottom:0;inset-inline-end:-8%;animation:bob 6s ease-in-out infinite 1.8s}
+.f2 i,.f4 i{background:var(--pink);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}.portrait-wrap{order:-1;width:250px;height:250px;margin-top:8px}.portrait{width:226px;height:226px;border-width:6px}.float{font-size:12.5px;padding:7px 11px}.f1{inset-inline-start:-18%}.f2{inset-inline-start:-22%}.f3{inset-inline-end:-20%}.f4{inset-inline-end:-16%}}
+@media(max-width:420px){.portrait-wrap{width:210px;height:210px}.portrait{width:190px;height:190px}.f1{inset-inline-start:-14%}.f2{inset-inline-start:-16%}.f3{inset-inline-end:-16%}.f4{inset-inline-end:-12%}}
+@media(prefers-reduced-motion:reduce){.ring,.float{animation:none!important}}
