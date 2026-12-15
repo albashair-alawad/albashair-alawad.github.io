@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنك مقابلات حوكمة البيانات ومحاكي التدريب | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="بنك مفتوح من 48 سؤال مقابلة في حوكمة البيانات: نضيء والامتثال، وقيادة مكتب البيانات، والتقنية، وحماية البيانات الشخصية، والقيمة، والأسئلة السلوكية، مع ما يختبره المقابِل وهيكل الإجابة القوية والأخطاء الشائعة، ومحاكٍ للتدريب بمؤقت وتقييم ذاتي.">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<link rel="canonical" href="https://albashairalawad.com/library/interviews/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="بنك مقابلات حوكمة البيانات ومحاكي التدريب | البشير العوض">
+<meta property="og:description" content="48 سؤال مقابلة مفتوحًا في حوكمة البيانات مع ما يختبره المقابِل وهيكل الإجابة القوية والأخطاء الشائعة، ومحاكٍ للتدريب بمؤقت وتقييم ذاتي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albashairalawad.com/library/interviews/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/interviews.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بنك مقابلات حوكمة البيانات ومحاكي التدريب | البشير العوض">
+<meta name="twitter:description" content="48 سؤال مقابلة مفتوحًا في حوكمة البيانات مع ما يختبره المقابِل وهيكل الإجابة القوية والأخطاء الشائعة، ومحاكٍ للتدريب بمؤقت وتقييم ذاتي.">
+<meta name="twitter:image" content="https://albashairalawad.com/assets/og/interviews.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+<link rel="stylesheet" href="../../assets/pages.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://albashairalawad.com/"},
+{"@type":"ListItem","position":2,"name":"المكتبة المعرفية","item":"https://albashairalawad.com/library/"},
+{"@type":"ListItem","position":3,"name":"بنك مقابلات حوكمة البيانات","item":"https://albashairalawad.com/library/interviews/"}]}
+</script>
+<style>
+.iv-note{display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);
+  border-radius:var(--r-m);padding:14px 18px;margin:18px 0 0;max-width:820px;font-size:14.5px;color:var(--ink-2)}
+.iv-note b{color:var(--ink)}
+.iv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.iv-tab,.iv-chip,.iv-sbtn{min-height:44px;min-width:44px;font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-strong);color:var(--ink);padding:9px 16px;font-weight:600}
+.iv-tab[aria-selected="true"],.iv-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.iv-tab:focus-visible,.iv-chip:focus-visible,.iv-sbtn:focus-visible,.iv-q summary:focus-visible,.iv-sc input:focus-visible + span,.iv select:focus-visible,.iv .btn:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.iv-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.iv-count{color:var(--muted);font-size:14px;margin:0 0 12px}
+.iv-list{display:grid;gap:10px;max-width:900px}
+.iv-q{background:var(--surface-solid);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.iv-q summary{list-style:none;cursor:pointer;min-height:44px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;font-weight:600;line-height:1.7}
+.iv-q summary::-webkit-details-marker{display:none}
+.iv-q summary::after{content:"+";margin-inline-start:auto;color:var(--accent);font-size:20px;line-height:1.2;flex:0 0 auto}
+.iv-q[open] summary::after{content:"−"}
+.iv-tag{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px;margin-top:3px}
+.iv-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.iv-body h4{font-size:14.5px;margin:14px 0 6px;color:var(--ink)}
+.iv-body p,.iv-body li{font-size:14.5px;color:var(--ink-2)}
+.iv-body ul{margin:0;padding-inline-start:1.3em}
+.iv-body .iv-bad li{color:var(--ink-2)}
+.iv-body .iv-bad li::marker{color:var(--bad)}
+.iv-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.iv-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);
+  color:var(--accent);text-decoration:none;font-size:14px;font-weight:600;background:var(--surface-strong)}
+.iv-links a:hover{border-color:var(--accent)}
+.iv-sim{max-width:900px}
+.iv-card{background:var(--surface-solid);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;box-shadow:var(--shadow-s)}
+.iv-setup{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.iv-setup label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.iv select{min-height:44px;font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-strong);color:var(--ink);min-width:240px}
+.iv-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.iv-prog{font-weight:600;color:var(--ink-2)}
+.iv-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.iv-bar i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
+.iv-timer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.iv-clock{font-family:var(--fe);font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-width:76px;text-align:center;direction:ltr}
+.iv-clock.low{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.iv-clock.done{color:var(--muted)}
+.iv-sbtn{padding:6px 12px;font-weight:500;font-size:14px}
+.iv-qtext{font-family:var(--fd);font-size:clamp(18px,2.2vw,22px);line-height:1.7;margin:4px 0 8px}
+.iv-hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+.iv-acts{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.iv .btn{min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.iv .btn[disabled]{opacity:.5;cursor:not-allowed}
+.iv-reveal{margin-top:14px;background:var(--surface-2,var(--accent-soft));border:1px solid var(--line);border-radius:var(--r-s);padding:4px 16px 16px}
+.iv-assess{margin-top:18px;border:0;padding:0}
+.iv-assess > legend{font-weight:700;margin-bottom:4px;padding:0}
+.iv-assess > p{color:var(--muted);font-size:14px;margin:0 0 10px}
+.iv-crit{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:0;border-top:1px solid var(--line);padding:10px 0;margin:0}
+.iv-crit legend{float:right;float:inline-start;font-size:14.5px;font-weight:600;padding:0;margin:0;max-width:60%}
+.iv-crit legend + *{clear:none}
+.iv-sc{display:flex;gap:6px}
+.iv-sc label{position:relative;cursor:pointer}
+.iv-sc input{position:absolute;opacity:0;width:1px;height:1px}
+.iv-sc span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface-strong);font-weight:600;font-size:14px}
+.iv-sc input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.iv-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.iv-sum table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+.iv-sum th,.iv-sum td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.iv-sum th{color:var(--muted);font-weight:600}
+.iv-meter{display:inline-block;width:90px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;vertical-align:middle;margin-inline-start:8px}
+.iv-meter i{display:block;height:100%;background:var(--accent)}
+.iv-status{min-height:1.5em;color:var(--muted);font-size:14px;margin-top:8px}
+.iv-setup .iv-check{display:inline-flex;grid-auto-flow:column;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:500}
+.iv-check input{width:20px;height:20px;accent-color:var(--accent)}
+.iv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.iv-bar i{transition:none}}
+@media(max-width:560px){.iv-crit legend{max-width:100%;float:none}.iv-card{padding:16px}}
+</style>
+<script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<section class="pghero"><div class="wrap">
+<div class="sec-eyebrow"><a href="../" data-ar="المكتبة المعرفية" data-en="Knowledge library">المكتبة المعرفية</a></div>
+<h1 data-ar="بنك مقابلات حوكمة البيانات" data-en="Data governance interview bank">بنك مقابلات حوكمة البيانات</h1>
+<p class="sec-sub" data-ar="أسئلة مقابلة مفتوحة لأدوار القيادة والممارسة في حوكمة البيانات: ما الذي يختبره المقابِل فعلًا، وكيف تُبنى الإجابة القوية، وما الإجابات الضعيفة الشائعة. تصفّحها، أو تدرّب عليها في المحاكي بمؤقت وتقييم ذاتي." data-en="Open interview questions for data governance leadership and practitioner roles: what the interviewer is really testing, how a strong answer is structured, and the common weak answers. Browse them, or rehearse in the simulator with a timer and self-assessment.">أسئلة مقابلة مفتوحة لأدوار القيادة والممارسة في حوكمة البيانات: ما الذي يختبره المقابِل فعلًا، وكيف تُبنى الإجابة القوية، وما الإجابات الضعيفة الشائعة. تصفّحها، أو تدرّب عليها في المحاكي بمؤقت وتقييم ذاتي.</p>
+<div class="iv-note" role="note"><span><b data-ar="تنبيه:" data-en="Note:">تنبيه:</b> <span data-ar="هياكل الإجابات إرشادات عامة تُكيَّف بحسب خبرتك وسياق الجهة والدور، وليست إجابات نموذجية تُحفظ. والمكتبة المعرفية قراءة واجتهاد شخصي، وليست مرجعًا رسميًا لأي جهة." data-en="The answer structures are general guidance to adapt to your own experience, the organization and the role, not model answers to memorize. The knowledge library is a personal interpretation, not an official reference for any authority.">هياكل الإجابات إرشادات عامة تُكيَّف بحسب خبرتك وسياق الجهة والدور، وليست إجابات نموذجية تُحفظ. والمكتبة المعرفية قراءة واجتهاد شخصي، وليست مرجعًا رسميًا لأي جهة.</span></span></div>
+</div></section>
+
+<section id="interviews" class="iv"><div class="wrap">
+<div class="iv-tabs" role="tablist" aria-label="طريقة الاستخدام">
+<button type="button" class="iv-tab" role="tab" id="tab-browse" aria-controls="panel-browse" aria-selected="true"><span data-ar="تصفّح" data-en="Browse">تصفّح</span></button>
+<button type="button" class="iv-tab" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" tabindex="-1"><span data-ar="محاكاة" data-en="Simulate">محاكاة</span></button>
+</div>
+
+<div id="panel-browse" role="tabpanel" aria-labelledby="tab-browse" tabindex="0">
+<div class="iv-chips" id="chips" role="group" aria-label="تصفية حسب الفئة"></div>
+<p class="iv-count" id="count" aria-live="polite"></p>
+<div class="iv-list" id="list"></div>
+</div>
+
+<div id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" tabindex="0" hidden>
+<div class="iv-sim">
+<div class="iv-card" id="sim-setup">
+<h2 style="font-size:20px;margin:0 0 6px" data-ar="تدرّب كأنك في المقابلة" data-en="Rehearse as if in the interview">تدرّب كأنك في المقابلة</h2>
+<p class="iv-hint" data-ar="اختر فئة، ثم أجب عن كل سؤال بصوت مسموع خلال دقيقتين تقريبًا قبل أن تكشف هيكل الإجابة، وقيّم نفسك بصدق على أربعة معايير. تُحفظ تقييماتك في متصفحك فقط." data-en="Pick a category, answer each question aloud in about two minutes before revealing the answer structure, then rate yourself honestly on four criteria. Your ratings are stored in your browser only.">اختر فئة، ثم أجب عن كل سؤال بصوت مسموع خلال دقيقتين تقريبًا قبل أن تكشف هيكل الإجابة، وقيّم نفسك بصدق على أربعة معايير. تُحفظ تقييماتك في متصفحك فقط.</p>
+<div class="iv-setup">
+<label for="sim-cat"><span data-ar="الفئة" data-en="Category">الفئة</span><select id="sim-cat"></select></label>
+<label class="iv-check" for="sim-shuffle"><input type="checkbox" id="sim-shuffle"> <span id="sim-shuffle-l">ترتيب عشوائي</span></label>
+<button type="button" class="btn btn-p" id="sim-start"><span data-ar="ابدأ المحاكاة" data-en="Start simulation">ابدأ المحاكاة</span></button>
+<button type="button" class="btn btn-g" id="sim-reset"><span data-ar="مسح التقييمات المحفوظة" data-en="Clear saved ratings">مسح التقييمات المحفوظة</span></button>
+</div>
+<p class="iv-status" id="sim-saved" aria-live="polite"></p>
+</div>
+
+<div class="iv-card" id="sim-run" hidden>
+<div class="iv-top">
+<span class="iv-prog" id="sim-prog"></span>
+<div class="iv-timer">
+<span class="iv-clock" id="sim-clock" role="timer" aria-live="off" aria-label="الوقت المتبقي">2:00</span>
+<button type="button" class="iv-sbtn" id="sim-pause"></button>
+<button type="button" class="iv-sbtn" id="sim-restart"></button>
+</div>
+</div>
+<div class="iv-bar" aria-hidden="true"><i id="sim-bar" style="width:0"></i></div>
+<p class="iv-tag" id="sim-cat-tag" style="display:inline-block;margin:0 0 6px"></p>
+<h2 class="iv-qtext" id="sim-q" tabindex="-1"></h2>
+<p class="iv-hint" id="sim-hint"></p>
+<div class="iv-acts">
+<button type="button" class="btn btn-g" id="sim-done"></button>
+<button type="button" class="btn btn-g" id="sim-reveal" aria-expanded="false" aria-controls="sim-ans"></button>
+</div>
+<div class="iv-reveal" id="sim-ans" hidden></div>
+<fieldset class="iv-assess" id="sim-assess">
+<legend id="sim-assess-l"></legend>
+<p id="sim-assess-p"></p>
+<div id="sim-crits"></div>
+</fieldset>
+<div class="iv-nav">
+<button type="button" class="btn btn-g" id="sim-prev"></button>
+<button type="button" class="btn btn-g" id="sim-quit"></button>
+<button type="button" class="btn btn-p" id="sim-next"></button>
+</div>
+</div>
+
+<div class="iv-card iv-sum" id="sim-sum" hidden tabindex="-1"></div>
+<p class="iv-sr" id="sim-live" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="sec-head reveal" style="margin:52px 0 18px"><h2 data-ar="روابط ذات صلة" data-en="Related links">روابط ذات صلة</h2></div>
+<div class="svcrel reveal">
+<a class="btn btn-g" href="../"><span data-ar="المكتبة المعرفية" data-en="Knowledge library">المكتبة المعرفية</span></a>
+<a class="btn btn-g" href="../playbook/"><span data-ar="دليل التطبيق العملي" data-en="Implementation playbook">دليل التطبيق العملي</span></a>
+<a class="btn btn-g" href="../templates/"><span data-ar="القوالب الجاهزة" data-en="Ready templates">القوالب الجاهزة</span></a>
+<a class="btn btn-g" href="../../services/data-governance-quality/"><span data-ar="خدمة حوكمة البيانات وجودتها" data-en="Data governance and quality service">خدمة حوكمة البيانات وجودتها</span></a>
+</div>
+<div class="svccta reveal">
+<a class="btn btn-p" href="../../contact/?type=governance#form"><svg><use href="#i-mail"/></svg><span data-ar="ناقش احتياج جهتك في الحوكمة" data-en="Discuss your governance needs">ناقش احتياج جهتك في الحوكمة</span></a>
+<a class="btn btn-g" href="https://wa.me/966548416461" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
+</div>
+</div></section>
+
+<script type="application/json" id="iv-data">[{"id":"ndi-01","cat":"نضيء والامتثال","q":"كيف تشرح لقيادة جهة حكومية الفرق بين الامتثال لضوابط مكتب إدارة البيانات الوطنية وبين رفع درجة النضج في نضيء؟","tests":"هل تفهم أن الضوابط والمواصفات تحدد ما يجب، وأن المؤشر يقيس بأي نضج يتحقق ذلك، وهل تستطيع تبسيط الفكرة لصانع قرار دون إغراقه في التفاصيل.","structure":["ابدأ بتمييز واضح: المعيار يحدد المطلوب، والمؤشر يقيس مدى ترسّخه في الممارسة.","وضّح أن الامتثال في الإصدار الثاني من نضيء مدمج في مكوّن النضج، فالدليل الواحد يخدم الاثنين معًا.","بيّن أن جمع الوثائق دون ممارسة متكررة قد يحقق الشكل ولا يرفع المستوى.","اقترح قراءة كل مواصفة عبر الجسر: نصها، ثم سؤال النضج والدليل الذي يثبتها.","اختم بتوصية تنفيذية: الاستثمار في الممارسة والمتابعة لا في الملفات وحدها."],"pitfalls":["التعامل مع الامتثال والنضج كمسارين منفصلين بفريقين لا يتحدثان.","حصر الإجابة في تجهيز الأدلة قبل موعد التقييم."],"links":[{"t":"الجسر بين NDMO ونضيء","h":"../#bridge"},{"t":"المؤشر الوطني للبيانات","h":"../#ndi"}]},{"id":"ndi-02","cat":"نضيء والامتثال","q":"جهة حصلت على نتيجة منخفضة في دورة التقييم السابقة وتطلب منك خطة لرفعها. من أين تبدأ؟","tests":"منهجيتك في التشخيص قبل الحل، وفهمك للطبيعة التراكمية لمستويات النضج، وقدرتك على ترتيب الأولويات بواقعية.","structure":["راجع نتيجة كل سؤال ومبررات التقييم قبل كتابة أي خطة.","انطلق من الطبيعة التراكمية للمستويات: لا يُحتسب مستوى أعلى دون استيفاء ما قبله.","قدّم المجالات المُمكِّنة كالحوكمة والاستراتيجية والأدوار، لأن تأخرها يعطّل بقية المجالات.","حوّل الفجوات إلى حزم عمل بمالك واضح لكل دليل وموعد.","ضع متابعة دورية للتقدم مع القيادة قبل الدورة القادمة."],"pitfalls":["البدء بشراء أدوات أو منصات قبل تشخيص الفجوات.","توزيع الجهد بالتساوي على كل المجالات.","وعد القيادة بقفزة مستويات دون أساس واقعي."],"links":[{"t":"الأولويات","h":"../#prio"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"ndi-03","cat":"نضيء والامتثال","q":"ما الفرق في تقديرك بين دليل يُقبل شكليًا ودليل يُقنع المقيّم فعلًا؟ وكيف تبني ملف أدلة متماسكًا؟","tests":"خبرتك العملية بمعايير القبول، وقدرتك على التمييز بين وجود الوثيقة وإثبات أن الممارسة تعمل.","structure":["الدليل المقبول يستوفي الاشتراطات: اعتماد من صاحب الصلاحية، وحداثة، وتغطية للنطاق المطلوب.","الدليل المقنع يثبت التشغيل: سجلات تنفيذ ومحاضر وتقارير متابعة لا وثيقة معتمدة فقط.","اربط كل دليل صراحة بالسؤال والمستوى المستهدف.","احرص على اتساق الأدلة بين المجالات: الأدوار نفسها والمؤشرات نفسها والمصطلحات نفسها.","نفّذ مراجعة داخلية تحاكي المقيّم قبل الرفع."],"pitfalls":["رفع كم كبير من الوثائق دون ربطها بالمستوى المستهدف.","تقديم وثائق غير معتمدة أو قديمة أو متعارضة فيما بينها."],"links":[{"t":"الجسر بين NDMO ونضيء","h":"../#bridge"},{"t":"المؤشر الوطني للبيانات","h":"../#ndi"}]},{"id":"ndi-04","cat":"نضيء والامتثال","q":"يتكوّن نضيء في إصداره الثاني من مكوّنين: النضج والتميز التشغيلي. كيف توزّع جهد فريقك بينهما؟","tests":"فهمك لبنية المؤشر ووزن مكوّنيه، وقدرتك على تحويل هذا الفهم إلى قرار تخصيص موارد لا إلى قاعدة جامدة.","structure":["اذكر البنية بدقة: النضج بوزن 60% والتميز التشغيلي بوزن 40%، والامتثال مدمج في النضج.","وضّح أن التميز التشغيلي يُبنى على الاستخدام الفعلي للمنصات الوطنية، فلا يُعالج بالوثائق.","حدّد مالكًا تشغيليًا لكل منصة ومؤشرات متابعة لها.","وزّع الجهد بحسب حجم الفجوة والأثر المتوقع، لا بحسب الوزن وحده.","اجمع المكوّنين في متابعة دورية واحدة أمام القيادة."],"pitfalls":["إهمال التميز التشغيلي باعتباره شأنًا تقنيًا.","تحويل الأوزان إلى نسب توزيع جامدة للموارد."],"links":[{"t":"التميز التشغيلي","h":"../#oe"},{"t":"الإصدار الثاني من نضيء","h":"../#v2"}]},{"id":"ndi-05","cat":"نضيء والامتثال","q":"كيف تتعامل مع المنصات الوطنية الثماني في خطة جهة لم تتكامل مع معظمها بعد؟","tests":"فهمك لكون المنصات جزءًا من القياس لا مشروعًا تقنيًا جانبيًا، وقدرتك على التنسيق بين الأعمال والتقنية.","structure":["احصر المنصات الثماني وحالة الجهة في كل منها.","عيّن لكل منصة مالكًا من الأعمال ومالكًا تقنيًا.","رتّب العمل بحسب الأثر والجاهزية والاعتماديات.","عالج العوائق غير التقنية: الصلاحيات والاتفاقيات والإجراءات.","تابع مؤشرات الاستخدام الفعلي لا مجرد إتمام الربط."],"pitfalls":["اعتبار الربط التقني نهاية العمل.","تحميل إدارة التقنية وحدها المسؤولية."],"links":[{"t":"التميز التشغيلي","h":"../#oe"},{"t":"الإصدار الثاني من نضيء","h":"../#v2"}]},{"id":"ndi-06","cat":"نضيء والامتثال","q":"رُفض دليل تراه صحيحًا ومكتملًا. كيف تتصرف؟","tests":"نضجك المهني في التعامل مع التقييم، واحتكامك إلى معايير القبول بدل الجدل أو الاستسلام.","structure":["اقرأ مبرر الرفض وقارنه بمعايير القبول المعلنة.","ميّز بين خلل في الممارسة نفسها وخلل في طريقة عرض الدليل.","قدّم توضيحًا أو استكمالًا موثقًا عبر القناة الرسمية إن أتيحت.","عالج السبب الجذري في الممارسة لا في الملف فقط.","وثّق الدرس وعمّمه على أدلة المجالات الأخرى."],"pitfalls":["الدخول في جدل شخصي مع المقيّم.","التسليم بالنتيجة دون فهم سبب الرفض."],"links":[{"t":"الجسر بين NDMO ونضيء","h":"../#bridge"},{"t":"المؤشر الوطني للبيانات","h":"../#ndi"}]},{"id":"ndi-07","cat":"نضيء والامتثال","q":"يرى بعض المسؤولين أن نضيء تمرين أوراق. كيف تردّ، ومتى يكون هذا الرأي محقًا؟","tests":"تفكيرك النقدي وتوازنك: الدفاع عن قيمة المؤشر دون إنكار خطر الامتثال الشكلي.","structure":["اعترف بالخطر: حين تُجمع الأدلة دون ممارسة يصبح التمرين ورقيًا فعلًا.","وضّح أن المستويات العليا تتطلب مراقبة بمؤشرات وتحسينًا مستمرًا لا يثبتهما الورق.","اربط متطلبات المؤشر بمشكلات أعمال ملموسة في الجهة.","اقترح دمج خطة نضيء في خطة الأعمال لا إدارتها كمشروع منفصل."],"pitfalls":["الدفاع المطلق عن المؤشر دون الإقرار بأي خطر.","موافقة الناقد دون تقديم بديل عملي."],"links":[{"t":"المؤشر الوطني للبيانات","h":"../#ndi"},{"t":"الجسر بين NDMO ونضيء","h":"../#bridge"}]},{"id":"ndi-08","cat":"نضيء والامتثال","q":"كيف تحدد أولويات التطبيق بين مواصفات كثيرة في ظل موارد محدودة؟","tests":"منطقك في ترتيب الأولويات، وفهمك للأولويات الزمنية في المواصفات، وربطك بين المخاطر والأثر.","structure":["انطلق من الأولويات الزمنية المحددة للمواصفات في الضوابط.","قدّم المواصفات المُمكِّنة التي تعتمد عليها مجالات أخرى.","قدّر لكل فجوة الجهد والأثر والمخاطر.","جمّع المواصفات المترابطة في حزم عمل بدل معالجتها منفردة.","راجع الأولويات دوريًا مع تغيّر الوضع."],"pitfalls":["البدء بالأسهل فقط لإظهار تقدم شكلي.","ترتيب الأولويات دون إشراك ملاك الأعمال."],"links":[{"t":"الأولويات","h":"../#prio"},{"t":"فهرس المواصفات","h":"../#catalog"}]},{"id":"dmo-01","cat":"قيادة مكتب البيانات","q":"عُيّنت رئيسًا لمكتب إدارة البيانات في جهة حديثة العهد بالحوكمة. ماذا تفعل في أشهرك الأولى؟","tests":"قدرتك على الاستماع والتشخيص قبل الفرض، وبناء التحالفات، وتحقيق مكسب مبكر يمنح البرنامج مصداقية.","structure":["استمع أولًا: مقابلات مع القيادات وملاك البيانات لفهم الأولويات والمشكلات.","شخّص الوضع الراهن مقابل الضوابط ونتيجة التقييم إن وجدت.","ثبّت المرجعية: قرار تشكيل المكتب واللجنة والصلاحيات.","اختر مكسبًا مبكرًا مرئيًا يحل مشكلة أعمال قائمة.","اعتمد خارطة طريق بأولويات ومؤشرات ومالكين."],"pitfalls":["كتابة كل السياسات قبل فهم الجهة.","تقديم المكتب كجهة رقابية فقط."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"dmo-02","cat":"قيادة مكتب البيانات","q":"كيف تبني نموذج الأدوار بين مكتب البيانات وملاك البيانات وأمنائها وإدارة التقنية؟","tests":"فهمك لنموذج التشغيل وتوزيع المساءلة والمسؤولية، وقدرتك على منع تداخل الأدوار.","structure":["ميّز بين المساءلة لدى مالك البيانات من الأعمال، والتنفيذ لدى الأمين، والتمكين لدى التقنية، والتنظيم لدى المكتب.","ابنِ مصفوفة مسؤوليات لكل عملية رئيسية.","ثبّت الأدوار بقرارات تعيين معتمدة.","ضمّن المهام في الأوصاف الوظيفية وتقييم الأداء.","حدّد مسارات تصعيد واضحة للخلافات."],"pitfalls":["جعل إدارة التقنية مالكة البيانات.","أدوار على الورق دون وقت مخصص أو صلاحية."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"dmo-03","cat":"قيادة مكتب البيانات","q":"مدير إدارة أعمال يرفض تسمية أمين بيانات من فريقه بحجة ضغط العمل. كيف تتعامل؟","tests":"مهارات التأثير وإدارة أصحاب المصلحة دون سلطة مباشرة، والتعاطف مع كلفة الدور.","structure":["افهم الاعتراض الحقيقي: وقت، أم مهارة، أم عدم اقتناع.","اربط الدور بمشكلة يعانيها فريقه فعلًا.","خفّف العبء بنطاق محدد ووقت متفق عليه ودعم من المكتب.","استعن بالراعي التنفيذي عند الحاجة بعد استنفاد الحوار.","أبرز إسهام فريقه علنًا عند تحقق النتيجة."],"pitfalls":["التصعيد الفوري للإدارة العليا.","فرض الدور دون تقدير كلفته على الفريق."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"dmo-04","cat":"قيادة مكتب البيانات","q":"كيف تقيس أداء مكتب إدارة البيانات نفسه؟","tests":"هل تقيس النتائج والأثر لا الأنشطة، وهل تربط المؤشرات بالاستراتيجية.","structure":["ميّز بين مؤشرات النشاط كاعتماد السياسات ومؤشرات النتيجة كتحسن الجودة وسرعة الوصول إلى البيانات.","اربط المؤشرات بأهداف استراتيجية البيانات.","حدّد قيمًا أساسية ومستهدفات ومالكًا لكل مؤشر.","اعرضها دوريًا على لجنة الحوكمة مع قرارات مطلوبة.","راجع المؤشرات نفسها وحدّثها مع نضج البرنامج."],"pitfalls":["عدّ الوثائق والاجتماعات كمقياس للنجاح.","مؤشرات بلا مالك أو بلا قيمة أساسية."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"dmo-05","cat":"قيادة مكتب البيانات","q":"كيف تصمم لجنة حوكمة البيانات بحيث تتخذ قرارات فعلًا ولا تتحول إلى اجتماع إحاطة؟","tests":"فهمك لهياكل الحوكمة الفعالة وصلاحيات القرار ومتابعة التنفيذ.","structure":["ميثاق يحدد صلاحيات القرار والتصعيد بوضوح.","تمثيل قيادات الأعمال لا التقنية وحدها.","جدول أعمال مبني على قرارات مطلوبة لا عروض حالة.","سجل قرارات يتابع التنفيذ في كل اجتماع.","رفع دوري للقيادة العليا بما يحتاج قرارها."],"pitfalls":["عضوية واسعة بلا صلاحية.","الاكتفاء بعرض التقارير دون قرارات."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"dmo-06","cat":"قيادة مكتب البيانات","q":"كيف تقنع القيادة العليا بتمويل برنامج حوكمة البيانات؟","tests":"قدرتك على الحديث بلغة الأعمال والمخاطر، وتقديم خيارات قابلة للقرار.","structure":["ابدأ بمشكلة أعمال مكلفة ومعروفة لدى القيادة.","اربطها بالالتزامات التنظيمية ومخاطر عدم الامتثال.","قدّم خيارات بمراحل وكلفة وأثر متوقع لكل مرحلة.","اقترح مكاسب مبكرة قابلة للقياس.","وضّح آلية متابعة العائد وإيقاف ما لا يحقق أثرًا."],"pitfalls":["لغة تقنية لا تعني القيادة.","طلب الميزانية كاملة دفعة واحدة دون مراحل."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"تحقيق القيمة من البيانات","h":"../#dvr"}]},{"id":"dmo-07","cat":"قيادة مكتب البيانات","q":"كيف تبني ثقافة بيانات في جهة يرى موظفوها الحوكمة عبئًا إضافيًا؟","tests":"فهمك لإدارة التغيير، وقدرتك على جعل الحوكمة جزءًا من العمل اليومي لا طبقة فوقه.","structure":["صُغ الرسائل حول ما يوفره ذلك على الموظف في عمله اليومي.","ابنِ شبكة من مناصري البيانات داخل الإدارات.","درّب بحسب الدور لا بمحتوى عام للجميع.","بسّط الإجراءات وأزل الخطوات غير الضرورية.","احتفِ بالنجاحات وانشرها بأسماء أصحابها."],"pitfalls":["الاكتفاء بحملات توعية عامة.","الاعتماد على التعاميم والإلزام وحدهما."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"dmo-08","cat":"قيادة مكتب البيانات","q":"كيف توازن بين المركزية واللامركزية في نموذج تشغيل الحوكمة؟","tests":"قدرتك على تصميم نموذج تشغيل يناسب حجم الجهة ونضجها، لا نسخ نموذج جاهز.","structure":["حدّد ما يكون مركزيًا: السياسات والمعايير والمنهجيات والأدوات المشتركة.","حدّد ما يكون موزعًا: التنفيذ والجودة عند المصدر والمعرفة بالسياق.","اعتمد نموذجًا اتحاديًا بقواعد واضحة للتنسيق.","قيّم نضج الإدارات قبل منحها استقلالية أكبر.","راجع النموذج دوريًا مع تطور النضج."],"pitfalls":["نسخ نموذج جهة أخرى دون مواءمة.","مركزية مفرطة تخلق اختناقًا في المكتب."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"tech-01","cat":"التقنية والأدوات","q":"كيف تختار أداة لفهرس البيانات، وما الذي تفعله قبل الشراء؟","tests":"هل تنطلق من الاحتياج والعملية والأدوار أم من الأداة، وهل تفكر في التبني لا في الشراء فقط.","structure":["حدّد حالات الاستخدام والمستخدمين المستهدفين أولًا.","صمّم عملية إدارة البيانات الوصفية والأدوار قبل الأداة.","اعتمد معايير اختيار: التكامل مع المصادر، والاستخلاص الآلي، ودعم العربية، والأمن، والكلفة الكلية.","نفّذ إثبات مفهوم على بيانات حقيقية من الجهة.","ضع خطة تبنٍّ وقس الاستخدام الفعلي بعد الإطلاق."],"pitfalls":["الاختيار بحسب شهرة المنتج.","اعتبار الأداة بديلًا عن الحوكمة."],"links":[{"t":"فهرس المواصفات","h":"../#catalog"},{"t":"البيانات الوصفية ودليل البيانات","h":"../#mcm"}]},{"id":"tech-02","cat":"التقنية والأدوات","q":"كيف تبني إطارًا لقياس جودة البيانات ومراقبتها آليًا؟","tests":"فهمك لدورة إدارة الجودة من التعريف إلى المعالجة الجذرية، وتمييزك بين القياس والإصلاح.","structure":["حدّد عناصر البيانات الحرجة بدل قياس كل شيء.","عرّف أبعاد الجودة وقواعد قابلة للقياس مع ملاك الأعمال.","حدّد عتبات ومستهدفات ومسارات تنبيه.","ضمّن القواعد آليًا في خطوط معالجة البيانات.","أدر المشكلات بسجل ومعالجة للسبب الجذري عند المصدر."],"pitfalls":["قياس كل الحقول دون أولوية.","تصحيح البيانات في المستودع دون علاج المصدر."],"links":[{"t":"جودة البيانات","h":"../#dq"}]},{"id":"tech-03","cat":"التقنية والأدوات","q":"كيف تتعامل مع تعدد نسخ البيانات الرئيسية للكيان نفسه عبر أنظمة متعددة؟","tests":"فهمك لإدارة البيانات الرئيسية وأنماطها، وإدراكك أن الملكية تسبق التقنية.","structure":["حدّد الكيانات الرئيسية الأعلى أثرًا على العمليات.","اختر نمط التنفيذ المناسب للحالة لا نمطًا واحدًا للجميع.","ضع قواعد مطابقة ودمج وتعريفًا للسجل الموحد.","حدّد ملاك البيانات ومسارات الإنشاء والتحديث.","قس التكرار والجودة قبل التنفيذ وبعده."],"pitfalls":["حل تقني دون ملكية أعمال واضحة.","مشروع ضخم واحد يغطي كل الكيانات دفعة واحدة."],"links":[{"t":"البيانات المرجعية والرئيسية","h":"../#rmd"}]},{"id":"tech-04","cat":"التقنية والأدوات","q":"كيف تضمن تتبع مسار البيانات لمؤشر يُعرض على القيادة؟","tests":"قدرتك على ربط المؤشر بمصادره وقواعد حسابه، وفهمك لعلاقة التتبع بالثقة والجودة.","structure":["ابدأ من المؤشر نزولًا إلى المصادر.","وثّق التحويلات وقواعد الحساب في كل مرحلة.","اعتمد تعريف أعمال للمؤشر في القاموس مع مالكه.","أتمت استخلاص المسار حيث أمكن.","اربط التتبع بقواعد الجودة لمعرفة أثر أي خلل."],"pitfalls":["توثيق يدوي لمرة واحدة لا يُحدَّث.","تتبع تقني لا يفهمه مستخدم الأعمال."],"links":[{"t":"البيانات الوصفية ودليل البيانات","h":"../#mcm"},{"t":"ذكاء الأعمال والتحليلات","h":"../#bia"}]},{"id":"tech-05","cat":"التقنية والأدوات","q":"كيف تُضمّن متطلبات الحوكمة في دورة تطوير الأنظمة الجديدة؟","tests":"فهمك لمبدأ الحوكمة بالتصميم، وقدرتك على العمل مع فرق المشاريع والمعمارية.","structure":["حدّد نقاط تحقق في دورة المشروع: التصميم والقبول والإطلاق.","ضمّن متطلبات التصنيف والبيانات الوصفية والجودة والخصوصية منذ التصميم.","شارك المكتب في مجلس المعمارية أو لجنة التغيير.","وفّر قوائم تحقق ونماذج جاهزة للفرق.","اجعل الاستيفاء شرطًا للإطلاق لا توصية."],"pitfalls":["المراجعة بعد الإطلاق.","متطلبات عامة لا يمكن اختبارها."],"links":[{"t":"النمذجة وهيكلة البيانات","h":"../#dam"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"tech-06","cat":"التقنية والأدوات","q":"كيف تحكم مشاركة البيانات مع جهات أخرى عبر واجهات برمجية؟","tests":"قدرتك على الجمع بين الضوابط النظامية والتقنية في المشاركة، لا الاكتفاء بالربط.","structure":["تحقق من الأساس النظامي واتفاقية المشاركة والغرض.","طبّق التصنيف ومبدأ الحد الأدنى من البيانات.","ضع ضوابط وصول ومراقبة وتسجيل للاستدعاءات.","وثّق مواصفات الواجهة وتعريفات الحقول.","راجع المشاركة دوريًا وحدّد آلية إنهائها."],"pitfalls":["فتح الواجهة بكامل الحقول لتسهيل الطلب.","غياب سجل يتتبع من وصل إلى ماذا."],"links":[{"t":"مشاركة البيانات","h":"../#share"},{"t":"تكامل البيانات ومشاركتها","h":"../#dsi"}]},{"id":"tech-07","cat":"التقنية والأدوات","q":"ما دور الذكاء الاصطناعي في دعم حوكمة البيانات، وما المخاطر التي تراقبها؟","tests":"نظرتك المتوازنة: استثمار الأتمتة مع إدراك متطلبات الحوكمة الخاصة بالنماذج وبياناتها.","structure":["استخدامات داعمة: الاكتشاف الآلي للبيانات الحساسة، واقتراح التصنيف والوصف.","إبقاء إشراف بشري واعتماد للمخرجات.","حوكمة بيانات التدريب: الجودة والأساس النظامي والتحيز.","حماية البيانات الشخصية عند استخدام النماذج.","المساءلة وقابلية التفسير للقرارات المؤتمتة."],"pitfalls":["تفويض القرار للنموذج دون مراجعة.","تجاهل الخصوصية عند إرسال بيانات لنماذج خارجية."],"links":[{"t":"حوكمة البيانات","h":"../#dg"},{"t":"حماية البيانات الشخصية","h":"../#pdpl"}]},{"id":"tech-08","cat":"التقنية والأدوات","q":"كيف تتعامل مع وثائق ومحتوى غير منظم متناثر في الجهة؟","tests":"فهمك لإدارة المحتوى والوثائق كمجال قائم، وربطه بالتصنيف والاحتفاظ.","structure":["احصر مستودعات المحتوى وأنواعه.","طبّق التصنيف وحدّد الحساس منه.","اعتمد سياسة لإدارة المحتوى وجداول احتفاظ وإتلاف.","انقل المحتوى إلى نظام إدارة وثائق ببيانات وصفية.","ضع ضوابط وصول ومراجعة دورية."],"pitfalls":["نقل كل شيء كما هو دون فرز.","تجاهل الإتلاف الآمن لما انتهى غرضه."],"links":[{"t":"إدارة المحتوى والوثائق","h":"../#dcm"},{"t":"تصنيف البيانات","h":"../#classif"}]},{"id":"pdp-01","cat":"حماية البيانات وPDPL","q":"اكتُشف تسرب بيانات شخصية في نهاية أسبوع العمل. اشرح خطواتك.","tests":"جاهزيتك للاستجابة للحوادث، وفهمك لمهلة الإبلاغ، وتقديمك أثر الحادثة على الأفراد.","structure":["احتوِ الحادثة وحافظ على الأدلة.","قيّم النطاق ونوع البيانات والأثر على أصحابها.","فعّل خطة الاستجابة وأشرك مسؤول حماية البيانات والأمن السيبراني والشؤون القانونية.","أبلغ الجهة المختصة ضمن مهلة الـ72 ساعة التي يشير إليها سؤال النضج PDP.MQ.2، وأبلغ أصحاب البيانات عند الاقتضاء.","حلّل السبب الجذري ووثّق الحادثة والدروس المستفادة."],"pitfalls":["تأجيل الإبلاغ حتى اكتمال التحقيق.","معالجة تقنية فقط دون تقييم الأثر على الأفراد."],"links":[{"t":"حماية البيانات الشخصية","h":"../#pdpl"},{"t":"مسؤول حماية البيانات","h":"../#dpo"}]},{"id":"pdp-02","cat":"حماية البيانات وPDPL","q":"ما دور مسؤول حماية البيانات الشخصية، وأين تضعه في الهيكل التنظيمي؟","tests":"فهمك لاستقلالية الدور ومهامه، وقدرتك على تفادي تعارض المصالح.","structure":["الاستقلالية والوصول المباشر إلى القيادة.","المهام: الرقابة والاستشارة وتقييم الأثر ونقطة الاتصال.","تجنب الجمع مع أدوار تتعارض معه.","تحديد علاقته بمكتب البيانات والأمن السيبراني والشؤون القانونية.","توفير الموارد والصلاحيات اللازمة."],"pitfalls":["إسناده إلى موظف تقني دون صلاحية.","وضعه تحت إدارة يراقب أعمالها."],"links":[{"t":"مسؤول حماية البيانات","h":"../#dpo"},{"t":"حماية البيانات الشخصية","h":"../#pdpl"}]},{"id":"pdp-03","cat":"حماية البيانات وPDPL","q":"كيف تبني سجلًا لأنشطة المعالجة في جهة كبيرة ومتعددة الأنظمة؟","tests":"قدرتك على تحويل متطلب نظامي إلى عملية مستدامة بملاك واضحين.","structure":["اعتمد نموذجًا موحدًا للحقول المطلوبة.","احصر الأنشطة عبر الإدارات مع ملاك العمليات.","اربط كل نشاط بالأنظمة والتصنيف.","وثّق الغرض والأساس النظامي ومدة الاحتفاظ والجهات المستقبلة.","اربط التحديث بإدارة التغيير في الأنظمة."],"pitfalls":["سجل يُعد مرة واحدة ثم يُهمل.","حصر تقني للأنظمة دون أغراض المعالجة."],"links":[{"t":"حماية البيانات الشخصية","h":"../#pdpl"},{"t":"مجال حماية البيانات الشخصية","h":"../#pdp"}]},{"id":"pdp-04","cat":"حماية البيانات وPDPL","q":"متى تجري تقييمًا لأثر معالجة البيانات الشخصية، وكيف تديره؟","tests":"قدرتك على تحديد المعالجات عالية المخاطر، وإدارة التقييم كأداة قرار لا كنموذج يُعبّأ.","structure":["حدّد معايير الحاجة: بيانات حساسة، أو نطاق واسع، أو تقنية جديدة، أو ربط مصادر.","صف المعالجة وغرضها وضرورتها وتناسبها.","حدّد المخاطر على الأفراد لا على الجهة فقط.","اقترح ضوابط تخفيف واعتمد المخاطر المتبقية.","راجع التقييم عند تغير المعالجة."],"pitfalls":["إجراء التقييم بعد الإطلاق.","التركيز على مخاطر الجهة وإغفال أثر الأفراد."],"links":[{"t":"حماية البيانات الشخصية","h":"../#pdpl"},{"t":"مسؤول حماية البيانات","h":"../#dpo"}]},{"id":"pdp-05","cat":"حماية البيانات وPDPL","q":"كيف توازن بين مشاركة البيانات لخدمة المستفيد وبين حماية بياناته الشخصية؟","tests":"قدرتك على تجاوز ثنائية المنع والإتاحة إلى حلول تحقق الغرضين.","structure":["ابدأ بالأساس النظامي والغرض المحدد.","طبّق مبدأ الحد الأدنى من البيانات.","استخدم إخفاء الهوية أو الترميز حيث يكفي.","وثّق اتفاقية المشاركة وضوابطها.","حافظ على الشفافية مع أصحاب البيانات."],"pitfalls":["الرفض المطلق بحجة الخصوصية.","المشاركة الكاملة بحجة خدمة المستفيد."],"links":[{"t":"مشاركة البيانات","h":"../#share"},{"t":"حماية البيانات الشخصية","h":"../#pdpl"}]},{"id":"pdp-06","cat":"حماية البيانات وPDPL","q":"كيف تصمم عملية الاستجابة لطلبات أصحاب البيانات لممارسة حقوقهم؟","tests":"قدرتك على تصميم عملية تشغيلية عابرة للأنظمة تحترم الحقوق وتثبت الالتزام.","structure":["قناة موحدة لاستقبال الطلبات.","تحقق من الهوية قبل الاستجابة.","إجراء موثق بأزمنة استجابة داخلية ومسؤوليات واضحة.","تتبع البيانات عبر الأنظمة لتنفيذ الطلب كاملًا.","سجل للطلبات ومؤشرات متابعة."],"pitfalls":["معالجة يدوية متفرقة لكل طلب.","تنفيذ الطلب في نظام واحد وإغفال بقية الأنظمة."],"links":[{"t":"حماية البيانات الشخصية","h":"../#pdpl"},{"t":"مسؤول حماية البيانات","h":"../#dpo"}]},{"id":"pdp-07","cat":"حماية البيانات وPDPL","q":"ما العلاقة بين تصنيف البيانات وحماية البيانات الشخصية؟ وهل تعني الطبيعة الشخصية مستوى تصنيف بعينه؟","tests":"تمييزك بين مستوى التصنيف المبني على أثر الإفصاح وبين الطبيعة الشخصية للبيانات التي تستدعي أحكامًا إضافية.","structure":["التصنيف يحدد المستوى بحسب أثر الإفصاح غير المصرح به.","الطبيعة الشخصية لا تحدد المستوى وحدها، لكنها تُخضع البيانات لأحكام الحماية دائمًا.","الضوابط تتراكم: ضوابط مستوى التصنيف مع متطلبات الخصوصية.","وضّح بمثال عام كيف يؤثر ذلك في قرار المشاركة أو النشر.","ثبّت ذلك في البيانات الوصفية ليعرفه كل مستخدم."],"pitfalls":["اعتبار كل بيانات شخصية في أعلى مستوى تلقائيًا.","الاكتفاء بالتصنيف وإغفال متطلبات الخصوصية."],"links":[{"t":"تصنيف البيانات","h":"../#classif"},{"t":"حماية البيانات الشخصية","h":"../#pdpl"}]},{"id":"pdp-08","cat":"حماية البيانات وPDPL","q":"تريد إدارة التسويق استخدام بيانات المستفيدين لحملة جديدة. ما الأسئلة التي تطرحها قبل الموافقة؟","tests":"قدرتك على تطبيق مبادئ تحديد الغرض والحد الأدنى في موقف عملي دون تعطيل الأعمال.","structure":["هل يتوافق الغرض الجديد مع الغرض الذي جُمعت له البيانات؟","ما الأساس النظامي، وهل تلزم موافقة؟","ما الحد الأدنى من البيانات الكافي للحملة؟","كيف يمارس المستفيد حقه في الاعتراض أو إلغاء الاشتراك؟","هل يلزم تقييم أثر، وكيف يوثّق القرار؟"],"pitfalls":["الموافقة لأن البيانات موجودة لدى الجهة.","الرفض دون اقتراح بديل يحقق هدف الحملة."],"links":[{"t":"حماية البيانات الشخصية","h":"../#pdpl"},{"t":"مسؤول حماية البيانات","h":"../#dpo"}]},{"id":"val-01","cat":"القيمة والأعمال","q":"كيف تثبت العائد من برنامج حوكمة البيانات؟","tests":"قدرتك على قياس الأثر بمصداقية، وتجنب الأرقام المفترضة غير القابلة للتحقق.","structure":["حدّد قيمة أساسية قبل التدخل.","صنّف القيمة: كفاءة تشغيلية، وخفض مخاطر، وخدمات أفضل، وقرارات أدق.","اربط القيمة بحالات استخدام محددة لها مالك من الأعمال.","استخدم مؤشرات أثر لا مؤشرات نشاط.","قدّم القيمة للقيادة كقصة مختصرة مدعومة بالدليل."],"pitfalls":["أرقام تقديرية لا يمكن التحقق منها.","نسب كل تحسن إلى الحوكمة وحدها."],"links":[{"t":"تحقيق القيمة من البيانات","h":"../#dvr"}]},{"id":"val-02","cat":"القيمة والأعمال","q":"كيف تختار حالات الاستخدام الأولى للبيانات في جهة تبدأ رحلتها؟","tests":"منطقك في الموازنة بين الأثر والجاهزية، وقدرتك على بناء الزخم.","structure":["قيّم الحالات بمصفوفة الأثر والجاهزية.","اشترط راعيًا من الأعمال لكل حالة.","تحقق من توفر البيانات وكفاية جودتها.","ابدأ بنطاق صغير قابل للقياس.","اختر ما يمكن توسيعه وتكراره."],"pitfalls":["اختيار الحالة الأكثر إبهارًا لا الأكثر جاهزية.","حالات بلا مالك من الأعمال."],"links":[{"t":"تحقيق القيمة من البيانات","h":"../#dvr"},{"t":"ذكاء الأعمال والتحليلات","h":"../#bia"}]},{"id":"val-03","cat":"القيمة والأعمال","q":"مؤشر واحد يظهر بقيمتين مختلفتين في تقريرين لإدارتين. كيف تحل المشكلة جذريًا؟","tests":"فهمك لأسباب تضارب الأرقام، وقدرتك على الحل عبر التعريف والملكية لا عبر التصحيح اليدوي.","structure":["تتبّع المسار والتعريف المستخدم في كل تقرير.","اعتمد تعريف أعمال موحدًا بمالك واحد.","وثّق التعريف في قاموس المصطلحات.","حدّد المصدر المعتمد للمؤشر.","ضع حوكمة لأي تغيير لاحق في التعريف."],"pitfalls":["اختيار رقم إحدى الإدارتين وإلغاء الآخر.","تصحيح التقرير دون معالجة التعريف."],"links":[{"t":"البيانات الوصفية ودليل البيانات","h":"../#mcm"},{"t":"ذكاء الأعمال والتحليلات","h":"../#bia"}]},{"id":"val-04","cat":"القيمة والأعمال","q":"كيف تتحدث مع رئيس تنفيذي يهتم بالنتائج لا بالبيانات؟","tests":"قدرتك على التواصل التنفيذي وتحويل الموضوع الفني إلى قرار أعمال.","structure":["ابدأ من أولوياته المعلنة لا من البرنامج.","اعرض مشكلة واحدة ملموسة وأثرها.","تحدث بلغة المخاطر والكلفة والخدمة.","اطلب قرارًا محددًا وواضحًا.","اتفق على متابعة قصيرة بنتيجة مرئية."],"pitfalls":["عرض تفاصيل الإطار والمجالات.","الخروج من اللقاء دون طلب محدد."],"links":[{"t":"تحقيق القيمة من البيانات","h":"../#dvr"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"val-05","cat":"القيمة والأعمال","q":"كيف تحوّل البيانات المفتوحة من التزام إلى قيمة؟","tests":"فهمك لدورة البيانات المفتوحة من الاختيار إلى قياس الاستخدام، مع ضوابط النشر.","structure":["اختر مجموعات بيانات ذات طلب فعلي.","تحقق من التصنيف والخصوصية قبل النشر.","اضمن الجودة والتوثيق ودورية التحديث.","قس الاستخدام وتفاعل المستخدمين.","حسّن المجموعات بناءً على الملاحظات."],"pitfalls":["نشر ما هو متاح لا ما هو مطلوب.","نشر لمرة واحدة دون تحديث."],"links":[{"t":"البيانات المفتوحة","h":"../#od"},{"t":"تصنيف البيانات","h":"../#classif"}]},{"id":"val-06","cat":"القيمة والأعمال","q":"كيف تحدد عناصر البيانات الحرجة للأعمال؟","tests":"قدرتك على تركيز الجهد حيث الأثر، وربط البيانات بالعمليات والقرارات.","structure":["ابدأ من العمليات والقرارات والخدمات الحرجة.","أضف ما تتطلبه الالتزامات التنظيمية والتقارير الرسمية.","أضف ما تعتمد عليه مؤشرات القيادة.","عيّن مالكًا لكل عنصر وتعريفًا معتمدًا.","ركّز ضوابط الجودة والتتبع عليها أولًا."],"pitfalls":["قوائم طويلة تفقد معنى الحرجية.","اختيارها من التقنية دون الأعمال."],"links":[{"t":"جودة البيانات","h":"../#dq"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"val-07","cat":"القيمة والأعمال","q":"كيف تقيس أثر البيانات على جودة القرار، لا جودة البيانات فقط؟","tests":"تفكيرك فيما بعد اللوحة: هل تغيّر القرار فعلًا.","structure":["اربط كل مؤشر بقرار أو إجراء محدد.","وثّق القرارات المتخذة بناءً على التحليلات.","قس الاستخدام الفعلي للوحات والتقارير.","قيّم نتائج القرارات بعد فترة.","احذف ما لا يستخدم أو لا يغير قرارًا."],"pitfalls":["عدّ اللوحات المنشورة كمقياس.","افتراض أن توفر البيانات يعني استخدامها."],"links":[{"t":"ذكاء الأعمال والتحليلات","h":"../#bia"},{"t":"تحقيق القيمة من البيانات","h":"../#dvr"}]},{"id":"val-08","cat":"القيمة والأعمال","q":"خُفّضت ميزانية البرنامج بشكل كبير. ما الذي تحافظ عليه وما الذي توقفه؟","tests":"قدرتك على اتخاذ قرارات صعبة بترتيب واضح، والشفافية في عرض المخاطر.","structure":["حافظ على المُمكِّنات: الأدوار والبيانات الحرجة والالتزامات النظامية.","أوقف ما لا يظهر له أثر قابل للقياس.","أعد ترتيب الأولويات بالمخاطر والأثر.","اعرض على القيادة بوضوح المخاطر المترتبة على كل تخفيض.","ابحث عن تمويل مرتبط بحالات أعمال لدى الإدارات المستفيدة."],"pitfalls":["تخفيض متساوٍ على كل المسارات.","إخفاء أثر التخفيض عن القيادة."],"links":[{"t":"الأولويات","h":"../#prio"},{"t":"تحقيق القيمة من البيانات","h":"../#dvr"}]},{"id":"star-01","cat":"أسئلة سلوكية (STAR)","q":"حدّثنا عن موقف أقنعت فيه طرفًا معارضًا بتبني سياسة أو إجراء بيانات.","tests":"قدرتك على التأثير دون سلطة مباشرة، ووضوح دورك الشخصي في النتيجة.","structure":["الموقف: سياق مختصر وطبيعة المعارضة دون إطالة.","المهمة: ما كان مطلوبًا منك تحديدًا.","الإجراء: خطواتك أنت، كفهم الاعتراض وتعديل المقترح وحشد الدعم.","النتيجة: ما تغيّر فعلًا بطريقة يمكن التحقق منها.","التعلّم: ما ستفعله بشكل مختلف."],"pitfalls":["الحديث بصيغة الجمع دون إبراز دورك.","نتيجة عامة غير قابلة للتحقق.","تصوير الطرف الآخر بصورة سلبية."],"links":[{"t":"حوكمة البيانات","h":"../#dg"},{"t":"مكتب إدارة البيانات","h":"../#dmo"}]},{"id":"star-02","cat":"أسئلة سلوكية (STAR)","q":"صف مشروع بيانات تعثّر أثناء تنفيذه. ماذا فعلت؟","tests":"صدقك في الحديث عن الإخفاق، وقدرتك على التشخيص والتصحيح.","structure":["الموقف: المشروع ومؤشرات التعثر.","المهمة: مسؤوليتك فيه.","الإجراء: كيف شخّصت السبب وما الذي غيّرته.","النتيجة: ما أنقذته وما لم تستطع إنقاذه.","التعلّم: ما أصبحت تفعله مبكرًا في مشاريعك."],"pitfalls":["إلقاء اللوم على الآخرين.","اختيار قصة لا تعثر حقيقي فيها."],"links":[{"t":"الأولويات","h":"../#prio"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"star-03","cat":"أسئلة سلوكية (STAR)","q":"حدّثنا عن موقف اكتشفت فيه خطأ في بيانات بعد عرضها على القيادة.","tests":"نزاهتك وشفافيتك، وقدرتك على معالجة السبب لا العرض فقط.","structure":["الموقف: طبيعة الخطأ وكيف اكتُشف.","المهمة: ما كان عليك فعله ومتى.","الإجراء: إبلاغ سريع وشفاف، وتصحيح، وتقييم لأثر القرارات.","النتيجة: كيف استُعيدت الثقة.","التعلّم: الضوابط التي أضفتها لمنع التكرار."],"pitfalls":["التقليل من أهمية الخطأ.","التركيز على التصحيح دون ضوابط وقائية."],"links":[{"t":"جودة البيانات","h":"../#dq"},{"t":"ذكاء الأعمال والتحليلات","h":"../#bia"}]},{"id":"star-04","cat":"أسئلة سلوكية (STAR)","q":"صف موقفًا اضطررت فيه للاختيار بين موعد نهائي وجودة البيانات.","tests":"حكمك في الموازنة بين الضغوط، وقدرتك على إدارة التوقعات بشفافية.","structure":["الموقف: الموعد وطبيعة مشكلة الجودة.","المهمة: القرار المطلوب منك.","الإجراء: تقييم الأثر، وعرض الخيارات على صاحب القرار، والإفصاح عن القيود.","النتيجة: ما سُلّم وبأي تحفظات.","التعلّم: كيف تخطط الآن لتجنب هذا الموقف."],"pitfalls":["التسليم بصمت مع علمك بالخلل.","التأخير دون إبلاغ أصحاب المصلحة."],"links":[{"t":"جودة البيانات","h":"../#dq"}]},{"id":"star-05","cat":"أسئلة سلوكية (STAR)","q":"حدّثنا عن موقف بنيت فيه قدرات فريق أو مجموعة من أمناء البيانات.","tests":"قدرتك على تطوير الآخرين وقياس أثر التطوير لا مجرد تقديم التدريب.","structure":["الموقف: الفجوة في القدرات.","المهمة: هدفك من التطوير.","الإجراء: تشخيص الاحتياج، وتصميم تعلم بحسب الدور، والتطبيق على عمل حقيقي.","النتيجة: تغيّر ملموس في الأداء أو المخرجات.","التعلّم: ما عدّلته في أسلوبك."],"pitfalls":["عدّ الدورات المنفذة كنتيجة.","غياب أي متابعة بعد التدريب."],"links":[{"t":"مكتب إدارة البيانات","h":"../#dmo"},{"t":"حوكمة البيانات","h":"../#dg"}]},{"id":"star-06","cat":"أسئلة سلوكية (STAR)","q":"صف موقفًا طلب فيه مسؤول أعلى منك صلاحية وصول إلى بيانات دون مبرر كافٍ.","tests":"ثباتك على المبادئ مع الاحترام، وقدرتك على تقديم بديل يحقق الحاجة المشروعة.","structure":["الموقف: طبيعة الطلب وحساسية البيانات.","المهمة: ما تفرضه السياسات عليك.","الإجراء: فهم الحاجة الفعلية، وشرح القيود باحترام، واقتراح بديل كبيانات مجمّعة أو صلاحية محدودة.","النتيجة: كيف لُبّيت الحاجة دون تجاوز.","التعلّم: ما أضفته لتوضيح المسار مستقبلًا."],"pitfalls":["الموافقة تحت الضغط.","الرفض الجاف دون فهم الحاجة أو بديل."],"links":[{"t":"تصنيف البيانات","h":"../#classif"},{"t":"حماية البيانات الشخصية","h":"../#pdpl"}]},{"id":"star-07","cat":"أسئلة سلوكية (STAR)","q":"حدّثنا عن تغيير قدته في إجراء عمل يمتد عبر أكثر من إدارة.","tests":"قدرتك على إدارة التغيير والتنسيق الأفقي دون سلطة على كل الأطراف.","structure":["الموقف: الإجراء والمشكلة التي يسببها.","المهمة: دورك في التغيير.","الإجراء: رسم الإجراء الحالي مع الأطراف، وتصميم البديل معهم، والتجربة قبل التعميم.","النتيجة: أثر قابل للقياس على الزمن أو الجودة أو الخدمة.","التعلّم: ما تعلمته عن مقاومة التغيير."],"pitfalls":["تصميم الحل منفردًا ثم فرضه.","إغفال المتابعة بعد الإطلاق."],"links":[{"t":"حوكمة البيانات","h":"../#dg"},{"t":"تكامل البيانات ومشاركتها","h":"../#dsi"}]},{"id":"star-08","cat":"أسئلة سلوكية (STAR)","q":"صف موقفًا تلقيت فيه نقدًا حادًا لعمل قدمته.","tests":"تقبّلك للملاحظات ونضجك المهني، وقدرتك على تحويل النقد إلى تحسين.","structure":["الموقف: العمل ومصدر النقد.","المهمة: ما كان عليك تقريره.","الإجراء: الاستماع، وفصل الوجيه عن غيره، وتعديل العمل.","النتيجة: ما تحسن في العمل أو العلاقة.","التعلّم: كيف تطلب الملاحظات مبكرًا الآن."],"pitfalls":["الدفاع عن العمل دون تمعّن.","اختيار نقد بسيط لا يكشف شيئًا."],"links":[{"t":"حوكمة البيانات","h":"../#dg"}]}]</script>
+<script src="../../assets/app.js?v=3"></script>
+<script>
+Site.init({ base: "../../" });
+</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("iv-data").textContent);
+  var CATS = [];
+  DATA.forEach(function (q) { if (CATS.indexOf(q.cat) < 0) CATS.push(q.cat); });
+  var CRIT = [
+    { ar: "وضوح البنية", en: "Clarity of structure" },
+    { ar: "الربط بالمعيار أو المؤشر", en: "Link to the standard or index" },
+    { ar: "مثال عملي", en: "Practical example" },
+    { ar: "أثر على الأعمال", en: "Business impact" }
+  ];
+  var LEVELS = [
+    { ar: "غائب", en: "Missing" },
+    { ar: "جزئي", en: "Partial" },
+    { ar: "واضح", en: "Clear" }
+  ];
+  var DURATION = 120;
+  var KEY = "dgInterviewScores_v1";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function en() { return !!(window.Site && Site.lang === "en"); }
+  function T(a, e) { return en() ? e : a; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  /* ------------------------------------------------------------ storage */
+  function loadScores() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function saveScores(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; }
+  }
+  var scores = loadScores();
+
+  /* ------------------------------------------------------------ shared body */
+  function bodyHTML(q) {
+    var h = "";
+    h += "<h4>" + esc(T("ما الذي يختبره المقابِل فعلًا", "What the interviewer is really testing")) + "</h4>";
+    h += "<p>" + esc(q.tests) + "</p>";
+    h += "<h4>" + esc(T("هيكل الإجابة القوية", "Structure of a strong answer")) + "</h4><ul>";
+    q.structure.forEach(function (s) { h += "<li>" + esc(s) + "</li>"; });
+    h += "</ul><h4>" + esc(T("إجابات ضعيفة شائعة", "Common weak answers")) + "</h4><ul class=\"iv-bad\">";
+    q.pitfalls.forEach(function (s) { h += "<li>" + esc(s) + "</li>"; });
+    h += "</ul>";
+    if (q.links && q.links.length) {
+      h += "<h4>" + esc(T("للاستزادة من المكتبة", "Read more in the library")) + "</h4><div class=\"iv-links\">";
+      q.links.forEach(function (l) { h += "<a href=\"" + esc(l.h) + "\">" + esc(l.t) + "</a>"; });
+      h += "</div>";
+    }
+    return h;
+  }
+
+  /* ------------------------------------------------------------ tabs */
+  var tabs = [$("tab-browse"), $("tab-sim")];
+  var panels = [$("panel-browse"), $("panel-sim")];
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (i !== 1) pauseTimer();
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(i, false); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowLeft" || k === "ArrowRight") n = (i + 1) % tabs.length;
+      else if (k === "Home") n = 0;
+      else if (k === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* ------------------------------------------------------------ browse */
+  var filter = "";
+  function renderChips() {
+    var box = $("chips");
+    box.setAttribute("aria-label", T("تصفية حسب الفئة", "Filter by category"));
+    var h = "<button type=\"button\" class=\"iv-chip\" data-cat=\"\" aria-pressed=\"" + (filter === "" ? "true" : "false") + "\">" +
+      esc(T("الكل", "All")) + "</button>";
+    CATS.forEach(function (c) {
+      h += "<button type=\"button\" class=\"iv-chip\" data-cat=\"" + esc(c) + "\" aria-pressed=\"" + (filter === c ? "true" : "false") + "\">" + esc(c) + "</button>";
+    });
+    box.innerHTML = h;
+  }
+  function renderList() {
+    var items = DATA.filter(function (q) { return !filter || q.cat === filter; });
+    var h = "";
+    items.forEach(function (q) {
+      h += "<details class=\"iv-q\" id=\"q-" + esc(q.id) + "\"><summary><span class=\"iv-tag\">" + esc(q.cat) + "</span><span>" + esc(q.q) +
+        "</span></summary><div class=\"iv-body\">" + bodyHTML(q) + "</div></details>";
+    });
+    $("list").innerHTML = h;
+    $("count").textContent = T("الأسئلة المعروضة: " + items.length + " من " + DATA.length,
+      "Showing " + items.length + " of " + DATA.length + " questions");
+  }
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".iv-chip");
+    if (!b) return;
+    filter = b.getAttribute("data-cat");
+    Array.prototype.forEach.call($("chips").querySelectorAll(".iv-chip"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    renderList();
+  });
+
+  /* ------------------------------------------------------------ simulator */
+  var S = { qs: [], i: 0, remaining: DURATION, running: false, endAt: 0, tick: null, revealed: false, attempted: false, cat: "" };
+
+  function renderSelect() {
+    var sel = $("sim-cat"), cur = sel.value;
+    var h = "<option value=\"\">" + esc(T("كل الفئات", "All categories")) + " (" + DATA.length + ")</option>";
+    CATS.forEach(function (c) {
+      var n = DATA.filter(function (q) { return q.cat === c; }).length;
+      h += "<option value=\"" + esc(c) + "\">" + esc(c) + " (" + n + ")</option>";
+    });
+    sel.innerHTML = h;
+    sel.value = cur || "";
+  }
+  function savedStatus(msg) {
+    var n = Object.keys(scores).filter(function (k) {
+      return DATA.some(function (q) { return q.id === k; });
+    }).length;
+    $("sim-saved").textContent = msg || (n ? T("عدد الأسئلة المقيّمة المحفوظة في هذا المتصفح: " + n, "Rated questions saved in this browser: " + n)
+      : T("لا توجد تقييمات محفوظة بعد.", "No saved ratings yet."));
+  }
+
+  function fmt(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function drawTimer() {
+    var c = $("sim-clock");
+    c.textContent = fmt(S.remaining);
+    c.setAttribute("aria-label", T("الوقت المتبقي ", "Time remaining ") + fmt(S.remaining));
+    c.classList.toggle("low", S.remaining > 0 && S.remaining <= 20);
+    c.classList.toggle("done", S.remaining === 0);
+    $("sim-bar").style.width = ((DURATION - S.remaining) / DURATION * 100).toFixed(1) + "%";
+    var p = $("sim-pause");
+    p.textContent = S.running ? T("إيقاف مؤقت", "Pause") : (S.remaining === 0 ? T("انتهى الوقت", "Time up") : T("استئناف", "Resume"));
+    p.disabled = S.remaining === 0;
+    $("sim-restart").textContent = T("إعادة المؤقت", "Restart timer");
+  }
+  function stopTick() { if (S.tick) { clearInterval(S.tick); S.tick = null; } }
+  function startTimer() {
+    if (S.remaining <= 0) return;
+    S.running = true;
+    S.endAt = Date.now() + S.remaining * 1000;
+    stopTick();
+    S.tick = setInterval(function () {
+      var r = Math.max(0, Math.ceil((S.endAt - Date.now()) / 1000));
+      if (r !== S.remaining) { S.remaining = r; drawTimer(); }
+      if (r === 0) {
+        stopTick();
+        S.running = false;
+        drawTimer();
+        markAttempted();
+        live(T("انتهى الوقت المقترح. اختتم إجابتك ثم اكشف الهيكل.", "Suggested time is up. Wrap up, then reveal the structure."));
+      }
+    }, 250);
+    drawTimer();
+  }
+  function pauseTimer() {
+    if (!S.running) return;
+    S.remaining = Math.max(0, Math.ceil((S.endAt - Date.now()) / 1000));
+    S.running = false;
+    stopTick();
+    drawTimer();
+  }
+  function live(msg) {
+    var l = $("sim-live");
+    l.textContent = "";
+    setTimeout(function () { l.textContent = msg; }, 30);
+  }
+
+  function markAttempted() {
+    S.attempted = true;
+    drawActions();
+  }
+  function drawActions() {
+    var r = $("sim-reveal");
+    r.textContent = S.revealed ? T("أخفِ هيكل الإجابة", "Hide answer structure") : T("اكشف هيكل الإجابة", "Reveal answer structure");
+    r.setAttribute("aria-expanded", S.revealed ? "true" : "false");
+    r.className = "btn " + (S.attempted && !S.revealed ? "btn-p" : "btn-g");
+    var d = $("sim-done");
+    d.textContent = T("أنهيت محاولتي", "I have finished my attempt");
+    d.disabled = S.attempted;
+    $("sim-hint").textContent = S.attempted
+      ? T("قارن إجابتك بالهيكل ثم قيّم نفسك بصدق على المعايير الأربعة.", "Compare your answer with the structure, then rate yourself honestly on the four criteria.")
+      : T("أجب بصوت مسموع أولًا. يمكنك كشف الهيكل في أي وقت، لكن الأنفع أن تكشفه بعد محاولتك.", "Answer aloud first. You can reveal the structure at any time, but it helps most after your attempt.");
+  }
+
+  function critHTML(q) {
+    var saved = scores[q.id] && scores[q.id].c ? scores[q.id].c : [];
+    var h = "";
+    CRIT.forEach(function (c, ci) {
+      var name = "c" + ci + "-" + q.id;
+      h += "<fieldset class=\"iv-crit\"><legend>" + esc(T(c.ar, c.en)) + "</legend><div class=\"iv-sc\">";
+      LEVELS.forEach(function (lv, v) {
+        var chk = saved[ci] === v ? " checked" : "";
+        h += "<label><input type=\"radio\" name=\"" + esc(name) + "\" value=\"" + v + "\" data-ci=\"" + ci + "\"" + chk + "><span>" + v + " · " + esc(T(lv.ar, lv.en)) + "</span></label>";
+      });
+      h += "</div></fieldset>";
+    });
+    return h;
+  }
+
+  function showQuestion(focus) {
+    var q = S.qs[S.i];
+    stopTick();
+    S.running = false;
+    S.remaining = DURATION;
+    S.revealed = false;
+    S.attempted = false;
+    $("sim-prog").textContent = T("سؤال " + (S.i + 1) + " من " + S.qs.length, "Question " + (S.i + 1) + " of " + S.qs.length);
+    $("sim-cat-tag").textContent = q.cat;
+    $("sim-q").textContent = q.q;
+    var ans = $("sim-ans");
+    ans.hidden = true;
+    ans.innerHTML = bodyHTML(q);
+    $("sim-assess-l").textContent = T("التقييم الذاتي", "Self-assessment");
+    $("sim-assess-p").textContent = T("قيّم كل معيار من 0 إلى 2: صفر غائب، واحد جزئي، اثنان واضح. يُحفظ التقييم تلقائيًا في متصفحك.",
+      "Rate each criterion from 0 to 2: 0 missing, 1 partial, 2 clear. Ratings are saved automatically in your browser.");
+    $("sim-crits").innerHTML = critHTML(q);
+    var prev = $("sim-prev");
+    prev.textContent = T("السابق", "Previous");
+    prev.disabled = S.i === 0;
+    $("sim-quit").textContent = T("إنهاء وعرض الملخص", "Finish and view summary");
+    $("sim-next").textContent = S.i === S.qs.length - 1 ? T("عرض الملخص", "View summary") : T("السؤال التالي", "Next question");
+    drawActions();
+    startTimer();
+    live($("sim-prog").textContent + ". " + q.q);
+    if (focus) { $("sim-q").focus({ preventScroll: true }); scrollToEl($("sim-run")); }
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function start(cat, list) {
+    S.cat = cat;
+    S.qs = list || DATA.filter(function (q) { return !cat || q.cat === cat; });
+    S.i = 0;
+    $("sim-setup").hidden = true;
+    $("sim-sum").hidden = true;
+    $("sim-run").hidden = false;
+    showQuestion(true);
+  }
+
+  function totals(q) {
+    var c = scores[q.id] && scores[q.id].c ? scores[q.id].c : [];
+    var rated = c.filter(function (v) { return typeof v === "number"; }).length;
+    var sum = c.reduce(function (a, v) { return a + (typeof v === "number" ? v : 0); }, 0);
+    return { c: c, rated: rated, sum: sum };
+  }
+  var TIPS = [
+    { ar: "افتتح بخلاصة من جملة، ثم قسّم إجابتك إلى نقاط مرقّمة ذهنيًا، واختم بخلاصة.", en: "Open with a one-sentence answer, split the rest into a few clear points, and close with a takeaway." },
+    { ar: "اربط إجابتك بالضابط أو المواصفة أو سؤال النضج أو المؤشر الذي تمسّه، دون إغراق في الأرقام.", en: "Tie your answer to the relevant control, specification, maturity question or indicator, without drowning in figures." },
+    { ar: "أضف مثالًا عمليًا موجزًا يوضح كيف طبّقت الفكرة أو كيف ستطبّقها.", en: "Add a short practical example of how you applied, or would apply, the idea." },
+    { ar: "اختم بما يتغير للأعمال: خدمة أسرع، أو قرار أدق، أو مخاطرة أقل، أو كلفة أدنى.", en: "Close with what changes for the business: faster service, better decisions, lower risk or lower cost." }
+  ];
+  function showSummary() {
+    pauseTimer();
+    stopTick();
+    $("sim-run").hidden = true;
+    var sumC = [0, 0, 0, 0], nC = [0, 0, 0, 0], ratedQ = 0, pts = 0, maxPts = 0;
+    var rows = "";
+    S.qs.forEach(function (q, k) {
+      var t = totals(q);
+      t.c.forEach(function (v, ci) { if (typeof v === "number") { sumC[ci] += v; nC[ci]++; } });
+      if (t.rated) { ratedQ++; pts += t.sum; maxPts += t.rated * 2; }
+      rows += "<tr><td>" + (k + 1) + "</td><td>" + esc(q.q) + "</td><td>" +
+        (t.rated ? t.sum + " / " + (t.rated * 2) : esc(T("لم يُقيَّم", "Not rated"))) + "</td></tr>";
+    });
+    var h = "<h2 style=\"font-size:20px;margin:0 0 6px\">" + esc(T("ملخص المحاكاة", "Simulation summary")) + "</h2>";
+    h += "<p class=\"iv-hint\">" + esc(T("الأسئلة المقيّمة: " + ratedQ + " من " + S.qs.length, "Rated questions: " + ratedQ + " of " + S.qs.length)) +
+      (maxPts ? esc(T(" · النتيجة الإجمالية: " + Math.round(pts / maxPts * 100) + "%", " · Overall score: " + Math.round(pts / maxPts * 100) + "%")) : "") + "</p>";
+    h += "<table><caption class=\"iv-sr\">" + esc(T("متوسط كل معيار", "Average per criterion")) + "</caption><thead><tr><th scope=\"col\">" + esc(T("المعيار", "Criterion")) +
+      "</th><th scope=\"col\">" + esc(T("المتوسط من 2", "Average out of 2")) + "</th></tr></thead><tbody>";
+    var weakest = -1, wv = 3;
+    CRIT.forEach(function (c, ci) {
+      var avg = nC[ci] ? sumC[ci] / nC[ci] : null;
+      if (avg !== null && avg < wv) { wv = avg; weakest = ci; }
+      h += "<tr><th scope=\"row\">" + esc(T(c.ar, c.en)) + "</th><td>" + (avg === null ? "—" : avg.toFixed(1) +
+        "<span class=\"iv-meter\" aria-hidden=\"true\"><i style=\"width:" + (avg / 2 * 100).toFixed(0) + "%\"></i></span>") + "</td></tr>";
+    });
+    h += "</tbody></table>";
+    if (weakest >= 0 && wv < 2) {
+      h += "<p><b>" + esc(T("ركّز في تدريبك القادم على: ", "Focus your next practice on: ")) + esc(T(CRIT[weakest].ar, CRIT[weakest].en)) + "</b><br>" +
+        esc(T(TIPS[weakest].ar, TIPS[weakest].en)) + "</p>";
+    } else if (!ratedQ) {
+      h += "<p>" + esc(T("لم تقيّم أي سؤال بعد. التقييم الذاتي هو ما يحوّل المحاكاة إلى تدريب.", "You have not rated any question yet. Self-assessment is what turns the simulation into practice.")) + "</p>";
+    }
+    h += "<table><caption class=\"iv-sr\">" + esc(T("نتيجة كل سؤال", "Score per question")) + "</caption><thead><tr><th scope=\"col\">#</th><th scope=\"col\">" + esc(T("السؤال", "Question")) +
+      "</th><th scope=\"col\">" + esc(T("الدرجة", "Score")) + "</th></tr></thead><tbody>" + rows + "</tbody></table>";
+    h += "<div class=\"iv-acts\"><button type=\"button\" class=\"btn btn-p\" id=\"sum-again\">" + esc(T("أعد المحاكاة", "Run again")) + "</button>" +
+      "<button type=\"button\" class=\"btn btn-g\" id=\"sum-weak\">" + esc(T("تدرّب على الأسئلة الأضعف", "Practise the weakest questions")) + "</button>" +
+      "<button type=\"button\" class=\"btn btn-g\" id=\"sum-new\">" + esc(T("اختر فئة أخرى", "Choose another category")) + "</button></div>";
+    var box = $("sim-sum");
+    box.innerHTML = h;
+    box.hidden = false;
+    var weakList = S.qs.filter(function (q) { var t = totals(q); return t.rated < CRIT.length || t.sum < CRIT.length * 2 * 0.75; });
+    var wb = $("sum-weak");
+    if (!weakList.length) wb.hidden = true;
+    wb.addEventListener("click", function () { start(S.cat, weakList); });
+    $("sum-again").addEventListener("click", function () { start(S.cat, S.qs.slice()); });
+    $("sum-new").addEventListener("click", function () {
+      box.hidden = true; $("sim-setup").hidden = false; savedStatus(); $("sim-cat").focus();
+    });
+    box.focus({ preventScroll: true });
+    scrollToEl(box);
+    live(T("انتهت المحاكاة. الملخص معروض.", "Simulation finished. Summary shown."));
+  }
+
+  $("sim-start").addEventListener("click", function () {
+    var cat = $("sim-cat").value;
+    var list = DATA.filter(function (q) { return !cat || q.cat === cat; });
+    if ($("sim-shuffle").checked) shuffle(list);
+    start(cat, list);
+  });
+  $("sim-reset").addEventListener("click", function () {
+    if (!window.confirm(T("مسح كل التقييمات المحفوظة في هذا المتصفح؟", "Clear all ratings saved in this browser?"))) return;
+    scores = {};
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage unavailable */ }
+    savedStatus(T("مُسحت التقييمات المحفوظة.", "Saved ratings cleared."));
+  });
+  $("sim-pause").addEventListener("click", function () { if (S.running) pauseTimer(); else startTimer(); });
+  $("sim-restart").addEventListener("click", function () {
+    stopTick(); S.running = false; S.remaining = DURATION; startTimer();
+  });
+  $("sim-done").addEventListener("click", function () {
+    pauseTimer();
+    markAttempted();
+    $("sim-reveal").focus();
+  });
+  $("sim-reveal").addEventListener("click", function () {
+    S.revealed = !S.revealed;
+    $("sim-ans").hidden = !S.revealed;
+    drawActions();
+  });
+  $("sim-crits").addEventListener("change", function (e) {
+    var inp = e.target;
+    if (!inp || inp.type !== "radio") return;
+    var q = S.qs[S.i], ci = +inp.getAttribute("data-ci");
+    var rec = scores[q.id] && scores[q.id].c ? scores[q.id] : { c: [null, null, null, null] };
+    rec.c[ci] = +inp.value;
+    rec.t = Date.now();
+    scores[q.id] = rec;
+    if (!saveScores(scores)) live(T("تعذّر الحفظ في هذا المتصفح.", "Could not save in this browser."));
+  });
+  $("sim-prev").addEventListener("click", function () { if (S.i > 0) { S.i--; showQuestion(true); } });
+  $("sim-next").addEventListener("click", function () {
+    if (S.i < S.qs.length - 1) { S.i++; showQuestion(true); } else showSummary();
+  });
+  $("sim-quit").addEventListener("click", showSummary);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pauseTimer(); });
+
+  /* ------------------------------------------------------------ init */
+  function renderAll() {
+    renderChips();
+    renderList();
+    renderSelect();
+    $("sim-shuffle-l").textContent = T("ترتيب عشوائي", "Random order");
+    savedStatus();
+    if (!$("sim-run").hidden) {
+      var q = S.qs[S.i];
+      $("sim-prog").textContent = T("سؤال " + (S.i + 1) + " من " + S.qs.length, "Question " + (S.i + 1) + " of " + S.qs.length);
+      $("sim-ans").innerHTML = bodyHTML(q);
+      drawTimer();
+      drawActions();
+    }
+  }
+  document.addEventListener("langchange", renderAll);
+  renderAll();
+  drawTimer();
+})();
+</script>
+</body>
+</html>
