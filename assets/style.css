@@ -609,3 +609,18 @@ html body .ndi.ndi{--surface:rgba(18,58,98,.62); --surface-2:rgba(12,43,74,.6);
 /* job title under the name (2026-12-15): wraps on narrow screens, never truncated */
 .brand small{white-space:normal;max-width:30ch;line-height:1.35}
 @media(max-width:560px){.brand small{display:block;font-size:10px;max-width:none}.brand{min-width:0}.brand>span{min-width:0}}
+
+/* header fit on laptops (2026-12-15b) */
+header>.wrap{max-width:1480px}
+nav>*{flex-shrink:0}
+.navlinks a{white-space:nowrap}
+.brand small{max-width:31ch}
+@media(max-width:980px){nav>.brand{flex-shrink:1;min-width:0}}
+header.compact nav>.brand{flex-shrink:1;min-width:0}
+header.compact .navlinks{position:fixed;inset:70px 0 auto 0;flex-direction:column;
+  background:rgba(10,37,64,.88);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none;box-shadow:var(--shadow-m);z-index:99}
+header.compact .navlinks.open{display:flex}
+header.compact .navlinks a{padding:13px}
+header.compact .navlinks a[href$="contact/"]{margin:6px 0 0}
+header.compact #burger{display:grid}

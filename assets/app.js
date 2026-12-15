@@ -257,6 +257,11 @@
     $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
     document.addEventListener("click", e => { if (!e.target.closest("header")) setMenu(false); });
     addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); bg.focus(); } });
+    /* collapse the links into the menu button whenever the header row does not fit, at any width */
+    const hdr = $("header"), navEl = $("header nav"), narrow = matchMedia("(max-width:980px)");
+    const fit = () => { hdr.classList.remove("compact"); if (narrow.matches) return;
+      if (navEl.scrollWidth > navEl.clientWidth + 1) hdr.classList.add("compact"); else setMenu(false); };
+    fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
     $("#yr").textContent = new Date().getFullYear();
     $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
     addEventListener("scroll", () => $("#totop").classList.toggle("show", scrollY > 500));

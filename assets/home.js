@@ -19,7 +19,16 @@ if(bg&&menu){if(document.documentElement.lang==='en')bg.setAttribute('aria-label
  bg.addEventListener('click',e=>{e.stopPropagation();set(!menu.classList.contains('open'))});
  menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
  document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false)});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);bg.focus()}});}
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);bg.focus()}});
+ /* collapse the nav into the menu button whenever its row does not fit, at any width */
+ const w=nav.querySelector('.wrap'),small=matchMedia('(max-width:1100px)');
+ const fit=()=>{nav.classList.remove('compact');if(small.matches)return;
+  if(w.scrollWidth>w.clientWidth+1)nav.classList.add('compact');else set(false)};
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);}
+/* hero tags: mark the last tag on each line so its separator hides */
+const tags=[...document.querySelectorAll('.role span')];
+const lineEnds=()=>tags.forEach((t,i)=>t.classList.toggle('re',i===tags.length-1||tags[i+1].offsetTop>t.offsetTop+2));
+lineEnds();addEventListener('resize',lineEnds);if(document.fonts)document.fonts.ready.then(lineEnds);
 
 /* SPC hero chart (simulated) */
 const N=52,mu=50,sd=4;const vals=Array.from({length:N},(_,i)=>mu+gauss()*sd*.85+(i>38?(i-38)*.3:0));

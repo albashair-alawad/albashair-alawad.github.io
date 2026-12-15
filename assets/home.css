@@ -257,3 +257,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 /* job title under the name (2026-12-15) */
 .logo small{white-space:normal;max-width:30ch;line-height:1.35}
 @media(max-width:600px){nav .logo small{display:block;font-size:10px;max-width:none}.logo>span{min-width:0}}
+
+/* header fit on laptops (2026-12-15b) */
+nav .wrap{flex-wrap:nowrap;max-width:1480px;padding-inline:max(3vw,18px)}
+nav .wrap>*{flex:none}
+nav ul{gap:20px;white-space:nowrap}
+.logo small{font-size:12px;max-width:31ch}
+@media(max-width:1100px){nav .wrap>.logo{flex:0 1 auto}}
+nav.compact .wrap{position:relative;gap:10px}
+nav.compact .wrap>.logo{flex:0 1 auto;min-width:0}
+nav.compact ul{display:none;order:0;position:absolute;top:100%;inset-inline:0;width:auto;flex-direction:column;gap:2px;
+ overflow:visible;white-space:normal;padding:8px max(3vw,18px) 16px;font-size:16px;
+ background:rgba(10,37,64,.9);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+ border-bottom:1px solid var(--line);box-shadow:0 22px 44px rgba(0,0,0,.38)}
+nav.compact ul.open{display:flex}
+nav.compact ul a{display:block;padding:13px 14px;border-radius:10px}
+nav.compact ul a:hover,nav.compact ul a:focus-visible{background:rgba(143,211,255,.09);color:#fff}
+nav.compact .burger{display:grid}
+/* hero tags: separators sit after each tag and hide at the end of a line, so no line starts with a dot */
+.role span+span::before{content:none}
+.role span:not(:last-child)::after{content:"·";margin-inline-start:18px;color:var(--mute)}
+.role span.re::after{visibility:hidden}
+@media(max-width:600px){.role span::after{display:none}}
