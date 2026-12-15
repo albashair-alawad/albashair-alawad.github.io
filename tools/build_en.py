@@ -34,6 +34,12 @@ PAGES = {
        "Designing KPI frameworks, building Power BI dashboards that support monitoring and decisions, and automating periodic reporting."),
  "/services/powerbi-training/": ("Professional Power BI training (10, 15 or 30-hour programmes) | Albashair Alawad",
        "A programme taking participants from raw data to an executive dashboard, in 10, 15 or 30-hour options, in Arabic, with hands-on exercises and a capstone project."),
+ "/services/surveys-measurement/": ("Survey analysis and statistical measurement | Albashair Alawad",
+       "Sampling design and weighting, significance testing, composite index construction, and exam and item-bank quality analysis."),
+ "/services/business-analysis-studies/": ("Studies and business analysis | Albashair Alawad",
+       "Preparing sector and strategic studies, analysing the current state, and documenting business requirements for data and transformation projects."),
+ "/services/project-management/": ("Managing data and study projects | Albashair Alawad",
+       "Leading the engagement from planning to delivery: defining scope and deliverables, building the schedule and resource plan, managing teams of researchers and consultants, tracking risks and progress, and managing stakeholders through to closure. (PMP \u00b7 PMI-PMOCP)."),
  "/contact/": ("Contact | Albashair Alawad",
        "Share the objective, the context and the expected timing, and I will come back with an initial view of scope, deliverables and the first step."),
  "/privacy/": ("Privacy policy | Albashair Alawad",
@@ -45,6 +51,9 @@ EN_PATHS = set(PAGES)
 EN_NAMES = {"/": "Home", "/about/": "About", "/projects/": "Professional experience", "/work/": "Work samples",
             "/services/": "Services", "/services/data-governance-quality/": "Data governance and quality",
             "/services/business-intelligence/": "Business intelligence and KPIs",
+            "/services/surveys-measurement/": "Survey analysis and measurement",
+            "/services/business-analysis-studies/": "Studies and business analysis",
+            "/services/project-management/": "Managing data and study projects",
             "/services/powerbi-training/": "Power BI training", "/contact/": "Contact", "/privacy/": "Privacy policy",
             "/library/": "Knowledge Library"}
 
