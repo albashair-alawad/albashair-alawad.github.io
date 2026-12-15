@@ -78,10 +78,11 @@
   const hasAlt = !!document.querySelector('link[rel="alternate"][hreflang]');
   const qLang = new URLSearchParams(location.search).get("lang");
   let lang = document.documentElement.lang === "en" || (!hasAlt && qLang === "en") ? "en" : "ar";
+  let INLINE = false; /* pages written with data-ar/data-en but no /en/ copy (library tools) */
   function altLink(isDash) {
     const l = document.querySelector('link[rel="alternate"][hreflang="' + (lang === "en" ? "ar" : "en") + '"]');
     if (l) return new URL(l.getAttribute("href")).pathname;
-    if (isDash) return location.pathname + (lang === "en" ? "" : "?lang=en");
+    if (isDash || INLINE) return location.pathname + (lang === "en" ? "" : "?lang=en");
     return "";
   }
 
@@ -113,12 +114,13 @@
 </nav></div></header>`;
   }
 
-  function footer(isDash) {
+  function footer(base, isDash) {
     return `<footer><div class="${isDash ? "wrap-wide" : "wrap"}"><div class="fgrid">
   <span>© <span id="yr"></span> <span data-ar="البشير العوض محمد أحمد — جميع الحقوق محفوظة" data-en="Albashair Alawad Mohammed Ahmed — All rights reserved">البشير العوض محمد أحمد — جميع الحقوق محفوظة</span></span>
   <span style="display:flex;gap:14px;align-items:center">
     <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:${EMAIL}">${EMAIL}</a>
+    <a href="${base}privacy/" data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</a>
   </span>
 </div>
 <div class="fgrid" style="margin-top:10px;font-size:12.2px">
@@ -243,9 +245,10 @@
   function init(opt = {}) {
     const isDash = !!opt.dash;
     /* a dashboard viewed in English links back into the English site */
-    const base = isDash && lang === "en" && document.documentElement.lang !== "en" ? "/en/" : (opt.base || "");
+    INLINE = !!opt.inlineLang;
+    const base = (isDash || INLINE) && lang === "en" && document.documentElement.lang !== "en" ? "/en/" : (opt.base || "");
     document.body.insertAdjacentHTML("afterbegin", ICONS + header(base, isDash));
-    document.body.insertAdjacentHTML("beforeend", footer(isDash));
+    document.body.insertAdjacentHTML("beforeend", footer(base, isDash));
 
     $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     $("#burger").onclick = () => $("#nav").classList.toggle("open");

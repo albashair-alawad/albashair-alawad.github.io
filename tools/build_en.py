@@ -36,6 +36,8 @@ PAGES = {
        "A programme taking participants from raw data to an executive dashboard, in 10, 15 or 30-hour options, in Arabic, with hands-on exercises and a capstone project."),
  "/contact/": ("Contact | Albashair Alawad",
        "Share the objective, the context and the expected timing, and I will come back with an initial view of scope, deliverables and the first step."),
+ "/privacy/": ("Privacy policy | Albashair Alawad",
+       "What data this site collects and why, what stays in your browser only, the third-party services used, and your rights under the Saudi Personal Data Protection Law."),
 }
 EN_PATHS = set(PAGES)
 
