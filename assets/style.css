@@ -605,3 +605,7 @@ html body .ndi.ndi{--surface:rgba(18,58,98,.62); --surface-2:rgba(12,43,74,.6);
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   :root,html[data-theme="dark"],html[data-theme="light"]{--surface:rgba(15,52,86,.94);--surface-strong:rgba(18,60,99,.96)}}
 @media print{body::after{display:none}}
+
+/* job title under the name (2026-12-15): wraps on narrow screens, never truncated */
+.brand small{white-space:normal;max-width:30ch;line-height:1.35}
+@media(max-width:560px){.brand small{display:block;font-size:10px;max-width:none}.brand{min-width:0}.brand>span{min-width:0}}

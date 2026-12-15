@@ -55,7 +55,7 @@ def en_jsonld(path):
         g = {"@context": "https://schema.org", "@graph": [
             {"@type": "Person", "@id": D + "/#person", "name": "Albashair Alawad Mohammed Ahmed",
              "alternateName": ["Albashair Alawad", "البشير العوض"], "url": D + "/en/", "image": D + "/assets/profile.jpg",
-             "jobTitle": "Data Quality, Data Governance and Business Intelligence Consultant",
+             "jobTitle": "Data Management, Governance, Quality & Analytics Consultant",
              "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"},
              "sameAs": ["https://www.linkedin.com/in/albashair-alawad-269454121/"],
              "knowsAbout": ["Data governance", "Data quality", "NDMO", "National Data Index", "Power BI", "Business intelligence", "DAMA-DMBOK"],
@@ -77,7 +77,7 @@ def en_jsonld(path):
 # Arabic texts on the home page (and numerals) that have no data-en attribute
 PLAIN = {
  "البشير العوض": "Albashair Alawad",
- "جودة البيانات · الحوكمة · ذكاء الأعمال": "Data Quality · Governance · BI",
+ "استشاري إدارة وحوكمة وجودة وتحليل البيانات": "Data Management, Governance, Quality & Analytics Consultant",
  "الرئيسية": "Home", "نبذة": "About", "نماذج الأعمال": "Work samples",
  "قرارات مؤسسية أكثر ثقة": "More confident institutional decisions",
  "تبدأ من بيانات موثوقة": "start from trustworthy data",

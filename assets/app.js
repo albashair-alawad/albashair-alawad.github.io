@@ -105,7 +105,7 @@
     return `<header><div class="${isDash ? "wrap-wide" : "wrap"}"><nav>
   <a class="brand" href="${base}index.html">
     <span class="mark">BA</span>
-    <span>${lang === "en" ? "Albashair Alawad" : "البشير العوض"}<small data-ar="جودة البيانات · الحوكمة · ذكاء الأعمال" data-en="Data Quality · Governance · BI">جودة البيانات · الحوكمة · ذكاء الأعمال</small></span>
+    <span>${lang === "en" ? "Albashair Alawad" : "البشير العوض"}<small data-ar="استشاري إدارة وحوكمة وجودة وتحليل البيانات" data-en="Data Management, Governance, Quality &amp; Analytics Consultant">${lang === "en" ? "Data Management, Governance, Quality &amp; Analytics Consultant" : "استشاري إدارة وحوكمة وجودة وتحليل البيانات"}</small></span>
   </a>
   <div class="navlinks" id="nav">${links}</div>
   ${sw}
