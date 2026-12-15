@@ -74,10 +74,15 @@
 
   /* each language has its own URL: Arabic at the root, English under /en/.
      The page's <html lang> decides; the switch links to the hreflang alternate. */
-  let lang = document.documentElement.lang === "en" ? "en" : "ar";
-  function altLink() {
+  /* pages without a separate English URL (the interactive dashboards) switch in place with ?lang=en */
+  const hasAlt = !!document.querySelector('link[rel="alternate"][hreflang]');
+  const qLang = new URLSearchParams(location.search).get("lang");
+  let lang = document.documentElement.lang === "en" || (!hasAlt && qLang === "en") ? "en" : "ar";
+  function altLink(isDash) {
     const l = document.querySelector('link[rel="alternate"][hreflang="' + (lang === "en" ? "ar" : "en") + '"]');
-    return l ? new URL(l.getAttribute("href")).pathname : "";
+    if (l) return new URL(l.getAttribute("href")).pathname;
+    if (isDash) return location.pathname + (lang === "en" ? "" : "?lang=en");
+    return "";
   }
 
   /* -------------------------------------------------------------- rendering */
@@ -94,7 +99,7 @@
       const href = (lang === "en" && !n.hasEn ? root : base) + n.href;
       return `<a href="${href}"${on} data-ar="${n.ar}" data-en="${n.en}">${lang === "en" ? n.en : n.ar}</a>`;
     }).join("");
-    const alt = altLink();
+    const alt = altLink(isDash);
     const sw = alt ? `<a class="langsw" href="${alt}" hreflang="${lang === "en" ? "ar" : "en"}" lang="${lang === "en" ? "ar" : "en"}">${lang === "en" ? "العربية" : "English"}</a>` : "";
     return `<header><div class="${isDash ? "wrap-wide" : "wrap"}"><nav>
   <a class="brand" href="${base}index.html">
@@ -236,8 +241,9 @@
 
   /* ------------------------------------------------------------------- init */
   function init(opt = {}) {
-    const base = opt.base || "";
     const isDash = !!opt.dash;
+    /* a dashboard viewed in English links back into the English site */
+    const base = isDash && lang === "en" && document.documentElement.lang !== "en" ? "/en/" : (opt.base || "");
     document.body.insertAdjacentHTML("afterbegin", ICONS + header(base, isDash));
     document.body.insertAdjacentHTML("beforeend", footer(isDash));
 

@@ -103,6 +103,8 @@ def to_site_path(src_path, url):
         p2 = p2[: -len("index.html")]
     if p2 in EN_PATHS:
         p2 = "/en" + p2
+    elif p2.startswith("/dashboards/") and p2.endswith(".html") and "/powerbi/" not in p2 and not q:
+        q, qs = "?", "lang=en"   # interactive dashboards switch language in place
     return p2 + (q + qs if q else "") + (sep + rest if sep else "")
 
 
