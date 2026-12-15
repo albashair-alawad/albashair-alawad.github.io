@@ -248,3 +248,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  .burger{display:grid}
 }
 @media(max-width:600px){nav .wrap{gap:8px}.burger{width:40px;height:40px}}
+
+/* signature line under the headline (2026-12-15) */
+.tagline{margin:-6px 0 18px;max-width:34em;font-size:19px;font-weight:500;line-height:1.75;color:#cfe8ff;
+ padding-inline-start:14px;border-inline-start:3px solid var(--pink)}
+@media(max-width:600px){.tagline{font-size:17px;margin:-4px 0 16px}}
