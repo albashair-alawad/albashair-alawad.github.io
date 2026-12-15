@@ -324,3 +324,27 @@ a.svc-link:hover h3{color:var(--accent)}
 /* language switch */
 .langsw{font-size:13px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .langsw:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== v3 additions: FAQ, programmes, case studies, notices ===== */
+.faq{max-width:820px;display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:15.5px;color:var(--ink);display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.85}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.prog{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;display:flex;flex-direction:column;gap:8px}
+.prog .hrs{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.prog h3{margin:0;font-size:18px}
+.prog ul{margin:4px 0 0;padding-inline-start:18px;color:var(--muted);font-size:14px;line-height:1.8}
+.prog .out{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink)}
+.notice{max-width:820px;border:1px solid var(--line);border-inline-start:4px solid var(--accent);background:var(--surface);border-radius:var(--r-m);padding:14px 18px;font-size:14px;color:var(--muted);line-height:1.8}
+.cases{display:grid;gap:18px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:24px}
+.case h3{margin:0 0 4px;font-size:18px}.case .ctx{font-size:13px;color:var(--accent);margin-bottom:14px}
+.case dl{display:grid;grid-template-columns:minmax(90px,140px) 1fr;gap:10px 18px;margin:0}
+.case dt{font-weight:600;color:var(--ink);font-size:14.5px}.case dd{margin:0;color:var(--muted);font-size:14.5px;line-height:1.85}
+@media(max-width:600px){.case dl{grid-template-columns:1fr}.case dt{margin-top:6px}}
+.cform.inline{max-width:820px}
+@media print{#site-header,header.site,footer,.svccta,.svcrel,.langsw,.theme-toggle,nav{display:none!important}body{background:#fff;color:#000}.reveal{opacity:1!important;transform:none!important}a{color:#000}details{display:block}details>*{display:block}}
