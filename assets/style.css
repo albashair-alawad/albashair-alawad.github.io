@@ -574,14 +574,14 @@ html body .ndi.ndi{
 /* soft colour light behind the glass, so the frosting has something to blur */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(520px 420px at 92% 8%,rgba(255,92,138,.16),transparent 65%),
-    radial-gradient(620px 520px at 6% 30%,rgba(143,211,255,.14),transparent 65%),
-    radial-gradient(560px 460px at 70% 88%,rgba(124,140,255,.14),transparent 65%)}
+    radial-gradient(520px 420px at 92% 8%,rgba(255,92,138,.24),transparent 65%),
+    radial-gradient(620px 520px at 6% 30%,rgba(143,211,255,.20),transparent 65%),
+    radial-gradient(560px 460px at 70% 88%,rgba(124,140,255,.22),transparent 65%)}
 header,html[data-theme="dark"] header{background:rgba(10,37,64,.58);
   -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
 .card{box-shadow:var(--shadow-s),var(--glass-hi);
-  background-image:linear-gradient(160deg,rgba(255,255,255,.06),transparent 42%)}
+  background-image:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 38%,transparent 62%)}
 .card:hover{box-shadow:var(--shadow-m),var(--glass-hi);border-color:rgba(143,211,255,.42)}
 .iconbtn,.btn-g{box-shadow:var(--glass-hi)}
 .btn-p{box-shadow:0 10px 24px -10px rgba(255,92,138,.7),inset 0 1px 0 rgba(255,255,255,.25)}
