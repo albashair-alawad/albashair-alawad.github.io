@@ -483,7 +483,8 @@ html[data-theme="dark"] .ndi{
 <div class="drawer-scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true"><header><div id="drawerHead"></div><button class="icon-btn close" id="drawerClose" aria-label="إغلاق">✕</button></header><div class="body" id="drawerBody"></div></aside>
 </div></section>
-<script>
+<script>function NW(n,p,s,o){n=+n;return n+" "+(n<3?o:n<=10?p:s)}
+
 /* ============ TEMPLATES: shared acceptance-criteria patterns that recur across domains ============ */
 const TPL = {
  practice:{t:"إثبات ممارسة قائمة",b:["تقرير بالأنشطة/الممارسات الحالية، ولكل نشاط ما يدعم ممارسته كحد أدنى:","نسخ أو صور مراسلات البريد الإلكتروني الداعمة.","نسخ أو صور الوثائق الداعمة.","لقطات شاشة للنظم أو الأدوات الداعمة."]},
@@ -2889,7 +2890,7 @@ function ndiPos(d){
 }
 
 P.home=()=>{
- const tile=k=>{const d=D[k],s=stat(d);const oe=d.oe&&d.oe.length;return `<a class="layer-tile" data-d="${k}" href="#${k}"><span class="k">${d.code}</span>${oe?`<span class="k oe-k" title="مشمول في التميز التشغيلي">OE</span>`:""}<h3>${d.name}</h3><p>${defShort(d.ndiDef)}</p><p class="tiny" style="margin-top:6px">${d.qs.map(q=>q.l).join(" · ")}</p><div class="meta"><span>${d.qs.length} أسئلة</span><span>${s.n} دليلًا</span><span>${d.counts.controls} ضوابط / ${d.counts.specs} مواصفة</span></div></a>`};
+ const tile=k=>{const d=D[k],s=stat(d);const oe=d.oe&&d.oe.length;return `<a class="layer-tile" data-d="${k}" href="#${k}"><span class="k">${d.code}</span>${oe?`<span class="k oe-k" title="مشمول في التميز التشغيلي">OE</span>`:""}<h3>${d.name}</h3><p>${defShort(d.ndiDef)}</p><p class="tiny" style="margin-top:6px">${d.qs.map(q=>q.l).join(" · ")}</p><div class="meta"><span>${NW(d.qs.length,"أسئلة","سؤالًا","أسئلة")}</span><span>${NW(s.n,"أدلة","دليلًا","دليلًا")}</span><span>${NW(d.counts.controls,"ضوابط","ضابطًا","ضوابط")} / ${NW(d.counts.specs,"مواصفات","مواصفة","مواصفة")}</span></div></a>`};
  return `<div class="hero"><div class="eyebrow">دليل مرجعي · مكتب إدارة البيانات الوطنية (NDMO) ← المؤشر الوطني للبيانات «نضيء»</div>
  <h1>اقرأ <em>المعيار</em> أولًا، ثم افهم كيف <em>يُقاس</em></h1>
  <p>NDMO تحدد ما يجب على الجهة تحقيقه: 15 مجالًا و77 ضابطًا و191 مواصفة بأولويات زمنية. ونضيء يقيس هل تحقق ذلك وبأي نضج وبأي كفاءة تشغيلية. هذا الدليل يقرأ الوثيقتين بالترتيب ويربطهما على مستوى كل مواصفة: نصها في NDMO، ثم السؤال والمستوى والدليل ومعايير القبول التي تثبتها في نضيء. المصادر: وثيقة الضوابط والمواصفات (الإصدار 1.5)، ووثيقة المؤشر (الإصدار 1.1)، وملفات متطلبات المجالات الأربعة عشر، ووثيقة التميز التشغيلي.</p></div>
@@ -3076,8 +3077,8 @@ DT.overview=d=>{
  const qbars=d.qs.map(q=>{const E=d.E.filter(e=>e.q===q.n);const byL=[1,2,3,4,5].map(l=>E.filter(e=>e.l===l).length);const tot=E.length;
   return `<div class="barrow"><span><code>${q.c}</code> ${q.l}</span><div class="bar">${byL.map((n,i)=>n?`<i title="المستوى ${i+1}: ${n}" style="width:${n/tot*100}%;background:${LVC[i+1]}"></i>`:"").join("")}</div><span class="num tiny">${tot} دليل</span></div>`}).join("");
  return `<div class="grid g2">
-  <div class="card" style="border-top:4px solid var(--gold)"><div class="tiny" style="color:var(--gold);font-weight:600">① المعيار: تعريف المجال في وثيقة NDMO</div><p>${NDMO_INFO.defs[d.code]||d.ndiDef}</p><p class="small muted" style="margin:0">${(NDMO.doms[d.code]||[]).length} ضوابط و${d.counts.specs} مواصفة إلزامية: أولوية 1: ${PRI_DET[d.code][1]} · أولوية 2: ${PRI_DET[d.code][2]} · أولوية 3: ${PRI_DET[d.code][3]}. <a href="#${d.id}/specs">اقرأ الضوابط بنصها ←</a></p></div>
-  <div class="card" style="border-top:4px solid var(--c)"><div class="tiny" style="color:var(--c);font-weight:600">③ القياس: كيف يقرأ نضيء هذا المجال</div><p class="small">${d.thesis}</p><div class="callout info small" style="margin-bottom:0">${d.qs.length} أسئلة نضج و${stat(d).n} دليلًا، منها ${stat(d).C} دليل امتثال (C) تثبت مواصفات NDMO و${stat(d).M} دليل نضج فقط (M). <a href="#bridge">كيف يتم الربط ←</a></div></div>
+  <div class="card" style="border-top:4px solid var(--gold)"><div class="tiny" style="color:var(--gold);font-weight:600">① المعيار: تعريف المجال في وثيقة NDMO</div><p>${NDMO_INFO.defs[d.code]||d.ndiDef}</p><p class="small muted" style="margin:0">${NW((NDMO.doms[d.code]||[]).length,"ضوابط","ضابطًا","ضوابط")} و${NW(d.counts.specs,"مواصفات","مواصفة","مواصفة")} إلزامية: أولوية 1: ${PRI_DET[d.code][1]} · أولوية 2: ${PRI_DET[d.code][2]} · أولوية 3: ${PRI_DET[d.code][3]}. <a href="#${d.id}/specs">اقرأ الضوابط بنصها ←</a></p></div>
+  <div class="card" style="border-top:4px solid var(--c)"><div class="tiny" style="color:var(--c);font-weight:600">③ القياس: كيف يقرأ نضيء هذا المجال</div><p class="small">${d.thesis}</p><div class="callout info small" style="margin-bottom:0">${NW(d.qs.length,"أسئلة","سؤالًا","أسئلة")} نضج و${NW(stat(d).n,"أدلة","دليلًا","دليلًا")}، منها ${stat(d).C} دليل امتثال (C) تثبت مواصفات NDMO و${stat(d).M} دليل نضج فقط (M). <a href="#bridge">كيف يتم الربط ←</a></div></div>
  </div>
  ${ndiPos(d)}
  <div class="stats">
@@ -3090,7 +3091,7 @@ DT.overview=d=>{
 };
 DT.questions=d=>d.qs.map(q=>{
  const E=d.E.filter(e=>e.q===q.n);const C=E.filter(e=>e.type==="C").length;
- return `<section class="q" id="q-${q.c}"><div class="q-head"><span class="q-code">${q.c}</span><div class="q-title"><b>${q.l}</b><span>${q.q}</span><div class="q-meta"><span class="tag">${E.length} دليلًا</span><span class="tag c">${C} امتثال</span><span class="tag m">${E.length-C} نضج</span></div></div></div>
+ return `<section class="q" id="q-${q.c}"><div class="q-head"><span class="q-code">${q.c}</span><div class="q-title"><b>${q.l}</b><span>${q.q}</span><div class="q-meta"><span class="tag">${NW(E.length,"أدلة","دليلًا","دليلًا")}</span><span class="tag c">${C} امتثال</span><span class="tag m">${E.length-C} نضج</span></div></div></div>
  <div class="steps" role="tablist">${q.L.map((_,i)=>`<button role="tab" data-l="${i}" aria-selected="${i===2}"><b>${i}</b><span>${LVN[i]}</span></button>`).join("")}</div>
  ${q.L.map((desc,i)=>{const le=E.filter(e=>e.l===i);return `<div class="step-panel" data-p="${i}" ${i===2?"":"hidden"}><div class="box"><h5>وصف المستوى ${i} — ${LVN[i]}</h5><div>${desc}</div></div><div class="box"><h5>الأدلة الداعمة (${le.length})</h5>${i>1?`<div class="inherit">+ جميع أدلة المستويات 1–${i-1}</div>`:""}${le.length?`<div class="ev-list">${le.map(e=>evBtn(e)).join("")}</div>`:`<div class="small muted">لا توجد وثائق مطلوبة.</div>`}</div></div>`}).join("")}
  </section>`}).join("");
@@ -3115,8 +3116,8 @@ function renderEvTable(k){
 }
 DT.specs=d=>{
  const dims=[...new Set(d.ctrls.map(c=>c.d))];
- return `<p class="muted small">يتكون مجال ${d.name} من <b>${d.counts.controls} ضوابط</b> و<b>${d.counts.specs} مواصفة</b>. لكل مواصفة الأدلة (C) التي تثبتها وموضعها في الأسئلة والمستويات. المواصفة تُعد ممتثلة عند استيفاء كل أدلتها.</p>`+
- dims.map(dim=>`<h2 class="h2">بُعد ${dim}</h2>`+d.ctrls.filter(c=>c.d===dim).map(c=>`<div class="ctrl"><div class="ctrl-h"><code style="color:var(--c)">${d.code}.${c.n}</code><b>${c.name}</b><span class="tag">${c.specs.length} مواصفة</span></div>${c.specs.map(sp=>{const evs=d.E.filter(e=>e.spec===sp[0]);const where=[...new Set(evs.map(e=>`MQ.${e.q} م${e.l}`))].join("، ");return `<div class="spec"><code>${sp[0]}</code><div>${sp[1]}<div class="tiny">${where?`يُقاس في: ${where}`:"لا يوجد دليل مباشر"}</div></div><div class="evs">${evs.map(e=>`<button class="chip" data-ev="${e.code}" title="${e.name}">${e.code}</button>`).join("")}</div></div>`}).join("")}</div>`).join("")).join("");
+ return `<p class="muted small">يتكون مجال ${d.name} من <b>${NW(d.counts.controls,"ضوابط","ضابطًا","ضوابط")}</b> و<b>${NW(d.counts.specs,"مواصفات","مواصفة","مواصفة")}</b>. لكل مواصفة الأدلة (C) التي تثبتها وموضعها في الأسئلة والمستويات. المواصفة تُعد ممتثلة عند استيفاء كل أدلتها.</p>`+
+ dims.map(dim=>`<h2 class="h2">بُعد ${dim}</h2>`+d.ctrls.filter(c=>c.d===dim).map(c=>`<div class="ctrl"><div class="ctrl-h"><code style="color:var(--c)">${d.code}.${c.n}</code><b>${c.name}</b><span class="tag">${NW(c.specs.length,"مواصفات","مواصفة","مواصفة")}</span></div>${c.specs.map(sp=>{const evs=d.E.filter(e=>e.spec===sp[0]);const where=[...new Set(evs.map(e=>`MQ.${e.q} م${e.l}`))].join("، ");return `<div class="spec"><code>${sp[0]}</code><div>${sp[1]}<div class="tiny">${where?`يُقاس في: ${where}`:"لا يوجد دليل مباشر"}</div></div><div class="evs">${evs.map(e=>`<button class="chip" data-ev="${e.code}" title="${e.name}">${e.code}</button>`).join("")}</div></div>`}).join("")}</div>`).join("")).join("");
 };
 DT.know=d=>knowHTML(K[d.id]);
 function codeDom(c){return c.split(".")[0].toLowerCase();}
@@ -3127,7 +3128,7 @@ DT.reg=d=>{const rows=regRows(d.id);const docs=[...new Set(rows.map(x=>x.r))];
  return `<p class="small muted">النصوص النظامية والسياسات الوطنية التي تحكم أدلة هذا المجال، وكيف تُترجم إلى محتوى الدليل. التفاصيل الكاملة لكل وثيقة في <a href="#regs">طبقة الإطار التنظيمي</a>.</p>`+docs.map(r=>`<h2 class="h2">${r.t}</h2><p class="tiny">${r.ver}</p>${regMapTable(rows.filter(x=>x.r===r).map(x=>x.m))}${r.d===d.id?`<div class="callout info small"><b>أثر التطبيق</b><ul style="margin:.3em 0 0">${r.impl.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}`).join("");};
 P.regs=()=>head({title:"الإطار التنظيمي",sub:"الأنظمة والسياسات الوطنية التي يقيس نضيء تطبيقها: ما تنص عليه بأرقامها ومددها، وأي دليل في المؤشر يقابل كل نص، وما يتغير في إعداد الأدلة بسببها.",crumb:"الإطار التنظيمي",badge:"§"})+
  `<div class="callout small">قاعدة القراءة: النظام ولائحته ملزمان، والسياسات الوطنية تُفصّل، ونضيء يقيس. حين تختلف صياغة معيار قبول عن نص أحدث منه، يُبنى الدليل على النص الأحدث ويُستوفى معيار القبول فوقه.</div>
- <div class="grid g2">${REGS.map(r=>`<a class="layer-tile" data-d="${r.d}" href="#regs/${r.id}"><span class="k">${D[r.d].code}</span><h3>${r.t}</h3><p>${r.ver}</p><div class="meta"><span>${r.keys.length} أحكام رئيسة</span><span>${r.map.reduce((a,m)=>a+m.c.length,0)} دليلًا مرتبطًا</span></div></a>`).join("")}</div>`+
+ <div class="grid g2">${REGS.map(r=>`<a class="layer-tile" data-d="${r.d}" href="#regs/${r.id}"><span class="k">${D[r.d].code}</span><h3>${r.t}</h3><p>${r.ver}</p><div class="meta"><span>${r.keys.length} أحكام رئيسة</span><span>${NW(r.map.reduce((a,m)=>a+m.c.length,0),"أدلة","دليلًا","دليلًا")} مرتبطًا</span></div></a>`).join("")}</div>`+
  REGS.map(r=>`<section id="reg-${r.id}" data-d="${r.d}"><h2 class="h2">${r.t}</h2>
  <div class="card"><dl class="kv"><dt>الإصدار</dt><dd>${r.ver}</dd><dt>الجهة</dt><dd>${r.issuer}</dd><dt>النطاق</dt><dd>${r.scope}</dd><dt>صلته بنضيء</dt><dd>${r.what}</dd></dl></div>
  <h3 style="margin:16px 0 8px">أبرز الأحكام</h3><div class="tbl-wrap"><table><tbody>${r.keys.map(k=>`<tr><td style="width:28%"><b>${k[0]}</b></td><td class="small">${k[1]}</td></tr>`).join("")}</tbody></table></div>
@@ -3225,7 +3226,7 @@ function renderSum(){
 
 P.refs=()=>head({title:"المراجع وخريطة الصفحات",crumb:"المراجع",badge:"§"})+`<div class="grid g2">
  <div class="card"><h3>المؤشر الوطني للبيانات «نضيء» — سدايا (الإصدار 1.1)</h3><ul class="small"><li>الأهداف والمكونات والنطاق وإطار العمل: ص 3–15.</li><li>الملحق 1 (أسئلة النضج): ص 16–88.</li><li>الملحق 2 (معايير القبول): ص 89–221.</li><li>الملحق 3 (التميز التشغيلي): ص 222–225.</li></ul></div>
- <div class="card"><h3>ملفات متطلبات المجالات (Req)</h3><ul class="small"><li>لكل مجال: المعايير، الأدلة برموزها، مستويات النضج، معايير القبول، جدول الضوابط والمواصفات، وملخص أبرز التحسينات.</li>${ORDER.map(k=>`<li>${D[k].name} (${D[k].reqNo||""}): ${D[k].counts.controls} ضوابط / ${D[k].counts.specs} مواصفة.</li>`).join("")}<li>وثيقة التميز التشغيلي: المنصات، معايير الدورة الثانية وأوزانها وتعريفاتها.</li></ul></div>
+ <div class="card"><h3>ملفات متطلبات المجالات (Req)</h3><ul class="small"><li>لكل مجال: المعايير، الأدلة برموزها، مستويات النضج، معايير القبول، جدول الضوابط والمواصفات، وملخص أبرز التحسينات.</li>${ORDER.map(k=>`<li>${D[k].name} (${D[k].reqNo||""}): ${NW(D[k].counts.controls,"ضوابط","ضابطًا","ضوابط")} / ${NW(D[k].counts.specs,"مواصفات","مواصفة","مواصفة")}.</li>`).join("")}<li>وثيقة التميز التشغيلي: المنصات، معايير الدورة الثانية وأوزانها وتعريفاتها.</li></ul></div>
  <div class="card"><h3>الأنظمة والسياسات الوطنية</h3><ul class="small">${REGS.map(r=>`<li><a href="#regs">${r.t}</a>: ${r.ver}.</li>`).join("")}<li>وثيقة التميز التشغيلي (OE) الإصدار 5.0، أكتوبر 2025.</li></ul></div>
  <div class="card"><h3>DAMA-DMBOK2R</h3><ul class="small"><li>الفصل 1 إدارة البيانات: ص 19–49.</li><li>الفصل 3 حوكمة البيانات: ص 69–97.</li><li>الفصل 9 الوثائق والمحتوى: ص 287–326.</li><li>الفصل 10 المرجعية والرئيسية: ص 329–359.</li><li>الفصل 12 البيانات الوصفية: ص 395–423.</li><li>الفصل 13 جودة البيانات: ص 424–470.</li><li>الفصل 15 تقييم النضج: ص 503–520؛ 16 التنظيم: ص 521؛ 17 إدارة التغيير: ص 541.</li></ul></div>
  <div class="card"><h3>ملاحظات منهجية</h3><ul class="small"><li>طبقة «العمق المعرفي» في كل مجال مركّبة من: DAMA-DMBOK2R، وملاحظات الدراسة (Hand Notes 1–14)، والدليل الشامل لبرنامج إدارة قواعد البيانات وفق نضيء (أكاديمية بيان)، وورشة إدارة البيانات وحوكمتها – نضيء، ومحاضرة جودة البيانات NDI/NDMO، وData Quality Takeaways، وخارطة طريق إنشاء مكتب إدارة البيانات، ووثيقتي تثمين البيانات والبيانات كأصل اقتصادي.</li><li>نصوص الأدلة ومعايير القبول مُعاد صياغتها باختصار مع الحفاظ على عناصر «الحد الأدنى»؛ عند إعداد الأدلة الرسمية يُرجع إلى النص الأصلي.</li><li>مستوى كل دليل مأخوذ من صفحات مستويات النضج في ملفات المتطلبات، وهي المرجع عند اختلافها عن صياغة الملحق 1.</li><li>أسماء المواصفات مأخوذة من جداول الضوابط والمواصفات في ملفات المتطلبات.</li></ul></div>
@@ -3361,7 +3362,7 @@ const PRI_DET=(()=>{const o={};NDMO_ORDER.forEach(dc=>{const a=[0,0,0,0];NDMO.do
 P.ndmo=()=>{
  const tot=NDMO_ORDER.reduce((a,dc)=>{const p=PRI_DET[dc];return [a[0]+p[1],a[1]+p[2],a[2]+p[3],a[3]+p[0]];},[0,0,0,0]);
  const domCard=dc=>{const cs=dc==="DS"?NDMO.ds:NDMO.doms[dc];const nS=dc==="DS"?0:cs.reduce((a,c)=>a+c.s.length,0);
-  return `<a class="layer-tile" ${dc!=="DS"?`data-d="${dc.toLowerCase()}" href="#${dc.toLowerCase()}/specs"`:`href="#ndmo" onclick="document.getElementById('ndmo-ds').scrollIntoView();return false"`}><span class="k">${dc}</span><h3>${domName(dc)}</h3><p>${NDMO_INFO.defs[dc]}</p><div class="meta"><span>${cs.length} ضوابط</span>${dc!=="DS"?`<span>${nS} مواصفة</span><span>أ1: ${PRI_DET[dc][1]} · أ2: ${PRI_DET[dc][2]} · أ3: ${PRI_DET[dc][3]}</span>`:`<span>تفصيلها لدى الهيئة الوطنية للأمن السيبراني</span>`}</div></a>`;};
+  return `<a class="layer-tile" ${dc!=="DS"?`data-d="${dc.toLowerCase()}" href="#${dc.toLowerCase()}/specs"`:`href="#ndmo" onclick="document.getElementById('ndmo-ds').scrollIntoView();return false"`}><span class="k">${dc}</span><h3>${domName(dc)}</h3><p>${NDMO_INFO.defs[dc]}</p><div class="meta"><span>${NW(cs.length,"ضوابط","ضابطًا","ضوابط")}</span>${dc!=="DS"?`<span>${NW(nS,"مواصفات","مواصفة","مواصفة")}</span><span>أ1: ${PRI_DET[dc][1]} · أ2: ${PRI_DET[dc][2]} · أ3: ${PRI_DET[dc][3]}</span>`:`<span>تفصيلها لدى الهيئة الوطنية للأمن السيبراني</span>`}</div></a>`;};
  return head({title:"المعيار: ضوابط ومواصفات إدارة البيانات الوطنية",sub:"وثيقة مكتب إدارة البيانات الوطنية (NDMO) التي تحدد ما يجب على الجهة تحقيقه. هي نقطة البداية: نضيء يقيس تطبيقها.",crumb:"المعيار (NDMO)",badge:"NDMO"})+`
  <div class="path-mini">${pathSteps("ndmo")}</div>
  <div class="grid g2">
@@ -3400,7 +3401,7 @@ P.ndmo=()=>{
  <div class="callout small"><b>خطة التطبيق (8.2):</b> الأولويات مدخل لخطة مرحلية بخارطة طريق لثلاث سنوات بثلاثة أهداف: نهاية السنة الأولى كل مواصفات الأولوية 1 على الأقل، ونهاية الثانية الأولويتان 1 و2، ونهاية الثالثة الجميع. ويتبعها التدقيق: السنة الأولى يُدقَّق الأولوية 1 فقط، ثم 1 و2، ثم الكل.</div>
  <div class="tbl-wrap"><table><thead><tr><th>المجال</th><th class="c">ضوابط</th><th class="c">مواصفات</th><th class="c">أ1</th><th class="c">أ2</th><th class="c">أ3</th><th>التوزيع</th></tr></thead><tbody>
  ${NDMO_ORDER.map(dc=>{const p=PRI_DET[dc],n=p[0]+p[1]+p[2]+p[3];return `<tr><td><a href="#${dc.toLowerCase()}/specs">${domName(dc)}</a> <code>${dc}</code></td><td class="c num">${NDMO.doms[dc].length}</td><td class="c num">${n}</td><td class="c num">${p[1]}</td><td class="c num">${p[2]}</td><td class="c num">${p[3]}${p[0]?`<span class="tiny"> +${p[0]} NCA</span>`:""}</td><td style="min-width:120px"><div class="bar">${[1,2,3].map(i=>p[i]?`<i class="pri${i}" style="width:${p[i]/n*100}%"></i>`:"").join("")}</div></td></tr>`}).join("")}
- <tr style="font-weight:700"><td>الإجمالي</td><td class="c num">77</td><td class="c num">191</td><td class="c num">${tot[0]}</td><td class="c num">${tot[1]}</td><td class="c num">${tot[2]}</td><td class="tiny">${tot[3]} مواصفة أولويتها «حسب لوائح الهيئة الوطنية للأمن السيبراني» (DC.2.1)</td></tr></tbody></table></div>
+ <tr style="font-weight:700"><td>الإجمالي</td><td class="c num">77</td><td class="c num">191</td><td class="c num">${tot[0]}</td><td class="c num">${tot[1]}</td><td class="c num">${tot[2]}</td><td class="tiny">${NW(tot[3],"مواصفات","مواصفة","مواصفة")} أولويتها «حسب لوائح الهيئة الوطنية للأمن السيبراني» (DC.2.1)</td></tr></tbody></table></div>
  <div class="callout warn small"><b>تنبيه على الوثيقة نفسها:</b> جدول الملخص في القسم 8.1 يذكر 76 مواصفة بأولوية 1 و98 بأولوية 2، بينما الجداول التفصيلية للمواصفات تعطي ${tot[0]} و${tot[1]}. الفرق في مجالين: تكامل البيانات (الملخص 8/7، التفصيل ${PRI_DET.DSI[1]}/${PRI_DET.DSI[2]}) والبيانات المفتوحة (الملخص 4/5، التفصيل ${PRI_DET.OD[1]}/${PRI_DET.OD[2]}). هذا الدليل يعتمد الجداول التفصيلية لأنها موضع النص الملزم لكل مواصفة.</div>
 
  <h2 class="h2">مراقبة الامتثال كما تحددها الوثيقة (القسم 4)</h2>
@@ -3433,7 +3434,7 @@ function renderCatalog(){
  const q=($("#cat-q").value||"").trim(),dd=$("#cat-d").value,pp=$("#cat-p").value,ll=$("#cat-l").value;let n=0;
  const html=NDMO_ORDER.filter(dc=>!dd||dc===dd).map(dc=>{
   const cs=NDMO.doms[dc].map(c=>{const ss=c.s.filter(s=>{const ml=specMinL(s[0]);return (!pp||s[2]==pp)&&(!ll||(ll==="none"?ml===null:ml==ll))&&(!q||(s[0]+s[1]+s[3].join(" ")+c.n).includes(q));});n+=ss.length;
-   return ss.length?`<div class="ctrl"><div class="ctrl-h"><code style="color:var(--c)">${c.id}</code><b>${c.n}</b><span class="tag">${c.s.length} مواصفة</span></div><p class="small muted ctrl-d">${c.d}</p>${c.r.length?`<p class="tiny" style="margin:0 0 6px">يرتبط بـ: ${c.r.map(r=>`<code>${r}</code> ${NC[r]?NC[r].n:""}`).join("، ")}</p>`:""}${ss.map(s=>specCard(s[0],!!q)).join("")}</div>`:"";}).join("");
+   return ss.length?`<div class="ctrl"><div class="ctrl-h"><code style="color:var(--c)">${c.id}</code><b>${c.n}</b><span class="tag">${NW(c.s.length,"مواصفات","مواصفة","مواصفة")}</span></div><p class="small muted ctrl-d">${c.d}</p>${c.r.length?`<p class="tiny" style="margin:0 0 6px">يرتبط بـ: ${c.r.map(r=>`<code>${r}</code> ${NC[r]?NC[r].n:""}`).join("، ")}</p>`:""}${ss.map(s=>specCard(s[0],!!q)).join("")}</div>`:"";}).join("");
   return cs?`<section data-d="${dc.toLowerCase()}"><h2 class="h2"><span class="pill p-${dc.toLowerCase()}">${dc}</span> ${domName(dc)}</h2>${cs}</section>`:"";}).join("");
  $("#cat-body").innerHTML=html||`<p class="muted">لا نتائج.</p>`;$("#cat-n").textContent=`${n} من 191`;
 }
@@ -3465,7 +3466,7 @@ P.bridge=sub=>{
  </div>
  <ul class="small">
   <li><b>قاعدة الترميز:</b> ما بعد <code>C</code> في رمز الدليل هو رقم المواصفة؛ <code>DQ.C.2.1.2</code> هو الدليل الثاني للمواصفة <code>DQ.2.1</code>.</li>
-  <li><b>قاعدة الاكتمال:</b> المواصفة لا تُحتسب ممتثلة إلا بكل أدلتها. ${multi.length} مواصفة تتوزع أدلتها على أكثر من مستوى نضج، فلا يكفي الوصول إلى المستوى الأول منها.</li>
+  <li><b>قاعدة الاكتمال:</b> المواصفة لا تُحتسب ممتثلة إلا بكل أدلتها. ${NW(multi.length,"مواصفات","مواصفة","مواصفة")} تتوزع أدلتها على أكثر من مستوى نضج، فلا يكفي الوصول إلى المستوى الأول منها.</li>
   <li><b>ما ليس امتثالًا:</b> في الدليل ${cEv} دليل امتثال (C) و${mEv} دليل نضج فقط (M). أدلة M تُطلب للنضج ولا يقابلها نص في NDMO، وأكثرها في المستويين 4 و5 (المؤشرات والتحسين المستمر) وفي المستوى 1.</li>
  </ul>
 
@@ -3515,7 +3516,7 @@ function renderTrace(id){
 function bridgeAfter(sub){
  const all=Object.keys(NS);const p1=all.filter(id=>NS[id].pri===1),p1hi=p1.filter(id=>specMinL(id)>=3).length,p3lo=all.filter(id=>NS[id].pri===3&&specMinL(id)!==null&&specMinL(id)<=2).length;
  const lv2=all.filter(id=>specMinL(id)===2).length;
- $("#xt-read").innerHTML=`<b>كيف تُقرأ:</b> ${lv2} مواصفة من 191 يظهر أول دليل لها في المستوى 2 «التعريف»، أي أن نضيء يطلب إثباتها بوثيقة معتمدة قبل التنفيذ. في المقابل، ${p1hi} من مواصفات الأولوية 1 لا يُطلب أول دليل لها إلا في المستوى 3 أو أعلى، و${p3lo} من مواصفات الأولوية 3 يُطلب دليلها في المستوى 2 أو أدنى. لذلك خطة تبنى على ترتيب أولويات NDMO وحدها قد تؤجل أدلة يحتاجها مستوى النضج المستهدف في نضيء؛ الخطة السليمة تقرأ العمودين معًا.`;
+ $("#xt-read").innerHTML=`<b>كيف تُقرأ:</b> ${NW(lv2,"مواصفات","مواصفة","مواصفة")} من 191 يظهر أول دليل لها في المستوى 2 «التعريف»، أي أن نضيء يطلب إثباتها بوثيقة معتمدة قبل التنفيذ. في المقابل، ${p1hi} من مواصفات الأولوية 1 لا يُطلب أول دليل لها إلا في المستوى 3 أو أعلى، و${p3lo} من مواصفات الأولوية 3 يُطلب دليلها في المستوى 2 أو أدنى. لذلك خطة تبنى على ترتيب أولويات NDMO وحدها قد تؤجل أدلة يحتاجها مستوى النضج المستهدف في نضيء؛ الخطة السليمة تقرأ العمودين معًا.`;
  const t=$("#trace-s");t.addEventListener("change",()=>{renderTrace(t.value);history.replaceState(null,"","#bridge/"+t.value);});renderTrace(t.value);
 }
 function pathSteps(cur){const S=[["ndmo","1","المعيار","NDMO: ماذا يجب؟"],["bridge","2","الجسر","كيف تُقاس المواصفة"],["ndi","3","القياس","نضيء: بأي نضج ودرجة"]];
@@ -3524,8 +3525,8 @@ function pathSteps(cur){const S=[["ndmo","1","المعيار","NDMO: ماذا ي
 /* ---------- domain tab: specs (NDMO-first) ---------- */
 DT.specs=d=>{
  const dc=d.code,cs=NDMO.doms[dc]||[];const dims=[...new Set(d.ctrls.map(c=>c.d))];const p=PRI_DET[dc]||[0,0,0,0];
- return `<div class="card" style="margin-bottom:12px"><div class="tiny">تعريف المجال في وثيقة NDMO</div><p style="margin:.3em 0">${NDMO_INFO.defs[dc]||d.ndiDef}</p><p class="small muted" style="margin:0">${cs.length} ضوابط · ${cs.reduce((a,c)=>a+c.s.length,0)} مواصفة · ${priTag(1)} ${p[1]} ${priTag(2)} ${p[2]} ${priTag(3)} ${p[3]}${p[0]?` · ${p[0]} حسب NCA`:""}. افتح أي مواصفة لنصها الكامل وأدلة نضيء التي تثبتها.</p></div>`+
- dims.map(dim=>`<h2 class="h2">بُعد ${dim}</h2>`+d.ctrls.filter(c=>c.d===dim).map(gc=>{const c=NC[dc+"."+gc.n];if(!c)return "";return `<div class="ctrl"><div class="ctrl-h"><code style="color:var(--c)">${c.id}</code><b>${c.n}</b><span class="tag">${c.s.length} مواصفة</span></div><p class="small muted ctrl-d">${c.d}</p>${c.r.length?`<p class="tiny" style="margin:0 0 6px">يرتبط بـ: ${c.r.map(r=>`<code>${r}</code> ${NC[r]?NC[r].n:""}`).join("، ")}</p>`:""}${c.s.map(s=>specCard(s[0])).join("")}</div>`}).join("")).join("");
+ return `<div class="card" style="margin-bottom:12px"><div class="tiny">تعريف المجال في وثيقة NDMO</div><p style="margin:.3em 0">${NDMO_INFO.defs[dc]||d.ndiDef}</p><p class="small muted" style="margin:0">${NW(cs.length,"ضوابط","ضابطًا","ضوابط")} · ${NW(cs.reduce((a,c)=>a+c.s.length,0),"مواصفات","مواصفة","مواصفة")} · ${priTag(1)} ${p[1]} ${priTag(2)} ${p[2]} ${priTag(3)} ${p[3]}${p[0]?` · ${p[0]} حسب NCA`:""}. افتح أي مواصفة لنصها الكامل وأدلة نضيء التي تثبتها.</p></div>`+
+ dims.map(dim=>`<h2 class="h2">بُعد ${dim}</h2>`+d.ctrls.filter(c=>c.d===dim).map(gc=>{const c=NC[dc+"."+gc.n];if(!c)return "";return `<div class="ctrl"><div class="ctrl-h"><code style="color:var(--c)">${c.id}</code><b>${c.n}</b><span class="tag">${NW(c.s.length,"مواصفات","مواصفة","مواصفة")}</span></div><p class="small muted ctrl-d">${c.d}</p>${c.r.length?`<p class="tiny" style="margin:0 0 6px">يرتبط بـ: ${c.r.map(r=>`<code>${r}</code> ${NC[r]?NC[r].n:""}`).join("، ")}</p>`:""}${c.s.map(s=>specCard(s[0])).join("")}</div>`}).join("")).join("");
 };
 
 
