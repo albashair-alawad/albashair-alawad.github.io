@@ -130,7 +130,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albashairalawad.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albashairalawad.com/privacy/"/>
   </url>
-  <url><loc>https://albashairalawad.com/library/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://albashairalawad.com/library/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://albashairalawad.com/library/governance/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://albashairalawad.com/library/stats/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://albashairalawad.com/library/playbook/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://albashairalawad.com/library/templates/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://albashairalawad.com/library/interviews/</loc><lastmod>2026-12-15</lastmod></url>
