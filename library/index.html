@@ -449,6 +449,15 @@ html[data-theme="dark"] .ndi{
     border-radius:0;margin:0;z-index:60;transform:translateX(110%);transition:transform .25s}
   .ndi .rail.open{transform:none}
 }
+/* لوحة التفاصيل الجانبية: سطح كحلي مصمت فوق ترويسة الموقع، والصفحة خلفها معتمة (2026-12-16) */
+.ndi .drawer{--surface:#123c63;--surface-2:#0e3152;background:#0b2a48;z-index:160;
+  border-inline-start:1px solid rgba(143,211,255,.28);box-shadow:-24px 0 60px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.ndi .drawer header{background:#0f3456;border-bottom:1px solid rgba(143,211,255,.22)}
+.ndi .drawer .body{flex:1;min-height:0;background:#0b2a48}
+.ndi .drawer .ndmo-box{background:#2e2a1c}
+.ndi .drawer-scrim{z-index:150;background:rgba(4,16,30,.68);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 </style>
 
 
