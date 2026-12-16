@@ -2816,6 +2816,26 @@ function head(o){
 }
 const P={};
 
+/* ============ official sources (links checked 16 Dec 2026) ============ */
+const SRC_CHECKED="16 ديسمبر 2026";
+const SRC={
+ ndi:{t:"وثيقة المؤشر الوطني للبيانات «نضيء»",by:"سدايا",u:"https://sdaia.gov.sa/ar/Research/Documents/National-Data-Index_v1.0_AR.PDF",n:"الرابط يعرض الآن الإصدار 2.0 (نوفمبر 2026)."},
+ oe:{t:"وثيقة التميز التشغيلي (OE)",by:"سدايا",u:"https://sdaia.gov.sa/ar/Research/Documents/OperationalExcellence-OE.pdf",n:"الرابط يعرض الآن الإصدار 6.0 (نوفمبر 2026)."},
+ ndmo:{t:"ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية",by:"سدايا — مكتب إدارة البيانات الوطنية",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section2"},
+ org:{t:"الترتيبات التنظيمية للهيئة السعودية للبيانات والذكاء الاصطناعي",by:"قرار مجلس الوزراء رقم (292) وتاريخ 27/4/1441هـ، المعدّل بالقرار (195) وتاريخ 15/3/1444هـ",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section1"},
+ pdpl:{t:"نظام حماية البيانات الشخصية ولائحته التنفيذية",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section4"},
+ dpo:{t:"قواعد تعيين مسؤول حماية البيانات الشخصية",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Documents/RulesforAppointingPersonalDataProtectionOfficer.pdf",n:"المنشور: الإصدار 1.0، أغسطس 2024، تصنيف الوثيقة «عام»."},
+ dsp:{t:"سياسة وضوابط مشاركة البيانات",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section7"},
+ dc:{t:"سياسة وضوابط تصنيف البيانات",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section3"},
+ foi:{t:"سياسة وضوابط حرية المعلومات",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section8"},
+ od:{t:"سياسة وضوابط البيانات المفتوحة",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section9"},
+ rev:{t:"سياسة تحقيق الإيرادات من البيانات",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section10"},
+ ai:{t:"إطار تبني الذكاء الاصطناعي",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx#section29"},
+ list:{t:"صفحة أنظمة سدايا ولوائحها (كل الوثائق أعلاه وأدلة النظام الاسترشادية)",by:"سدايا",u:"https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx"}
+};
+const srcA=k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener">${SRC[k].t}</a>`;
+function srcLine(keys){return `<p class="tiny muted" style="margin:14px 0 0">المصدر الرسمي: ${keys.map(srcA).join(" · ")} — <a href="#refs">كل المراجع</a></p>`;}
+
 /* ============ NDI document layer (وثيقة المؤشر الوطني للبيانات، الإصدار 1.1) ============ */
 const NDI={
  goals:[
@@ -3134,7 +3154,7 @@ P.regs=()=>head({title:"الإطار التنظيمي",sub:"الأنظمة وا�
  <h3 style="margin:16px 0 8px">أبرز الأحكام</h3><div class="tbl-wrap"><table><tbody>${r.keys.map(k=>`<tr><td style="width:28%"><b>${k[0]}</b></td><td class="small">${k[1]}</td></tr>`).join("")}</tbody></table></div>
  <h3 style="margin:16px 0 8px">الربط بأدلة نضيء</h3>${regMapTable(r.map)}
  <h3 style="margin:16px 0 8px">أثر التطبيق</h3><div class="card"><ul class="small" style="margin:0">${r.impl.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>`).join("")+
- `<p class="tiny" style="margin-top:16px">مركز المعرفة في منصة حوكمة البيانات (dgp.sdaia.gov.sa) لم يُفتح من هنا، فلم تُدرج وثائقه الأخرى.</p>`;
+ `<p class="tiny" style="margin-top:16px">مركز المعرفة في منصة حوكمة البيانات (dgp.sdaia.gov.sa) لم يُفتح من هنا، فلم تُدرج وثائقه الأخرى.</p>${srcLine(["pdpl","dc","dsp","rev","list"])}`;
 const PDCO={P:"تخطيط",D:"تطوير",C:"رقابة",O:"تشغيل"};
 function knowHTML(k){if(!k)return "";const c=k.ctx;const L=(t,arr)=>arr&&arr.length?`<div class="card"><h3>${t}</h3><ul class="small">${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
  return `<p class="small muted">طبقة مركّبة من أكثر من مصدر: كتاب DAMA-DMBOK2R (${k.chapters})، وملاحظات الدراسة، ودليل البرنامج التدريبي، وورشة العمل، ووثائق المستخدم ذات الصلة، ثم رُبطت بأدلة نضيء.</p>
@@ -3167,6 +3187,7 @@ P.oe=()=>{
  const inCycle=Object.entries(OE.items).filter(([c,o])=>o.w).sort((a,b)=>b[1].w-a[1].w);
  const max=0.20;
  return head({title:"التميز التشغيلي",sub:"المكوّن الكمي في نضيء: يقيس التقدم الفعلي في كفاءة عمليات إدارة البيانات الوطنية وفعاليتها، من بيانات المنصات التي تديرها سدايا.",crumb:"التميز التشغيلي",badge:"OE",d:"oe"})+`<div data-d="oe">
+ <div class="card" style="border-inline-start:3px solid var(--bad)"><h4>تنبيه: صدر الإصدار 6.0 من وثيقة التميز التشغيلي</h4><p class="small">هذه الصفحة مبنية على <b>الإصدار 5.0 (أكتوبر 2025)</b>. ورابط الوثيقة الرسمي يعرض الآن <b>الإصدار 6.0 (نوفمبر 2026)</b>، وجدول إصداراته يذكر هذه التغييرات:</p><ul class="small"><li><b>إضافة أربعة معايير:</b> <code>MCM.OE.07</code> و<code>MCM.OE.06</code> و<code>OD.OE.06</code> و<code>DQ.OE.04</code>.</li><li><b>تحديث ثلاثة:</b> <code>OD.OE.05</code> و<code>OD.OE.02</code> و<code>DSI.OE.03</code>.</li><li><b>حذف أربعة:</b> <code>MCM.OE.05</code> و<code>MCM.OE.04</code> و<code>OD.OE.03</code> و<code>RMD.OE.03</code>؛ وما يظهر منها أدناه يخص الإصدار 5.0.</li></ul><p class="small">تفاصيل المعايير الجديدة وأوزانها لم تُنقل إلى هذه الصفحة بعد؛ يُرجع إليها في الوثيقة نفسها.</p>${srcLine(["oe"])}</div>
  <h2 class="h2">منظومة البيانات الوطنية</h2>
  <div class="grid g3">${OE.platforms.map(p=>`<div class="card"><code style="color:var(--oe)">${p[0]}</code><h3>${p[1]}</h3><p class="small muted" style="margin:0">${p[2]}</p></div>`).join("")}</div>
  <h2 class="h2">نطاق دورة القياس الثانية</h2>
@@ -3225,9 +3246,10 @@ function renderSum(){
 }
 
 P.refs=()=>head({title:"المراجع وخريطة الصفحات",crumb:"المراجع",badge:"§"})+`<div class="grid g2">
- <div class="card"><h3>المؤشر الوطني للبيانات «نضيء» — سدايا (الإصدار 1.1)</h3><ul class="small"><li>الأهداف والمكونات والنطاق وإطار العمل: ص 3–15.</li><li>الملحق 1 (أسئلة النضج): ص 16–88.</li><li>الملحق 2 (معايير القبول): ص 89–221.</li><li>الملحق 3 (التميز التشغيلي): ص 222–225.</li></ul></div>
+ <div class="card" style="grid-column:1/-1;border-inline-start:3px solid var(--accent)"><h3>روابط المصادر الرسمية</h3><p class="small muted">كل رابط هنا يقود إلى موقع الجهة المُصدِرة نفسها، وقد فُتح وتأكد عمله في ${SRC_CHECKED}. الوثائق الرسمية تتحدث، فالمرجع عند أي اختلاف هو النص الرسمي لا هذه المكتبة.</p><ul class="small">${Object.keys(SRC).map(k=>`<li>${srcA(k)} — ${SRC[k].by}.${SRC[k].n?" "+SRC[k].n:""}</li>`).join("")}</ul><p class="tiny muted">مراجع وردت في مواد الإعداد ولم يُضف لها رابط لأنه لم يتأكد فتح صفحتها الرسمية: DAMA-DMBOK2R (DAMA International)، ومنصة حوكمة البيانات الوطنية، وسياسات الهيئة الوطنية للأمن السيبراني لمجال أمن البيانات.</p></div>
+  <div class="card"><h3>المؤشر الوطني للبيانات «نضيء» — سدايا (الإصدار 1.1)</h3><ul class="small"><li>أرقام الصفحات أدناه تخص الإصدار 1.1، أما رابط الوثيقة الرسمي فيعرض الآن الإصدار 2.0؛ انظر <a href="#v2">ما الجديد في نضيء 2.0</a>.</li><li>الأهداف والمكونات والنطاق وإطار العمل: ص 3–15.</li><li>الملحق 1 (أسئلة النضج): ص 16–88.</li><li>الملحق 2 (معايير القبول): ص 89–221.</li><li>الملحق 3 (التميز التشغيلي): ص 222–225.</li></ul></div>
  <div class="card"><h3>ملفات متطلبات المجالات (Req)</h3><ul class="small"><li>لكل مجال: المعايير، الأدلة برموزها، مستويات النضج، معايير القبول، جدول الضوابط والمواصفات، وملخص أبرز التحسينات.</li>${ORDER.map(k=>`<li>${D[k].name} (${D[k].reqNo||""}): ${NW(D[k].counts.controls,"ضوابط","ضابطًا","ضوابط")} / ${NW(D[k].counts.specs,"مواصفات","مواصفة","مواصفة")}.</li>`).join("")}<li>وثيقة التميز التشغيلي: المنصات، معايير الدورة الثانية وأوزانها وتعريفاتها.</li></ul></div>
- <div class="card"><h3>الأنظمة والسياسات الوطنية</h3><ul class="small">${REGS.map(r=>`<li><a href="#regs">${r.t}</a>: ${r.ver}.</li>`).join("")}<li>وثيقة التميز التشغيلي (OE) الإصدار 5.0، أكتوبر 2025.</li></ul></div>
+ <div class="card"><h3>الأنظمة والسياسات الوطنية</h3><ul class="small">${REGS.map(r=>`<li><a href="#regs">${r.t}</a>: ${r.ver}.</li>`).join("")}<li>وثيقة التميز التشغيلي (OE) الإصدار 5.0، أكتوبر 2025، وقد صدر بعده الإصدار 6.0 (نوفمبر 2026)؛ انظر التنبيه في <a href="#oe">صفحة التميز التشغيلي</a>.</li></ul></div>
  <div class="card"><h3>DAMA-DMBOK2R</h3><ul class="small"><li>الفصل 1 إدارة البيانات: ص 19–49.</li><li>الفصل 3 حوكمة البيانات: ص 69–97.</li><li>الفصل 9 الوثائق والمحتوى: ص 287–326.</li><li>الفصل 10 المرجعية والرئيسية: ص 329–359.</li><li>الفصل 12 البيانات الوصفية: ص 395–423.</li><li>الفصل 13 جودة البيانات: ص 424–470.</li><li>الفصل 15 تقييم النضج: ص 503–520؛ 16 التنظيم: ص 521؛ 17 إدارة التغيير: ص 541.</li></ul></div>
  <div class="card"><h3>ملاحظات منهجية</h3><ul class="small"><li>طبقة «العمق المعرفي» في كل مجال مركّبة من: DAMA-DMBOK2R، وملاحظات الدراسة (Hand Notes 1–14)، والدليل الشامل لبرنامج إدارة قواعد البيانات وفق نضيء (أكاديمية بيان)، وورشة إدارة البيانات وحوكمتها – نضيء، ومحاضرة جودة البيانات NDI/NDMO، وData Quality Takeaways، وخارطة طريق إنشاء مكتب إدارة البيانات، ووثيقتي تثمين البيانات والبيانات كأصل اقتصادي.</li><li>نصوص الأدلة ومعايير القبول مُعاد صياغتها باختصار مع الحفاظ على عناصر «الحد الأدنى»؛ عند إعداد الأدلة الرسمية يُرجع إلى النص الأصلي.</li><li>مستوى كل دليل مأخوذ من صفحات مستويات النضج في ملفات المتطلبات، وهي المرجع عند اختلافها عن صياغة الملحق 1.</li><li>أسماء المواصفات مأخوذة من جداول الضوابط والمواصفات في ملفات المتطلبات.</li></ul></div>
 </div><footer>دليل نضيء التفاعلي · أُعدّ من وثيقة المؤشر وملفات متطلبات المجالات ووثيقة التميز التشغيلي وDAMA-DMBOK2R.</footer>`;
@@ -3416,7 +3438,7 @@ P.ndmo=()=>{
 
  <h2 class="h2">المراجع التي بُني عليها كل مجال</h2>
  <div class="grid g3">${[...NDMO_ORDER,"DS"].map(dc=>`<div class="card"><h3>${domName(dc)} <code class="tiny">${dc}</code></h3><ul class="small" dir="ltr" style="text-align:left">${NDMO_INFO.refs[dc].map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("")}</div>
- <div class="next-row"><a class="btn" href="#catalog">التالي: مستكشف المواصفات الـ191 ←</a><a class="btn ghost" href="#bridge">الجسر إلى نضيء ←</a></div>`;
+ <div class="next-row"><a class="btn" href="#catalog">التالي: مستكشف المواصفات الـ191 ←</a><a class="btn ghost" href="#bridge">الجسر إلى نضيء ←</a></div>${srcLine(["ndmo","org"])}`;
 };
 
 /* ---------- page: catalog ---------- */
@@ -3617,7 +3639,7 @@ P.v2=()=>head({title:"ما الجديد في نضيء 2.0",crumb:"نضيء 2.0",
  تحديد الوثائق الداعمة الخاصة بمستويات النضج · تحديد متطلبات الامتثال لكافة الضوابط والمواصفات · التعرف على مواصفات الوثائق الداعمة.</p>
  <p class="small">وصفحة <a href="#oe">التميز التشغيلي</a> في هذا الدليل ما زالت تشير إلى نطاق <b>دورة القياس الثانية</b> (1 يوليو 2024 – 30 يونيو 2025).</p>
 </div>
-`;
+${srcLine(["ndi"])}`;
 
 P.prio=()=>head({title:"أولويات المواصفات",crumb:"الأولويات",badge:"١",
  sub:"أي المواصفات تُنفَّذ أولاً: توزيع المواصفات الـ191 على ثلاث أولويات، مجالاً بمجال."})+`
@@ -3666,7 +3688,7 @@ P.prio=()=>head({title:"أولويات المواصفات",crumb:"الأولوي
  نُقل الجدول كما ورد دون ترجيح.
  ويبدو أن المواصفة العاشرة هي التي أولويتها «حسب الهيئة الوطنية للأمن السيبراني»، فلا تظهر في أعمدة الأولويات الرقمية؛ وهذا تفسير محتمل لا نص في المصدر.</p>
 </div>
-`;
+${srcLine(["ndmo"])}`;
 
 P.frame15=()=>head({title:"الإطار التنظيمي: خمسة عشر مجالاً",crumb:"الإطار التنظيمي",badge:"٣",
  sub:"الصورة الكاملة لإطار إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية."})+`
@@ -3694,7 +3716,7 @@ P.frame15=()=>head({title:"الإطار التنظيمي: خمسة عشر مجا
 
 <h3 style="margin:24px 0 8px">المجالات الخمسة عشر</h3>
 <div class="grid g2"><div class="card" style="border-inline-start:3px solid var(--dg)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">حوكمة البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">8 ضابط · 28 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Governance · استخدام البيانات</div><p class="small" style="margin-top:8px">ممارسات وإجراءات تضمن إدارة أصول البيانات، من وضع الخطة الاستراتيجية وتطوير الضوابط والسياسات وخارطة الطريق للتنفيذ والامتثال، عبر إطار محكوم يوضح الأدوار والمسؤوليات ويُتاح للجميع.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>تحليل الفجوات لسياسات إدارة البيانات وحماية البيانات الشخصية وقواعدها الاسترشادية</li><li>استراتيجية إدارة البيانات وحوكمتها وحماية البيانات الشخصية</li><li>التدريب على إدارة البيانات وحماية البيانات الشخصية</li><li>خطة إدارة البيانات وحماية البيانات الشخصية</li><li>إدارة الامتثال</li><li>سجل لتوثيق سير المتابعة لمشاكل إدارة البيانات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--mcm)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">البيانات الوصفية ودليل البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">6 ضابط · 20 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Catalog & Metadata · استخدام البيانات</div><p class="small" style="margin-top:8px">إطار مرجعي يصف البيانات ويوضح نوعها وخصائصها واستخداماتها وترابطها وملكيتها، لتمكين الوصول إلى بيانات وصفية متكاملة عالية الجودة عبر أنشطة التخطيط والتنفيذ والرقابة.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>هيكلة البيانات الوصفية</li><li>جودة البيانات الوصفية</li><li>سجل تدقيق البيانات الوصفية</li><li>الموافقة على الوصول إلى البيانات الوصفية</li><li>ترتيب أولويات مصادر البيانات</li><li>خطية دليل البيانات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--dq)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">جودة البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">4 ضابط · 13 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Quality · استخدام البيانات</div><p class="small" style="margin-top:8px">تطبيق تقنيات إدارة الجودة على البيانات عبر وضع خطط وتنفيذ ضوابط ومعايير لضمان موثوقية البيانات ونضجها، وتحديد أولوياتها لتنفيذ عملية تقييم الجودة.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>التقييم المبدئي لجودة البيانات</li><li>مراقبة جودة البيانات</li><li>مسارات تجويد البيانات</li><li>حل مشاكل جودة البيانات</li><li>أدوات جودة البيانات</li><li>اتفاقيات مستوى الخدمة لجودة البيانات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--do)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">تخزين البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">5 ضابط · 14 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Operations · تأصيل البيانات</div><p class="small" style="margin-top:8px">ضوابط ومعايير لإجراءات حفظ وتخزين وأرشفة البيانات وتوفيرها والتخلص منها باستخدام تقنيات ملائمة، وضمان الوصول للبيانات في أوقات الكوارث.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>تحديد السعة التخزينية</li><li>مراقبة قاعدة البيانات</li><li>ضبط الوصول إلى قاعدة البيانات</li><li>تحديث نظام إدارة قاعدة البيانات</li><li>النسخ الاحتياطي للبيانات واسترجاعها</li><li>التعافي من الكوارث</li></ul></div><div class="card" style="border-inline-start:3px solid var(--dcm)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">إدارة المحتوى والوثائق</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">5 ضابط · 12 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Document & Content Management · تأصيل البيانات</div><p class="small" style="margin-top:8px">وضع السياسات والمعايير والأدوات اللازمة لإدارة دورة حياة الوثائق والمعلومات الموجودة في أي شكل أو وسيط، لغرض الاستفادة منها ورقمنتها.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>خطة رقمنة الوثائق</li><li>ترتيب أولويات الوثائق</li><li>الموافقة على صلاحية الوصول إلى المحتوى والوثائق</li><li>أدوات إدارة المحتوى والوثائق</li><li>نشر البيانات الوصفية للوثائق والمحتوى</li><li>مؤشرات الأداء الرئيسية لإدارة الوثائق</li></ul></div><div class="card" style="border-inline-start:3px solid var(--dam)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">النمذجة وهيكلة البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">7 ضابط · 13 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Architecture & Modeling · تأصيل البيانات</div><p class="small" style="margin-top:8px">وضع سياسات ومعايير لرسم هيكلة البيانات ونماذجها الرسمية بطريقة معيارية ومتسقة توضح قنوات تدفقها، لتمكين معالجتها وتكاملها وتبادلها بسلاسة داخل المنظمة أو خارجها.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>هيكلة البيانات القائمة</li><li>تقييم فجوات الحالة المستقبلية</li><li>تمثيل النموذج</li><li>هيكلة البيانات المستهدفة</li><li>اعتبارات البيانات الضخمة</li><li>الأدوات والتقنيات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--rmd)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">إدارة البيانات المرجعية والرئيسية</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">6 ضابط · 18 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Reference & Master Data Management · تأصيل البيانات</div><p class="small" style="margin-top:8px">تحديد وربط المصادر الرئيسية الصحيحة للبيانات المهمة والحساسة، وجعلها المرجع الدقيق للبيانات في المملكة.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>تحديد البيانات المرجعية والرئيسية وترتيب أولوياتها</li><li>تصنيف البيانات المرجعية</li><li>تصنيف البيانات الرئيسية</li><li>الهيكلة الوصفية العامة للبيانات المرجعية والرئيسية</li><li>المتطلبات التقنية لمركز البيانات المرجعية والرئيسية</li><li>الهيكلة المعلوماتية للبيانات المرجعية والرئيسية</li></ul></div><div class="card" style="border-inline-start:3px solid var(--bia)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">ذكاء الأعمال والتحليلات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">5 ضابط · 10 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Business Intelligence & Analytics · استخدام البيانات</div><p class="small" style="margin-top:8px">عمليات التخطيط والتنفيذ وتحليل البيانات لدعم العاملين في مجال المعرفة، وإعداد التقارير والتحليل الاستباقي لدعم عملية اتخاذ القرار في الجهات.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>تحديد حالات استخدام ذكاء الأعمال والتحليلات</li><li>خطة تنفيذ حالات الاستخدام</li><li>التوعية بذكاء الأعمال والتحليلات</li><li>المصادقة على حالات استخدام ذكاء الأعمال</li><li>التدريب بذكاء الأعمال والتحليلات</li><li>المنافع والقيمة التجارية المرجوة (العائد على الاستثمار)</li></ul></div><div class="card" style="border-inline-start:3px solid var(--dsi)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">تكامل البيانات ومشاركتها</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">8 ضابط · 16 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Sharing & Interoperability · استخدام البيانات</div><p class="small" style="margin-top:8px">وضع سياسات ومعايير لعمليات جمع البيانات من مختلف المصادر ونقلها وتكاملها بين الأنظمة التقنية بشكل متناغم.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>تقييم تكامل البيانات المبدئي</li><li>ملف متطلبات التكامل</li><li>عمليات ETL</li><li>هيكلة تكامل البيانات المستهدفة</li><li>عملية مشاركة البيانات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--dvr)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">تحقيق القيمة من البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">4 ضابط · 8 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Value Realization · استخدام البيانات</div><p class="small" style="margin-top:8px">تقييم البيانات بشكل مستمر والتأكد من ملاءمتها لتحسين عمليات التشغيل أو قدرتها على المساعدة في تخفيض التكاليف أو زيادة مصادر الدخل في الجهة أو على المستوى الوطني.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>حالات استخدام تحقيق القيمة من البيانات</li><li>خطة تحقيق القيمة من البيانات</li><li>تحديد نموذج التسعير</li><li>احتساب سعر البيانات أو المنتجات</li><li>تقديم طلب تحقيق الإيرادات</li><li>مراقبة وصيانة استخدام تحقيق الدخل من البيانات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--od)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">البيانات المفتوحة</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">5 ضابط · 10 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Open Data · تصنيف وإتاحة البيانات</div><p class="small" style="margin-top:8px">تحديد البيانات المفتوحة التي يمكن أن تكون متاحة للعموم مجاناً ودون قيود، وتوفيرها عبر منصة وطنية للبيانات المفتوحة، حيث يمكن لأي فرد أو جهة استخدامها ومشاركتها دون أي رسوم.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>إدارة دورة حياة البيانات</li><li>التوعية بالبيانات المفتوحة</li><li>إجراءات البيانات المفتوحة</li><li>تحديد البيانات المفتوحة</li><li>نشر البيانات المفتوحة</li><li>صيغة البيانات المفتوحة</li></ul></div><div class="card" style="border-inline-start:3px solid var(--foi)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">حرية المعلومات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">4 ضابط · 9 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Freedom of Information · تصنيف وإتاحة البيانات</div><p class="small" style="margin-top:8px">وضع خطط لتوعية المواطنين بأحقيتهم في الاطلاع على المعلومات العامة المتعلقة بأعمال الجهات، وإجراءات الحصول عليها، وآلية الاستئناف عند حدوث أي نزاع.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>تصميم عملية الطلب في إطار حرية المعلومات</li><li>التوعية بحرية المعلومات</li><li>تنفيذ إجراءات الطلب للمعلومات</li><li>منشورات الجهة العامة</li><li>تحديد رسوم المعلومات</li></ul></div><div class="card" style="border-inline-start:3px solid var(--dc)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">تصنيف البيانات</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">5 ضابط · 10 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Classification · تصنيف وإتاحة البيانات</div><p class="small" style="margin-top:8px">وضع إطار موحد يهدف إلى تصنيف البيانات إلى مستويات محددة، وتحديد آلية التعامل معها، عبر قياس شدة الأثر المترتب من الإفصاح غير المصرّح به أو الوصول بدون تصريح.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>خطة تصنيف البيانات</li><li>ترتيب أولويات تصنيف البيانات</li><li>تحديد الأثر</li><li>مراجعة تصنيف البيانات</li><li>البيانات الوصفية لتصنيف البيانات</li><li>تقييم البيانات منخفضة الأثر</li></ul></div><div class="card" style="border-inline-start:3px solid var(--pdp)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">حماية البيانات الشخصية</h4><span class="pill" style="background:var(--surface-2);color:var(--ink-2)">5 ضابط · 10 مواصفة</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Personal Data Protection · حماية البيانات</div><p class="small" style="margin-top:8px">وضع خطط وإجراءات تنظّم عملية معالجة البيانات الشخصية بما يضمن خصوصية أصحاب هذه البيانات وحماية حقوقهم.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>المعايير:</b></div><ul class="small" style="margin-top:4px"><li>التقييم المبدئي لحماية البيانات الشخصية</li><li>التدريب على حماية البيانات الشخصية</li><li>الإشعار بتسريب البيانات</li><li>إدارة التعامل مع تسريب البيانات</li><li>إدارة الإشعار والموافقة على الخصوصية</li><li>تقييم مخاطر حماية البيانات الشخصية</li></ul></div><div class="card" style="border-inline-start:3px solid var(--ink-3)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 style="margin:0">أمن البيانات وحمايتها</h4><span class="pill" style="background:var(--warn-soft);color:var(--warn)">خارج الـ191 — اختصاص NCA</span></div><div class="small" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px">Data Security and Protection · حماية البيانات</div><p class="small" style="margin-top:8px">وضع الخطط والسياسات والإجراءات والمعايير لحماية البيانات وفقاً لمتطلبات الهيئة الوطنية للأمن السيبراني، وهي الجهة المعنية بمراقبة امتثال الجهات لمتطلبات أمن البيانات وحمايتها.</p><div class="small" style="margin-top:8px;color:var(--ink-3)"><b>الأهداف:</b></div><ul class="small" style="margin-top:4px"><li>المحافظة على سرية البيانات</li><li>المحافظة على توفر البيانات</li><li>المحافظة على موثوقية البيانات</li></ul></div></div>
-`;
+${srcLine(["ndmo"])}`;
 
 P.dmo=()=>head({title:"مكتب إدارة البيانات في الجهة",crumb:"مكتب البيانات",badge:"٢",
  sub:"الأساس النظامي لإنشائه، وهيكله القياسي، وأدواره، وخطة المئة يوم الأولى."})+`
@@ -3791,12 +3813,13 @@ P.dmo=()=>head({title:"مكتب إدارة البيانات في الجهة",cru
 `;
 
 P.dpo=()=>head({title:"مسؤول حماية البيانات الشخصية",crumb:"مسؤول حماية البيانات",badge:"٥",
- sub:"متطلبات التعيين، وأحواله الثلاثة، والمهام — وفق مشروع القواعد الصادر عن سدايا."})+`
+ sub:"متطلبات التعيين، وأحواله الثلاثة، والمهام — كما وردت في مشروع القواعد الصادر عن سدايا، وقد نُشرت القواعد بعده رسميًا."})+`
 <div class="card" style="border-inline-start:3px solid var(--warn)">
- <h4>تنبيه: الوثيقة مشروع قواعد</h4>
- <p class="small">الوثيقة معنونة <b>«مشروع قواعد تعيين مسؤول حماية البيانات الشخصية — Draft Rules»</b>،
+ <h4>تنبيه: هذه الصفحة مبنية على المشروع، والقواعد منشورة الآن</h4>
+ <p class="small">أُعدّت هذه الصفحة من وثيقة معنونة <b>«مشروع قواعد تعيين مسؤول حماية البيانات الشخصية — Draft Rules»</b>،
  وتنص مادتها الحادية عشرة على أن <b>النفاذ من تاريخ النشر على الموقع الرسمي للجهة المختصة</b>.
- فما يلي لا يُعامَل كقواعد نافذة حتى يتأكد نشرها. تحقّق من الحالة الحالية قبل البناء عليها.</p>
+ وقد نشرت سدايا على صفحة أنظمتها ولوائحها <b>«قواعد تعيين مسؤول حماية البيانات الشخصية» الإصدار 1.0، أغسطس 2024</b>
+ (تحقق منه في 16 ديسمبر 2026). لم تُقارن هذه الصفحة بالنص المنشور بعد، فالمرجع عند أي اختلاف هو النص المنشور.</p>
  <p class="small">صدرت استناداً إلى الفقرة (2) من المادة الثلاثين من نظام حماية البيانات الشخصية،
  والفقرة (4) من المادة الثانية والثلاثين من اللائحة التنفيذية.</p>
 </div>
@@ -3855,7 +3878,7 @@ P.dpo=()=>head({title:"مسؤول حماية البيانات الشخصية",cr
   <li>العمل على تدريب وتطوير مسؤولي حماية البيانات ودعمهم في الحصول على <b>شهادات مهنية</b> لرفع كفاءتهم.</li>
  </ul></div>
 </div>
-`;
+${srcLine(["dpo"])}`;
 
 P.pdpl=()=>head({title:"نظام حماية البيانات الشخصية",crumb:"نظام حماية البيانات الشخصية",badge:"٤",
  sub:"النطاق، وحقوق أصحاب البيانات، وأحكام الموافقة، والتزامات جهة التحكم، وسجل أنشطة المعالجة."})+`
@@ -3967,7 +3990,7 @@ P.pdpl=()=>head({title:"نظام حماية البيانات الشخصية",cru
   <li>المدد الزمنية المتوقعة للاحتفاظ بالبيانات.</li>
  </ol>
 </div>
-`;
+${srcLine(["pdpl"])}`;
 
 P.share=()=>head({title:"مشاركة البيانات",crumb:"مشاركة البيانات",badge:"٦",
  sub:"السياسة ومبادئها وقواعدها واستثناءاتها، والنموذجان القياسيان: الاتفاقية والتفويض."})+`
@@ -4055,7 +4078,7 @@ P.share=()=>head({title:"مشاركة البيانات",crumb:"مشاركة ال
  <p class="small" style="margin-top:10px">ويتضمن النموذج مرفقاً لإثبات صفة مقدم الطلب، وتأكيداً على صحة البيانات بالاسم والتوقيع والتاريخ.</p>
  <p class="small"><b>تنويه وارد في النموذجين:</b> تلتزم الجهة الحكومية بمراجعة نماذجها من الناحية النظامية والصياغية، والتأكد من عدم تعارضها مع النماذج القياسية المُعدّة من مكتب إدارة البيانات الوطنية.</p>
 </div>
-`;
+${srcLine(["dsp"])}`;
 
 P.classif=()=>head({title:"تصنيف البيانات",crumb:"تصنيف البيانات",badge:"٧",
  sub:"المستويات الأربعة، ومبادئها السبعة، وفئات الأثر، وخطوات التصنيف السبع."})+`
@@ -4117,7 +4140,7 @@ P.classif=()=>head({title:"تصنيف البيانات",crumb:"تصنيف الب
 </ol></div>
 <p class="small" style="margin-top:8px">ويتصل هذا المجال مباشرةً بـ<a href="#share">مشاركة البيانات</a>:
 فمستوى التصنيف هو ما يحدد من يوقّع على التفويض، ووسيلة المشاركة، وضوابط الحماية بعدها.</p>
-`;
+${srcLine(["dc"])}`;
 
 P.foiod=()=>head({title:"حرية المعلومات والبيانات المفتوحة",crumb:"حرية المعلومات والبيانات المفتوحة",badge:"٨",
  sub:"سياستان متجاورتان: حق الاطلاع على المعلومات العامة، وإتاحة البيانات المصنفة «عام» للجميع."})+`
@@ -4160,7 +4183,7 @@ P.foiod=()=>head({title:"حرية المعلومات والبيانات المف
  <tr><td><b>05 المتابعة</b></td><td class="small">تحليل حجم الطلب وإعادة ترتيب الأولوية · جمع طلبات المستخدمين المقدمة مباشرةً أو عبر المنصة الوطنية وتحليلها والرد عليها.</td></tr>
 </table></div>
 <p class="small" style="margin-top:8px">ولاحظ الترابط: <b>كلتا السياستين مشروطتان بتصنيف «عام»</b>، فما لم يُصنَّف لا يُنشر ولا يُتاح. ابدأ من <a href="#classif">تصنيف البيانات</a>.</p>
-`;
+${srcLine(["foi","od"])}`;
 
 P.ai=()=>head({title:"إطار تبني الذكاء الاصطناعي",crumb:"تبني الذكاء الاصطناعي",badge:"٩",
  sub:"دليل إرشادي من سدايا، سبتمبر 2024 — يتصل بهذا الدليل عبر مهام مسؤول حماية البيانات."})+`
@@ -4221,7 +4244,7 @@ P.ai=()=>head({title:"إطار تبني الذكاء الاصطناعي",crumb:"
  <tr><td><b>الخوارزميات الصغيرة</b></td><td class="small">نوع مصمم لأداء مهام محددة ومعقدة باستخدام موارد حوسبية أقل مقارنةً بالخوارزميات الضخمة.</td></tr>
  <tr><td><b>أخلاقيات الذكاء الاصطناعي</b></td><td class="small">مجموعة من القيم والمبادئ والأساليب لتوجيه السلوك الأخلاقي في تطوير التقنيات واستخدامها.</td></tr>
 </table></div>
-`;
+${srcLine(["ai"])}`;
 
 function route(){
  const h=(location.hash||"#home").slice(1);const [r,sub]=h.split("/");
@@ -4365,6 +4388,12 @@ document.addEventListener("click",e=>{if(e.target.id==="implReset"&&confirm("م�
 
 /* سجل التغييرات */
 P.changes=()=>head({title:"سجل التغييرات",crumb:"سجل التغييرات",badge:"⟳",sub:"ما تغيّر في هذه المكتبة، بالتاريخ."})+`
+<div class="card"><h4>16 ديسمبر 2026</h4><ul class="small">
+<li>إضافة <a href="#refs">روابط المصادر الرسمية</a> إلى صفحة المراجع: وثيقة نضيء، ووثيقة التميز التشغيلي، والضوابط والمواصفات، والنظام والسياسات، وقواعد مسؤول حماية البيانات، وإطار تبني الذكاء الاصطناعي، وكلها على موقع سدايا.</li>
+<li>إضافة سطر «المصدر الرسمي» في آخر صفحات الوثائق التنظيمية ونضيء 2.0 والإطار التنظيمي.</li>
+<li>تنبيه في <a href="#oe">التميز التشغيلي</a> بصدور الإصدار 6.0 (نوفمبر 2026) وما أضافه وحدّثه وحذفه من معايير.</li>
+<li>تصحيح تنبيه <a href="#dpo">مسؤول حماية البيانات</a>: القواعد منشورة رسميًا (الإصدار 1.0، أغسطس 2024)، والصفحة ما زالت مبنية على المشروع.</li>
+</ul></div>
 <div class="card"><h4>15 ديسمبر 2026</h4><ul class="small">
 <li>إضافة <b>طبقة التطبيق</b> لمواصفات الأولوية الأولى الـ78: شرح مبسط، ومثال، وخطوات، وأخطاء شائعة تؤدي إلى رفض الدليل، وقائمة تحقق قبول، وقالب مقترح.</li>
 <li>إضافة صفحة <a href="#impl">خطة التطبيق بالأولوية</a> مع مؤشر تقدّم يُحفظ في المتصفح.</li>
