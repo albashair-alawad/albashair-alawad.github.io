@@ -501,9 +501,6 @@ html[data-theme="dark"] .ndi{
   <aside class="rail" id="rail">
     <div class="brand"><div class="mark">ن</div><div><b>دليل نضيء التفاعلي</b><span>NDMO ← الجسر ← نضيء</span></div></div>
     <nav class="nav" id="ndiNav"></nav>
-    <div class="rail-foot">
-      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg> الوضع</button>
-    </div>
   </aside>
   <div class="main">
     <div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button><b id="topTitle">دليل نضيء التفاعلي</b></div>
@@ -4407,8 +4404,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(b
 window.addEventListener("hashchange",route);
 
 /* ============ chrome ============ */
-const root=document.documentElement;try{const t=localStorage.getItem("ndi-theme");if(t)root.dataset.theme=t;}catch(e){}
-$("#themeBtn").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("ndi-theme",root.dataset.theme);}catch(e){}};
+/* زر الوضع أُزيل (2026-12-16): المكتبة بالثيم الكحلي دائمًا، ويُمسح أي اختيار محفوظ سابقًا */
+try{localStorage.removeItem("ndi-theme");}catch(e){}
 let scrim=null;
 function closeRail(){$("#rail").classList.remove("open");if(scrim){scrim.remove();scrim=null;}}
 $("#menuBtn").onclick=()=>{$("#rail").classList.add("open");scrim=document.createElement("div");scrim.className="scrim";scrim.onclick=closeRail;document.body.appendChild(scrim);};
