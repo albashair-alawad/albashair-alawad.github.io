@@ -449,6 +449,17 @@ html[data-theme="dark"] .ndi{
     border-radius:0;margin:0;z-index:60;transform:translateX(110%);transition:transform .25s}
   .ndi .rail.open{transform:none}
 }
+/* مسار «ابدأ هنا» ومفتاح الرموز (2026-12-16) */
+.ndi .start-path{display:grid;gap:10px;margin:14px 0 18px}
+.ndi .start-step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;text-decoration:none}
+.ndi .start-step:hover{border-color:var(--accent)}
+.ndi .start-step .fn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.ndi .start-step b{display:block}.ndi .start-step small{display:block;color:var(--ink-2);margin-top:3px;line-height:1.7}
+.ndi .start-box{margin:16px 0}
+.ndi .btn-start{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.ndi .codekey{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 14px;background:var(--surface-2)}
+.ndi .codekey summary{cursor:pointer;font-weight:600}
+.ndi .codekey dl{margin:8px 0 0}
 /* لوحة التفاصيل الجانبية: سطح كحلي مصمت فوق ترويسة الموقع، والصفحة خلفها معتمة (2026-12-16) */
 .ndi .drawer{--surface:#123c63;--surface-2:#0e3152;background:#0b2a48;z-index:160;
   border-inline-start:1px solid rgba(143,211,255,.28);box-shadow:-24px 0 60px rgba(0,0,0,.55);
@@ -2778,10 +2789,13 @@ const TOT=(()=>{let n=0,M=0,C=0,s=0,c=0,q=0;ORDER.forEach(k=>{const t=stat(D[k])
 
 /* ============ nav ============ */
 const NAV=[
- {h:"البداية"},
+ {h:"ابدأ هنا"},
+ {r:"start",t:"ابدأ هنا: مسار القراءة",c:"var(--accent)"},
  {r:"home",t:"الصفحة الرئيسية",c:"var(--accent)"},
  {r:"gloss",t:"المصطلحات والاختصارات",c:"var(--ink-3)"},
- {r:"v2",t:"ما الجديد في نضيء 2.0",c:"var(--bad)"},
+ {r:"walk",t:"مثال واحد عبر المجالات",c:"var(--accent)"},
+ {h:"الأساس المعرفي"},
+ {r:"dm",t:"DAMA-DMBOK: الخلفية المعرفية",c:"var(--ink-3)"},
  {h:"① المعيار — NDMO"},
  {r:"ndmo",t:"وثيقة الضوابط والمواصفات",c:"var(--gold)",k:"NDMO"},
  {r:"catalog",t:"مستكشف المواصفات الـ191",c:"var(--gold)"},
@@ -2789,35 +2803,34 @@ const NAV=[
  {r:"bridge",t:"من المواصفة إلى الدرجة",c:"var(--accent)"},
  {h:"③ القياس — نضيء"},
  {r:"ndi",t:"بنية المؤشر ومنطقه",c:"var(--accent)",k:"NDI"},
+ {r:"v2",t:"ما الجديد في نضيء 2.0",c:"var(--bad)"},
  ...GROUPS.flatMap(g=>[{h:"نضيء · "+g[0]},...g[1].map(k=>({r:k,t:D[k].name,c:COLOR[k],k:D[k].code}))]),
  {h:"طبقات عابرة"},
  {r:"oe",t:"التميز التشغيلي",c:"var(--oe)",k:"OE"},
  {r:"regs",t:"الإطار التنظيمي",c:"var(--pdp)"},
  {r:"links",t:"الترابطات وخارطة التنفيذ",c:"var(--accent)"},
- {r:"walk",t:"مثال واحد عبر المجالات",c:"var(--accent)"},
- {r:"mdmskills",t:"مهارات البيانات الرئيسية ونضيء",c:"var(--rmd)"},
- {r:"self",t:"التقييم الذاتي بالأدلة",c:"var(--accent)"},
- {r:"quizzes",t:"اختبر فهمك: بنك الأسئلة",c:"var(--gold)",k:"Q"},
  {h:"الوثائق التنظيمية"},
  {r:"prio",t:"أولويات المواصفات",c:"var(--bad)",k:"١"},
  {r:"frame15",t:"المجالات الخمسة عشر",c:"var(--accent)"},
  {r:"dmo",t:"مكتب البيانات",c:"var(--dg)"},
  {r:"dpo",t:"مسؤول حماية البيانات",c:"var(--pdp)"},
  {r:"pdpl",t:"نظام حماية البيانات الشخصية",c:"var(--pdp)"},
- {r:"share",t:"مشاركة البيانات",c:"var(--dsi)"},
- {r:"classif",t:"تصنيف البيانات",c:"var(--dc)"},
- {r:"foiod",t:"حرية المعلومات والمفتوحة",c:"var(--od)"},
+ {r:"share",t:"سياسة مشاركة البيانات",c:"var(--dsi)"},
+ {r:"classif",t:"سياسة تصنيف البيانات",c:"var(--dc)"},
+ {r:"foiod",t:"سياستا حرية المعلومات والبيانات المفتوحة",c:"var(--od)"},
  {r:"ai",t:"تبني الذكاء الاصطناعي",c:"var(--oe)"},
- {h:"أدوات التطبيق"},
+ {h:"طبّق واختبر"},
+ {r:"mdmskills",t:"مهارات البيانات الرئيسية ونضيء",c:"var(--rmd)"},
  {r:"impl",t:"خطة التطبيق بالأولوية",c:"var(--accent)",k:"جديد"},
  {u:"templates/",t:"قوالب قابلة للتنزيل",c:"var(--gold)"},
  {u:"playbook/",t:"دليل تشغيل مكتب البيانات",c:"var(--dg)"},
  {u:"interviews/",t:"بنك المقابلات والمحاكي",c:"var(--oe)"},
- {r:"changes",t:"سجل التغييرات",c:"var(--ink-3)"},
- {h:"مرجع معرفي إضافي"},
- {r:"dm",t:"DAMA-DMBOK: الخلفية المعرفية",c:"var(--ink-3)"},
+ {r:"self",t:"التقييم الذاتي بالأدلة",c:"var(--accent)"},
+ {r:"quizzes",t:"اختبر فهمك: بنك الأسئلة",c:"var(--gold)",k:"Q"},
+ {h:"عن المكتبة"},
  {r:"refs",t:"المراجع",c:"var(--ink-3)"},
- {r:"limits",t:"حدود هذا العمل",c:"var(--warn)",k:"!"}
+ {r:"limits",t:"حدود هذا العمل",c:"var(--warn)",k:"!"},
+ {r:"changes",t:"سجل التغييرات",c:"var(--ink-3)"}
 ];
 $("#ndiNav").innerHTML=NAV.map(n=>n.h?`<h6>${n.h}</h6>`:`<a href="${n.u||"#"+n.r}" ${n.u?"":`data-r="${n.r}"`}><i style="background:${n.c}"></i>${n.t}${n.k?`<small>${n.k}</small>`:""}</a>`).join("");
 
@@ -2927,6 +2940,89 @@ P.home=()=>{
  <p>NDMO تحدد ما يجب على الجهة تحقيقه: 15 مجالًا و77 ضابطًا و191 مواصفة بأولويات زمنية. ونضيء يقيس هل تحقق ذلك وبأي نضج وبأي كفاءة تشغيلية. هذا الدليل يقرأ الوثيقتين بالترتيب ويربطهما على مستوى كل مواصفة: نصها في NDMO، ثم السؤال والمستوى والدليل ومعايير القبول التي تثبتها في نضيء. المصادر: وثيقة الضوابط والمواصفات (الإصدار 1.5)، ووثيقة المؤشر (الإصدار 1.1)، وملفات متطلبات المجالات الأربعة عشر، ووثيقة التميز التشغيلي.</p></div>
  <div class="path-home">${pathSteps("")}</div>
 
+
+ <div class="card start-box" style="border-inline-start:4px solid var(--accent)"><h2 class="h2" style="margin-top:0">جديد على إدارة البيانات؟ ابدأ من هنا</h2>
+ <p class="small" style="margin:0 0 10px">صفحة «ابدأ هنا» ترتّب لك القراءة في سبع محطات: الفكرة العامة لإدارة البيانات، ثم المصطلحات والرموز، ثم مثال عملي، ثم المعيار، ثم القياس، ثم التطبيق والاختبار.</p>
+ <a class="btn-start" href="#start">ابدأ مسار القراءة ←</a></div>
+ <p class="small muted version-line"><b>الإصدار المعتمد:</b> يعتمد هذا الدليل على الإصدار 1.1 من وثيقة المؤشر (نوفمبر 2024) والإصدار 1.5 من وثيقة الضوابط والمواصفات. وصدر الإصدار 2.0 من وثيقة المؤشر في نوفمبر 2026، والصفحات المتأثرة به تحمل شارة تحيل إلى <a href="#v2">ما الجديد في نضيء 2.0</a>.</p>
+
+ <div class="callout small">التعريف بالمؤشر وأهدافه ومكوناته الثلاثة وإطار عمله ورحلة الجهة وسلالم التقييم، وجدول النطاق والمنصات الوطنية، كلها في صفحة <a href="#ndi">بنية المؤشر ومنطقه</a>.</div>
+
+ <h2 class="h2">نطاق المؤشر: المجالات الأربعة عشر</h2>
+
+ <p class="small muted">إطار NDMO فيه 15 مجالًا، أحدها «أمن البيانات وحمايتها» (DS) الذي تختص بضوابطه الهيئة الوطنية للأمن السيبراني، فلا مواصفات له في وثيقة NDMO ولا يقيسه نضيء. لذلك يغطي نضيء وهذا الدليل 14 مجالًا. التفصيل في <a href="#ndmo">وثيقة الضوابط والمواصفات</a>.</p>
+ <p class="small muted">كل المجالات تدخل في درجتي النضج والامتثال. المجالات الموسومة <span class="tag up">OE</span> هي الأولويات الست الداخلة حاليًا في التميز التشغيلي. اضغط أي مجال لتعريفه الكامل وأسئلته وأدلته.</p>
+ <div class="stats">
+  <div class="stat"><b>${TOT.q}</b><span>سؤال نضج في ${ORDER.length} مجالًا</span></div>
+  <div class="stat"><b>${TOT.n}</b><span>دليلًا برمز رسمي</span></div>
+  <div class="stat"><b>${TOT.C}</b><span>دليل امتثال (C) مرتبط بمواصفة</span></div>
+  <div class="stat"><b>${TOT.M}</b><span>دليل نضج فقط (M)</span></div>
+  <div class="stat"><b>${TOT.s}</b><span>مواصفة في ${TOT.c} ضابطًا</span></div>
+  <div class="stat"><b>${OE_DOMS.length}</b><span>مجالات في التميز التشغيلي · 9 معايير في الدورة الثانية</span></div>
+ </div>
+ ${GROUPS.map(g=>`<h2 class="h2 grp">${g[0]}</h2><div class="grid g3">${g[1].map(k=>tile(k)).join("")}</div>`).join("")}
+
+
+ <h2 class="h2">طبقات عابرة</h2>
+ <div class="grid g3"><a class="layer-tile" data-d="oe" href="#oe"><span class="k">OE</span><h3>التميز التشغيلي</h3><p>المنصات الوطنية، معادلة الدرجة، 24 معيارًا بحدودها وفئاتها في الإصدار 5.0، وأوزان الدورة الثانية وافتراضاتها.</p><div class="meta"><span>9 منصات</span><span>24 معيارًا</span><span>9 بأوزان في الدورة الثانية</span></div></a><a class="layer-tile" data-d="pdp" href="#regs"><span class="k">§</span><h3>الإطار التنظيمي</h3><p>نظام حماية البيانات الشخصية ولائحته، وسياسات التصنيف والمشاركة وتحقيق الإيرادات: الأحكام بمددها، والدليل المقابل لكل نص.</p><div class="meta"><span>4 وثائق</span><span>مدد وأرقام نظامية</span></div></a><a class="layer-tile" href="#gloss"><span class="k">A–Z</span><h3>المصطلحات والاختصارات</h3><p>الاختصارات الرسمية الواردة في وثيقة المؤشر ورموز الدليل: NDI، NDMO، NDC، GSB، MQ، C/M…</p><div class="meta"><span>${NDI.gloss.length} مصطلحًا</span></div></a></div>
+ <div class="callout"><b>اصطلاح الرموز:</b> كل دليل له رمز رسمي من ملف المتطلبات. <code>DQ.M.12</code> دليل نضج فقط (M) يرفع المستوى ولا يدخل في احتساب الامتثال. <code>DQ.C.2.1.2</code> دليل امتثال (C) يثبت المواصفة <code>DQ.2.1</code>، ويُحتسب في الدرجتين معًا.</div>`;
+};
+
+/* ---- code key: explains codes at first sight (2026-12-16) ---- */
+function keyRows(d){
+ const q=d.qs[0],c=d.E.find(x=>x.type==="C"),m=d.E.find(x=>x.type==="M");
+ const r=[[d.code,`رمز المجال: ${d.name}.`]];
+ if(q)r.push([q.c,`سؤال نضج (MQ) في المجال، ورقمه بعد MQ. لكل سؤال ستة مستويات من 0 إلى 5.`]);
+ if(c){const sp=d.specMap[c.spec];r.push([c.spec,`مواصفة في وثيقة NDMO: الرقم الأول ضابط (${c.spec.split(".").slice(0,2).join(".")})، والثاني رقم المواصفة داخله${sp?`، وهي «${sp.name}»`:""}.`]);
+  r.push([c.code,`دليل امتثال (C): ما بعد C يشير إلى المواصفة ${c.spec} التي يثبتها، ويُحتسب في درجتي النضج والامتثال.`]);}
+ if(m)r.push([m.code,`دليل نضج فقط (M): يرفع مستوى النضج، ولا يدخل في احتساب الامتثال.`]);
+ return r;
+}
+function codeKey(d,open){
+ return `<details class="codekey"${open?" open":""}><summary>كيف أقرأ الرموز؟</summary><dl class="kv">${keyRows(d).map(r=>`<dt><code>${r[0]}</code></dt><dd>${r[1]}</dd>`).join("")}</dl><p class="tiny" style="margin:6px 0 0">قائمة الاختصارات كاملة في <a href="#gloss">المصطلحات والاختصارات</a>.</p></details>`;
+}
+function evKey(e,q){
+ const d=D[e.dom];
+ const r=[[d.code,`رمز المجال: ${d.name}.`],[e.code,e.type==="C"?`دليل امتثال (C): ما بعد C يشير إلى المواصفة ${e.spec} التي يثبتها، ويُحتسب في درجتي النضج والامتثال.`:`دليل نضج فقط (M): يرفع مستوى النضج، ولا يدخل في احتساب الامتثال.`],[q.c,`سؤال النضج الذي يتبعه الدليل، والدليل مطلوب للمستوى ${e.l} منه.`]];
+ if(e.spec)r.push([e.spec,`المواصفة في وثيقة NDMO: الرقم الأول ضابط، والثاني رقم المواصفة داخله.`]);
+ return `<details class="codekey"><summary>كيف أقرأ هذه الرموز؟</summary><dl class="kv">${r.map(x=>`<dt><code>${x[0]}</code></dt><dd>${x[1]}</dd>`).join("")}</dl></details>`;
+}
+
+/* ---- start here: a reading path for newcomers (2026-12-16) ---- */
+P.start=()=>head({title:"ابدأ هنا",crumb:"ابدأ هنا",badge:"←",
+ sub:"مسار قراءة لمن يبدأ في إدارة البيانات: من الفكرة العامة، إلى المعيار، إلى القياس، ثم التطبيق والاختبار."})+`
+ <div class="callout small">اقرأ المحطات بالترتيب أول مرة. كل محطة تنتهي برابط إلى التي بعدها، ويمكنك العودة إلى هذه الصفحة من أعلى القائمة الجانبية متى شئت.</div>
+ <div class="start-path">
+ ${[
+  ["dm","الفكرة العامة: ما إدارة البيانات؟","قبل المعيار والمؤشر، تعرّف على إدارة البيانات ومجالاتها كما يعرضها إطار DAMA-DMBOK، وهو المصدر الرئيس الذي استندت إليه NDMO عند إعداد الضوابط."],
+  ["gloss","المصطلحات والرموز","تعرّف على الاختصارات (NDMO، نضيء، MQ، وغيرها) وعلى طريقة قراءة الرموز. المفتاح أسفل هذه الصفحة يشرح الرموز بأمثلة."],
+  ["walk","مثال واحد عبر المجالات","بيانات الموظفين في جهة افتراضية، تمر على المجالات خطوة خطوة. يوضح كيف يترابط كل شيء قبل الدخول في التفاصيل."],
+  ["ndmo","المعيار: ماذا يجب على الجهة؟","وثيقة الضوابط والمواصفات: المجالات والضوابط والمواصفات بأولوياتها الزمنية. هذا هو المرجع الملزم."],
+  ["bridge","الجسر: كيف تُقاس المواصفة؟","كيف تتحول كل مواصفة إلى سؤال نضج ومستوى ودليل ومعايير قبول في نضيء."],
+  ["ndi","القياس: كيف يقيّم نضيء الجهة؟","بنية المؤشر ومكوناته الثلاثة وسلالم التقييم، ثم صفحات المجالات الأربعة عشر واحدًا واحدًا، بدءًا من حوكمة البيانات."],
+  ["quizzes","طبّق واختبر","اختبر فهمك ببنك الأسئلة، ثم جرّب التقييم الذاتي بالأدلة وخطة التطبيق بالأولوية."]
+ ].map((s,i)=>`<a class="start-step" href="#${s[0]}"><span class="fn">${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join("")}
+ </div>
+ <h2 class="h2">مفتاح الرموز بأمثلة من حوكمة البيانات</h2>
+ <p class="small muted">ستقابل هذه الرموز في كل صفحة. والمفتاح نفسه يظهر أعلى صفحة كل مجال وفي اللوحة الجانبية لكل دليل.</p>
+ ${codeKey(D.dg,true)}
+ <h2 class="h2">كيف بُنيت صفحة كل مجال</h2>
+ <div class="stack">
+  ${[["نظرة عامة","تعريف NDMO للمجال وقراءة نضيء له، وموقعه في المكونات الثلاثة، والأرقام، وتوزيع الأدلة على المستويات."],["المعيار NDMO","الضوابط بأوصافها وارتباطاتها، وكل مواصفة بنصها الكامل وأولويتها، وتحتها أدلة نضيء التي تثبتها."],["أسئلة النضج","كل سؤال بمستوياته الستة؛ اختر المستوى لترى وصفه وأدلته. اضغط أي دليل لفتح بطاقته."],["سجل الأدلة","جدول كامل قابل للتصفية: الرمز، النوع، المستوى، المواصفة، ومعايير القبول بحدها الأدنى."],["DAMA (اختياري)","العمق المعرفي والربط بـ DMBOK مع أرقام الصفحات، كخلفية للمصدر الذي بُنيت عليه NDMO."],["التميز التشغيلي","معايير المجال المقيسة من المنصات الوطنية، حيث ينطبق."],["إرشادات وتحديثات","ملاحظات تطبيقية، والأدلة التي حُسّنت معاييرها في الإصدار الحالي، والاعتماديات مع المجالات الأخرى."]].map((x,i)=>`<div class="lay"><div class="n" style="background:${LVC[i%6===0?3:(i%5)+1]}">${i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join("")}
+ </div>
+ <div class="callout small">هذه المكتبة اجتهاد شخصي للتعلم، والمرجع الملزم هو الوثائق الرسمية المذكورة في <a href="#refs">المراجع</a>. وحدود هذا العمل مفصلة في <a href="#limits">حدود هذا العمل</a>.</div>`;
+
+P.gloss=()=>head({title:"المصطلحات والاختصارات",sub:"الاختصارات الواردة في القسم 2 من وثيقة المؤشر، مضافًا إليها رموز الدليل نفسه.",crumb:"المصطلحات",badge:"A–Z"})+
+ `<div class="tbl-wrap"><table><thead><tr><th>الاختصار</th><th>المعنى</th><th>بالإنجليزية</th></tr></thead><tbody>${NDI.gloss.map(g=>`<tr><td><code>${g[0]}</code></td><td>${g[1]}</td><td dir="ltr" style="text-align:right" class="small muted">${g[2]}</td></tr>`).join("")}${ORDER.map(k=>`<tr><td><code>${D[k].code}</code></td><td><a href="#${k}">${D[k].name}</a></td><td dir="ltr" style="text-align:right" class="small muted">${D[k].en}</td></tr>`).join("")}</tbody></table></div>`;
+
+P.ndi=()=>{
+ const rows=ORDER.map(k=>{const d=D[k],s=stat(d);return `<tr><td><a href="#${k}">${d.name}</a></td><td class="c num">${d.qs.length}</td><td class="c num">${d.counts.controls}</td><td class="c num">${d.counts.specs}</td><td class="c num">${s.n}</td><td class="c num">${s.C}</td><td class="c num">${s.M}</td><td class="c num">${s.up}</td></tr>`}).join("");
+ return head({title:"بنية المؤشر ومنطقه",sub:"ثلاث درجات منفصلة لكل جهة، وسلّم نضج موحد، ونظام ترميز للأدلة يربط النضج بالامتثال.",crumb:"بنية المؤشر",badge:"NDI"})+`
+ <div class="grid g3">
+  <div class="card"><div class="tiny">المكوّن الأول</div><h3>قياس نضج تطبيق الممارسات</h3><p class="small muted">42 سؤالًا في 14 مجالًا، تُجاب على منصة نضيء مع رفع الأدلة. المستوى الكلي يُحتسب بأوزان تحددها سدايا.</p><div class="scale">${LVN.map((n,i)=>`<span class="lv${i}">${i} ${n}</span>`).join("")}</div></div>
+  <div class="card"><div class="tiny">المكوّن الثاني</div><h3>قياس الامتثال للضوابط والمواصفات</h3><p class="small muted">191 مواصفة من ضوابط NDMO. لا استبانة مستقلة: الامتثال يُستنتج من إجابات النضج ومطابقة أدلة <b>C</b> لمعايير القبول. التنفيذ الجزئي يُحتسب جزئيًا.</p><div class="scale"><span style="background:var(--bad)">غير ممتثلة</span><span style="background:var(--ok)">ممتثلة</span></div></div>
+  <div class="card"><div class="tiny">المكوّن الثالث</div><h3>قياس التميز التشغيلي</h3><p class="small muted">تقييم كمي من بيانات المنصات الوطنية لستة مجالات (قابلة للزيادة). <a href="#oe">تفاصيل الطبقة</a>.</p><div class="scale">${OE.levels.map((n,i)=>`<span class="lv${i}">${i} ${n}</span>`).join("")}</div></div>
+ </div>
  <section class="ndi-intro">
  <h2 class="h2">ما المؤشر الوطني للبيانات «نضيء»؟</h2>
  <div class="grid g2">
@@ -2945,7 +3041,7 @@ P.home=()=>{
     <dt>النطاق</dt><dd>14 مجالًا للنضج والامتثال · 6 مجالات للتميز التشغيلي (قابلة للزيادة)</dd>
     <dt>المخرجات</dt><dd>ثلاث درجات منفصلة لكل جهة، لكلٍ منها منهجية احتساب مستقلة</dd>
     <dt>أداة القياس</dt><dd>منصة «نضيء»: تنفيذ مؤتمت للقياس، وتقارير تفاعلية مفصّلة لنتائج المكونات</dd>
-    <dt>الإصدارات</dt><dd>1.0 (أكتوبر 2023) · 1.1 (نوفمبر 2024)</dd>
+    <dt>الإصدارات</dt><dd>1.0 (أكتوبر 2023) · 1.1 (نوفمبر 2024) · <a href="#v2">2.0 (نوفمبر 2026)</a></dd>
    </dl>
   </div>
  </div>
@@ -2990,48 +3086,6 @@ P.home=()=>{
    <ol class="oe-lv" start="0">${OE.levels.map((n,i)=>`<li><span class="lvb lv${i}">${i} ${n}</span><span class="small">${NDI.oe[i]}</span></li>`).join("")}</ol></div>
  </div>
  </section>
-
- <h2 class="h2">نطاق المؤشر: المجالات الأربعة عشر</h2>
- <p class="small muted">كل المجالات تدخل في درجتي النضج والامتثال. المجالات الموسومة <span class="tag up">OE</span> هي الأولويات الست الداخلة حاليًا في التميز التشغيلي. اضغط أي مجال لتعريفه الكامل وأسئلته وأدلته.</p>
- <div class="stats">
-  <div class="stat"><b>${TOT.q}</b><span>سؤال نضج في ${ORDER.length} مجالًا</span></div>
-  <div class="stat"><b>${TOT.n}</b><span>دليلًا برمز رسمي</span></div>
-  <div class="stat"><b>${TOT.C}</b><span>دليل امتثال (C) مرتبط بمواصفة</span></div>
-  <div class="stat"><b>${TOT.M}</b><span>دليل نضج فقط (M)</span></div>
-  <div class="stat"><b>${TOT.s}</b><span>مواصفة في ${TOT.c} ضابطًا</span></div>
-  <div class="stat"><b>${OE_DOMS.length}</b><span>مجالات في التميز التشغيلي · 9 معايير في الدورة الثانية</span></div>
- </div>
- ${GROUPS.map(g=>`<h2 class="h2 grp">${g[0]}</h2><div class="grid g3">${g[1].map(k=>tile(k)).join("")}</div>`).join("")}
-
- <h2 class="h2">جدول النطاق: المجال وتعريفه والمكوّنات التي تقيسه</h2>
- <div class="tbl-wrap"><table class="scope"><thead><tr><th>المجال</th><th>التعريف في نضيء</th><th class="c">النضج</th><th class="c">الامتثال</th><th class="c">التميز التشغيلي</th></tr></thead><tbody>
- ${ORDER.map(k=>{const d=D[k];const oe=d.oe&&d.oe.length;return `<tr><td style="white-space:nowrap"><a href="#${k}"><b>${d.name}</b></a><br><code>${d.code}</code> <span class="tiny">${d.en}</span></td><td class="small">${d.ndiDef}</td><td class="c num">${d.qs.length}<div class="tiny">أسئلة</div></td><td class="c num">${d.counts.specs}<div class="tiny">مواصفة</div></td><td class="c">${oe?`<span class="tag up">${d.oe.length} معايير</span>`:'<span class="tiny">—</span>'}</td></tr>`}).join("")}
- </tbody></table></div>
-
- <h2 class="h2">المنصات الوطنية للبيانات التي يُقاس منها التميز التشغيلي</h2>
- <div class="grid g3">${NDI.plat.map(p=>`<div class="card"><code style="color:var(--oe)">${p[0]}</code><h3>${p[1]}</h3><p class="tiny" style="margin:0">المعايير (الملحق 3): ${p[2]}</p></div>`).join("")}</div>
- <div class="callout small"><b>الدورة الثانية:</b> تُقاس كل جهة مقابل تسعة معايير فقط: ${NDI.cycle2.map(c=>`<code>${c}</code>`).join(" ")}. الملحق 3 في وثيقة المؤشر يسرد 20 معيارًا، بينما <a href="#oe">طبقة التميز التشغيلي</a> في هذا الدليل مبنية على وثيقة التميز التشغيلي (الإصدار 5.0) بمعاييرها الـ24؛ المرجع عند الاختلاف هو الوثيقة الأحدث.</div>
-
- <h2 class="h2">طبقات عابرة</h2>
- <div class="grid g3"><a class="layer-tile" data-d="oe" href="#oe"><span class="k">OE</span><h3>التميز التشغيلي</h3><p>المنصات الوطنية، معادلة الدرجة، 24 معيارًا بحدودها وفئاتها في الإصدار 5.0، وأوزان الدورة الثانية وافتراضاتها.</p><div class="meta"><span>9 منصات</span><span>24 معيارًا</span><span>9 بأوزان في الدورة الثانية</span></div></a><a class="layer-tile" data-d="pdp" href="#regs"><span class="k">§</span><h3>الإطار التنظيمي</h3><p>نظام حماية البيانات الشخصية ولائحته، وسياسات التصنيف والمشاركة وتحقيق الإيرادات: الأحكام بمددها، والدليل المقابل لكل نص.</p><div class="meta"><span>4 وثائق</span><span>مدد وأرقام نظامية</span></div></a><a class="layer-tile" href="#gloss"><span class="k">A–Z</span><h3>المصطلحات والاختصارات</h3><p>الاختصارات الرسمية الواردة في وثيقة المؤشر ورموز الدليل: NDI، NDMO، NDC، GSB، MQ، C/M…</p><div class="meta"><span>${NDI.gloss.length} مصطلحًا</span></div></a></div>
- <h2 class="h2">كيف بُنيت صفحة كل مجال</h2>
- <div class="stack">
-  ${[["نظرة عامة","تعريف NDMO للمجال وقراءة نضيء له، وموقعه في المكونات الثلاثة، والأرقام، وتوزيع الأدلة على المستويات."],["المعيار NDMO","الضوابط بأوصافها وارتباطاتها، وكل مواصفة بنصها الكامل وأولويتها، وتحتها أدلة نضيء التي تثبتها."],["أسئلة النضج","كل سؤال بمستوياته الستة؛ اختر المستوى لترى وصفه وأدلته. اضغط أي دليل لفتح بطاقته."],["سجل الأدلة","جدول كامل قابل للتصفية: الرمز، النوع، المستوى، المواصفة، ومعايير القبول بحدها الأدنى."],["DAMA (اختياري)","العمق المعرفي والربط بـ DMBOK مع أرقام الصفحات، كخلفية للمصدر الذي بُنيت عليه NDMO."],["التميز التشغيلي","معايير المجال المقيسة من المنصات الوطنية، حيث ينطبق."],["إرشادات وتحديثات","ملاحظات تطبيقية، والأدلة التي حُسّنت معاييرها في الإصدار الحالي، والاعتماديات مع المجالات الأخرى."]].map((x,i)=>`<div class="lay"><div class="n" style="background:${LVC[i%6===0?3:(i%5)+1]}">${i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join("")}
- </div>
- <div class="callout"><b>اصطلاح الرموز:</b> كل دليل له رمز رسمي من ملف المتطلبات. <code>DQ.M.12</code> دليل نضج فقط (M) يرفع المستوى ولا يدخل في احتساب الامتثال. <code>DQ.C.2.1.2</code> دليل امتثال (C) يثبت المواصفة <code>DQ.2.1</code>، ويُحتسب في الدرجتين معًا.</div>`;
-};
-
-P.gloss=()=>head({title:"المصطلحات والاختصارات",sub:"الاختصارات الواردة في القسم 2 من وثيقة المؤشر، مضافًا إليها رموز الدليل نفسه.",crumb:"المصطلحات",badge:"A–Z"})+
- `<div class="tbl-wrap"><table><thead><tr><th>الاختصار</th><th>المعنى</th><th>بالإنجليزية</th></tr></thead><tbody>${NDI.gloss.map(g=>`<tr><td><code>${g[0]}</code></td><td>${g[1]}</td><td dir="ltr" style="text-align:right" class="small muted">${g[2]}</td></tr>`).join("")}${ORDER.map(k=>`<tr><td><code>${D[k].code}</code></td><td><a href="#${k}">${D[k].name}</a></td><td dir="ltr" style="text-align:right" class="small muted">${D[k].en}</td></tr>`).join("")}</tbody></table></div>`;
-
-P.ndi=()=>{
- const rows=ORDER.map(k=>{const d=D[k],s=stat(d);return `<tr><td><a href="#${k}">${d.name}</a></td><td class="c num">${d.qs.length}</td><td class="c num">${d.counts.controls}</td><td class="c num">${d.counts.specs}</td><td class="c num">${s.n}</td><td class="c num">${s.C}</td><td class="c num">${s.M}</td><td class="c num">${s.up}</td></tr>`}).join("");
- return head({title:"بنية المؤشر ومنطقه",sub:"ثلاث درجات منفصلة لكل جهة، وسلّم نضج موحد، ونظام ترميز للأدلة يربط النضج بالامتثال.",crumb:"بنية المؤشر",badge:"NDI"})+`
- <div class="grid g3">
-  <div class="card"><div class="tiny">المكوّن الأول</div><h3>قياس نضج تطبيق الممارسات</h3><p class="small muted">42 سؤالًا في 14 مجالًا، تُجاب على منصة نضيء مع رفع الأدلة. المستوى الكلي يُحتسب بأوزان تحددها سدايا.</p><div class="scale">${LVN.map((n,i)=>`<span class="lv${i}">${i} ${n}</span>`).join("")}</div></div>
-  <div class="card"><div class="tiny">المكوّن الثاني</div><h3>قياس الامتثال للضوابط والمواصفات</h3><p class="small muted">191 مواصفة من ضوابط NDMO. لا استبانة مستقلة: الامتثال يُستنتج من إجابات النضج ومطابقة أدلة <b>C</b> لمعايير القبول. التنفيذ الجزئي يُحتسب جزئيًا.</p><div class="scale"><span style="background:var(--bad)">غير ممتثلة</span><span style="background:var(--ok)">ممتثلة</span></div></div>
-  <div class="card"><div class="tiny">المكوّن الثالث</div><h3>قياس التميز التشغيلي</h3><p class="small muted">تقييم كمي من بيانات المنصات الوطنية لستة مجالات (قابلة للزيادة). <a href="#oe">تفاصيل الطبقة</a>.</p><div class="scale">${OE.levels.map((n,i)=>`<span class="lv${i}">${i} ${n}</span>`).join("")}</div></div>
- </div>
  <h2 class="h2">نظام ترميز الأدلة</h2>
  <div class="grid g2">
   <div class="card"><h3>دليل نضج <span class="tag m">M</span></h3><p class="small">مثل <code>DQ.M.12</code>. يثبت ممارسة مطلوبة لمستوى نضج، ولا يقابله بند في وثيقة الضوابط والمواصفات. أغلب أدلة المستويين 4 و5 من هذا النوع، وكذلك أغلب أدلة المستوى 1.</p></div>
@@ -3056,6 +3110,14 @@ P.ndi=()=>{
  <h2 class="h2">مقارنة تسميات المستويات مع DMBOK (الفصل 15)</h2>
  <div class="tbl-wrap"><table><thead><tr><th>#</th><th>نضيء</th><th>DMBOK2R — DMMA</th><th>الفرق</th></tr></thead><tbody>
  <tr><td>0</td><td>غياب القدرات</td><td>No Capability</td><td>متطابق</td></tr><tr><td>1</td><td>البناء</td><td>Initial / Ad Hoc</td><td>متطابق تقريبًا</td></tr><tr><td>2</td><td>التعريف</td><td>Repeatable</td><td>نضيء: وثائق معتمدة قبل التنفيذ؛ DMBOK: أدوات وأدوار متسقة</td></tr><tr><td>3</td><td>التفعيل</td><td>Defined</td><td>نضيء يربطه بالتنفيذ الفعلي وتقارير الحالة</td></tr><tr><td>4</td><td>التمكّن</td><td>Managed</td><td>قياس كمي في الحالتين</td></tr><tr><td>5</td><td>الريادة</td><td>Optimized</td><td>تحسين مستمر في الحالتين</td></tr></tbody></table></div>
+ <h2 class="h2">جدول النطاق: المجال وتعريفه والمكوّنات التي تقيسه</h2>
+ <div class="tbl-wrap"><table class="scope"><thead><tr><th>المجال</th><th>التعريف في نضيء</th><th class="c">النضج</th><th class="c">الامتثال</th><th class="c">التميز التشغيلي</th></tr></thead><tbody>
+ ${ORDER.map(k=>{const d=D[k];const oe=d.oe&&d.oe.length;return `<tr><td style="white-space:nowrap"><a href="#${k}"><b>${d.name}</b></a><br><code>${d.code}</code> <span class="tiny">${d.en}</span></td><td class="small">${d.ndiDef}</td><td class="c num">${d.qs.length}<div class="tiny">أسئلة</div></td><td class="c num">${d.counts.specs}<div class="tiny">مواصفة</div></td><td class="c">${oe?`<span class="tag up">${d.oe.length} معايير</span>`:'<span class="tiny">—</span>'}</td></tr>`}).join("")}
+ </tbody></table></div>
+
+ <h2 class="h2">المنصات الوطنية للبيانات التي يُقاس منها التميز التشغيلي</h2>
+ <div class="grid g3">${NDI.plat.map(p=>`<div class="card"><code style="color:var(--oe)">${p[0]}</code><h3>${p[1]}</h3><p class="tiny" style="margin:0">المعايير (الملحق 3): ${p[2]}</p></div>`).join("")}</div>
+ <div class="callout small"><b>الدورة الثانية:</b> تُقاس كل جهة مقابل تسعة معايير فقط: ${NDI.cycle2.map(c=>`<code>${c}</code>`).join(" ")}. الملحق 3 في وثيقة المؤشر يسرد 20 معيارًا، بينما <a href="#oe">طبقة التميز التشغيلي</a> في هذا الدليل مبنية على وثيقة التميز التشغيلي (الإصدار 5.0) بمعاييرها الـ24؛ المرجع عند الاختلاف هو الوثيقة الأحدث.</div>
  <div class="callout warn"><b>ملاحظة على الإصدار:</b> ملف المؤشر المرفق مسمّى v1.0 بينما غلافه يذكر الإصدار 1.1 (نوفمبر 2024). تحقّق من أحدث نسخة ومن نطاق دورة القياس الجارية قبل البدء.</div>`;
 };
 
@@ -3098,7 +3160,7 @@ function domainPage(k,tab){
  const tabs=TABS.filter(t=>(t[0]!=="oe"||d.oe)&&(t[0]!=="know"||K[d.id])&&(t[0]!=="reg"||regRows(d.id).length));
  if(!tabs.some(t=>t[0]===tab))tab="overview";
  let h=head({title:d.name,sub:d.en,crumb:`<a href="#${k}">${d.name}</a>${tab!=="overview"?" › "+tabs.find(t=>t[0]===tab)[1]:""}`,badge:d.code,d:k});
- h+=`<div data-d="${k}"><nav class="subtabs">${tabs.map(t=>`<a href="#${k}/${t[0]}" class="${t[0]===tab?"active":""}">${t[1]}</a>`).join("")}</nav>`;
+ h+=`<div data-d="${k}"><nav class="subtabs">${tabs.map(t=>`<a href="#${k}/${t[0]}" class="${t[0]===tab?"active":""}">${t[1]}</a>`).join("")}</nav>`+codeKey(d,false);
  h+=DT[tab](d)+`</div>`;
  return h;
 }
@@ -3335,7 +3397,7 @@ function openEv(code){
  $("#drawerBody").innerHTML=`<dl class="kv"><dt>المجال</dt><dd><a href="#${e.dom}">${d.name}</a></dd><dt>السؤال</dt><dd><code>${q.c}</code> ${q.l}</dd><dt>المستوى</dt><dd><span class="tag" style="background:${LVC[e.l]};color:#fff;border-color:transparent">${e.l} · ${LVN[e.l]}</span></dd>${sp?`<dt>المواصفة</dt><dd><code>${e.spec}</code> ${sp.name}<div class="tiny">الضابط ${d.code}.${sp.ctrl.n}: ${sp.ctrl.name} · بُعد ${sp.ctrl.d}</div></dd>`:`<dt>المواصفة</dt><dd class="small muted">دليل نضج فقط، لا يدخل في احتساب الامتثال.</dd>`}${e.flags?`<dt>في هذا الإصدار</dt><dd>${[...e.flags].map(f=>FLAGTXT[f]).join("، ")}</dd>`:""}</dl>
  <h5 style="font-size:14px;margin-bottom:4px">معايير القبول (الحد الأدنى)</h5><div class="small">${accHTML(e.acc)}</div>
  ${sib.length?`<div class="callout small"><b>أدلة أخرى للمواصفة نفسها</b> — لا تكتمل المواصفة إلا بها جميعًا:<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${sib.map(x=>`<button class="chip" data-ev="${x.code}">${x.code} · MQ.${x.q} م${x.l}</button>`).join("")}</div></div>`:""}
- <p class="tiny">وصف المستوى ${e.l}: ${q.L[e.l]}</p>`;
+ <p class="tiny">وصف المستوى ${e.l}: ${q.L[e.l]}</p>`+evKey(e,q);
  $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#scrim").hidden=false;
 }
 function closeEv(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");$("#scrim").hidden=true;}
@@ -4456,6 +4518,10 @@ P.changes=()=>head({title:"سجل التغييرات",crumb:"سجل التغيي
 <li>سطر مصادر واحد في بداية المكتبة يحيل إلى صفحة المراجع.</li>
 <li>إضافة صفحة <a href="#walk">مثال واحد عبر المجالات</a>: بيانات الموظفين من الحوكمة إلى حرية المعلومات.</li>
 <li>إضافة صفحة <a href="#mdmskills">مهارات البيانات الرئيسية ونضيء</a>: ما يغطيه المؤشر من هذه المهارات وما لا يغطيه.</li>
+<li>إضافة صفحة <a href="#start">ابدأ هنا</a>: مسار قراءة من سبع محطات لمن يبدأ في إدارة البيانات، مع مفتاح للرموز بأمثلة.</li>
+<li>مفتاح «كيف أقرأ الرموز؟» أعلى صفحة كل مجال وفي اللوحة الجانبية لكل دليل.</li>
+<li>إعادة ترتيب القائمة الجانبية حول مسار القراءة، وتمييز أسماء صفحات السياسات عن أسماء المجالات.</li>
+<li>نقل التعريف بالمؤشر وأهدافه ومكوناته وسلالمه وجدول النطاق والمنصات من الرئيسية إلى <a href="#ndi">بنية المؤشر ومنطقه</a> كما هي دون حذف، وإضافة سطر الإصدار المعتمد في الرئيسية.</li>
 <li>تنبيه في <a href="#oe">التميز التشغيلي</a> بصدور الإصدار 6.0 (نوفمبر 2026) وما أضافه وحدّثه وحذفه من معايير.</li>
 <li>تصحيح تنبيه <a href="#dpo">مسؤول حماية البيانات</a>: القواعد منشورة رسميًا (الإصدار 1.0، أغسطس 2024)، والصفحة ما زالت مبنية على المشروع.</li>
 </ul></div>
