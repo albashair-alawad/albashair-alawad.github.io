@@ -4615,8 +4615,11 @@ function tourPlace(){
  const top=Math.max(4,r.top-pad),bot=Math.min(vh-4,r.bottom+pad);
  hole.style.top=top+"px";hole.style.left=Math.max(4,r.left-pad)+"px";hole.style.width=(Math.min(vw-4,r.right+pad)-Math.max(4,r.left-pad))+"px";hole.style.height=Math.max(0,bot-top)+"px";
  if(vw<=640)return;
- const ch=card.offsetHeight,cw=card.offsetWidth;let y=bot+12;if(y+ch>vh-12)y=top-ch-12;if(y<12)y=Math.max(12,vh-ch-12);
- let x=r.right-cw;x=Math.min(Math.max(12,x),vw-cw-12);
+ const ch=card.offsetHeight,cw=card.offsetWidth;let y=bot+12,x=r.right-cw;
+ if(y+ch>vh-12){y=top-ch-12;
+  if(y<12){const side=vw-r.right-pad-16>=cw?Math.min(vw-cw-12,r.right+pad+16):(r.left-pad-16>=cw?r.left-pad-16-cw:null);
+   if(side!==null){x=side;y=Math.min(Math.max(12,top),vh-ch-12);}else y=Math.max(12,vh-ch-12);}}
+ x=Math.min(Math.max(12,x),vw-cw-12);
  card.style.top=y+"px";card.style.left=x+"px";
 }
 function tourEnd(finished){
