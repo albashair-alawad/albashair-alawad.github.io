@@ -450,6 +450,8 @@ html[data-theme="dark"] .ndi{
   .ndi .rail.open{transform:none}
 }
 /* مسار «ابدأ هنا» ومفتاح الرموز (2026-12-16) */
+.ndi .start-next{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:28px 0 6px;padding-top:14px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.ndi .start-next>a:first-child{font-size:.9em;opacity:.85}
 .ndi .start-path{display:grid;gap:10px;margin:14px 0 18px}
 .ndi .start-step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;text-decoration:none}
 .ndi .start-step:hover{border-color:var(--accent)}
@@ -4377,6 +4379,8 @@ function route(){
  if(D[r]) html=domainPage(r,DT[sub]?sub:"overview");
  else if(P[r]) html=P[r](sub);
  else html=P.home();
+ const SN=["dm","gloss","walk","ndmo","bridge","ndi","quizzes"],SNT=["الفكرة العامة: ما إدارة البيانات؟","المصطلحات والرموز","مثال واحد عبر المجالات","المعيار: ماذا يجب على الجهة؟","الجسر: كيف تُقاس المواصفة؟","القياس: كيف يقيّم نضيء الجهة؟","طبّق واختبر"],si=SN.indexOf(r);
+ if(si>-1&&!D[r]) html+=`<nav class="start-next" aria-label="مسار القراءة"><a href="#start">مسار القراءة: المحطة ${si+1} من 7</a>${si<6?`<a class="btn-start" href="#${SN[si+1]}">المحطة التالية: ${SNT[si+1]}</a>`:`<a class="btn-start" href="#start">العودة إلى مسار القراءة</a>`}</nav>`;
  $("#view").innerHTML=html;
  document.querySelectorAll("#ndiNav a").forEach(a=>a.classList.toggle("active",a.dataset.r===r||(!P[r]&&!D[r]&&a.dataset.r==="home")));
  const act=document.querySelector("#ndiNav a.active");$("#topTitle").textContent=act?act.textContent.replace(/[A-Z]+$/,""):"دليل نضيء التفاعلي";
