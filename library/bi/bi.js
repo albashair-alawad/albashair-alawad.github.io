@@ -116,7 +116,7 @@ function route(){
  if(NOTFOUND)html=notFound();
  else if(p&&p.n)html=station(p);
  else if(P[r])html=P[r]();
- else if(p)html=head({title:p.title||p.t,crumb:p.t,badge:p.badge||"◆",sub:p.sub})+p.html;
+ else if(p)html=head({title:p.title||p.t,crumb:p.t,badge:p.badge||"◆",sub:p.sub})+p.html+(typeof UPD!=="undefined"?`<p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: ${UPD}</p>`:"");
  else html=head({title:PG.home.title,badge:"ذ",sub:PG.home.sub})+PG.home.html;
  $("#view").innerHTML=html;
  const key=PG[r]||P[r]?r:"home";
