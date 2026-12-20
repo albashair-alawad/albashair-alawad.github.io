@@ -591,3 +591,9 @@ body:not(:has(> header)) > .pghero:first-of-type{margin-top:70px}
   .ndi a{text-decoration:underline}
   .ndi .qz-q{break-inside:avoid}
 }
+/* UX-11: الخيارات بعد الإجابة أزرار معطلة فعلًا، دون أن يبهت لونها */
+.ndi .qz-opt:disabled{cursor:default}
+.ndi .qz-opt:disabled:not(.dim){opacity:1}
+.ndi .qz-opt:disabled:hover{border-color:var(--line)}
+.ndi .qz-opt.ok:disabled:hover{border-color:var(--ok)}
+.ndi .qz-opt.bad:disabled:hover{border-color:var(--bad)}

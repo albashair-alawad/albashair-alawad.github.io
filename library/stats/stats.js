@@ -30,7 +30,7 @@ function head(o){
 }
 
 /* ============ الأسئلة ============ */
-const QZ_KEY="stats-qz-v1";
+const QZ_KEY="stats-qz-v2";
 let QA={};try{QA=JSON.parse(localStorage.getItem(QZ_KEY)||"{}");}catch(e){QA={};}
 const saveQA=()=>{try{localStorage.setItem(QZ_KEY,JSON.stringify(QA));}catch(e){}};
 const LET=["أ","ب","ج","د"];
@@ -38,16 +38,16 @@ function qCard(sid,q,i){
  const id=sid+"-"+i,ch=QA[id],done=ch!==undefined;
  return `<article class="qz-q" data-q="${id}" data-s="${sid}" data-i="${i}">
  <header><span class="qz-n">${i+1}</span><span class="qz-topic">${PG[sid].t}</span></header>
- <p class="qz-stem">${q.s}</p>
- <div class="qz-opts" role="group" aria-label="البدائل">${q.o.map((o,j)=>{const cls=done?(j===q.a?" ok":(j===ch?" bad":" dim")):"";
-  return `<button class="qz-opt${cls}" data-j="${j}" type="button" ${done?'aria-disabled="true"':""}><span class="qz-l">${LET[j]}</span><span>${o}</span></button>`;}).join("")}</div>
- ${done?`<div class="qz-why ${ch===q.a?"ok":"bad"}"><b>${ch===q.a?"إجابة صحيحة.":"الإجابة الصحيحة: "+LET[q.a]+"."}</b> ${q.w}</div>`:""}
+ <p class="qz-stem" id="qs-${id}">${q.s}</p>
+ <div class="qz-opts" role="group" aria-labelledby="qs-${id}">${q.o.map((o,j)=>{const cls=done?(j===q.a?" ok":(j===ch?" bad":" dim")):"";
+  return `<button class="qz-opt${cls}" data-j="${j}" type="button"${done?` disabled aria-pressed="${j===ch}"`:""}${done&&j===q.a?' aria-describedby="qw-'+id+'"':""}><span class="qz-l">${LET[j]}</span><span>${o}</span></button>`;}).join("")}</div>
+ ${done?`<div class="qz-why ${ch===q.a?"ok":"bad"}" id="qw-${id}" role="status"><b>${ch===q.a?"إجابة صحيحة.":"الإجابة الصحيحة: "+LET[q.a]+"."}</b> ${q.w}</div>`:""}
  </article>`;
 }
 function qList(sid){const qs=C.quiz[sid]||[];return `<div class="qz-list">${qs.map((q,i)=>qCard(sid,q,i)).join("")}</div>`;}
 function qScore(ids){let n=0,ok=0;ids.forEach(sid=>(C.quiz[sid]||[]).forEach((q,i)=>{const c=QA[sid+"-"+i];if(c!==undefined){n++;if(c===q.a)ok++;}}));return [ok,n];}
 document.addEventListener("click",e=>{
- const b=e.target.closest(".qz-opt");if(!b||b.getAttribute("aria-disabled")==="true")return;
+ const b=e.target.closest(".qz-opt");if(!b||b.disabled)return;
  const art=b.closest(".qz-q");const sid=art.dataset.s,i=+art.dataset.i,j=+b.dataset.j;
  QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();
  const na=document.querySelector(`.qz-q[data-q="${sid}-${i}"] .qz-why`);if(na){na.setAttribute("tabindex","-1");na.focus({preventScroll:true});}
@@ -75,13 +75,13 @@ P.start=()=>head({title:"ابدأ هنا",crumb:"ابدأ هنا",badge:"←",su
 P.quizzes=()=>{const ids=STN.map(p=>p.id);const total=ids.reduce((a,s)=>a+(C.quiz[s]||[]).length,0);
  return head({title:"اختبر فهمك: بنك الأسئلة",crumb:"بنك الأسئلة",badge:"Q",sub:`${total} سؤالًا موزعة على المحطات الأربع عشرة. الأسئلة نفسها التي تجدها آخر كل محطة، مجموعة في مكان واحد.`})+
  `<div class="qz-head"><div><p class="small">اختر محطة لتعرض أسئلتها فقط، أو اعرضها كلها. تُحفظ إجاباتك في متصفحك، ويمكنك مسحها والبدء من جديد.</p></div>
- <div class="qz-score" id="qzScore" data-ids="${ids.join(",")}"></div></div>
+ <div class="qz-score" id="qzScore" data-ids="${ids.join(",")}" aria-live="polite" aria-atomic="true"></div></div>
  <div class="qz-bar" id="qzBar"><button class="qz-f on" data-f="all" type="button">الكل</button>${STN.map(p=>`<button class="qz-f" data-f="${p.id}" type="button">${p.n}. ${p.t}</button>`).join("")}<button class="qz-reset" id="qzReset" type="button">مسح إجاباتي</button></div>
  ${STN.map(p=>`<section data-qs="${p.id}"><h2 class="h2">${p.n}. ${p.t}</h2>${qList(p.id)}</section>`).join("")}`;};
 function quizzesAfter(){updScore();const bar=$("#qzBar");if(!bar)return;
  bar.addEventListener("click",e=>{const b=e.target.closest(".qz-f");if(!b)return;bar.querySelectorAll(".qz-f").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("[data-qs]").forEach(s=>s.hidden=b.dataset.f!=="all"&&s.dataset.qs!==b.dataset.f);});
- $("#qzReset").addEventListener("click",()=>{if(!Object.keys(QA).length)return;QA={};saveQA();route();});}
+ $("#qzReset").addEventListener("click",()=>{const k=Object.keys(QA).length;if(!k)return;if(!confirm(`ستُمسح إجاباتك المحفوظة (${k}) في هذا القسم. هل تريد المتابعة؟`))return;QA={};saveQA();route();});}
 
 /* ============ أدوات تفاعلية ============ */
 const fmt=(x,d=1)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
