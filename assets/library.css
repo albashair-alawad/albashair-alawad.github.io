@@ -597,3 +597,8 @@ body:not(:has(> header)) > .pghero:first-of-type{margin-top:70px}
 .ndi .qz-opt:disabled:hover{border-color:var(--line)}
 .ndi .qz-opt.ok:disabled:hover{border-color:var(--ok)}
 .ndi .qz-opt.bad:disabled:hover{border-color:var(--bad)}
+/* UX-21: الإحالات روابط إلى مراجعها، وتمييز المرجع المقصود، وعلامة الرابط الخارجي */
+.ndi .content .ref a.ref-a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.ndi .content li[id^="ref-"]:target,.ndi .content li[id^="ref-"]:focus{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.ndi .content a[target="_blank"]::after{content:" ↗";font-size:.85em}
+@media print{.ndi .content a[target="_blank"]::after{content:""}}

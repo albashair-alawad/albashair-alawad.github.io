@@ -105,11 +105,11 @@ const TESTS={
  "num-2-ind":["اختبار t لعينتين مستقلتين (Welch)","اختبار مان-ويتني (Mann-Whitney U)"],
  "num-2-pair":["اختبار t للعينات المرتبطة (المزدوجة)","اختبار ويلكوكسون لرتب الإشارات (Wilcoxon signed-rank) إذا كانت الفروق متماثلة التوزيع، أو اختبار الإشارة إذا كانت ملتوية بشدة"],
  "num-3-ind":["تحليل التباين الأحادي (ANOVA) ثم مقارنات لاحقة، أو تحليل ويلش للتباين إذا اختلفت التباينات","اختبار كروسكال-واليس (Kruskal-Wallis)"],
- "num-3-pair":["تحليل التباين للقياسات المتكررة","اختبار فريدمان (Friedman)"],
+ "num-3-pair":["تحليل التباين للقياسات المتكررة، مع فحص الكروية (تساوي تباينات الفروق بين كل قياسين) أو تصحيحها","اختبار فريدمان (Friedman)"],
  "cat-2-ind":["اختبار كاي تربيع للاستقلال، أو اختبار الفرق بين نسبتين","اختبار فيشر الدقيق (Fisher's exact) إذا كانت التكرارات المتوقعة صغيرة"],
  "cat-2-pair":["اختبار ماكنمار (McNemar) للنتائج الثنائية، واختبار ستيوارت-ماكسويل لأكثر من فئتين","اختبار ماكنمار الدقيق إذا قل عدد الأزواج المختلفة"],
- "cat-3-ind":["اختبار كاي تربيع للاستقلال","اختبار فيشر الدقيق أو دمج الفئات إذا صغرت التكرارات"],
- "cat-3-pair":["اختبار كوكران Q (Cochran's Q) للنتائج الثنائية","—"],
+ "cat-3-ind":["اختبار كاي تربيع للاستقلال","اختبار فيشر الدقيق، أو دمج فئات له معنى دون تغيير سؤال البحث، إذا صغرت التكرارات"],
+ "cat-3-pair":["اختبار كوكران Q (Cochran's Q) للنتائج الثنائية؛ ولأكثر من فئتين: قارن كل قياسين باختبار ستيوارت-ماكسويل مع تصحيح بونفيروني للمقارنات المتعددة، والاختبار الشامل للتماثل الهامشي يحتاج برنامجًا إحصائيًا","—"],
  "ord-2-ind":["اختبار مان-ويتني (Mann-Whitney U)","—"],
  "ord-2-pair":["اختبار ويلكوكسون لرتب الإشارات","اختبار الإشارة"],
  "ord-3-ind":["اختبار كروسكال-واليس","—"],
@@ -202,16 +202,18 @@ function route(){
 let TOURNAV=false;
 function count(){if(TOURNAV)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title});}catch(e){}}
 try{history.scrollRestoration="manual";}catch(e){}
-function go(id,opt){opt=opt||{};NOTFOUND=null;const u=url(id);
- if(location.pathname!==u||location.hash){if(TOURNAV)history.replaceState({y:0},"",u);else{history.replaceState({y:scrollY},"");history.pushState({y:0},"",u);}}
- route();window.scrollTo(0,0);count();
+function go(id,opt){opt=opt||{};NOTFOUND=null;const u=url(id),hu=u+(opt.hash||"");
+ if(location.pathname!==u||location.hash!==(opt.hash||"")){if(TOURNAV)history.replaceState({y:0},"",hu);else{history.replaceState({y:scrollY},"");history.pushState({y:0},"",hu);}}
+ route();count();if(opt.hash&&toHash())return;window.scrollTo(0,0);
  if(!opt.nofocus){const h=document.querySelector("#view h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}}
 addEventListener("popstate",e=>{NOTFOUND=null;route();window.scrollTo(0,(e.state&&e.state.y)||0);count();});
 addEventListener("pagehide",()=>{try{history.replaceState({y:scrollY},"");}catch(e){}});
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;const id=idFromPath(u.pathname);if(id===null)return;
- if(u.hash&&u.pathname===location.pathname)return;e.preventDefault();go(id);});
+ if(u.hash&&u.pathname===location.pathname)return;e.preventDefault();go(id,{hash:u.hash});});
+function toHash(){const h=decodeURIComponent((location.hash||"").slice(1));const el=h&&document.getElementById(h);if(!el)return false;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"center"});el.focus({preventScroll:true});return true;}
+if(location.hash)addEventListener("load",()=>toHash());
 let scrim=null;
 function closeRail(back){const r=$("#rail"),open=r.classList.contains("open");r.classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");if(scrim){scrim.remove();scrim=null;}if(open&&back===true)$("#menuBtn").focus();}
 $("#menuBtn").onclick=()=>{if($("#rail").classList.contains("open")){closeRail(true);return;}$("#rail").classList.add("open");$("#menuBtn").setAttribute("aria-expanded","true");scrim=document.createElement("div");scrim.className="scrim";scrim.onclick=()=>closeRail(true);document.body.appendChild(scrim);

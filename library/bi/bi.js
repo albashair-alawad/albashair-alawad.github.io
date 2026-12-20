@@ -107,16 +107,18 @@ function route(){
 let TOURNAV=false;
 function count(){if(TOURNAV)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title});}catch(e){}}
 try{history.scrollRestoration="manual";}catch(e){}
-function go(id,opt){opt=opt||{};NOTFOUND=null;const u=url(id);
- if(location.pathname!==u||location.hash){if(TOURNAV)history.replaceState({y:0},"",u);else{history.replaceState({y:scrollY},"");history.pushState({y:0},"",u);}}
- route();window.scrollTo(0,0);count();
+function go(id,opt){opt=opt||{};NOTFOUND=null;const u=url(id),hu=u+(opt.hash||"");
+ if(location.pathname!==u||location.hash!==(opt.hash||"")){if(TOURNAV)history.replaceState({y:0},"",hu);else{history.replaceState({y:scrollY},"");history.pushState({y:0},"",hu);}}
+ route();count();if(opt.hash&&toHash())return;window.scrollTo(0,0);
  if(!opt.nofocus){const h=document.querySelector("#view h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}}
 addEventListener("popstate",e=>{NOTFOUND=null;route();window.scrollTo(0,(e.state&&e.state.y)||0);count();});
 addEventListener("pagehide",()=>{try{history.replaceState({y:scrollY},"");}catch(e){}});
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;const id=idFromPath(u.pathname);if(id===null)return;
- if(u.hash&&u.pathname===location.pathname)return;e.preventDefault();go(id);});
+ if(u.hash&&u.pathname===location.pathname)return;e.preventDefault();go(id,{hash:u.hash});});
+function toHash(){const h=decodeURIComponent((location.hash||"").slice(1));const el=h&&document.getElementById(h);if(!el)return false;el.setAttribute("tabindex","-1");el.scrollIntoView({block:"center"});el.focus({preventScroll:true});return true;}
+if(location.hash)addEventListener("load",()=>toHash());
 let scrim=null;
 function closeRail(back){const r=$("#rail"),open=r.classList.contains("open");r.classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");if(scrim){scrim.remove();scrim=null;}if(open&&back===true)$("#menuBtn").focus();}
 $("#menuBtn").onclick=()=>{if($("#rail").classList.contains("open")){closeRail(true);return;}$("#rail").classList.add("open");$("#menuBtn").setAttribute("aria-expanded","true");scrim=document.createElement("div");scrim.className="scrim";scrim.onclick=()=>closeRail(true);document.body.appendChild(scrim);
