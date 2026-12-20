@@ -279,3 +279,6 @@ nav.compact .burger{display:grid}
 .role span:not(:last-child)::after{content:"·";margin-inline-start:18px;color:var(--mute)}
 .role span.re::after{visibility:hidden}
 @media(max-width:600px){.role span::after{display:none}}
+/* lighter hero (20 Dec 2026): intro paragraph moved to the #how section; on phones the topic tags hide and the portrait shrinks so the headline and buttons fit the first screen */
+.how-intro .how-lead{max-width:46em;margin:0 0 clamp(32px,5vw,56px)}
+@media(max-width:600px){.hero .role{display:none}.hero-grid{gap:22px}.portrait-wrap{width:184px;height:184px;margin-top:0}.portrait{width:166px;height:166px;border-width:5px}.float{font-size:11.5px;padding:6px 9px;gap:6px}}
