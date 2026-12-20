@@ -3030,6 +3030,7 @@ const START_PATH=[
 P.start=()=>head({title:"ابدأ هنا",crumb:"ابدأ هنا",badge:"←",
  sub:START_SUB})+`
  <div class="callout small">اقرأ المحطات بالترتيب أول مرة. كل محطة تنتهي برابط إلى التي بعدها، ويمكنك العودة إلى هذه الصفحة من أعلى القائمة الجانبية متى شئت.</div>
+ <p class="small">لترى محطات الأقسام الثلاثة معًا، وما تستند إليه كل محطة، افتح <a href="/library/map/">خريطة المكتبة</a>.</p>
  <div class="tour-cta"><button class="btn-start" type="button" data-tour-start>ابدأ الجولة التعريفية</button><span class="tiny muted">جولة قصيرة تمر على المحطات السبع نفسها، صفحةً صفحة.</span></div>
  <div class="start-path">
  ${START_PATH.map((s,i)=>`<a class="start-step" href="#${s[0]}"><span class="fn">${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join("")}
