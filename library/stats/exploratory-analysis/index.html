@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استكشاف البيانات وفحص جودتها · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="التحليل الاستكشافي هو أن تفهم بياناتك قبل أن تطرح عليها أسئلتك. معظم الأخطاء الكبيرة تُكتشف هنا، لا في الاختبارات.">
+<link rel="canonical" href="https://albashairalawad.com/library/stats/exploratory-analysis/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="استكشاف البيانات وفحص جودتها · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="التحليل الاستكشافي هو أن تفهم بياناتك قبل أن تطرح عليها أسئلتك. معظم الأخطاء الكبيرة تُكتشف هنا، لا في الاختبارات.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/stats/exploratory-analysis/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المكتبة المعرفية — البشير العوض">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=bcd5ebfb2c">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "استكشاف البيانات وفحص جودتها", "description": "التحليل الاستكشافي هو أن تفهم بياناتك قبل أن تطرح عليها أسئلتك. معظم الأخطاء الكبيرة تُكتشف هنا، لا في الاختبارات.", "url": "https://albashairalawad.com/library/stats/exploratory-analysis/", "inLanguage": "ar", "learningResourceType": "درس", "position": 4, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-20", "isPartOf": {"@id": "https://albashairalawad.com/library/stats/#section"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "الإحصاء التطبيقي", "item": "https://albashairalawad.com/library/stats/"}, {"@type": "ListItem", "position": 4, "name": "استكشاف البيانات وفحص جودتها", "item": "https://albashairalawad.com/library/stats/exploratory-analysis/"}]}, {"@type": "LearningResource", "@id": "https://albashairalawad.com/library/stats/#section", "name": "الإحصاء التطبيقي لمن يعمل بالبيانات", "url": "https://albashairalawad.com/library/stats/", "inLanguage": "ar", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}}]}</script>
+</head>
+<body>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › الإحصاء التطبيقي</div>
+  <h1>الإحصاء التطبيقي لمن يعمل بالبيانات</h1>
+  <p class="sec-sub">مسار تعليمي مجاني لمن يبدأ: كيف تقرأ البيانات، وكيف تعرف متى يكون الرقم دليلًا ومتى يكون مصادفة.
+  كل محطة تشرح فكرة واحدة بلغة بسيطة، مع مثال توضيحي محلول وأسئلة لاختبار الفهم.
+  المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة، والأرقام في الأمثلة توضيحية لا تصف جهة حقيقية.</p>
+  <p class="sec-sub" style="margin-top:8px">المصادر: كتب ومراجع إحصائية مفتوحة ومعتمدة، أبرزها دليل NIST للطرق الإحصائية وكتاب OpenIntro Statistics. القائمة كاملة في <a href="/library/stats/references/">صفحة المراجع</a>.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand"><div class="mark">إ</div><div><b>الإحصاء التطبيقي</b><span>من البيانات إلى الاستنتاج</span></div></div>
+    <nav class="nav" id="ndiNav"><h6>ابدأ هنا</h6><a href="/library/stats/start/" data-r="start"><i style="background:var(--accent)"></i>ابدأ هنا: مسار القراءة</a><a href="/library/stats/" data-r="home"><i style="background:var(--accent)"></i>الصفحة الرئيسية للقسم</a><a href="/library/stats/glossary/" data-r="gloss"><i style="background:var(--ink-3)"></i>المصطلحات</a><a href="/library/stats/example/" data-r="example"><i style="background:var(--accent)"></i>المثال المشترك: استبيان الموظفين</a><h6>أ. فهم البيانات</h6><a href="/library/stats/why-statistics/" data-r="why"><i style="background:var(--accent)"></i>لماذا الإحصاء لمن يعمل بالبيانات؟<small>1</small></a><a href="/library/stats/measurement-levels/" data-r="levels"><i style="background:var(--accent)"></i>أنواع البيانات ومستويات القياس<small>2</small></a><a href="/library/stats/descriptive-statistics/" data-r="desc"><i style="background:var(--accent)"></i>الإحصاء الوصفي: المركز والانتشار<small>3</small></a><a href="/library/stats/exploratory-analysis/" data-r="eda" class="active"><i style="background:var(--accent)"></i>استكشاف البيانات وفحص جودتها<small>4</small></a><a href="/library/stats/probability/" data-r="prob"><i style="background:var(--accent)"></i>الاحتمال والتوزيعات الأساسية<small>5</small></a><h6>ب. جمع البيانات والتقدير</h6><a href="/library/stats/sampling/" data-r="sampling"><i style="background:var(--accent)"></i>العينات وحجمها<small>6</small></a><a href="/library/stats/survey-design/" data-r="survey"><i style="background:var(--accent)"></i>تصميم الاستبيان<small>7</small></a><a href="/library/stats/validity-reliability/" data-r="validity"><i style="background:var(--accent)"></i>الصدق والثبات<small>8</small></a><a href="/library/stats/confidence-intervals/" data-r="ci"><i style="background:var(--accent)"></i>فترات الثقة<small>9</small></a><h6>ج. الاختبار والعلاقات</h6><a href="/library/stats/p-value/" data-r="tests"><i style="background:var(--accent)"></i>اختبار الفرضيات وقيمة p<small>10</small></a><a href="/library/stats/choosing-tests/" data-r="choose"><i style="background:var(--accent)"></i>اختيار الاختبار المناسب<small>11</small></a><a href="/library/stats/regression/" data-r="reg"><i style="background:var(--accent)"></i>الارتباط والانحدار<small>12</small></a><h6>د. المراقبة والقراءة الناقدة</h6><a href="/library/stats/time-series/" data-r="ts"><i style="background:var(--accent)"></i>السلاسل الزمنية والاتجاهات<small>13</small></a><a href="/library/stats/quality-control/" data-r="spc"><i style="background:var(--accent)"></i>ضبط الجودة الإحصائي والقراءة الناقدة<small>14</small></a><h6>طبّق واختبر</h6><a href="/library/stats/quizzes/" data-r="quizzes"><i style="background:var(--gold)"></i>اختبر فهمك: بنك الأسئلة<small>Q</small></a><h6>عن القسم</h6><a href="/library/stats/references/" data-r="refs"><i style="background:var(--ink-3)"></i>المراجع</a><a href="/library/stats/limits/" data-r="limits"><i style="background:var(--warn)"></i>حدود هذا القسم<small>!</small></a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button><b id="topTitle">استكشاف البيانات وفحص جودتها</b></div>
+    <main class="content" id="view"><div class="crumbs"><a href="/library/stats/">الإحصاء التطبيقي</a> › المحطة 4</div>
+ <div class="page-head"><div class="badge">4</div><div><h1>استكشاف البيانات وفحص جودتها</h1><p>التحليل الاستكشافي هو أن تفهم بياناتك قبل أن تطرح عليها أسئلتك. معظم الأخطاء الكبيرة تُكتشف هنا، لا في الاختبارات.</p></div></div><div class="learn"><b>ما الذي ستتعلمه</b><ul>
+<li>الرسوم الأساسية لكل نوع من المتغيرات.</li>
+<li>كيف تقرأ شكل التوزيع: التماثل والالتواء والقمم.</li>
+<li>قائمة فحص عملية لجودة البيانات قبل التحليل.</li></ul></div>
+
+<h2 class="h2">قصة البداية: أربع مجموعات بالأرقام نفسها</h2>
+<div class="story"><div class="story-h">فرانسيس أنسكومب ورباعيته</div>
+<p>في عام 1973 نشر الإحصائي فرانسيس أنسكومب في مجلة <bdi>The American Statistician</bdi> مقالًا قصيرًا بعنوان «الرسوم في التحليل الإحصائي». بنى فيه أربع مجموعات صغيرة من البيانات، في كل منها 11 زوجًا من القيم (<bdi>x</bdi>، <bdi>y</bdi>)، وصممها بحيث تتطابق في ملخصاتها الرقمية. <span class="ref">(أنسكومب، 1973)</span></p>
+<p>المجموعات الأربع لها متوسط <bdi>x</bdi> نفسه (9.0)، ومتوسط <bdi>y</bdi> نفسه (7.5)، وخط الانحدار نفسه (<bdi>y = 3 + 0.5x</bdi>)، ومعامل الارتباط نفسه (0.816)، ومعامل التحديد نفسه (0.667). من يقرأ جدول الملخصات وحده سيستنتج أن المجموعات الأربع تصف علاقة واحدة. ولا يلزم الآن فهم هذه المقاييس بالتفصيل، فهي موضوع <a href="/library/stats/regression/">محطة الارتباط والانحدار</a>، ويكفي أنها متطابقة. <span class="ref">(أنسكومب، 1973)</span></p>
+<p>حين تُرسم المجموعات تظهر أربع صور مختلفة. الأولى علاقة خطية معتادة تتناثر فيها النقاط حول الخط. والثانية علاقة منحنية تامة لا يناسبها خط مستقيم أصلًا. والثالثة علاقة خطية تامة إلا نقطة واحدة شاذة تسحب الخط نحوها. والرابعة تقع فيها كل قيم <bdi>x</bdi> تقريبًا عند 8، وتقف نقطة واحدة عند 19، وهي وحدها التي تحدد ميل الخط. <span class="ref">(أنسكومب، 1973)</span></p>
+<p>الدرس أن الملخص الرقمي يجيب عن السؤال الذي صُمم له ويسكت عن غيره. المتوسط لا يقول هل العلاقة مستقيمة، ومعامل الارتباط لا يقول هل تعتمد النتيجة على نقطة واحدة. ولهذا عدّ أنسكومب الرسم جزءًا من التحليل نفسه، لا زينة تضاف في آخره. ومن هنا سؤال هذه المحطة: كيف ننظر إلى البيانات قبل أن نحسب عليها، وما الذي نفحصه فيها قبل أن نثق بها؟ <span class="ref">(أنسكومب، 1973؛ نيست/سيماتك، د.ت.، القسم 1.1.1)</span></p></div>
+
+<h2 class="h2">لماذا نبدأ بالنظر؟</h2>
+<p>الملخصات الرقمية تضغط البيانات في رقم أو رقمين، وفي هذا الضغط تضيع أشياء مهمة: قيمة مستحيلة، مجموعة منفصلة، فجوة في التواريخ. التحليل الاستكشافي، كما وضعه جون توكي، يعني أن ترسم وتعدّ وتفحص قبل أن تختبر. الهدف أن تعرف ما في البيانات فعلًا، لا ما تتوقع أن يكون فيها. <span class="ref">(توكي، 1977؛ نيست/سيماتك، د.ت.، القسم 1.1.1)</span></p>
+
+<h2 class="h2">الرسم المناسب لكل سؤال</h2>
+<div class="tbl-wrap"><table>
+<tbody><tr><th>السؤال</th><th>الرسم</th></tr>
+<tr><td>كيف تتوزع قيم متغير رقمي واحد؟</td><td>المدرج التكراري (Histogram) أو مخطط الصندوق</td></tr>
+<tr><td>كيف تتوزع الحالات على فئات؟</td><td>الأعمدة مرتبة من الأكبر إلى الأصغر</td></tr>
+<tr><td>هل يختلف متغير رقمي بين مجموعات؟</td><td>مخططات صندوق متجاورة</td></tr>
+<tr><td>هل يرتبط متغيران رقميان؟</td><td>مخطط الانتشار (Scatter)</td></tr>
+<tr><td>كيف تغير المؤشر عبر الزمن؟</td><td>الخط الزمني</td></tr>
+</tbody></table></div>
+<p>يتحدد الرسم المناسب بأمرين: نوع المتغير الذي تحدده <a href="/library/stats/measurement-levels/">مستويات القياس</a>، والسؤال المطروح. توزيع متغير رقمي واحد يحتاج رسمًا يُظهر شكل القيم كلها، والمقارنة بين مجموعات تحتاج رسومًا متجاورة على المحور نفسه، والعلاقة بين متغيرين تحتاج كل نقطة في موضعها، والتغير عبر الزمن يحتاج ترتيب الفترات. الرسم الذي لا يناسب السؤال قد يكون صحيحًا في أرقامه ومضللًا في رسالته. <span class="ref">(ويلكه، 2019، الفصول 7 و9 و12 و13؛ نيست/سيماتك، د.ت.، الفصل 1)</span></p>
+
+<div class="ex"><div class="ex-h">أيام الغياب لأربعين موظفًا</div>
+<p>المدرج التكراري يجمع القيم في فئات متساوية العرض (والأخيرة مفتوحة) ويعرض عدد الموظفين في كل فئة. معظم الموظفين غابوا بين 0 و8 أيام، ثم يمتد ذيل طويل نحو اليمين: قلة غابت كثيرًا. هذا الشكل يسمى <b>التواءً موجبًا</b>، وهو معتاد في بيانات الغياب والمدد والمبالغ. معناه العملي: المتوسط سيكون غالبًا أعلى من الوسيط، والوسيط أصدق في وصف الموظف المعتاد. <span class="ref">(ديز وآخرون، 2019، القسم 2.1.3؛ ويلكه، 2019، الفصل 7)</span></p></div>
+<div data-chart="hist"><figure class="chart"><svg viewBox="0 0 560 240" role="img" aria-label="عدد أيام الغياب لكل موظف خلال العام (مثال توضيحي لـ 40 موظفًا)" style="color:var(--ink-2)"><rect x="56.67142857142857" y="80.42857142857143" width="49.8" height="119.57142857142857" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="81.57142857142857" y="75.42857142857143" text-anchor="middle" font-size="12" fill="currentColor">9</text><text x="81.57142857142857" y="216" text-anchor="middle" font-size="12" fill="currentColor">0–2</text><rect x="127.81428571428572" y="14" width="49.8" height="186" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="152.71428571428572" y="9" text-anchor="middle" font-size="12" fill="currentColor">14</text><text x="152.71428571428572" y="216" text-anchor="middle" font-size="12" fill="currentColor">3–5</text><rect x="198.95714285714286" y="80.42857142857143" width="49.8" height="119.57142857142857" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="223.85714285714286" y="75.42857142857143" text-anchor="middle" font-size="12" fill="currentColor">9</text><text x="223.85714285714286" y="216" text-anchor="middle" font-size="12" fill="currentColor">6–8</text><rect x="270.1" y="146.85714285714286" width="49.8" height="53.142857142857146" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="295" y="141.85714285714286" text-anchor="middle" font-size="12" fill="currentColor">4</text><text x="295" y="216" text-anchor="middle" font-size="12" fill="currentColor">9–11</text><rect x="341.24285714285713" y="173.42857142857142" width="49.8" height="26.571428571428573" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="366.1428571428571" y="168.42857142857142" text-anchor="middle" font-size="12" fill="currentColor">2</text><text x="366.1428571428571" y="216" text-anchor="middle" font-size="12" fill="currentColor">12–14</text><rect x="412.38571428571424" y="186.71428571428572" width="49.8" height="13.285714285714286" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="437.2857142857142" y="181.71428571428572" text-anchor="middle" font-size="12" fill="currentColor">1</text><text x="437.2857142857142" y="216" text-anchor="middle" font-size="12" fill="currentColor">15–17</text><rect x="483.5285714285714" y="186.71428571428572" width="49.8" height="13.285714285714286" rx="4" fill="var(--accent)" opacity=".85"></rect><text x="508.4285714285714" y="181.71428571428572" text-anchor="middle" font-size="12" fill="currentColor">1</text><text x="508.4285714285714" y="216" text-anchor="middle" font-size="12" fill="currentColor">18+</text></svg><figcaption>عدد أيام الغياب لكل موظف خلال العام (مثال توضيحي لـ 40 موظفًا)</figcaption></figure></div>
+
+<h2 class="h2">ما الذي تبحث عنه في الشكل؟</h2>
+<ul>
+<li><b>التماثل أو الالتواء:</b> هل يمتد ذيل في اتجاه واحد؟ <span class="ref">(ديز وآخرون، 2019، القسم 2.1.3)</span></li>
+<li><b>عدد القمم:</b> قمتان قد تعنيان مجموعتين مختلفتين خُلطتا معًا، مثل دوامين أو فرعين. <span class="ref">(ديز وآخرون، 2019، القسم 2.1.3)</span></li>
+<li><b>القيم المتطرفة:</b> نقاط بعيدة عن البقية تستحق تحققًا. <span class="ref">(نيست/سيماتك، د.ت.، القسم 1.3.5.17)</span></li>
+<li><b>التكتل عند قيم معينة:</b> كثرة القيم عند 0 أو عند أرقام مستديرة (10، 30) قد تعني قيمًا افتراضية أو تقديرًا يدويًا. <span class="ref">(جنسن وآخرون، 2023؛ داما الدولية، 2017، الفصل 13)</span></li>
+</ul>
+<p><b>لماذا لا يكشف الملخص هذه الأشياء؟</b> المتوسط أو الانحراف المعياري رقم واحد يُحسب من قيم كثيرة، وعدد الترتيبات المختلفة للقيم التي تعطي الرقم نفسه كبير جدًا. مجموعة فيها قمتان متباعدتان قد يقع متوسطها في منطقة لا توجد فيها حالة واحدة، وعمود فيه قيم افتراضية متكررة قد يعطي متوسطًا معقولًا تمامًا. الرسم يعرض القيم نفسها لا ملخصها، ولذلك تظهر فيه الفجوات والقمم والتكتلات التي يمحوها الحساب. <span class="ref">(نيست/سيماتك، د.ت.، القسم 1.1.1؛ أنسكومب، 1973)</span></p>
+
+<h2 class="h2">قائمة فحص الجودة قبل التحليل</h2>
+<div class="dq"><b>جودة البيانات: قائمة الفحص.</b> هذه الأسئلة تطبيق عملي لأبعاد جودة البيانات المعروفة: الاكتمال والدقة والاتساق والصلاحية والتفرد والآنية. الإطار التنظيمي لها في <a href="/library/governance/#dq">مجال جودة البيانات في قسم الحوكمة</a>. <span class="ref">(مركز جودة البيانات الحكومية، 2021؛ داما الدولية، 2017، الفصل 13)</span></div>
+<ol>
+<li><b>الاكتمال:</b> كم قيمة ناقصة في كل عمود؟ وهل النقص عشوائي أم يتركز في فئة معينة؟ <span class="ref">(غروفز وآخرون، 2009، القسم 6.7؛ ليتل وروبن، 2019، القسم 1.2)</span></li>
+<li><b>التفرد:</b> هل توجد سجلات مكررة للشخص أو الطلب نفسه؟ <span class="ref">(مركز جودة البيانات الحكومية، 2021)</span></li>
+<li><b>الصلاحية (Validity):</b> بُعد من أبعاد جودة البيانات، وهو غير «الصدق» في محطة الاستبيان. هل توجد قيم مستحيلة؟ عمر 250، تاريخ إغلاق قبل تاريخ الفتح، نسبة أكبر من 100%. <span class="ref">(مركز جودة البيانات الحكومية، 2021؛ غروفز وآخرون، 2009، القسم 10.4)</span></li>
+<li><b>الاتساق:</b> هل تُكتب القيمة نفسها بأكثر من شكل؟ «الرياض» و«رياض» و«Riyadh». <span class="ref">(مركز جودة البيانات الحكومية، 2021)</span></li>
+<li><b>الدقة:</b> هل تطابق عينة من السجلات مصدرها الأصلي؟ <span class="ref">(مركز جودة البيانات الحكومية، 2021)</span></li>
+<li><b>الآنية:</b> هل البيانات محدثة للفترة التي تحللها؟ <span class="ref">(مركز جودة البيانات الحكومية، 2021)</span></li>
+<li><b>التعريف:</b> هل يعني المتغير الشيء نفسه في كل المصادر؟ «موظف» قد يشمل المتعاقدين في نظام ولا يشملهم في آخر. <span class="ref">(داما الدولية، 2017، الفصل 13)</span></li>
+</ol>
+
+<div class="ex"><div class="ex-h">النقص غير العشوائي</div>
+<p>في استبيان من 400 موظف، أجاب عن سؤال الراتب 280 فقط. إن كان من امتنعوا عن الإجابة يتركزون في الرواتب الدنيا، فمتوسط الـ 280 سيكون أعلى من الواقع. حذف الحالات الناقصة يفترض أن النقص عشوائي، وهذا افتراض يجب أن تفحصه: قارن من أجاب ومن لم يجب في متغيرات أخرى متاحة، مثل الدرجة الوظيفية. <span class="ref">(ليتل وروبن، 2019، القسم 1.3؛ غروفز وآخرون، 2009، القسم 6.7)</span></p></div>
+
+<h2 class="h2">أخطاء شائعة</h2>
+<ul>
+<li>البدء بالاختبارات قبل رسم البيانات. <span class="ref">(أنسكومب، 1973؛ نيست/سيماتك، د.ت.، القسم 1.1.1)</span></li>
+<li>حذف كل صف فيه قيمة ناقصة دون فحص نمط النقص. <span class="ref">(ليتل وروبن، 2019، القسم 1.3؛ غروفز وآخرون، 2009، القسم 10.6)</span></li>
+<li>الاعتماد على رسم بفئات قليلة جدًا أو كثيرة جدًا تخفي الشكل الحقيقي. <span class="ref">(ويلكه، 2019، الفصل 7)</span></li>
+<li>عدم توثيق عمليات التنظيف، فلا يمكن تكرار التحليل. <span class="ref">(داما الدولية، 2017، الفصل 13)</span></li>
+</ul>
+<h2 class="h2">تعمّق: النقص له آلية، والآلية تحدد العلاج</h2>
+<p>عدد القيم الناقصة لا يكفي للحكم على أثرها، والأهم هو سبب غيابها. يميز روديريك ليتل ودونالد روبن بين ثلاث آليات. الأولى أن يكون النقص عشوائيًا تمامًا، لا علاقة له بأي شيء في البيانات، كاستمارات ضاعت بخلل في النظام، وحينها يقلل النقص الدقة ولا يُحدث تحيزًا. والثانية أن يرتبط النقص بمتغيرات أخرى مسجلة، كأن يقل الرد في درجة وظيفية معروفة، وحينها يمكن تخفيف أثره بالمقارنة أو الترجيح باستخدام تلك المتغيرات. والثالثة أن يرتبط النقص بالقيمة الناقصة نفسها، كأن يمتنع ذوو الرواتب الدنيا عن ذكر رواتبهم لأنها دنيا، وهذه أصعب الحالات لأن البيانات المتاحة لا تحمل وحدها ما يكشفها. <span class="ref">(ليتل وروبن، 2019، القسمان 1.2 و1.3)</span></p>
+<p>حذف الصفوف الناقصة يكون مقبولًا في الحالة الأولى، وقد يكون مضللًا في الحالتين الأخريين. ولا يمكن إثبات الآلية من البيانات وحدها، لكن يمكن جمع القرائن عليها: مقارنة من أجاب ومن لم يجب في المتغيرات المتاحة، كما يقترح مثال الرواتب أعلاه. وكل ما يُفترض عن الآلية يُكتب في التقرير، لأن القارئ لا يستطيع تقدير الرقم دون أن يعرف الافتراض الذي بُني عليه. <span class="ref">(ليتل وروبن، 2019، القسم 1.3؛ غروفز وآخرون، 2009، القسمان 6.7 و10.6)</span></p>
+<div class="ex"><div class="ex-h">قائمة الفحص على استبيان الموظفين</div>
+<p>في <a href="/library/stats/example/">المثال المشترك</a> وصلت 308 استجابات. فحص التفرد كشف 8 استجابات مكررة، أي نحو 2.6%، فحُذفت وبقيت 300. وفحص الاكتمال بحسب الفئة كشف أن الاستجابة في الإدارة الميدانية 35% فقط مقابل نحو 75% في الإدارتين المكتبيتين، فلا يُقرأ الإجمالي إلا بعد الترجيح. وفحص نمط النقص في سؤال الراتب كشف أنه يتركز في الدرجات الدنيا، وهي قرينة على أن النقص ليس عشوائيًا تمامًا، فيُحلل هذا السؤال بحذر ويُذكر ذلك صراحة. لم يتطلب أي من هذه الاكتشافات اختبارًا إحصائيًا، بل عدًّا منظمًا ونظرًا في التوزيع بحسب الفئات. <span class="ref">(مركز جودة البيانات الحكومية، 2021؛ ليتل وروبن، 2019، القسم 1.3)</span></p></div>
+<p><b>عودة إلى أنسكومب:</b> لو اكتفى محلل بجدول الملخصات لعامل مجموعات أنسكومب الأربع معاملة واحدة، ولطبق على المنحنية خطًا مستقيمًا، ولبنى على النقطة الوحيدة في الرابعة استنتاجًا كاملًا. وما يصدق على الأشكال يصدق على الجودة: استجابات مكررة، أو قيم افتراضية، أو نقص يتركز في فئة، كلها تمر عبر المتوسط دون أن تترك فيه أثرًا ظاهرًا. الرسم وقائمة الفحص هما الطريقة لرؤيتها قبل أن تصل إلى القرار. <span class="ref">(أنسكومب، 1973؛ مركز جودة البيانات الحكومية، 2021)</span></p>
+
+<div class="callout"><b>الخلاصة:</b> ارسم قبل أن تحسب، وافحص قبل أن ترسم. قائمة فحص الجودة تحميك من استنتاجات مبنية على أخطاء في الإدخال أو في التعريف. <span class="ref">(نيست/سيماتك، د.ت.، الفصل 1؛ أنسكومب، 1973)</span></div>
+
+<div class="srcs"><b>مراجع هذه المحطة</b><ul>
+<li>أنسكومب، فرانسيس (1973). Graphs in statistical analysis. <i>The American Statistician</i>، 27، 17-21.</li>
+<li>توكي، جون (1977). <i>Exploratory Data Analysis</i>. Addison-Wesley.</li>
+<li>نيست/سيماتك (د.ت.). <i>NIST/SEMATECH e-Handbook of Statistical Methods</i>. المعهد الوطني للمعايير والتقنية، الولايات المتحدة.</li>
+<li>ديز، ديفيد، وتشيتينكايا-روندل، مين، وبار، كريستوفر (2019). <i>OpenIntro Statistics</i>، الطبعة الرابعة. OpenIntro.</li>
+<li>ويلكه، كلاوس (2019). <i>Fundamentals of Data Visualization: A Primer on Making Informative and Compelling Figures</i>. O'Reilly Media.</li>
+<li>غروفز، روبرت، وفاولر، فلويد، وكوبر، ميك، وليبكوفسكي، جيمس، وسينغر، إليانور، وتورانجو، روجر (2009). <i>Survey Methodology</i>، الطبعة الثانية. Wiley.</li>
+<li>ليتل، روديريك، وروبن، دونالد (2019). <i>Statistical Analysis with Missing Data</i>، الطبعة الثالثة. Wiley.</li>
+<li>مركز جودة البيانات الحكومية، المملكة المتحدة (2021). Meet the data quality dimensions. GOV.UK، 24 يونيو 2021.</li>
+<li>جنسن، إريك، وروبرتس، أندرو، وروجرز، لوك (2023). Age heaping in the 2020 Census Demographic and Housing Characteristics File (DHC). مكتب الإحصاء الأمريكي، <i>Random Samplings</i>، 25 مايو 2023.</li>
+<li>داما الدولية (2017). <i>DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية، الفصل 13: جودة البيانات. Technics Publications.</li>
+</ul></div><h2 class="h2">اختبر فهمك لهذه المحطة</h2>
+ <p class="small muted">10 أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p><div class="qz-list"><article class="qz-q" data-q="eda-0" data-s="eda" data-i="0">
+ <header><span class="qz-n">1</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">أي رسم أنسب لمعرفة كيف تتوزع قيم متغير رقمي واحد؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الخط الزمني</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>مخطط الانتشار</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الدائري</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>المدرج التكراري</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-1" data-s="eda" data-i="1">
+ <header><span class="qz-n">2</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">مدرج تكراري لأيام الغياب فيه معظم القيم منخفضة وذيل طويل نحو القيم المرتفعة. ماذا تتوقع؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>المتوسط يساوي الوسيط</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لا يمكن التوقع</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>المتوسط أقل من الوسيط</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>المتوسط غالبًا أعلى من الوسيط</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-2" data-s="eda" data-i="2">
+ <header><span class="qz-n">3</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">توزيع بقمتين واضحتين قد يعني:</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>أن البيانات طبيعية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>خلط مجموعتين مختلفتين في بيانات واحدة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>خطأ في الرسم دائمًا</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>أن العينة صغيرة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-3" data-s="eda" data-i="3">
+ <header><span class="qz-n">4</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">تاريخ إغلاق الطلب قبل تاريخ فتحه. أي بعد من أبعاد الجودة يخالف؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الاكتمال</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>التفرد</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الصلاحية</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الآنية</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-4" data-s="eda" data-i="4">
+ <header><span class="qz-n">5</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">سؤال الراتب أجاب عنه 280 من 400، وتبين أن الممتنعين يتركزون في الدرجات الدنيا. ما أثر حذفهم؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>ستزيد دقة التقدير</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لا أثر</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>متوسط الراتب سيكون أقل من الواقع</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>متوسط الراتب سيكون أعلى من الواقع</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-5" data-s="eda" data-i="5">
+ <header><span class="qz-n">6</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">أي رسم أنسب لمقارنة مدد الإنجاز بين أربع إدارات؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>مخططات صندوق متجاورة لكل إدارة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>جدول بالمتوسطات فقط</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>خط زمني واحد</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>رسم دائري</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-6" data-s="eda" data-i="6">
+ <header><span class="qz-n">7</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">أي رسم أنسب لرؤية هل يرتبط متغيران رقميان؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الرسم الدائري</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>المدرج التكراري</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>مخطط الانتشار</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الأعمدة المرتبة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-7" data-s="eda" data-i="7">
+ <header><span class="qz-n">8</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">رقم الموظف نفسه ظهر في سجلين بالبيانات نفسها. أي بعد من أبعاد الجودة يخالفه ذلك؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الصلاحية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>التفرد</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الاكتمال</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الآنية</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-8" data-s="eda" data-i="8">
+ <header><span class="qz-n">9</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">بيانات أحد الفروع لم تُحدَّث منذ ستة أشهر. أي بعد من أبعاد الجودة يخالفه ذلك؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الآنية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>الصلاحية</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الاتساق</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>التفرد</span></button></div>
+ 
+ </article><article class="qz-q" data-q="eda-9" data-s="eda" data-i="9">
+ <header><span class="qz-n">10</span><span class="qz-topic">استكشاف البيانات وفحص جودتها</span></header>
+ <p class="qz-stem">لماذا تنظر إلى البيانات برسم قبل أي اختبار؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لتجميل التقرير</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لكشف الأخطاء والقيم المتطرفة والأشكال التي تغير اختيار الطريقة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لأن الاختبارات لا تعمل دون رسم</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لأن الرسم يغني عن التحليل</span></button></div>
+ 
+ </article></div><nav class="start-next" aria-label="مسار القراءة"><a href="/library/stats/start/">مسار القراءة: المحطة 4 من 14</a><a class="btn-start" href="/library/stats/probability/">المحطة التالية: الاحتمال والتوزيعات الأساسية</a></nav><p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="/library/stats/descriptive-statistics/">الإحصاء الوصفي: المركز والانتشار</a></p></main>
+    <noscript><p class="small muted">الاختبارات التفاعلية والأدوات تحتاج إلى تفعيل JavaScript في المتصفح، والنص كاملًا معروض أعلاه.</p></noscript>
+  </div>
+</div>
+</div></section>
+
+<script src="/library/stats/data.js?v=fd5ab7e38c"></script>
+<script src="/library/stats/stats.js?v=0827dcd93b"></script>
+
+<script src="/assets/app.js?v=ccfba9d9ce"></script>
+<script>Site.init({ base: "/" });</script>
+</body>
+</html>

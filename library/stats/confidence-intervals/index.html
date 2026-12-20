@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فترات الثقة · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="الرقم المستخرج من عينة تقدير، لا حقيقة. فترة الثقة تقول أين يُرجح أن تقع القيمة الحقيقية، وتجعل عدم اليقين جزءًا من النتيجة.">
+<link rel="canonical" href="https://albashairalawad.com/library/stats/confidence-intervals/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="فترات الثقة · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="الرقم المستخرج من عينة تقدير، لا حقيقة. فترة الثقة تقول أين يُرجح أن تقع القيمة الحقيقية، وتجعل عدم اليقين جزءًا من النتيجة.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/stats/confidence-intervals/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المكتبة المعرفية — البشير العوض">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=bcd5ebfb2c">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "فترات الثقة", "description": "الرقم المستخرج من عينة تقدير، لا حقيقة. فترة الثقة تقول أين يُرجح أن تقع القيمة الحقيقية، وتجعل عدم اليقين جزءًا من النتيجة.", "url": "https://albashairalawad.com/library/stats/confidence-intervals/", "inLanguage": "ar", "learningResourceType": "درس", "position": 9, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-20", "isPartOf": {"@id": "https://albashairalawad.com/library/stats/#section"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "الإحصاء التطبيقي", "item": "https://albashairalawad.com/library/stats/"}, {"@type": "ListItem", "position": 4, "name": "فترات الثقة", "item": "https://albashairalawad.com/library/stats/confidence-intervals/"}]}, {"@type": "LearningResource", "@id": "https://albashairalawad.com/library/stats/#section", "name": "الإحصاء التطبيقي لمن يعمل بالبيانات", "url": "https://albashairalawad.com/library/stats/", "inLanguage": "ar", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}}]}</script>
+</head>
+<body>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › الإحصاء التطبيقي</div>
+  <h1>الإحصاء التطبيقي لمن يعمل بالبيانات</h1>
+  <p class="sec-sub">مسار تعليمي مجاني لمن يبدأ: كيف تقرأ البيانات، وكيف تعرف متى يكون الرقم دليلًا ومتى يكون مصادفة.
+  كل محطة تشرح فكرة واحدة بلغة بسيطة، مع مثال توضيحي محلول وأسئلة لاختبار الفهم.
+  المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة، والأرقام في الأمثلة توضيحية لا تصف جهة حقيقية.</p>
+  <p class="sec-sub" style="margin-top:8px">المصادر: كتب ومراجع إحصائية مفتوحة ومعتمدة، أبرزها دليل NIST للطرق الإحصائية وكتاب OpenIntro Statistics. القائمة كاملة في <a href="/library/stats/references/">صفحة المراجع</a>.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand"><div class="mark">إ</div><div><b>الإحصاء التطبيقي</b><span>من البيانات إلى الاستنتاج</span></div></div>
+    <nav class="nav" id="ndiNav"><h6>ابدأ هنا</h6><a href="/library/stats/start/" data-r="start"><i style="background:var(--accent)"></i>ابدأ هنا: مسار القراءة</a><a href="/library/stats/" data-r="home"><i style="background:var(--accent)"></i>الصفحة الرئيسية للقسم</a><a href="/library/stats/glossary/" data-r="gloss"><i style="background:var(--ink-3)"></i>المصطلحات</a><a href="/library/stats/example/" data-r="example"><i style="background:var(--accent)"></i>المثال المشترك: استبيان الموظفين</a><h6>أ. فهم البيانات</h6><a href="/library/stats/why-statistics/" data-r="why"><i style="background:var(--accent)"></i>لماذا الإحصاء لمن يعمل بالبيانات؟<small>1</small></a><a href="/library/stats/measurement-levels/" data-r="levels"><i style="background:var(--accent)"></i>أنواع البيانات ومستويات القياس<small>2</small></a><a href="/library/stats/descriptive-statistics/" data-r="desc"><i style="background:var(--accent)"></i>الإحصاء الوصفي: المركز والانتشار<small>3</small></a><a href="/library/stats/exploratory-analysis/" data-r="eda"><i style="background:var(--accent)"></i>استكشاف البيانات وفحص جودتها<small>4</small></a><a href="/library/stats/probability/" data-r="prob"><i style="background:var(--accent)"></i>الاحتمال والتوزيعات الأساسية<small>5</small></a><h6>ب. جمع البيانات والتقدير</h6><a href="/library/stats/sampling/" data-r="sampling"><i style="background:var(--accent)"></i>العينات وحجمها<small>6</small></a><a href="/library/stats/survey-design/" data-r="survey"><i style="background:var(--accent)"></i>تصميم الاستبيان<small>7</small></a><a href="/library/stats/validity-reliability/" data-r="validity"><i style="background:var(--accent)"></i>الصدق والثبات<small>8</small></a><a href="/library/stats/confidence-intervals/" data-r="ci" class="active"><i style="background:var(--accent)"></i>فترات الثقة<small>9</small></a><h6>ج. الاختبار والعلاقات</h6><a href="/library/stats/p-value/" data-r="tests"><i style="background:var(--accent)"></i>اختبار الفرضيات وقيمة p<small>10</small></a><a href="/library/stats/choosing-tests/" data-r="choose"><i style="background:var(--accent)"></i>اختيار الاختبار المناسب<small>11</small></a><a href="/library/stats/regression/" data-r="reg"><i style="background:var(--accent)"></i>الارتباط والانحدار<small>12</small></a><h6>د. المراقبة والقراءة الناقدة</h6><a href="/library/stats/time-series/" data-r="ts"><i style="background:var(--accent)"></i>السلاسل الزمنية والاتجاهات<small>13</small></a><a href="/library/stats/quality-control/" data-r="spc"><i style="background:var(--accent)"></i>ضبط الجودة الإحصائي والقراءة الناقدة<small>14</small></a><h6>طبّق واختبر</h6><a href="/library/stats/quizzes/" data-r="quizzes"><i style="background:var(--gold)"></i>اختبر فهمك: بنك الأسئلة<small>Q</small></a><h6>عن القسم</h6><a href="/library/stats/references/" data-r="refs"><i style="background:var(--ink-3)"></i>المراجع</a><a href="/library/stats/limits/" data-r="limits"><i style="background:var(--warn)"></i>حدود هذا القسم<small>!</small></a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button><b id="topTitle">فترات الثقة</b></div>
+    <main class="content" id="view"><div class="crumbs"><a href="/library/stats/">الإحصاء التطبيقي</a> › المحطة 9</div>
+ <div class="page-head"><div class="badge">9</div><div><h1>فترات الثقة</h1><p>الرقم المستخرج من عينة تقدير، لا حقيقة. فترة الثقة تقول أين يُرجح أن تقع القيمة الحقيقية، وتجعل عدم اليقين جزءًا من النتيجة.</p></div></div><div class="learn"><b>ما الذي ستتعلمه</b><ul>
+<li>ما الذي تعنيه فترة الثقة وما الذي لا تعنيه.</li>
+<li>حساب فترة ثقة لنسبة ولمتوسط.</li>
+<li>لماذا تضيق الفترة مع كبر العينة، ومتى تضعف الطريقة المبسطة.</li></ul></div>
+
+<h2 class="h2">حكاية البداية: عينة مختارة بعناية، وسؤال عن مقدار الثقة</h2>
+<div class="story"><div class="story-h">جيرزي نيمان وفكرة «الثقة»</div>
+<p>في أواخر العشرينيات استخرج الإحصائيان الإيطاليان <bdi>Gini</bdi> و<bdi>Galvani</bdi> عينة من بيانات تعداد السكان الإيطالي لعام 1921. لم يسحبا العينة بالقرعة، بل اختاراها اختيارًا مقصودًا: 29 دائرة من أصل 214، انتُقيت بحيث تطابق متوسطاتها متوسطات إيطاليا كلها في سبعة متغيرات. بدت الطريقة معقولة، فالعينة تشبه البلد في كل ما قيس. <span class="ref">(بروير، 2013، القسم 3)</span></p>
+<p>في عام 1934 قدم جيرزي نيمان أمام الجمعية الملكية للإحصاء بحثًا طويلًا قارن فيه بين الاختيار المقصود والمعاينة العشوائية الطبقية. وأظهر أن عينة الدوائر الـ29 التي طابقت المتوسطات السبعة اختلفت اختلافًا كبيرًا عن البلد في متغيرات أخرى. وفي البحث نفسه عرض فكرة جديدة: بدل أن نقدم رقمًا واحدًا، نقدم فترة تحسبها طريقة معروفة، ونعرف مسبقًا كم مرة تغطي هذه الطريقة القيمة الحقيقية لو كررنا المعاينة. ويذكر بروير في مراجعته التاريخية أن هذه الفكرة ظهرت بالإنجليزية لأول مرة في ذلك البحث. <span class="ref">(نيمان، 1934؛ بروير، 2013، القسم 3؛ فاينبرغ وتانور، 1995)</span></p>
+<p>لم تُستقبل الفكرة بسهولة. فقد تساءل <bdi>Bowley</bdi>، الذي ألقى كلمة الشكر في تلك الجلسة، عما إذا كانت هذه «الثقة» من قبيل «خدعة الثقة»، وهو تعبير إنجليزي يعني الاحتيال، وقال إن عرض النظرية لم يقنعه، وإنه سيبقى متشككًا في صحتها حتى يقتنع. ثم عرض نيمان عام 1937 خطوط نظريته في بحث مطول عن التقدير الإحصائي. <span class="ref">(بروير، 2013، القسم 3؛ نيمان، 1937)</span></p>
+<p>وبعد أربعة عقود لخص نيمان المعنى بعبارة واضحة: من يستخدم حدود الثقة استخدامًا منتظمًا، سواء في تقدير مجهول واحد أو مجهولات مختلفة كثيرة، تكون نسبة عباراته الصحيحة قريبة من المستوى الذي اختاره، مثل 95%. وسمى هذا المنطق «السلوك الاستقرائي»، أي ضبط تصرفاتنا وفق الملاحظات بقاعدة نعرف معدل خطئها. <span class="ref">(نيمان، 1977، ص 100؛ ص 119)</span></p>
+<p>الدرس لقارئ الأرقام اليوم مزدوج. فالحكاية بدأت بعينة بدت ممثلة ولم تكن، وهذا خطأ لا تصلحه أي فترة. وانتهت بفكرة أن الـ95% صفة لطريقة الحساب، لا وعد بشأن رقم بعينه. ومن هنا سؤال هذه المحطة: كيف نعبّر عن الرقم المستخرج من عينة ومعه مقدار عدم اليقين فيه، وكيف نقرأ الفترة دون أن نحمّلها أكثر مما تقول؟ <span class="ref">(بروير، 2013، القسم 3؛ ديز وآخرون، 2019، القسم 5.2)</span></p></div>
+
+<h2 class="h2">الفكرة</h2>
+<p>إذا قلت «نسبة الرضا 60%» فقد قدمت تقديرًا نقطيًا. إذا قلت «نسبة الرضا 60%، وفترة الثقة 95% من 54.5% إلى 65.5%» فقد قدمت التقدير ومعه مقدار دقته. الصيغة العامة: <span class="ref">(ديز وآخرون، 2019، القسم 5.2؛ فريدمان وآخرون، 2007، الفصل 21، ص 381)</span></p>
+<div class="formula">التقدير ± (قيمة z × الخطأ المعياري)</div>
+<p>الجزء بعد ± يسمى <b>هامش الخطأ</b>. وقيمة z هي 1.96 لثقة 95%، و1.645 لثقة 90%، و2.576 لثقة 99%. <span class="ref">(ديز وآخرون، 2019، القسم 5.2)</span></p>
+<p>لماذا 1.96 بالذات؟ لأن متوسطات العينات ونسبها تتوزع، حين تكون العينة كبيرة بما يكفي، توزعًا قريبًا من التوزيع الطبيعي حول القيمة الحقيقية، و95% من مساحة التوزيع الطبيعي تقع على بعد 1.96 خطأ معياري من مركزه. فإذا أخذنا من كل تقدير 1.96 خطأ معياري في الاتجاهين، احتوت الفترة القيمة الحقيقية في كل مرة يقع فيها التقدير ضمن ذلك النطاق، أي في نحو 95% من العينات. وهذا ما يجعل مستوى الثقة صفة لطريقة البناء. <span class="ref">(ديز وآخرون، 2019، القسم 5.1؛ القسم 5.2)</span></p>
+
+<h2 class="h2">فترة ثقة لنسبة</h2>
+<div class="formula">p̂ ± z × √( p̂ (1 − p̂) ÷ n )</div>
+<div class="ex"><div class="ex-h">نسبة الراضين</div>
+<p>من 300 مستجيب، 180 اختاروا «راضٍ» أو «راضٍ جدًا». النسبة p̂ = 0.60.</p>
+<ul>
+<li>الخطأ المعياري = √(0.6 × 0.4 ÷ 300) ≈ 0.0283.</li>
+<li>هامش الخطأ = 1.96 × 0.0283 ≈ 0.055، أي 5.5 نقطة مئوية.</li>
+<li>فترة الثقة 95%: من <b>54.5% إلى 65.5%</b>.</li>
+</ul>
+<p class="tiny-note">هذه الصيغة تفترض مجتمعًا كبيرًا. إذا كانت العينة جزءًا كبيرًا من المجتمع (هنا 300 من 1200، أي الربع)، يُضرب الهامش في معامل تصحيح المجتمع المحدود √((N − n) ÷ (N − 1)) ≈ 0.87، فيصبح نحو 4.8 نقطة. وفي عينة طبقية مرجحة يُحسب الخطأ المعياري بصيغة تراعي الطبقات والأوزان، وتتولاها البرامج الإحصائية. <span class="ref">(ديز وآخرون، 2019، القسم 5.2؛ فريدمان وآخرون، 2007، الفصل 20، ص 367؛ كوكران، 1977، الفصل 5)</span></p></div>
+
+<h2 class="h2">فترة ثقة لمتوسط</h2>
+<div class="formula">x̄ ± z × s ÷ √n</div>
+<div class="ex"><div class="ex-h">متوسط درجة مجال</div>
+<p>متوسط الدرجة المركبة لمجال «فرص التطور» 3.8 من 5، والانحراف المعياري 0.9، وعدد المستجيبين 300.</p>
+<ul>
+<li>الخطأ المعياري = 0.9 ÷ √300 ≈ 0.052.</li>
+<li>هامش الخطأ = 1.96 × 0.052 ≈ 0.10.</li>
+<li>فترة الثقة 95%: من <b>3.70 إلى 3.90</b> تقريبًا.</li>
+</ul>
+<p class="tiny-note">حين يُقدَّر الانحراف المعياري من العينة نفسها تُستخدم قيمة من توزيع t بدل z، وهي أكبر قليلًا فتتسع الفترة. الفرق ضئيل في العينات الكبيرة، ويصبح ملموسًا في الصغيرة (أقل من 30 تقريبًا). <span class="ref">(ديز وآخرون، 2019، القسم 7.1؛ فريدمان وآخرون، 2007، الفصل 23)</span></p></div>
+
+<h2 class="h2">عودة إلى الفرعين</h2>
+<div class="ex"><div class="ex-h">92% من 25 مقابل 80% من 600</div>
+<p>في <a href="/library/stats/why-statistics/">المحطة الأولى</a> رأيت فرعًا رضاه 92% من 25 استجابة، وآخر رضاه 80% من 600 استجابة.</p>
+<ul>
+<li>الفرع الكبير: هامش الخطأ ≈ ±3.2 نقطة، والفترة تقريبًا 77% إلى 83%.</li>
+<li>الفرع الصغير: الطريقة المبسطة تعطي هامشًا ≈ ±10.6 نقطة، أي فترة تتجاوز 100%، وهذا مستحيل. السبب أن الطريقة المبسطة تضعف مع العينات الصغيرة والنسب القريبة من 0 أو 100%. طريقة «ويلسون» المعدلة تعطي فترة تقريبية من 75% إلى 98%. <span class="ref">(ويلسون، 1927؛ أغريستي وكول، 1998)</span></li>
+</ul>
+<p>واختبار الفرق نفسه بين النسبتين يعطي p ≈ 0.2 (اختبار فيشر الدقيق)، فلا يمكن الجزم بأن الفرع الصغير أفضل. ولا يكفي النظر إلى تداخل الفترتين للحكم، كما تشرح المحطة التالية. كل ما نعرفه أن رضاه قد يكون أقل من الفرع الكبير أو أعلى منه بكثير. <span class="ref">(أغريستي، 1992؛ شنكر وجنتلمان، 2001؛ ديز وآخرون، 2019، القسم 5.2)</span></p></div>
+<p><b>لماذا تضعف الطريقة المبسطة هنا؟</b> لأنها تفترض أن توزيع النسبة في العينات المتكررة متماثل حول القيمة الحقيقية، وهذا قريب من الواقع حين تكون العينة كبيرة والنسبة بعيدة عن الطرفين. أما مع 25 استجابة ونسبة قريبة من 100% فالتوزيع ملتوٍ، لأن النسبة لا تتجاوز 100% مهما حدث. وقد حسبنا بالتعداد الدقيق لكل النتائج الممكنة، على سبيل التوضيح، كم مرة تغطي الفترة المبسطة القيمة الحقيقية لو كان الرضا الحقيقي 92% وحجم العينة 25: نحو 87% من المرات لا 95%. أما فترة ويلسون في الحالة نفسها فتغطيها في نحو 95% من المرات. وفي عينة من 300 ونسبة حقيقية 60% تغطي الفترة المبسطة القيمة في نحو 95% من المرات، أي أنها تعمل كما يُنتظر منها. هذا ما وثقه أغريستي وكول: الطريقة المبسطة تؤدي أداءً ضعيفًا ما لم تكن العينة كبيرة بما يكفي. <span class="ref">(أغريستي وكول، 1998؛ ويلسون، 1927)</span></p>
+
+<h2 class="h2">كيف تقرأ فترة الثقة؟</h2>
+<p><b>القراءة الصحيحة:</b> لو كررنا سحب العينة وحساب الفترة بالطريقة نفسها مرات كثيرة، فإن نحو 95% من هذه الفترات ستحتوي القيمة الحقيقية. الثقة صفة للطريقة، لا للفترة الواحدة. <span class="ref">(ديز وآخرون، 2019، القسم 5.2؛ فريدمان وآخرون، 2007، الفصل 21، ص 383؛ نيمان، 1977، ص 119)</span></p>
+<p><b>قراءات خاطئة شائعة:</b> <span class="ref">(فريدمان وآخرون، 2007، الفصل 21، ص 383)</span></p>
+<ul>
+<li>«95% من الموظفين تقع إجاباتهم في هذه الفترة». خطأ: الفترة عن المتوسط أو النسبة، لا عن الأفراد. <span class="ref">(ديز وآخرون، 2019، القسم 5.2)</span></li>
+<li>«القيمة الحقيقية تقع حتمًا داخل الفترة». خطأ: نحو 5% من الفترات تخطئ. <span class="ref">(ديز وآخرون، 2019، القسم 5.2)</span></li>
+<li>«الفترة تغطي كل أنواع الخطأ». خطأ: هي تقيس خطأ المعاينة العشوائي فقط، لا تحيز التغطية أو عدم الاستجابة أو سوء صياغة السؤال. <span class="ref">(غروفز وآخرون، 2009، القسم 2.3؛ فريدمان وآخرون، 2007، الفصل 19، ص 348)</span></li>
+</ul>
+<div class="ex"><div class="ex-h">عشرون عينة من مجتمع نعرف حقيقته</div>
+<p>مثال توضيحي بالمحاكاة الحاسوبية، لا ببيانات حقيقية. نفترض مجتمعًا نسبة الرضا فيه 60% بالضبط، ونسحب منه 20 عينة مستقلة في كل منها 300 مستجيب، ونحسب لكل عينة فترة ثقة 95% بالصيغة المبسطة. في تشغيل واحد أجريناه لهذا الشرح احتوت 18 فترة من العشرين القيمة الحقيقية، وأخطأتها فترتان كانت نسبة الرضا في كل من عينتيهما 68%.</p>
+<ul>
+<li>هذا ليس خللًا في الطريقة. الحساب المباشر يبين أن احتمال أن تصيب الفترات العشرون كلها نحو 36% فقط، واحتمال أن تصيب 19 أو 20 منها نحو 74%، وأن تصيب 18 أو أقل نحو 26%.</li>
+<li>حين كررنا المحاكاة 100,000 مرة، احتوت نحو 94.9% من الفترات القيمة الحقيقية، وهو قريب من الـ95% الموعودة.</li>
+</ul>
+<p>في الواقع لا نرى إلا فترة واحدة، ولا نعرف أهي من الفترات التي أصابت أم من التي أخطأت. ما نعرفه هو معدل نجاح الطريقة التي أنتجتها. <span class="ref">(نيمان، 1977، ص 119؛ ديز وآخرون، 2019، القسم 5.2)</span></p></div>
+
+<h2 class="h2">ما الذي يضيّق الفترة؟</h2>
+<ul>
+<li><b>عينة أكبر:</b> لتنصيف الهامش تحتاج أربعة أضعاف العينة. <span class="ref">(ديز وآخرون، 2019، القسم 5.1؛ القسم 6.1)</span></li>
+<li><b>انتشار أقل في البيانات:</b> لا تتحكم فيه غالبًا، لكن التصميم الطبقي قد يقلله. <span class="ref">(كوكران، 1977، الفصل 5؛ غروفز وآخرون، 2009، القسم 4.5)</span></li>
+<li><b>مستوى ثقة أقل:</b> فترة 90% أضيق من 95%، لكنها تخطئ أكثر. لا تخفض مستوى الثقة لتجميل النتيجة. <span class="ref">(ديز وآخرون، 2019، القسم 5.2)</span></li>
+</ul>
+<p><b>لماذا الجذر التربيعي لا حجم العينة نفسه؟</b> لأن أخطاء الأفراد في العينة لا تتراكم في اتجاه واحد، بل يعوض بعضها بعضًا جزئيًا. انحراف المجموع ينمو مع الجذر التربيعي لعدد المستجيبين لا مع عددهم، فإذا قسمنا المجموع على العدد لنحصل على النسبة أو المتوسط، انكمش الخطأ المعياري بنسبة الجذر التربيعي. لذلك ينخفض هامش الخطأ لنسبة 60% من نحو 5.5 نقطة مع 300 مستجيب إلى نحو 2.8 نقطة مع 1200، في مجتمع كبير لا يحتاج إلى تصحيح المجتمع المحدود: أربعة أضعاف العينة لنصف الهامش. وهذا يفسر لماذا تكون الزيادات الأولى في العينة مجزية، ثم تتناقص الفائدة من كل مستجيب إضافي. <span class="ref">(ديز وآخرون، 2019، القسم 5.1؛ القسم 6.1؛ فريدمان وآخرون، 2007، الفصل 20)</span></p>
+
+<div class="dq"><b>جودة البيانات:</b> هامش الخطأ المحسوب يفترض عينة عشوائية وبيانات صحيحة. سجلات مكررة في العينة تجعل n يبدو أكبر مما هو، فتضيق الفترة دون حق. تحقق من التفرد قبل الحساب. <span class="ref">(داما الدولية، 2017، الفصل 13؛ ديز وآخرون، 2019، القسم 5.2)</span></div>
+
+<h2 class="h2">تعمّق: ماذا تعني الـ95% بالضبط؟</h2>
+<p>قبل أن نسحب العينة، يصح أن نقول إن احتمال أن تغطي الفترة التي سنحسبها القيمة الحقيقية 95%، لأن الفترة لم تتحدد بعد وحدودها نفسها عشوائية. أما بعد الحساب، فالفترة صارت رقمين ثابتين، والقيمة الحقيقية ثابتة أيضًا، فإما أن تكون داخلها وإما خارجها. وقد نبه نيمان إلى أن التعويض بالقيم المشاهدة في صيغة الاحتمال يعطي احتمالًا قدره صفر أو واحد، وأن قراءة 95% على الفترة الواحدة خطأ. فالثقة هنا ثقة في الطريقة، لا احتمال لرقم بعينه. <span class="ref">(نيمان، 1977، ص 119؛ ديز وآخرون، 2019، القسم 5.2)</span></p>
+<p>ولهذه القراءة نتيجة عملية. فمستوى الثقة يُختار قبل رؤية البيانات، لأنه وصف للقاعدة التي سنتبعها، وتغييره بعد رؤية النتيجة لتبدو أوضح يفرغه من معناه. والفترة وجه آخر لاختبار الفرضيات: القيمة التي تقع خارج فترة 95% هي قيمة يرفضها الاختبار المقابل عند مستوى 5%، وهو ما تبنيه <a href="/library/stats/p-value/">المحطة التالية</a>. <span class="ref">(نيست/سيماتك، د.ت.، القسم 7.1.4؛ القسم 7.1.5)</span></p>
+<p>وأخيرًا، الفترة تجيب عن سؤال خطأ المعاينة وحده. فلو كانت العينة نفسها مختارة اختيارًا مقصودًا كما في حكاية البداية، أو كان معظم من لم يستجيبوا يختلفون عمن استجابوا، فالفترة المحسوبة تعطي انطباعًا بدقة لا وجود لها. وعرض الفترة بصريًا مع التقدير، لا الرقم وحده، يجعل هذا الحد ظاهرًا للقارئ. <span class="ref">(غروفز وآخرون، 2009، القسم 2.3؛ ويلكه، 2019، الفصل 16)</span></p>
+
+<h2 class="h2">أخطاء شائعة</h2>
+<ul>
+<li>عرض النسب دون هامش الخطأ، خاصة لمجموعات صغيرة.</li>
+<li>الحكم بوجود فرق لمجرد أن التقديرين مختلفان دون النظر إلى فترتيهما.</li>
+<li>تطبيق الصيغة المبسطة على عينات صغيرة جدًا أو نسب متطرفة.</li>
+<li>تقديم هامش خطأ لعينة غير احتمالية. <span class="ref">(هاف، 1954، الفصل 3؛ أغريستي وكول، 1998؛ شنكر وجنتلمان، 2001؛ غروفز وآخرون، 2009، الفصل 4)</span></li>
+</ul>
+<p><b>عودة إلى نيمان:</b> سأل <bdi>Bowley</bdi> عام 1934 إن كانت «الثقة» خدعة، وما عرضته هذه المحطة يبين أنها ليست خدعة بشرط أن تُقرأ كما عرّفها صاحبها: قاعدة حساب تصيب في نسبة معروفة من التكرارات. وحين نكتب اليوم أن نسبة الرضا 60% وفترة ثقتها من 54.5% إلى 65.5%، فنحن نطبق هذه القاعدة. لكن الحكاية تذكّر أيضًا بأن عينة <bdi>Gini</bdi> و<bdi>Galvani</bdi> لم تكن لتنقذها أي فترة، لأن الفترة لا تصحح عينة مختارة على غير أساس عشوائي. <span class="ref">(بروير، 2013، القسم 3؛ نيمان، 1977، ص 119؛ ديز وآخرون، 2019، القسم 5.2)</span></p>
+<div class="callout"><b>الخلاصة:</b> قدّم كل تقدير مع فترة ثقته. الفترة تقيس خطأ المعاينة فقط، وتضيق مع الجذر التربيعي لحجم العينة. والفترات الواسعة للمجموعات الصغيرة رسالة مهمة لا عيب يُخفى. <span class="ref">(ديز وآخرون، 2019، القسم 5.2؛ فريدمان وآخرون، 2007، الفصل 21؛ غروفز وآخرون، 2009، القسم 2.3)</span></div>
+
+<div class="srcs"><b>مراجع هذه المحطة</b><ul>
+<li>ديز، ديفيد، وتشيتينكايا-روندل، مين، وبار، كريستوفر (2019). <i>OpenIntro Statistics</i>، الطبعة الرابعة. OpenIntro.</li>
+<li>فريدمان، ديفيد، وبيساني، روبرت، وبيرفز، روجر (2007). <i>Statistics</i>، الطبعة الرابعة. W. W. Norton.</li>
+<li>نيمان، جيرزي (1934). <i>On the Two Different Aspects of the Representative Method: The Method of Stratified Sampling and the Method of Purposive Selection</i>. Journal of the Royal Statistical Society، المجلد 97، ص 558-625.</li>
+<li>نيمان، جيرزي (1937). <i>Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability</i>. Philosophical Transactions of the Royal Society of London, Series A، المجلد 236، العدد 767، ص 333-380.</li>
+<li>نيمان، جيرزي (1977). <i>Frequentist Probability and Frequentist Statistics</i>. Synthese، المجلد 36، العدد 1، ص 97-131.</li>
+<li>بروير، كين (2013). <i>Three Controversies in the History of Survey Sampling</i>. Survey Methodology، المجلد 39، العدد 2، ص 249-262. هيئة الإحصاء الكندية.</li>
+<li>فاينبرغ، ستيفن، وتانور، جوديث (1995). <i>Reconsidering Neyman on Experimentation and Sampling: Controversies and Fundamental Contributions</i>. Probability and Mathematical Statistics، المجلد 15، من ص 47.</li>
+<li>ويلسون، إدوين (1927). <i>Probable Inference, the Law of Succession, and Statistical Inference</i>. Journal of the American Statistical Association، المجلد 22، العدد 158، ص 209-212.</li>
+<li>أغريستي، آلان، وكول، برنت (1998). <i>Approximate Is Better than "Exact" for Interval Estimation of Binomial Proportions</i>. The American Statistician، المجلد 52، العدد 2، ص 119-126.</li>
+<li>أغريستي، آلان (1992). <i>A Survey of Exact Inference for Contingency Tables</i>. Statistical Science، المجلد 7، العدد 1، ص 131-153.</li>
+<li>شنكر، ناثانيال، وجنتلمان، جين (2001). <i>On Judging the Significance of Differences by Examining the Overlap Between Confidence Intervals</i>. The American Statistician، المجلد 55، العدد 3، ص 182-186.</li>
+<li>غروفز، روبرت، وفاولر، فلويد، وكوبر، ميك، وليبكوفسكي، جيمس، وسينغر، إليانور، وتورانجو، روجر (2009). <i>Survey Methodology</i>، الطبعة الثانية. Wiley.</li>
+<li>كوكران، ويليام (1977). <i>Sampling Techniques</i>، الطبعة الثالثة. John Wiley &amp; Sons.</li>
+<li>نيست/سيماتك (د.ت.). <i>NIST/SEMATECH e-Handbook of Statistical Methods</i>. المعهد الوطني للمعايير والتقنية، الولايات المتحدة.</li>
+<li>ويلكه، كلاوس (2019). <i>Fundamentals of Data Visualization: A Primer on Making Informative and Compelling Figures</i>. O'Reilly Media.</li>
+<li>هاف، داريل (1954). <i>How to Lie with Statistics</i>، رسوم إرفنغ غايس. W. W. Norton.</li>
+<li>داما الدولية (2017). <i>DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية، الفصل 13: جودة البيانات. Technics Publications.</li>
+</ul></div><h2 class="h2">اختبر فهمك لهذه المحطة</h2>
+ <p class="small muted">10 أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p><div class="qz-list"><article class="qz-q" data-q="ci-0" data-s="ci" data-i="0">
+ <header><span class="qz-n">1</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">180 من 300 راضون. ما فترة الثقة 95% التقريبية للنسبة؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>54.5% إلى 65.5%</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>57% إلى 63%</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>59% إلى 61%</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>50% إلى 70%</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-1" data-s="ci" data-i="1">
+ <header><span class="qz-n">2</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">ما القراءة الصحيحة لفترة ثقة 95%؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>95% من الأفراد تقع قيمهم داخلها</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>احتمال 95% أن العينة صحيحة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>القيمة الحقيقية داخلها حتمًا</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لو تكررت الطريقة مرات كثيرة لاحتوت نحو 95% من الفترات القيمة الحقيقية</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-2" data-s="ci" data-i="2">
+ <header><span class="qz-n">3</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">أي الأخطاء تقيسه فترة الثقة؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>سوء صياغة الأسئلة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>كل أنواع الخطأ</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>خطأ المعاينة العشوائي فقط</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>تحيز عدم الاستجابة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-3" data-s="ci" data-i="3">
+ <header><span class="qz-n">4</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">متوسط 3.8 وانحراف معياري 0.9 من 300 مستجيب. كم هامش الخطأ 95% تقريبًا؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>0.05</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>0.10</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>0.18</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>0.90</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-4" data-s="ci" data-i="4">
+ <header><span class="qz-n">5</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">لماذا تعطي الطريقة المبسطة فترة تتجاوز 100% لنسبة 92% من 25 مستجيبًا؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لأن النسبة صحيحة تمامًا</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لأن مستوى الثقة مرتفع</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لأنها تضعف مع العينات الصغيرة والنسب القريبة من الطرفين</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لأن الحساب خاطئ</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-5" data-s="ci" data-i="5">
+ <header><span class="qz-n">6</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">رفع مستوى الثقة من 95% إلى 99% مع العينة نفسها:</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>يوسع الفترة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>يضيّق الفترة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>يغير النسبة المقدرة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لا يغير الفترة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-6" data-s="ci" data-i="6">
+ <header><span class="qz-n">7</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">في العينة 40 سجلًا مكررًا لم تُحذف قبل حساب الفترة. ما الأثر؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>تتسع الفترة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>تبدو الفترة أضيق مما تستحق لأن n يبدو أكبر</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لا أثر</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>تتغير درجة الثقة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-7" data-s="ci" data-i="7">
+ <header><span class="qz-n">8</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">هامش الخطأ ±4 نقاط من 600 مستجيب في مجتمع كبير. كم تحتاج تقريبًا لهامش ±2؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>900</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>4,800</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>1,200</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>2,400</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-8" data-s="ci" data-i="8">
+ <header><span class="qz-n">9</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">عينة 300 من مجتمع 1200، ونسبة الرضا 60%. لماذا تعطي الصيغة البسيطة هنا هامشًا أوسع من اللازم؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لأن الثقة 95% منخفضة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لأن العينة صغيرة جدًا</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لأن النسبة قريبة من 50%</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لأن العينة ربع المجتمع، وتصحيح المجتمع المحدود يضيّق الهامش</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ci-9" data-s="ci" data-i="9">
+ <header><span class="qz-n">10</span><span class="qz-topic">فترات الثقة</span></header>
+ <p class="qz-stem">فترة ثقة 95% لمتوسط من 12 شخصًا، والانحراف المعياري مقدر من العينة. أي قيمة تستخدم؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>1.96 دائمًا</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>قيمة من توزيع t، وهي أكبر من 1.96 فتتسع الفترة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لا يمكن حساب فترة لعينة صغيرة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>قيمة أصغر من 1.96</span></button></div>
+ 
+ </article></div><nav class="start-next" aria-label="مسار القراءة"><a href="/library/stats/start/">مسار القراءة: المحطة 9 من 14</a><a class="btn-start" href="/library/stats/p-value/">المحطة التالية: اختبار الفرضيات وقيمة p</a></nav><p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="/library/stats/validity-reliability/">الصدق والثبات</a></p></main>
+    <noscript><p class="small muted">الاختبارات التفاعلية والأدوات تحتاج إلى تفعيل JavaScript في المتصفح، والنص كاملًا معروض أعلاه.</p></noscript>
+  </div>
+</div>
+</div></section>
+
+<script src="/library/stats/data.js?v=fd5ab7e38c"></script>
+<script src="/library/stats/stats.js?v=0827dcd93b"></script>
+
+<script src="/assets/app.js?v=ccfba9d9ce"></script>
+<script>Site.init({ base: "/" });</script>
+</body>
+</html>

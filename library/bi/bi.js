@@ -1,0 +1,159 @@
+/* ============ قسم ذكاء الأعمال: الصفحات تأتي من C.pages، والأسئلة من C.quiz ============ */
+const $=s=>document.querySelector(s);
+const PG={};C.pages.forEach(p=>PG[p.id]=p);
+/* ============ العناوين الحقيقية لكل صفحة (تدقيق 20 ديسمبر، UX-02) ============ */
+const ID={};for(const k in SLUG)ID[SLUG[k]]=k;
+const url=id=>id==="home"?BASE:BASE+SLUG[id]+"/";
+function idFromPath(p){if(!p.startsWith(BASE))return null;const r=p.slice(BASE.length).replace(/index\.html$/,"").replace(/\/$/,"");return r===""?"home":(ID[r]||null);}
+(function(){const h=(location.hash||"").slice(1).split("/")[0];if(h&&(h==="home"||SLUG[h]))location.replace(url(h));})();
+const STN=C.pages.filter(p=>p.n).sort((a,b)=>a.n-b.n);           // المحطات الاثنتا عشرة بالترتيب
+const STAGES=[["أ","من السؤال إلى البيانات"],["ب","النمذجة"],["ج","القياس والعرض"],["د","السرد والحوكمة"]];
+const NAV=[
+ {h:"ابدأ هنا"},
+ {r:"start",t:"ابدأ هنا: مسار القراءة",c:"var(--accent)"},
+ {r:"home",t:"الصفحة الرئيسية للقسم",c:"var(--accent)"},
+ {r:"gloss",t:"المصطلحات",c:"var(--ink-3)"},
+ {r:"example",t:"المثال المشترك: لوحة دوران الموظفين",c:"var(--accent)"},
+ ...STAGES.flatMap(s=>[{h:s[0]+". "+s[1]},...STN.filter(p=>p.stage===s[0]).map(p=>({r:p.id,t:p.t,c:"var(--accent)",k:String(p.n)}))]),
+ {h:"طبّق واختبر"},
+ {r:"quizzes",t:"اختبر فهمك: بنك الأسئلة",c:"var(--gold)",k:"Q"},
+ {h:"عن القسم"},
+ {r:"refs",t:"المراجع",c:"var(--ink-3)"},
+ {r:"limits",t:"حدود هذا القسم",c:"var(--warn)",k:"!"}
+];
+$("#ndiNav").innerHTML=NAV.map(n=>n.h?`<h6>${n.h}</h6>`:`<a href="${url(n.r)}" data-r="${n.r}"><i style="background:${n.c}"></i>${n.t}${n.k?`<small>${n.k}</small>`:""}</a>`).join("");
+
+function head(o){
+ return `<div class="crumbs"><a href="${url("home")}">ذكاء الأعمال</a>${o.crumb?` › ${o.crumb}`:""}</div>
+ <div class="page-head"><div class="badge">${o.badge||"◆"}</div><div><h1>${o.title}</h1>${o.sub?`<p>${o.sub}</p>`:""}</div></div>`;
+}
+
+/* ============ الأسئلة ============ */
+const QZ_KEY="bi-qz-v1";
+let QA={};try{QA=JSON.parse(localStorage.getItem(QZ_KEY)||"{}");}catch(e){QA={};}
+const saveQA=()=>{try{localStorage.setItem(QZ_KEY,JSON.stringify(QA));}catch(e){}};
+const LET=["أ","ب","ج","د"];
+function qCard(sid,q,i){
+ const id=sid+"-"+i,ch=QA[id],done=ch!==undefined;
+ return `<article class="qz-q" data-q="${id}" data-s="${sid}" data-i="${i}">
+ <header><span class="qz-n">${i+1}</span><span class="qz-topic">${PG[sid].t}</span></header>
+ <p class="qz-stem">${q.s}</p>
+ <div class="qz-opts" role="group" aria-label="البدائل">${q.o.map((o,j)=>{const cls=done?(j===q.a?" ok":(j===ch?" bad":" dim")):"";
+  return `<button class="qz-opt${cls}" data-j="${j}" type="button" ${done?'aria-disabled="true"':""}><span class="qz-l">${LET[j]}</span><span>${o}</span></button>`;}).join("")}</div>
+ ${done?`<div class="qz-why ${ch===q.a?"ok":"bad"}"><b>${ch===q.a?"إجابة صحيحة.":"الإجابة الصحيحة: "+LET[q.a]+"."}</b> ${q.w}</div>`:""}
+ </article>`;
+}
+function qList(sid){const qs=C.quiz[sid]||[];return `<div class="qz-list">${qs.map((q,i)=>qCard(sid,q,i)).join("")}</div>`;}
+function qScore(ids){let n=0,ok=0;ids.forEach(sid=>(C.quiz[sid]||[]).forEach((q,i)=>{const c=QA[sid+"-"+i];if(c!==undefined){n++;if(c===q.a)ok++;}}));return [ok,n];}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".qz-opt");if(!b||b.getAttribute("aria-disabled")==="true")return;
+ const art=b.closest(".qz-q");const sid=art.dataset.s,i=+art.dataset.i,j=+b.dataset.j;
+ QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();
+});
+function updScore(){const el=document.getElementById("qzScore");if(!el)return;const ids=el.dataset.ids.split(",");const [ok,n]=qScore(ids);
+ el.innerHTML=`<b>${ok} / ${n}</b><span>إجابات صحيحة من المجاب عنها</span>`;}
+
+/* ============ صفحة المحطة ============ */
+function station(p){
+ const i=STN.indexOf(p),nx=STN[i+1],pv=STN[i-1];
+ const qs=C.quiz[p.id]||[];
+ return head({title:p.t,crumb:`المحطة ${p.n}`,badge:String(p.n),sub:p.sub})+p.html+
+ (qs.length?`<h2 class="h2">اختبر فهمك لهذه المحطة</h2>
+ <p class="small muted">${qs.length} أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p>${qList(p.id)}`:"")+
+ `<nav class="start-next" aria-label="مسار القراءة"><a href="${url("start")}">مسار القراءة: المحطة ${p.n} من ${STN.length}</a>${nx?`<a class="btn-start" href="${url(nx.id)}">المحطة التالية: ${nx.t}</a>`:`<a class="btn-start" href="${url("quizzes")}">انتقل إلى بنك الأسئلة</a>`}</nav>`+
+ (pv?`<p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="${url(pv.id)}">${pv.t}</a></p>`:"");
+}
+
+/* ============ صفحات عامة ============ */
+const P={};
+P.start=()=>head({title:"ابدأ هنا",crumb:"ابدأ هنا",badge:"←",sub:PG.start.sub})+PG.start.html+
+ `<div class="tour-cta"><button class="btn-start" type="button" data-tour-start>ابدأ الجولة التعريفية</button><span class="tiny muted">جولة قصيرة تمر على أبرز محطات المسار.</span></div>`+
+ STAGES.map(s=>`<div class="stage">${s[0]}. ${s[1]}</div><div class="start-path">${STN.filter(p=>p.stage===s[0]).map(p=>`<a class="start-step" href="${url(p.id)}"><span class="fn">${p.n}</span><span><b>${p.t}</b><small>${p.short}</small></span></a>`).join("")}</div>`).join("")+
+ (PG.start.after||"");
+P.quizzes=()=>{const ids=STN.map(p=>p.id);const total=ids.reduce((a,s)=>a+(C.quiz[s]||[]).length,0);
+ return head({title:"اختبر فهمك: بنك الأسئلة",crumb:"بنك الأسئلة",badge:"Q",sub:`${total} سؤالًا موزعة على المحطات الاثنتي عشرة. الأسئلة نفسها التي تجدها آخر كل محطة، مجموعة في مكان واحد.`})+
+ `<div class="qz-head"><div><p class="small">اختر محطة لتعرض أسئلتها فقط، أو اعرضها كلها. تُحفظ إجاباتك في متصفحك، ويمكنك مسحها والبدء من جديد.</p></div>
+ <div class="qz-score" id="qzScore" data-ids="${ids.join(",")}"></div></div>
+ <div class="qz-bar" id="qzBar"><button class="qz-f on" data-f="all" type="button">الكل</button>${STN.map(p=>`<button class="qz-f" data-f="${p.id}" type="button">${p.n}. ${p.t}</button>`).join("")}<button class="qz-reset" id="qzReset" type="button">مسح إجاباتي</button></div>
+ ${STN.map(p=>`<section data-qs="${p.id}"><h2 class="h2">${p.n}. ${p.t}</h2>${qList(p.id)}</section>`).join("")}`;};
+function quizzesAfter(){updScore();const bar=$("#qzBar");if(!bar)return;
+ bar.addEventListener("click",e=>{const b=e.target.closest(".qz-f");if(!b)return;bar.querySelectorAll(".qz-f").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("[data-qs]").forEach(s=>s.hidden=b.dataset.f!=="all"&&s.dataset.qs!==b.dataset.f);});
+ $("#qzReset").addEventListener("click",()=>{if(!Object.keys(QA).length)return;QA={};saveQA();route();});}
+
+/* ============ التوجيه ============ */
+function route(){
+ const r=idFromPath(location.pathname)||"home";
+ const p=PG[r];let html;
+ if(p&&p.n)html=station(p);
+ else if(P[r])html=P[r]();
+ else if(p)html=head({title:p.title||p.t,crumb:p.t,badge:p.badge||"◆",sub:p.sub})+p.html;
+ else html=head({title:PG.home.title,badge:"ذ",sub:PG.home.sub})+PG.home.html;
+ $("#view").innerHTML=html;
+ const key=PG[r]||P[r]?r:"home";
+ document.querySelectorAll("#ndiNav a").forEach(a=>a.classList.toggle("active",a.dataset.r===key));
+ const act=document.querySelector("#ndiNav a.active");const nm=act?act.textContent.replace(/(\d+|Q|!)$/,""):"ذكاء الأعمال";
+ $("#topTitle").textContent=nm;document.title=(key!=="home"?nm+" · ":"")+"ذكاء الأعمال | المكتبة المعرفية — البشير العوض";
+ 
+ 
+ 
+ if(key==="quizzes")quizzesAfter();
+ closeRail();
+}
+let TOURNAV=false;
+function count(){if(TOURNAV)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title});}catch(e){}}
+function go(id){const u=url(id);if(location.pathname!==u)history.pushState(null,"",u);route();window.scrollTo(0,0);count();}
+addEventListener("popstate",()=>{route();count();});
+document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;
+ const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;const id=idFromPath(u.pathname);if(id===null)return;
+ if(u.hash&&u.pathname===location.pathname)return;e.preventDefault();go(id);});
+let scrim=null;
+function closeRail(){$("#rail").classList.remove("open");if(scrim){scrim.remove();scrim=null;}}
+$("#menuBtn").onclick=()=>{$("#rail").classList.add("open");scrim=document.createElement("div");scrim.className="scrim";scrim.onclick=closeRail;document.body.appendChild(scrim);};
+
+/* ============ الجولة التعريفية: المحرك نفسه المستخدم في قسم الحوكمة، بمحطات هذا القسم ============ */
+const TOUR_KEY="bi-tour-v1";
+const TOUR_STOPS=["what","dim","measures","kpi","dash","gov","quizzes"];
+const TOUR=[{r:"start",sel:".start-path",eb:"جولة تعريفية · ابدأ هنا",t:"ابدأ هنا: مسار القراءة",x:PG.start.sub}]
+ .concat(TOUR_STOPS.map((id,i)=>{const p=PG[id];return {r:id,sel:".page-head",eb:`جولة تعريفية · ${i+1} من ${TOUR_STOPS.length}`+(p&&p.n?` · المحطة ${p.n} من ${STN.length}`:""),t:p?p.t:"اختبر فهمك: بنك الأسئلة",x:p&&p.n?p.short:"الأسئلة التي تجدها آخر كل محطة، مجموعة في مكان واحد مع عدّاد لإجاباتك الصحيحة."};}));
+let tourI=-1,tourEl=null,tourPrevFocus=null;
+function tourSeen(){try{localStorage.setItem(TOUR_KEY,"1");}catch(e){}}
+function tourStart(){tourSeen();tourPrevFocus=document.activeElement;closeRail();
+ if(!tourEl){tourEl=document.createElement("div");tourEl.className="tour-layer";tourEl.innerHTML=`<div class="tour-shade"></div><div class="tour-hole"></div>
+ <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT"><button class="tour-x" type="button" data-t="x" aria-label="إغلاق الجولة">✕</button>
+ <div class="tour-eyebrow" id="tourE"></div><h3 id="tourT"></h3><p id="tourX"></p><div class="tour-bar"><i id="tourB"></i></div>
+ <div class="tour-foot"><span class="tour-n" id="tourN"></span><button class="tb skip" type="button" data-t="skip">تخطي الجولة</button><button class="tb" type="button" data-t="prev">السابق</button><button class="tb primary" type="button" data-t="next">التالي</button></div></div>`;
+  tourEl.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const a=b.dataset.t;if(a==="next")tourGo(tourI+1);else if(a==="prev")tourGo(tourI-1);else tourEnd(false);});}
+ document.body.appendChild(tourEl);tourGo(0);}
+function tourGo(i){if(i<0)return;if(i>=TOUR.length){tourEnd(true);return;}
+ tourI=i;const st=TOUR[i];const done=()=>setTimeout(()=>tourShow(st),70);
+ if(location.pathname!==url(st.r)){TOURNAV=true;go(st.r);TOURNAV=false;}done();}
+function tourShow(st){if(!tourEl)return;const n=TOUR.length-1,i=tourI;
+ $("#tourE").textContent=st.eb;$("#tourT").textContent=st.t;$("#tourX").textContent=st.x;
+ $("#tourB").style.width=(i/n*100)+"%";$("#tourN").textContent=i?`${i} من ${n}`:"";
+ const prev=tourEl.querySelector('[data-t="prev"]'),next=tourEl.querySelector('[data-t="next"]');
+ prev.disabled=i===0;next.textContent=i===n?"إنهاء الجولة":(i===0?"ابدأ":"التالي");
+ const tg=document.querySelector("#view "+st.sel);
+ if(tg){const r=tg.getBoundingClientRect(),top=r.top+scrollY-96;const fit=r.height<innerHeight-300;window.scrollTo({top:Math.max(0,fit?top-(innerHeight-300-r.height)/2:top),behavior:"instant"});}
+ tourPlace();next.focus({preventScroll:true});}
+function tourPlace(){if(!tourEl||tourI<0)return;const st=TOUR[tourI];const tg=document.querySelector("#view "+st.sel);
+ const hole=tourEl.querySelector(".tour-hole"),card=tourEl.querySelector(".tour-card");const vw=innerWidth,vh=innerHeight,pad=8;
+ if(!tg){hole.classList.add("none");hole.removeAttribute("style");card.style.top=Math.max(12,(vh-card.offsetHeight)/2)+"px";card.style.left=Math.max(12,(vw-card.offsetWidth)/2)+"px";return;}
+ hole.classList.remove("none");const r=tg.getBoundingClientRect();const top=Math.max(4,r.top-pad),bot=Math.min(vh-4,r.bottom+pad);
+ hole.style.top=top+"px";hole.style.left=Math.max(4,r.left-pad)+"px";hole.style.width=(Math.min(vw-4,r.right+pad)-Math.max(4,r.left-pad))+"px";hole.style.height=Math.max(0,bot-top)+"px";
+ if(vw<=640)return;const ch=card.offsetHeight,cw=card.offsetWidth;let y=bot+12,x=r.right-cw;
+ if(y+ch>vh-12){y=top-ch-12;if(y<12){const side=vw-r.right-pad-16>=cw?Math.min(vw-cw-12,r.right+pad+16):(r.left-pad-16>=cw?r.left-pad-16-cw:null);
+  if(side!==null){x=side;y=Math.min(Math.max(12,top),vh-ch-12);}else y=Math.max(12,vh-ch-12);}}
+ x=Math.min(Math.max(12,x),vw-cw-12);card.style.top=y+"px";card.style.left=x+"px";}
+function tourEnd(finished){if(!tourEl)return;tourEl.remove();tourI=-1;if(finished&&location.pathname!==url("start"))go("start");
+ if(tourPrevFocus&&tourPrevFocus.focus&&document.contains(tourPrevFocus))tourPrevFocus.focus({preventScroll:true});}
+addEventListener("resize",tourPlace);addEventListener("scroll",tourPlace,{passive:true});
+document.addEventListener("keydown",e=>{if(tourI<0)return;
+ if(e.key==="Escape"){e.preventDefault();tourEnd(false);}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(tourI+1);}else if(e.key==="ArrowRight"){e.preventDefault();tourGo(tourI-1);}
+ else if(e.key==="Tab"){const f=[...tourEl.querySelectorAll("button:not(:disabled)")];const k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();}},true);
+document.addEventListener("click",e=>{if(e.target.closest("[data-tour-start]")){e.preventDefault();tourStart();}});
+(function(){let seen=false;try{seen=!!localStorage.getItem(TOUR_KEY);}catch(e){seen=true;}
+ const h=idFromPath(location.pathname);if(!seen&&(h==="home"||h==="start"))setTimeout(()=>{if(tourI<0)tourStart();},900);})();
+
+route();

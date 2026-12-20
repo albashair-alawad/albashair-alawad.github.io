@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>السلاسل الزمنية والاتجاهات · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="المؤشرات الشهرية تتحرك دائمًا. السؤال هو: هل هذه الحركة اتجاه حقيقي، أم نمط موسمي متكرر، أم تذبذب عادي؟">
+<link rel="canonical" href="https://albashairalawad.com/library/stats/time-series/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="السلاسل الزمنية والاتجاهات · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="المؤشرات الشهرية تتحرك دائمًا. السؤال هو: هل هذه الحركة اتجاه حقيقي، أم نمط موسمي متكرر، أم تذبذب عادي؟">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/stats/time-series/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المكتبة المعرفية — البشير العوض">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=bcd5ebfb2c">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "السلاسل الزمنية والاتجاهات", "description": "المؤشرات الشهرية تتحرك دائمًا. السؤال هو: هل هذه الحركة اتجاه حقيقي، أم نمط موسمي متكرر، أم تذبذب عادي؟", "url": "https://albashairalawad.com/library/stats/time-series/", "inLanguage": "ar", "learningResourceType": "درس", "position": 13, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-20", "isPartOf": {"@id": "https://albashairalawad.com/library/stats/#section"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "الإحصاء التطبيقي", "item": "https://albashairalawad.com/library/stats/"}, {"@type": "ListItem", "position": 4, "name": "السلاسل الزمنية والاتجاهات", "item": "https://albashairalawad.com/library/stats/time-series/"}]}, {"@type": "LearningResource", "@id": "https://albashairalawad.com/library/stats/#section", "name": "الإحصاء التطبيقي لمن يعمل بالبيانات", "url": "https://albashairalawad.com/library/stats/", "inLanguage": "ar", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}}]}</script>
+</head>
+<body>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › الإحصاء التطبيقي</div>
+  <h1>الإحصاء التطبيقي لمن يعمل بالبيانات</h1>
+  <p class="sec-sub">مسار تعليمي مجاني لمن يبدأ: كيف تقرأ البيانات، وكيف تعرف متى يكون الرقم دليلًا ومتى يكون مصادفة.
+  كل محطة تشرح فكرة واحدة بلغة بسيطة، مع مثال توضيحي محلول وأسئلة لاختبار الفهم.
+  المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة، والأرقام في الأمثلة توضيحية لا تصف جهة حقيقية.</p>
+  <p class="sec-sub" style="margin-top:8px">المصادر: كتب ومراجع إحصائية مفتوحة ومعتمدة، أبرزها دليل NIST للطرق الإحصائية وكتاب OpenIntro Statistics. القائمة كاملة في <a href="/library/stats/references/">صفحة المراجع</a>.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand"><div class="mark">إ</div><div><b>الإحصاء التطبيقي</b><span>من البيانات إلى الاستنتاج</span></div></div>
+    <nav class="nav" id="ndiNav"><h6>ابدأ هنا</h6><a href="/library/stats/start/" data-r="start"><i style="background:var(--accent)"></i>ابدأ هنا: مسار القراءة</a><a href="/library/stats/" data-r="home"><i style="background:var(--accent)"></i>الصفحة الرئيسية للقسم</a><a href="/library/stats/glossary/" data-r="gloss"><i style="background:var(--ink-3)"></i>المصطلحات</a><a href="/library/stats/example/" data-r="example"><i style="background:var(--accent)"></i>المثال المشترك: استبيان الموظفين</a><h6>أ. فهم البيانات</h6><a href="/library/stats/why-statistics/" data-r="why"><i style="background:var(--accent)"></i>لماذا الإحصاء لمن يعمل بالبيانات؟<small>1</small></a><a href="/library/stats/measurement-levels/" data-r="levels"><i style="background:var(--accent)"></i>أنواع البيانات ومستويات القياس<small>2</small></a><a href="/library/stats/descriptive-statistics/" data-r="desc"><i style="background:var(--accent)"></i>الإحصاء الوصفي: المركز والانتشار<small>3</small></a><a href="/library/stats/exploratory-analysis/" data-r="eda"><i style="background:var(--accent)"></i>استكشاف البيانات وفحص جودتها<small>4</small></a><a href="/library/stats/probability/" data-r="prob"><i style="background:var(--accent)"></i>الاحتمال والتوزيعات الأساسية<small>5</small></a><h6>ب. جمع البيانات والتقدير</h6><a href="/library/stats/sampling/" data-r="sampling"><i style="background:var(--accent)"></i>العينات وحجمها<small>6</small></a><a href="/library/stats/survey-design/" data-r="survey"><i style="background:var(--accent)"></i>تصميم الاستبيان<small>7</small></a><a href="/library/stats/validity-reliability/" data-r="validity"><i style="background:var(--accent)"></i>الصدق والثبات<small>8</small></a><a href="/library/stats/confidence-intervals/" data-r="ci"><i style="background:var(--accent)"></i>فترات الثقة<small>9</small></a><h6>ج. الاختبار والعلاقات</h6><a href="/library/stats/p-value/" data-r="tests"><i style="background:var(--accent)"></i>اختبار الفرضيات وقيمة p<small>10</small></a><a href="/library/stats/choosing-tests/" data-r="choose"><i style="background:var(--accent)"></i>اختيار الاختبار المناسب<small>11</small></a><a href="/library/stats/regression/" data-r="reg"><i style="background:var(--accent)"></i>الارتباط والانحدار<small>12</small></a><h6>د. المراقبة والقراءة الناقدة</h6><a href="/library/stats/time-series/" data-r="ts" class="active"><i style="background:var(--accent)"></i>السلاسل الزمنية والاتجاهات<small>13</small></a><a href="/library/stats/quality-control/" data-r="spc"><i style="background:var(--accent)"></i>ضبط الجودة الإحصائي والقراءة الناقدة<small>14</small></a><h6>طبّق واختبر</h6><a href="/library/stats/quizzes/" data-r="quizzes"><i style="background:var(--gold)"></i>اختبر فهمك: بنك الأسئلة<small>Q</small></a><h6>عن القسم</h6><a href="/library/stats/references/" data-r="refs"><i style="background:var(--ink-3)"></i>المراجع</a><a href="/library/stats/limits/" data-r="limits"><i style="background:var(--warn)"></i>حدود هذا القسم<small>!</small></a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button><b id="topTitle">السلاسل الزمنية والاتجاهات</b></div>
+    <main class="content" id="view"><div class="crumbs"><a href="/library/stats/">الإحصاء التطبيقي</a> › المحطة 13</div>
+ <div class="page-head"><div class="badge">13</div><div><h1>السلاسل الزمنية والاتجاهات</h1><p>المؤشرات الشهرية تتحرك دائمًا. السؤال هو: هل هذه الحركة اتجاه حقيقي، أم نمط موسمي متكرر، أم تذبذب عادي؟</p></div></div><div class="learn"><b>ما الذي ستتعلمه</b><ul>
+<li>مكونات السلسلة الزمنية الثلاثة.</li>
+<li>تنعيم السلسلة بالمتوسط المتحرك.</li>
+<li>المقارنة الصحيحة بين الفترات، والأخطاء في قراءة النسب عبر الزمن.</li></ul></div>
+
+<h2 class="h2">حكاية توضيحية: الانخفاض الذي يعود كل سنة</h2>
+<div class="story"><div class="story-h">سيناريو توضيحي: حملة نُسب إليها هبوط موسمي</div>
+<p>ما يلي سيناريو توضيحي مبني على أرقام المثال المرسوم في هذه المحطة، وليس حادثة وقعت لجهة بعينها. فريق يعد تقريرًا شهريًا عن معدل الغياب. في الشهر الثامن من السنة الأولى بلغ المعدل 4.4%، وفي بداية الشهر التاسع أطلقت الإدارة حملة تذكير بسياسة الحضور. جاء رقم الشهر التاسع 3.2%، أي أقل بـ 1.2 نقطة مئوية، وهو انخفاض نسبي بنحو 27%. كتب التقرير أن الحملة خفضت الغياب بأكثر من الربع، واستشهد بالشهرين التاليين: 3.0% ثم 2.9%.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.3)</span></p>
+<p>في الشهر الثاني عشر صعد المعدل إلى 3.5%، فطُلب من الفريق تفسير «ارتفاع بـ 0.6 نقطة» بعد ثلاثة أشهر من التحسن. ثم مضت السنة الثانية على نمط مألوف: ارتفاع في الشهر الرابع، وقفزة في الشهرين السابع والثامن، ثم هبوط من 4.3% في الشهر الثامن إلى 3.0% في التاسع، أي 1.3 نقطة، مع أن الحملة لم تتكرر. الانخفاض الذي نُسب إلى الحملة ظهر من دونها، وبحجم أكبر قليلًا.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.3)</span></p>
+<p>عند هذه النقطة رسم أحد المحللين السنتين في شكل واحد، لكل سنة خط يمر بالأشهر الاثني عشر، وهو ما يسميه هيندمان وأثاناسوبولوس «الرسم الموسمي». تطابق الخطان تقريبًا: الصعود نفسه في الشهر الرابع، والذروة نفسها في الشهرين السابع والثامن، والهبوط نفسه في التاسع. فهبوط الشهر التاسع جزء من الموسم، لا أثر للحملة. وكشف الرسم أيضًا ما أخفته القراءة الشهرية: كل شهر في السنة الثانية أقل من نظيره في السنة الأولى بمقدار يتراوح بين 0.1 و0.2 نقطة.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.4)</span></p>
+<p>ثم حسب الفريق متوسطًا متحركًا لاثني عشر شهرًا، وهو أسلوب تنعيم يصفه دليل NIST. نزل هذا المتوسط بهدوء من 3.41% في نهاية السنة الأولى إلى 3.25% في نهاية الثانية، من غير القفزات التي ملأت التقارير الشهرية. والدرس لمن يقرأ مؤشرًا شهريًا اليوم أن سؤال «هل رقم هذا الشهر أقل من الشهر السابق؟» قد يقيس الموسم لا الأداء. أما السؤال الذي تجيب عنه هذه المحطة فهو: كيف نفصل في سلسلة شهرية بين ما يتكرر كل سنة، وما يتغير فعلًا، وما هو تذبذب لا يستحق تفسيرًا؟<span class="ref">(نيست/سيماتك، د.ت.، القسم 6.4.2.1؛ هيندمان وأثاناسوبولوس، 2021، القسم 3.3)</span></p>
+</div>
+
+<h2 class="h2">ثلاثة مكونات</h2>
+<ul>
+<li><b>الاتجاه:</b> حركة طويلة المدى إلى أعلى أو أسفل.</li>
+<li><b>الموسمية:</b> نمط يتكرر في الوقت نفسه من كل سنة أو شهر أو أسبوع، مثل ارتفاع الغياب في الصيف.</li>
+<li><b>التذبذب العشوائي:</b> ما يبقى بعد الاتجاه والموسمية، ولا يستحق تفسيرًا لكل حركة فيه.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 2.3 و3.2)</span></li>
+</ul>
+<h3>لماذا نفصل بين المكونات؟</h3>
+<p>كل مكون يجيب عن سؤال مختلف ويقود إلى قرار مختلف. الاتجاه يسأل عن المستوى العام: هل يتحسن الوضع أو يتراجع على مدى سنوات؟ والموسمية تسأل عن التوقيت: متى يرتفع المؤشر ومتى ينخفض داخل السنة؟ وما يبقى بعدهما تذبذب لا تحمل كل حركة فيه رسالة. حين تختلط المكونات في قراءة واحدة يُنسب إلى قرار إداري ما صنعه الموسم، أو يُعد ارتفاع موسمي معتاد مشكلة جديدة. لهذا يبدأ تحليل السلاسل الزمنية عادة بتفكيكها إلى هذه المكونات قبل أي تفسير.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 3.2)</span></p>
+<div class="ex"><div class="ex-h">معدل الغياب الشهري لسنتين</div>
+<p>المعدل يرتفع كل سنة في الشهر الرابع، ثم في الشهرين السابع والثامن، ويعود بعدها. هذا نمط موسمي واضح يتكرر في السنتين. ومتوسط السنة الثانية (3.25%) أقل قليلًا من الأولى (3.41%)، وهذا قد يكون بداية اتجاه نزولي وقد يكون تذبذبًا؛ سنتان لا تكفيان للحكم.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 2.3 و2.4)</span></p></div>
+<div data-chart="ts"><figure class="chart"><svg viewBox="0 0 560 240" role="img" aria-label="معدل الغياب الشهري (%) خلال سنتين (مثال توضيحي)" style="color:var(--ink-2)"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="46,84.67999999999999 67.65217391304347,88.4 89.30434782608695,73.52000000000001 110.95652173913044,54.920000000000016 132.6086956521739,77.24000000000001 154.26086956521738,88.4 175.91304347826087,43.75999999999999 197.56521739130434,36.31999999999999 219.2173913043478,80.96 240.8695652173913,88.4 262.52173913043475,92.12 284.17391304347825,69.80000000000001 305.82608695652175,88.4 327.4782608695652,92.12 349.1304347826087,77.24000000000001 370.7826086956522,58.640000000000015 392.4347826086956,84.67999999999999 414.0869565217391,95.84 435.7391304347826,51.19999999999999 457.39130434782606,40.04000000000002 479.04347826086956,88.4 500.69565217391306,95.84 522.3478260869565,99.55999999999999 544,77.24000000000001"></polyline><circle cx="46" cy="84.67999999999999" r="3.5" fill="var(--accent)"></circle><circle cx="67.65217391304347" cy="88.4" r="3.5" fill="var(--accent)"></circle><circle cx="89.30434782608695" cy="73.52000000000001" r="3.5" fill="var(--accent)"></circle><circle cx="110.95652173913044" cy="54.920000000000016" r="3.5" fill="var(--accent)"></circle><circle cx="132.6086956521739" cy="77.24000000000001" r="3.5" fill="var(--accent)"></circle><circle cx="154.26086956521738" cy="88.4" r="3.5" fill="var(--accent)"></circle><circle cx="175.91304347826087" cy="43.75999999999999" r="3.5" fill="var(--accent)"></circle><circle cx="197.56521739130434" cy="36.31999999999999" r="3.5" fill="var(--accent)"></circle><circle cx="219.2173913043478" cy="80.96" r="3.5" fill="var(--accent)"></circle><circle cx="240.8695652173913" cy="88.4" r="3.5" fill="var(--accent)"></circle><circle cx="262.52173913043475" cy="92.12" r="3.5" fill="var(--accent)"></circle><circle cx="284.17391304347825" cy="69.80000000000001" r="3.5" fill="var(--accent)"></circle><circle cx="305.82608695652175" cy="88.4" r="3.5" fill="var(--accent)"></circle><circle cx="327.4782608695652" cy="92.12" r="3.5" fill="var(--accent)"></circle><circle cx="349.1304347826087" cy="77.24000000000001" r="3.5" fill="var(--accent)"></circle><circle cx="370.7826086956522" cy="58.640000000000015" r="3.5" fill="var(--accent)"></circle><circle cx="392.4347826086956" cy="84.67999999999999" r="3.5" fill="var(--accent)"></circle><circle cx="414.0869565217391" cy="95.84" r="3.5" fill="var(--accent)"></circle><circle cx="435.7391304347826" cy="51.19999999999999" r="3.5" fill="var(--accent)"></circle><circle cx="457.39130434782606" cy="40.04000000000002" r="3.5" fill="var(--accent)"></circle><circle cx="479.04347826086956" cy="88.4" r="3.5" fill="var(--accent)"></circle><circle cx="500.69565217391306" cy="95.84" r="3.5" fill="var(--accent)"></circle><circle cx="522.3478260869565" cy="99.55999999999999" r="3.5" fill="var(--accent)"></circle><circle cx="544" cy="77.24000000000001" r="3.5" fill="var(--accent)"></circle><text x="46" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش1</text><text x="110.95652173913044" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش4</text><text x="175.91304347826087" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش7</text><text x="240.8695652173913" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش10</text><text x="305.82608695652175" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش1</text><text x="370.7826086956522" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش4</text><text x="435.7391304347826" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش7</text><text x="500.69565217391306" y="216" text-anchor="middle" font-size="12" fill="currentColor">ش10</text><text x="38" y="204" text-anchor="end" font-size="12" fill="currentColor">0</text><text x="38" y="166.8" text-anchor="end" font-size="12" fill="currentColor">1</text><text x="38" y="129.6" text-anchor="end" font-size="12" fill="currentColor">2</text><text x="38" y="92.4" text-anchor="end" font-size="12" fill="currentColor">3</text><text x="38" y="55.19999999999999" text-anchor="end" font-size="12" fill="currentColor">4</text><text x="38" y="18" text-anchor="end" font-size="12" fill="currentColor">5</text><line x1="46" y1="200" x2="544" y2="200" stroke="currentColor" opacity=".35"></line><line x1="46" y1="14" x2="46" y2="200" stroke="currentColor" opacity=".35"></line></svg><figcaption>معدل الغياب الشهري (%) خلال سنتين (مثال توضيحي)</figcaption></figure></div>
+<p>ولرؤية الموسمية أدوات محددة. يقترح دليل NIST البدء برسم السلسلة بترتيبها الزمني، ثم الانتقال إلى أدوات أخص: رسم السلاسل الفرعية الموسمية، الذي يجمع قيم كل شهر عبر السنوات في لوحة صغيرة خاصة به، ومخططات الصندوق لكل موسم، ورسم الارتباط الذاتي الذي تظهر فيه قمم عند طول الموسم. ويضيف هيندمان وأثاناسوبولوس الرسم الموسمي، حيث تُرسم كل سنة خطًا مستقلًا فوق محور الأشهر، فتتراكب السنوات ويظهر النمط المتكرر، وتبرز السنة التي خرجت عنه.<span class="ref">(نيست/سيماتك، د.ت.، القسم 6.4.4.3؛ هيندمان وأثاناسوبولوس، 2021، القسمان 2.4 و2.5)</span></p>
+
+<h2 class="h2">المقارنة الصحيحة</h2>
+<p>إذا ارتفع الغياب من 2.8% في الشهر السادس إلى 4.0% في الشهر السابع، فهل تدهور الوضع؟ في هذه السلسلة الارتفاع يحدث كل سنة في الشهر نفسه. المقارنة الأصدق هي مع <b>الشهر نفسه من السنة السابقة</b> (4.2%)، وهي تبين انخفاضًا لا ارتفاعًا. القاعدة: إذا كانت في السلسلة موسمية، فقارن الفترة بنظيرتها، أو استخدم بيانات معدلة موسميًا.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 2.4 و3.2)</span></p>
+<h3>لماذا تخدع مقارنة الشهر بالشهر السابق؟</h3>
+<p>الفرق بين شهرين متتاليين يجمع ثلاثة أشياء في رقم واحد: الفرق الموسمي المعتاد بين هذين الشهرين، وما تحرك به الاتجاه خلال شهر، والتذبذب العشوائي في كل منهما. في هذه السلسلة ارتفع المعدل من الشهر السادس إلى السابع بـ 1.2 نقطة في السنة الأولى (من 3.0% إلى 4.2%)، وبـ 1.2 نقطة في السنة الثانية (من 2.8% إلى 4.0%). الارتفاع يتكرر بحجمه نفسه، فلا يقول شيئًا جديدًا عن الأداء. أما المقارنة بالشهر نفسه من السنة السابقة فتضع شهرين من الموسم نفسه جنبًا إلى جنب، فيسقط الفرق الموسمي ويبقى الاتجاه والتذبذب.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.4)</span></p>
+<div class="ex"><div class="ex-h">اثنتا عشرة مقارنة سنوية في سلسلة الغياب</div>
+<div class="tbl-wrap"><table>
+<tbody><tr><th>الشهر</th><th>السنة الأولى</th><th>السنة الثانية</th><th>الفرق (نقطة مئوية)</th></tr>
+<tr><td>1</td><td>3.1%</td><td>3.0%</td><td>−0.1</td></tr>
+<tr><td>2</td><td>3.0%</td><td>2.9%</td><td>−0.1</td></tr>
+<tr><td>3</td><td>3.4%</td><td>3.3%</td><td>−0.1</td></tr>
+<tr><td>4</td><td>3.9%</td><td>3.8%</td><td>−0.1</td></tr>
+<tr><td>5</td><td>3.3%</td><td>3.1%</td><td>−0.2</td></tr>
+<tr><td>6</td><td>3.0%</td><td>2.8%</td><td>−0.2</td></tr>
+<tr><td>7</td><td>4.2%</td><td>4.0%</td><td>−0.2</td></tr>
+<tr><td>8</td><td>4.4%</td><td>4.3%</td><td>−0.1</td></tr>
+<tr><td>9</td><td>3.2%</td><td>3.0%</td><td>−0.2</td></tr>
+<tr><td>10</td><td>3.0%</td><td>2.8%</td><td>−0.2</td></tr>
+<tr><td>11</td><td>2.9%</td><td>2.7%</td><td>−0.2</td></tr>
+<tr><td>12</td><td>3.5%</td><td>3.3%</td><td>−0.2</td></tr>
+</tbody></table></div>
+<p>الفروق الاثنا عشر كلها سالبة، وتتراوح بين 0.1 و0.2 نقطة. شهر واحد أقل من نظيره قد يكون صدفة، أما أن تتفق الأشهر الاثنا عشر كلها على الاتجاه نفسه فدلالة أقوى على انخفاض حقيقي صغير. ومع ذلك يبقى الحكم مؤقتًا، فالفرق صغير، والبيانات سنتان فقط، كما ينبه المثال أعلاه.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.4)</span></p></div>
+
+<h2 class="h2">المتوسط المتحرك</h2>
+<p>يحسب متوسط آخر عدد ثابت من الفترات، ويتحرك فترة فترة. يخفف التذبذب ليظهر الاتجاه.<span class="ref">(نيست/سيماتك، د.ت.، القسم 6.4.2.1؛ هيندمان وأثاناسوبولوس، 2021، القسم 3.3)</span></p>
+<div class="ex"><div class="ex-h">متوسط متحرك لثلاثة أشهر</div>
+<p>مؤشر رضا شهري (من 5) لستة أشهر: 4.1، 3.8، 4.4، 4.0، 3.6، 4.2.</p>
+<ul>
+<li>الأشهر 1–3: (4.1 + 3.8 + 4.4) ÷ 3 = 4.10</li>
+<li>الأشهر 2–4: (3.8 + 4.4 + 4.0) ÷ 3 ≈ 4.07</li>
+<li>الأشهر 3–5: (4.4 + 4.0 + 3.6) ÷ 3 = 4.00</li>
+<li>الأشهر 4–6: (4.0 + 3.6 + 4.2) ÷ 3 ≈ 3.93</li>
+</ul>
+<p>الأرقام الشهرية تقفز صعودًا وهبوطًا، والمتوسط المتحرك يظهر ميلًا طفيفًا للانخفاض. ستة أشهر لا تكفي للحكم، لكنه يستحق المراقبة. وانتبه: المتوسطات المتتالية تشترك في معظم قيمها فتبدو ناعمة بطبيعتها، والمتوسط المتحرك يتأخر في إظهار التغيرات المفاجئة، وطول النافذة اختيار يغير الصورة.<span class="ref">(نيست/سيماتك، د.ت.، القسم 6.4.2.1؛ هيندمان وأثاناسوبولوس، 2021، القسم 3.3)</span></p></div>
+<h3>لماذا يخفف المتوسط التذبذب؟</h3>
+<p>التذبذب العشوائي يرفع بعض الأشهر ويخفض بعضها، فإذا جُمعت عدة أشهر في متوسط واحد ألغت هذه الحركات بعضها جزئيًا، وبقي ما تشترك فيه الأشهر، وهو المستوى العام. وكلما طالت النافذة زاد هذا الإلغاء ونعمت السلسلة، لكنها صارت أبطأ في إظهار التغير الحقيقي. هذا هو المقابل الذي يدفعه من يختار طول النافذة.<span class="ref">(نيست/سيماتك، د.ت.، القسم 6.4.2.1؛ هيندمان وأثاناسوبولوس، 2021، القسم 3.3)</span></p>
+<p>وفي السلسلة الشهرية الموسمية للنافذة طول طبيعي هو اثنا عشر شهرًا. فالنافذة بهذا الطول تضم كل شهر من أشهر السنة مرة واحدة، فيُلغى أثر الموسم داخلها، ولهذا يستعمل هيندمان وأثاناسوبولوس متوسطًا متحركًا طوله اثنا عشر شهرًا، في صيغة متمركزة، لتقدير الاتجاه في البيانات الشهرية الموسمية. وفي سلسلة الغياب يحدث أمر يستحق الانتباه: حين تتقدم النافذة شهرًا يخرج منها شهر ويدخل نظيره من السنة التالية، فيتغير المتوسط بمقدار الفرق بينهما مقسومًا على 12. ولأن الفروق الاثني عشر كلها سالبة، نزل المتوسط في كل شهر من السنة الثانية دون استثناء، من 3.41% إلى 3.25%.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 3.3)</span></p>
+<p>وللمتوسط الذي يأخذ آخر اثني عشر شهرًا ملاحظة أخيرة: هو يصف في الحقيقة منتصف نافذته، أي الوضع قبل نحو ستة أشهر، ولذلك يتأخر في إظهار التغيرات المفاجئة. ويعرض دليل NIST وهيندمان وأثاناسوبولوس المتوسط المتمركز، الذي يُنسب إلى منتصف الفترة التي يغطيها، حين يكون الغرض وصف الاتجاه لا متابعة الشهر الأخير.<span class="ref">(نيست/سيماتك، د.ت.، القسم 6.4.2.2؛ هيندمان وأثاناسوبولوس، 2021، القسم 3.3)</span></p>
+
+<h2 class="h2">النسب عبر الزمن</h2>
+<ul>
+<li><b>النقطة المئوية والنسبة المئوية:</b> ارتفاع الغياب من 4% إلى 6% زيادة بنقطتين مئويتين، وهي في الوقت نفسه زيادة نسبية بـ 50%. الصيغتان صحيحتان، واختيار إحداهما دون الأخرى قد يضخم الأثر أو يقلله.<span class="ref">(مكتب الإحصاءات الوطنية البريطاني، د.ت.؛ شبيغلهالتر، 2019، الفصل 1)</span></li>
+<li><b>الأساس الصغير:</b> ارتفاع الشكاوى من 2 إلى 6 «زيادة 200%»، لكنها 4 شكاوى فقط.<span class="ref">(هاف، 1954)</span></li>
+<li><b>نقطة البداية:</b> اختيار شهر منخفض استثنائيًا بداية للمقارنة يصنع «تحسنًا» أو «تدهورًا» غير حقيقي.<span class="ref">(هاف، 1954، الفصل 7)</span></li>
+</ul>
+<p>والعلاج في الحالات الثلاث واحد: اعرض العدد المطلق بجانب النسبة، واذكر الأساس الذي حُسبت منه، والفترة التي بدأت منها المقارنة وسبب اختيارها. ويلخص هاف ذلك بأن النسبة المبنية على عدد صغير من الحالات مضللة في الغالب، وأن ذكر العدد نفسه أكثر إفادة.<span class="ref">(هاف، 1954)</span></p>
+
+<h2 class="h2">عن التنبؤ</h2>
+<p>مد الخط إلى المستقبل أبسط طرق التنبؤ وأخطرها. أي تنبؤ يجب أن يصحبه مدى لعدم اليقين يتسع كلما ابتعدت عن آخر بيانات. والطرق المتقدمة، مثل التنعيم الأسي ونماذج ARIMA، خارج نطاق هذه المرحلة، وتجدها في دليل NIST للطرق الإحصائية المذكور في <a href="/library/stats/references/">المراجع</a>.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 5.5؛ نيست/سيماتك، د.ت.، القسم 6.4)</span></p>
+<p>ويتسع مدى عدم اليقين مع البعد لأن كل شهر إضافي في المستقبل يضيف عدم يقين جديدًا فوق ما تراكم قبله، فالخطأ الصغير في تقدير الاتجاه اليوم يكبر كلما مُد الخط أبعد. ويذهب هيندمان وأثاناسوبولوس إلى أن التنبؤ برقم واحد دون مداه يكاد يكون بلا قيمة، لأن القارئ لا يعرف مقدار الثقة التي يستحقها.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 5.5)</span></p>
+
+<div class="dq"><b>جودة البيانات:</b> أخطر ما يصيب السلسلة الزمنية هو <b>تغير التعريف</b>: إذا صار الغياب يشمل الإجازات المرضية القصيرة من شهر معين، فالقفزة في المؤشر تغير تعريف لا تغير سلوك. وثّق في قاموس البيانات تاريخ أي تغيير في التعريف أو المصدر أو طريقة الحساب، وضع علامة عليه في الرسم.<span class="ref">(داما الدولية، 2017، الفصل 13)</span></div>
+
+<h2 class="h2">تعمّق: تفكيك السلسلة وتعديلها موسميًا</h2>
+<p>التفكيك في صورته الجمعية يكتب السلسلة على أنها مجموع ثلاثة أجزاء: الاتجاه، والمكون الموسمي، والباقي. والتفكيك الكلاسيكي الذي يشرحه هيندمان وأثاناسوبولوس يسير في خطوات: يُقدَّر الاتجاه بمتوسط متحرك طوله طول الموسم، ثم يُطرح الاتجاه من السلسلة، ثم يؤخذ متوسط ما تبقى لكل شهر عبر السنوات فنحصل على «أثر الشهر» المعتاد، وما يبقى بعد ذلك هو الباقي. وإذا طُرح أثر الشهر من القيم الأصلية حصلنا على السلسلة المعدلة موسميًا، وهي ما تنشره جهات إحصائية كثيرة لمؤشرات مثل البطالة الشهرية.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 3.2 و3.4)</span></p>
+<div class="ex"><div class="ex-h">أثر الشهر في سلسلة الغياب (تقريب مبسط)</div>
+<p>سنتان لا تكفيان لتفكيك كلاسيكي مستقر، فنستعمل للتوضيح تقريبًا أبسط: نحسب انحراف كل شهر عن متوسط سنته، ثم نأخذ متوسط الانحرافين في السنتين. النتائج مقربة إلى منزلتين عشريتين:</p>
+<ul>
+<li>الشهر الثامن: نحو +1.02 نقطة، أعلى أشهر السنة.</li>
+<li>الشهر السابع: نحو +0.77 نقطة.</li>
+<li>الشهر الرابع: نحو +0.52 نقطة.</li>
+<li>الشهر التاسع: نحو −0.23 نقطة.</li>
+<li>الشهر الحادي عشر: نحو −0.53 نقطة، أدنى أشهر السنة.</li>
+</ul>
+<p>بطرح أثر الشهر من كل قيمة نحصل على سلسلة معدلة موسميًا. في السنة الأولى كان رقم الشهر الثامن 4.4% ورقم التاسع 3.2%، وبعد التعديل يصبحان نحو 3.38% و3.43%. فالهبوط بـ 1.2 نقطة الذي نُسب إلى الحملة في الحكاية يتحول بعد إزالة الموسم إلى فرق ضئيل في الاتجاه المعاكس، نحو 0.05 نقطة. وتبدو السلسلة المعدلة كلها شبه مستوية داخل كل سنة، عند نحو 3.4% في الأولى ونحو 3.25% في الثانية.</p>
+<p class="tiny-note">الأرقام مثال توضيحي. والتقريب هنا يستعمل متوسط السنة بدل المتوسط المتحرك، فهو أبسط من التفكيك الكلاسيكي وأقل دقة منه.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 3.2 و3.4)</span></p></div>
+<p>هذه السلسلة مصنوعة للتعليم، ولذلك جاءت السلسلة المعدلة نظيفة على نحو لا تعرفه البيانات الحقيقية، التي يبقى فيها بعد التعديل باقٍ عشوائي واضح. ولهذا ينبه هيندمان وأثاناسوبولوس إلى أن البيانات المعدلة موسميًا تحمل الباقي مع الاتجاه، فهي ليست ناعمة، ومن يبحث عن نقاط التحول في السلسلة يحسن أن ينظر إلى مكون الاتجاه لا إلى البيانات المعدلة وحدها.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 3.2)</span></p>
+
+<h2 class="h2">أخطاء شائعة</h2>
+<ul>
+<li>مقارنة شهر بالشهر السابق في سلسلة موسمية.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.4)</span></li>
+<li>تفسير كل حركة شهرية كأنها تغير حقيقي.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسم 2.3)</span></li>
+<li>عرض الزيادة النسبية وحدها على أساس صغير.<span class="ref">(هاف، 1954)</span></li>
+<li>تجاهل تغيير في التعريف أو المصدر داخل السلسلة.<span class="ref">(داما الدولية، 2017، الفصل 13)</span></li>
+</ul>
+<p><b>عودة إلى الحملة:</b> الفريق في الحكاية لم يخطئ في الحساب، فالفرق بين 4.4% و3.2% هو 1.2 نقطة فعلًا. خطؤه أنه قارن الشهر بالشهر السابق في سلسلة موسمية، فقرأ الموسم على أنه أثر. لو بدأ بالرسم الموسمي لرأى أن هبوط الشهر التاسع يتكرر كل سنة، ولو قارن كل شهر بنظيره لرأى انخفاضًا صغيرًا ثابتًا بين 0.1 و0.2 نقطة، وهو أصغر بكثير مما نسبه التقرير إلى الحملة، ويحتاج إلى سنوات أخرى وتصميم مقارنة مناسب قبل نسبته إلى أي سبب.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 2.4 و3.2)</span></p>
+<div class="callout"><b>الخلاصة:</b> افصل الاتجاه عن الموسمية عن التذبذب. قارن الفترة بنظيرتها، واستخدم المتوسط المتحرك لرؤية الاتجاه، واذكر النقاط المئوية والنسبة معًا، وتحقق من ثبات التعريف عبر السلسلة.<span class="ref">(هيندمان وأثاناسوبولوس، 2021، القسمان 2.4 و3.3؛ مكتب الإحصاءات الوطنية البريطاني، د.ت.؛ داما الدولية، 2017، الفصل 13)</span></div>
+<div class="srcs"><b>مراجع هذه المحطة</b><ul>
+<li>هيندمان، روب، وأثاناسوبولوس، جورج (2021). <i>Forecasting: Principles and Practice</i>، الطبعة الثالثة. OTexts.</li>
+<li>نيست/سيماتك (د.ت.). <i>NIST/SEMATECH e-Handbook of Statistical Methods</i>. المعهد الوطني للمعايير والتقنية، الولايات المتحدة.</li>
+<li>مكتب الإحصاءات الوطنية البريطاني (د.ت.). <i>Service Manual: Percentages</i>. Office for National Statistics.</li>
+<li>شبيغلهالتر، ديفيد (2019). <i>The Art of Statistics: Learning from Data</i>. Pelican.</li>
+<li>هاف، داريل (1954). <i>How to Lie with Statistics</i>، رسوم إرفنغ غايس. W. W. Norton.</li>
+<li>داما الدولية (2017). <i>DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية، الفصل 13: جودة البيانات. Technics Publications.</li>
+</ul></div><h2 class="h2">اختبر فهمك لهذه المحطة</h2>
+ <p class="small muted">10 أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p><div class="qz-list"><article class="qz-q" data-q="ts-0" data-s="ts" data-i="0">
+ <header><span class="qz-n">1</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">الغياب يرتفع كل سنة في الشهر السابع. ارتفع من 2.8% في الشهر السادس إلى 4.0% في السابع. ما المقارنة الأصدق؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لا مقارنة ممكنة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>مع الشهر السادس</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>مع متوسط كل الأشهر</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>مع الشهر السابع من السنة السابقة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-1" data-s="ts" data-i="1">
+ <header><span class="qz-n">2</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">متوسط متحرك لثلاثة أشهر للقيم 4.0 و3.6 و4.2 يساوي تقريبًا:</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>4.0</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>3.6</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>3.93</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>4.2</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-2" data-s="ts" data-i="2">
+ <header><span class="qz-n">3</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">ارتفعت نسبة من 4% إلى 6%. أي وصف صحيح؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>زيادة نقطتين مئويتين، وزيادة نسبية 50%</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>زيادة 6%</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>زيادة 2% نسبية فقط</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>زيادة 50 نقطة مئوية</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-3" data-s="ts" data-i="3">
+ <header><span class="qz-n">4</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">قفز مؤشر الغياب فجأة بعد أن صار يشمل الإجازات المرضية القصيرة. ماذا يفسر القفزة؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الموسمية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>تغير التعريف</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>تغير السلوك</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>التذبذب العشوائي</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-4" data-s="ts" data-i="4">
+ <header><span class="qz-n">5</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">ما عيب المتوسط المتحرك؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لا يصلح للبيانات الشهرية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>يغير القيم الأصلية في المصدر</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لا يخفف التذبذب</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>يتأخر في إظهار التغيرات المفاجئة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-5" data-s="ts" data-i="5">
+ <header><span class="qz-n">6</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">ما المكونات الثلاثة للسلسلة الزمنية؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الصدق والثبات والدقة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>الاتجاه والموسمية والتذبذب العشوائي</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>المتوسط والوسيط والمنوال</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الإطار والعينة والمجتمع</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-6" data-s="ts" data-i="6">
+ <header><span class="qz-n">7</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">متوسط الغياب في السنة الأولى 3.41% وفي الثانية 3.25%. ما الوصف الأدق؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>انخفاض بنحو 0.16 نقطة مئوية، أي نحو 4.7% نسبيًا</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>انخفاض بنحو 0.16%</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>انخفاض بنحو 16%</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>ارتفاع بنحو 0.16 نقطة مئوية</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-7" data-s="ts" data-i="7">
+ <header><span class="qz-n">8</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">لماذا لا تمد خط الاتجاه إلى السنوات القادمة دون حذر؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لأن الخط لا يُحسب إلا للماضي</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لا مانع من ذلك</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لأن عدم اليقين يتسع كلما ابتعدت عن آخر بيانات</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لأن الموسمية تختفي في المستقبل</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-8" data-s="ts" data-i="8">
+ <header><span class="qz-n">9</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">تغيرت طريقة احتساب التأخر في نظام الحضور ابتداءً من شهر معين. ما الإجراء الصحيح؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>تنعيم السلسلة بمتوسط متحرك لإخفاء القفزة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>حذف الأشهر السابقة للتغيير دون ذكر ذلك</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>توثيق تاريخ التغيير في قاموس البيانات ووضع علامة عليه في الرسم</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>دمج الأشهر كلها بلا ملاحظة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="ts-9" data-s="ts" data-i="9">
+ <header><span class="qz-n">10</span><span class="qz-topic">السلاسل الزمنية والاتجاهات</span></header>
+ <p class="qz-stem">ماذا يحدث حين تطيل نافذة المتوسط المتحرك من 3 أشهر إلى 12؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>تزيد الموسمية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>يصبح الخط أنعم لكنه يتأخر أكثر في إظهار التغير</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لا يتغير شيء</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>يكشف التغير أسرع</span></button></div>
+ 
+ </article></div><nav class="start-next" aria-label="مسار القراءة"><a href="/library/stats/start/">مسار القراءة: المحطة 13 من 14</a><a class="btn-start" href="/library/stats/quality-control/">المحطة التالية: ضبط الجودة الإحصائي والقراءة الناقدة</a></nav><p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="/library/stats/regression/">الارتباط والانحدار</a></p></main>
+    <noscript><p class="small muted">الاختبارات التفاعلية والأدوات تحتاج إلى تفعيل JavaScript في المتصفح، والنص كاملًا معروض أعلاه.</p></noscript>
+  </div>
+</div>
+</div></section>
+
+<script src="/library/stats/data.js?v=fd5ab7e38c"></script>
+<script src="/library/stats/stats.js?v=0827dcd93b"></script>
+
+<script src="/assets/app.js?v=ccfba9d9ce"></script>
+<script>Site.init({ base: "/" });</script>
+</body>
+</html>

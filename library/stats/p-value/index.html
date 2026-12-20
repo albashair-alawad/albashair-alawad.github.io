@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار الفرضيات وقيمة p · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="اختبار الفرضيات يجيب عن سؤال محدد: لو لم يكن هناك فرق حقيقي، فكم من المستغرب أن نرى فرقًا بهذا الحجم؟">
+<link rel="canonical" href="https://albashairalawad.com/library/stats/p-value/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="اختبار الفرضيات وقيمة p · الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="اختبار الفرضيات يجيب عن سؤال محدد: لو لم يكن هناك فرق حقيقي، فكم من المستغرب أن نرى فرقًا بهذا الحجم؟">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/stats/p-value/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المكتبة المعرفية — البشير العوض">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=bcd5ebfb2c">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "اختبار الفرضيات وقيمة p", "description": "اختبار الفرضيات يجيب عن سؤال محدد: لو لم يكن هناك فرق حقيقي، فكم من المستغرب أن نرى فرقًا بهذا الحجم؟", "url": "https://albashairalawad.com/library/stats/p-value/", "inLanguage": "ar", "learningResourceType": "درس", "position": 10, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-20", "isPartOf": {"@id": "https://albashairalawad.com/library/stats/#section"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "الإحصاء التطبيقي", "item": "https://albashairalawad.com/library/stats/"}, {"@type": "ListItem", "position": 4, "name": "اختبار الفرضيات وقيمة p", "item": "https://albashairalawad.com/library/stats/p-value/"}]}, {"@type": "LearningResource", "@id": "https://albashairalawad.com/library/stats/#section", "name": "الإحصاء التطبيقي لمن يعمل بالبيانات", "url": "https://albashairalawad.com/library/stats/", "inLanguage": "ar", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}}]}</script>
+</head>
+<body>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › الإحصاء التطبيقي</div>
+  <h1>الإحصاء التطبيقي لمن يعمل بالبيانات</h1>
+  <p class="sec-sub">مسار تعليمي مجاني لمن يبدأ: كيف تقرأ البيانات، وكيف تعرف متى يكون الرقم دليلًا ومتى يكون مصادفة.
+  كل محطة تشرح فكرة واحدة بلغة بسيطة، مع مثال توضيحي محلول وأسئلة لاختبار الفهم.
+  المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة، والأرقام في الأمثلة توضيحية لا تصف جهة حقيقية.</p>
+  <p class="sec-sub" style="margin-top:8px">المصادر: كتب ومراجع إحصائية مفتوحة ومعتمدة، أبرزها دليل NIST للطرق الإحصائية وكتاب OpenIntro Statistics. القائمة كاملة في <a href="/library/stats/references/">صفحة المراجع</a>.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand"><div class="mark">إ</div><div><b>الإحصاء التطبيقي</b><span>من البيانات إلى الاستنتاج</span></div></div>
+    <nav class="nav" id="ndiNav"><h6>ابدأ هنا</h6><a href="/library/stats/start/" data-r="start"><i style="background:var(--accent)"></i>ابدأ هنا: مسار القراءة</a><a href="/library/stats/" data-r="home"><i style="background:var(--accent)"></i>الصفحة الرئيسية للقسم</a><a href="/library/stats/glossary/" data-r="gloss"><i style="background:var(--ink-3)"></i>المصطلحات</a><a href="/library/stats/example/" data-r="example"><i style="background:var(--accent)"></i>المثال المشترك: استبيان الموظفين</a><h6>أ. فهم البيانات</h6><a href="/library/stats/why-statistics/" data-r="why"><i style="background:var(--accent)"></i>لماذا الإحصاء لمن يعمل بالبيانات؟<small>1</small></a><a href="/library/stats/measurement-levels/" data-r="levels"><i style="background:var(--accent)"></i>أنواع البيانات ومستويات القياس<small>2</small></a><a href="/library/stats/descriptive-statistics/" data-r="desc"><i style="background:var(--accent)"></i>الإحصاء الوصفي: المركز والانتشار<small>3</small></a><a href="/library/stats/exploratory-analysis/" data-r="eda"><i style="background:var(--accent)"></i>استكشاف البيانات وفحص جودتها<small>4</small></a><a href="/library/stats/probability/" data-r="prob"><i style="background:var(--accent)"></i>الاحتمال والتوزيعات الأساسية<small>5</small></a><h6>ب. جمع البيانات والتقدير</h6><a href="/library/stats/sampling/" data-r="sampling"><i style="background:var(--accent)"></i>العينات وحجمها<small>6</small></a><a href="/library/stats/survey-design/" data-r="survey"><i style="background:var(--accent)"></i>تصميم الاستبيان<small>7</small></a><a href="/library/stats/validity-reliability/" data-r="validity"><i style="background:var(--accent)"></i>الصدق والثبات<small>8</small></a><a href="/library/stats/confidence-intervals/" data-r="ci"><i style="background:var(--accent)"></i>فترات الثقة<small>9</small></a><h6>ج. الاختبار والعلاقات</h6><a href="/library/stats/p-value/" data-r="tests" class="active"><i style="background:var(--accent)"></i>اختبار الفرضيات وقيمة p<small>10</small></a><a href="/library/stats/choosing-tests/" data-r="choose"><i style="background:var(--accent)"></i>اختيار الاختبار المناسب<small>11</small></a><a href="/library/stats/regression/" data-r="reg"><i style="background:var(--accent)"></i>الارتباط والانحدار<small>12</small></a><h6>د. المراقبة والقراءة الناقدة</h6><a href="/library/stats/time-series/" data-r="ts"><i style="background:var(--accent)"></i>السلاسل الزمنية والاتجاهات<small>13</small></a><a href="/library/stats/quality-control/" data-r="spc"><i style="background:var(--accent)"></i>ضبط الجودة الإحصائي والقراءة الناقدة<small>14</small></a><h6>طبّق واختبر</h6><a href="/library/stats/quizzes/" data-r="quizzes"><i style="background:var(--gold)"></i>اختبر فهمك: بنك الأسئلة<small>Q</small></a><h6>عن القسم</h6><a href="/library/stats/references/" data-r="refs"><i style="background:var(--ink-3)"></i>المراجع</a><a href="/library/stats/limits/" data-r="limits"><i style="background:var(--warn)"></i>حدود هذا القسم<small>!</small></a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button><b id="topTitle">اختبار الفرضيات وقيمة p</b></div>
+    <main class="content" id="view"><div class="crumbs"><a href="/library/stats/">الإحصاء التطبيقي</a> › المحطة 10</div>
+ <div class="page-head"><div class="badge">10</div><div><h1>اختبار الفرضيات وقيمة p</h1><p>اختبار الفرضيات يجيب عن سؤال محدد: لو لم يكن هناك فرق حقيقي، فكم من المستغرب أن نرى فرقًا بهذا الحجم؟</p></div></div><div class="learn"><b>ما الذي ستتعلمه</b><ul>
+<li>منطق الفرضية الصفرية والبديلة.</li>
+<li>معنى قيمة p كما توضحه الجمعية الأمريكية للإحصاء.</li>
+<li>الخطأ من النوع الأول والثاني، وقوة الاختبار.</li>
+<li>الفرق بين الدلالة الإحصائية والأهمية العملية.</li></ul></div>
+
+<h2 class="h2">حكاية البداية: سيدة وثمانية أكواب من الشاي</h2>
+<div class="story"><div class="story-h">فيشر وتجربة تذوق الشاي</div>
+<p>في كتابه «تصميم التجارب» الصادر عام 1935 شرح رونالد فيشر مبادئ التجريب من خلال موقف بسيط: سيدة تقول إنها تستطيع أن تميز بالتذوق إن كان الحليب قد صُبّ في الكوب قبل الشاي أو بعده. كيف نصمم تجربة تحكم على هذا الادعاء؟ اقترح فيشر أن تُحضَّر ثمانية أكواب، أربعة بكل طريقة، وتُقدَّم لها بترتيب عشوائي، مع إخبارها بأن في الأكواب أربعة من كل نوع، وعليها أن تقسمها إلى مجموعتين من أربعة. <span class="ref">(فيشر، 1935، الفصل 2؛ فيشر، 1956، ص 1514-1521)</span></p>
+<p>ثم طرح السؤال الذي يقوم عليه الاختبار كله: لو كانت السيدة لا تميز شيئًا وتختار عشوائيًا، فما فرصة أن تصيب؟ هناك 70 طريقة لاختيار أربعة أكواب من ثمانية، واحدة منها فقط صحيحة بالكامل. فمن يخمّن يصيب الأكواب كلها مرة واحدة من كل 70 محاولة، أي باحتمال يقارب 1.4%. أما إصابة ثلاثة من أربعة مع خطأ واحد فتحدث بالتخمين بـ16 طريقة من 70، أي في أكثر من 20% من المحاولات، وإذا أضفنا إليها النتيجة الكاملة صارت 17 من 70. لذلك رأى فيشر أن النتيجة الكاملة وحدها تُعد دالة وفق عرف وصفه بأنه معتاد ومناسب، هو اعتبار 5% حدًّا للدلالة، وأن الخطأ الواحد يجعل النتيجة غير كافية. <span class="ref">(فيشر، 1956، ص 1514-1521)</span></p>
+<p>وفي الموضع نفسه صاغ فيشر فكرة لازمت الاختبارات من بعده: الفرضية الصفرية، وهي هنا أن أحكام السيدة لا تتأثر بترتيب الصب، لا تُثبت أبدًا، وإنما قد تُدحض. ولاحظ أن توسيع التجربة يجعلها أكثر حساسية: مع اثني عشر كوبًا، ستة من كل نوع، تنخفض فرصة إصابة الكل بالتخمين إلى واحد من 924. <span class="ref">(فيشر، 1956، ص 1514-1521)</span></p>
+<p>أما ما حدث في تجربة فعلية، إن كانت قد أُجريت، فمصدره روايات لاحقة. أشهرها ما أورده ديفيد سالسبورغ في كتاب عن تاريخ الإحصاء، نقلًا عن <bdi>H. Fairfield Smith</bdi> زميل فيشر، من أن السيدة هي <bdi>Muriel Bristol</bdi> وأنها أصابت الأكواب الثمانية كلها. هذه رواية متناقلة لا وثيقة، وتُذكر هنا على هذا الأساس. <span class="ref">(سالسبورغ، 2001)</span></p>
+<p>الدرس لقارئ الأرقام اليوم أن الاختبار لا يسأل مباشرة «هل السيدة قادرة على التمييز؟»، بل يسأل: لو لم تكن قادرة، فكم من المستغرب أن نرى ما رأيناه؟ وهذا هو سؤال المحطة: كيف نحكم هل الفرق أكبر مما تصنعه الصدفة، وكيف نقرأ قيمة p دون أخطائها المعتادة؟ <span class="ref">(فيشر، 1956، ص 1514-1521؛ ديز وآخرون، 2019، القسم 5.3)</span></p></div>
+
+<h2 class="h2">منطق الاختبار</h2>
+<ol>
+<li><b>الفرضية الصفرية (H₀):</b> لا فرق ولا أثر. مثلًا: نسبة الرضا متساوية في الإدارتين.</li>
+<li><b>الفرضية البديلة (H₁):</b> يوجد فرق.</li>
+<li>نحسب من البيانات <b>إحصائية اختبار</b> تقيس حجم الفرق نسبة إلى ما تتوقعه الصدفة.</li>
+<li>نحسب <b>قيمة p</b>: احتمال أن نرى فرقًا بهذا الحجم أو أكبر، لو كانت الفرضية الصفرية صحيحة.</li>
+<li>قيمة p صغيرة تعني أن البيانات لا تتسق جيدًا مع افتراض «لا فرق». <span class="ref">(ديز وآخرون، 2019، القسم 5.3؛ فريدمان وآخرون، 2007، الفصل 26، ص 477؛ نيست/سيماتك، د.ت.، القسم 7.1.3؛ القسم 7.1.3.1)</span></li>
+</ol>
+
+<div class="ex"><div class="ex-h">تجربة الشاي بخطوات الاختبار</div>
+<ul>
+<li><b>الفرضية الصفرية:</b> السيدة لا تميز، واختيارها للأكواب الأربعة عشوائي.</li>
+<li><b>إحصائية الاختبار:</b> عدد الأكواب التي أصابت فيها من الأربعة التي صُب فيها الحليب أولًا.</li>
+<li><b>قيمة p:</b> إذا أصابت الأربعة كلها، فاحتمال نتيجة بهذا القدر أو أفضل بالتخمين 1 من 70، أي نحو 0.014. وإذا أصابت ثلاثة، فاحتمال ثلاثة أو أكثر بالتخمين 17 من 70، أي نحو 0.24.</li>
+</ul>
+<p>لاحظ أن قيمة p هنا لا تحتاج إلى أي صيغة تقريبية: هي عدّ مباشر لكل النتائج الممكنة لو كانت الفرضية الصفرية صحيحة. وهذا الأسلوب في العدّ هو أساس ما يُعرف اليوم باختبار فيشر الدقيق للجداول الصغيرة. <span class="ref">(فيشر، 1956، ص 1514-1521؛ أغريستي، 1992)</span></p></div>
+
+<div class="ex"><div class="ex-h">رضا إدارتين</div>
+<p>في جهة أكبر من جهة المثال المشترك: إدارة (أ): 60% راضون من 300 مستجيب. إدارة (ب): 55% راضون من 300 مستجيب. الفرق 5 نقاط.</p>
+<ul>
+<li>النسبة المشتركة 57.5%، والخطأ المعياري للفرق = √(0.575 × 0.425 × (1/300 + 1/300)) ≈ 0.0404.</li>
+<li>إحصائية الاختبار z = 0.05 ÷ 0.0404 ≈ 1.24.</li>
+<li>قيمة p للاتجاهين ≈ <b>0.22</b>.</li>
+</ul>
+<p>معنى ذلك: لو كان الرضا متساويًا فعلًا في الإدارتين، لظهر فرق بخمس نقاط أو أكثر في أي من الاتجاهين بسبب الصدفة في نحو 22% من العينات. هذا ليس مستغربًا، فالبيانات لا تكفي للقول بوجود فرق. ولا تكفي أيضًا للقول بعدم وجوده. <span class="ref">(ديز وآخرون، 2019، القسم 6.2؛ القسم 5.3)</span></p></div>
+
+<h2 class="h2">ما الذي تعنيه قيمة p، وما الذي لا تعنيه</h2>
+<p>أصدرت الجمعية الأمريكية للإحصاء عام 2016 بيانًا عن قيمة p لكثرة سوء استخدامها، وضمّنته ستة مبادئ. نعرضها بصياغتنا: <span class="ref">(واسرشتاين ولازار، 2016، ص 129؛ ص 131)</span></p>
+<ol>
+<li>قيمة p تقيس مدى عدم اتساق البيانات مع نموذج إحصائي محدد، مثل نموذج «لا فرق». <span class="ref">(واسرشتاين ولازار، 2016، ص 131)</span></li>
+<li>قيمة p ليست احتمال أن تكون الفرضية صحيحة، وليست احتمال أن النتيجة جاءت بالصدفة وحدها. <span class="ref">(واسرشتاين ولازار، 2016، ص 131)</span></li>
+<li>لا ينبغي أن تُبنى الاستنتاجات العلمية ولا قرارات الأعمال والسياسات على تجاوز قيمة p لحد معين فقط. <span class="ref">(واسرشتاين ولازار، 2016، ص 131)</span></li>
+<li>الاستدلال السليم يتطلب الإفصاح الكامل والشفافية: كم اختبارًا أُجري، وكيف اختيرت النتائج المعروضة. <span class="ref">(واسرشتاين ولازار، 2016، ص 131)</span></li>
+<li>قيمة p والدلالة الإحصائية لا تقيسان حجم الأثر ولا أهمية النتيجة. <span class="ref">(واسرشتاين ولازار، 2016، ص 132)</span></li>
+<li>قيمة p وحدها ليست مقياسًا جيدًا للدليل على نموذج أو فرضية. <span class="ref">(واسرشتاين ولازار، 2016، ص 132)</span></li>
+</ol>
+<p><b>لماذا ليست قيمة p احتمال أن تكون الفرضية الصفرية صحيحة؟</b> لأنها تُحسب بعد أن نفترض أن الفرضية الصفرية صحيحة. في تجربة الشاي، الرقم 1 من 70 هو احتمال إصابة الأكواب كلها إذا كانت السيدة تخمّن، وليس احتمال أنها تخمّن. السؤال الثاني يحتاج إلى معلومتين لا تدخلان في حساب p: ما مدى معقولية الادعاء قبل التجربة، وما احتمال النتيجة نفسها لو كانت السيدة قادرة على التمييز فعلًا. وهذا هو خطأ قلب الاحتمال الشرطي الذي تشرحه <a href="/library/stats/probability/">محطة الاحتمالات</a> في مثال الفحص الطبي: احتمال نتيجة إيجابية إذا كان الشخص سليمًا شيء، واحتمال أنه سليم إذا كانت نتيجته إيجابية شيء آخر. <span class="ref">(واسرشتاين ولازار، 2016، ص 131؛ ديز وآخرون، 2019، القسم 3.2)</span></p>
+
+<h2 class="h2">نوعان من الخطأ</h2>
+<div class="tbl-wrap"><table>
+<tbody><tr><th></th><th>لا فرق في الحقيقة</th><th>يوجد فرق في الحقيقة</th></tr>
+<tr><td>استنتجنا وجود فرق</td><td>خطأ من النوع الأول (إنذار كاذب)، احتماله α، وغالبًا 5%</td><td>قرار صحيح</td></tr>
+<tr><td>لم نستنتج وجود فرق</td><td>قرار صحيح</td><td>خطأ من النوع الثاني (فرق فاتنا)، احتماله β</td></tr>
+</tbody></table></div>
+<p><b>قوة الاختبار</b> = 1 − β، أي احتمال أن يكشف الاختبار فرقًا موجودًا فعلًا. المعتاد استهداف 80%. القوة تزيد مع حجم العينة ومع حجم الفرق المطلوب كشفه. وتقل حين تشدد مستوى الدلالة: خفض α من 5% إلى 1% يقلل الإنذار الكاذب، لكنه يجعل كشف الفرق الحقيقي أصعب. <span class="ref">(ديز وآخرون، 2019، القسم 5.3؛ القسم 7.4؛ كوهين، 1988، الفصل 1)</span></p>
+<div class="ex"><div class="ex-h">كم نحتاج لكشف فرق بخمس نقاط؟</div>
+<p>لكشف الفرق بين 60% و55% بثقة 95% وقوة 80%، تحتاج قرابة <b>1,534 مستجيبًا في كل إدارة</b>، لا 300. لذلك كانت نتيجة المثال السابق غير حاسمة: قوة الاختبار لكشف فرق بهذا الحجم كانت نحو 24% فقط. لو كانت العينة 1,534 في كل إدارة والنسبتان كما هما، لكانت قيمة p قرابة 0.005. <span class="ref">(كوهين، 1988، الفصل 6؛ ديز وآخرون، 2019، القسم 7.4)</span></p></div>
+<p><b>لماذا لا يعني «غير دال» أنه لا فرق؟</b> لأن الاختبار مبني على منطق فيشر نفسه: الفرضية الصفرية قد تُدحض، لكنها لا تُثبت. والنتيجة غير الدالة تعني أن البيانات لم تكن كافية لاستبعاد الصدفة، وقد يكون السبب غياب الفرق، وقد يكون أن العينة أصغر من أن تكشفه. ويحذر ألتمان وبلاند من وصف الدراسة غير الدالة بأنها «سلبية»، لأن ذلك يوحي خطأً بأنها أثبتت عدم وجود فرق، في حين أن العينات كثيرًا ما تكون غير كافية والفترات واسعة. في مثال الإدارتين كانت قوة الاختبار نحو 24%، أي أن فرقًا حقيقيًا بخمس نقاط كان سيفوت الاختبار في نحو ثلاثة أرباع العينات. <span class="ref">(ألتمان وبلاند، 1995؛ فيشر، 1956، ص 1514-1521)</span></p>
+
+<h2 class="h2">الدلالة الإحصائية والأهمية العملية</h2>
+<p>مع عينات ضخمة يصبح أي فرق تافه «دالًّا إحصائيًا». فرق نقطة مئوية واحدة في نسبة الرضا (60% مقابل 61%) بين مجموعتين في كل منهما مئة ألف مراجع يعطي p أقل من 0.001، وقد لا يستحق أي قرار. لذلك اعرض دائمًا <b>حجم الأثر</b> (الفرق نفسه، أو نسبته، أو مقياسًا معياريًا) مع <b>فترة ثقته</b>، ثم احكم عمليًا: هل فرق بهذا الحجم يغير شيئًا؟ <span class="ref">(ديز وآخرون، 2019، القسم 5.3؛ فريدمان وآخرون، 2007، الفصل 29، ص 552؛ واسرشتاين ولازار، 2016، ص 132)</span></p>
+
+<h2 class="h2">مشكلة المقارنات المتعددة</h2>
+<p>إذا قارنت 20 مجموعة أو سؤالًا عند مستوى 5%، فتوقع نتيجة «دالة» واحدة تقريبًا حتى لو لم يكن هناك أي فرق حقيقي. البحث في عشرات التقسيمات حتى تظهر نتيجة دالة ثم عرضها وحدها يسمى أحيانًا «التنقيب عن الدلالة». الحل: حدد المقارنات المهمة مسبقًا، وأفصح عن عدد ما أجريت، واستخدم تصحيحًا مثل بونفيروني عند الحاجة (قسمة مستوى الدلالة على عدد المقارنات). <span class="ref">(فريدمان وآخرون، 2007، الفصل 29، ص 547؛ دن، 1961، ص 53-54؛ واسرشتاين ولازار، 2016، ص 131)</span></p>
+<p><b>لماذا يحدث هذا؟</b> مستوى 5% يعني أن كل اختبار، حين لا يوجد فرق، يعطي إنذارًا كاذبًا مرة من كل عشرين مرة تقريبًا. ومع 20 اختبارًا مستقلًا لا يوجد في أي منها فرق حقيقي، يكون احتمال أن تمر كلها دون إنذار كاذب نحو 36% فقط، أي أن احتمال ظهور نتيجة «دالة» واحدة على الأقل يقارب 64%. تصحيح بونفيروني يعالج ذلك بأن يجعل الحد لكل مقارنة 0.05 ÷ 20 = 0.0025، فيبقى احتمال الإنذار الكاذب في المجموعة كلها في حدود 5%، على حساب قوة كل اختبار منفرد. <span class="ref">(دن، 1961، ص 53-54؛ بروس وآخرون، 2020، الفصل 3)</span></p>
+
+<div class="dq"><b>جودة البيانات:</b> الاختبار يفترض أن كل استجابة مستقلة. سجلات مكررة لنفس الشخص، أو استجابات متعددة من نفس الجهاز في استبيان مفتوح، تكسر هذا الافتراض وتجعل قيمة p أصغر مما يجب. <span class="ref">(ديز وآخرون، 2019، القسم 6.2؛ داما الدولية، 2017، الفصل 13)</span></div>
+
+<h2 class="h2">تعمّق: ما الذي قالته الجمعية الأمريكية للإحصاء عام 2016، ولماذا</h2>
+<p>يبدأ تحرير البيان بسؤالين طرحهما الإحصائي <bdi>George Cobb</bdi> عام 2014 في منتدى نقاش تابع للجمعية، وأجاب عنهما بنفسه. الأول: لماذا تدرّس كليات وبرامج دراسات عليا كثيرة قيمة 0.05؟ والجواب: لأن المجتمع العلمي ومحرري المجلات ما زالوا يستخدمونها. والثاني: لماذا ما زال كثيرون يستخدمونها؟ والجواب: لأن هذا ما تعلموه في الكليات وبرامج الدراسات العليا. فالعرف يدور في حلقة مغلقة. ويذكر المحرران أن الجمعية لم تكن قد اتخذت من قبل موقفًا في مسائل محددة من الممارسة الإحصائية، فكان البيان سابقة في تاريخها. <span class="ref">(واسرشتاين ولازار، 2016، ص 129)</span></p>
+<p>والمبدأ السادس هو أكثرها اتصالًا بقراءة التقارير. فالبيان ينص على أن قيمة p قريبة من 0.05، إذا أُخذت وحدها، لا تقدم إلا دليلًا ضعيفًا ضد الفرضية الصفرية، وأن قيمة p الكبيرة نسبيًا لا تعني تأييد الفرضية الصفرية. أي أن 0.04 وحدها لا تكفي برهانًا، و0.30 لا تعني أن الفرضية الصفرية صحيحة. <span class="ref">(واسرشتاين ولازار، 2016، ص 132)</span></p>
+<p>ولم يكتف البيان بالنقد، بل أشار إلى مناهج مكملة: طرق تقدم التقدير على الاختبار مثل <a href="/library/stats/confidence-intervals/">فترات الثقة</a>، وطرق بايزية، ومقاييس بديلة للدليل مثل نسب الأرجحية، ومناهج مثل معدلات الاكتشاف الكاذب. والترجمة العملية لقارئ مبتدئ أن تُعرض النتيجة بأربعة عناصر معًا: حجم الفرق، وفترة ثقته، وعدد الاختبارات التي أُجريت، وما إذا كانت العينة كافية لكشف فرق يستحق الاهتمام. قيمة p تأتي بعد ذلك عنصرًا خامسًا، لا عنوانًا للنتيجة. <span class="ref">(واسرشتاين ولازار، 2016، ص 132؛ ديز وآخرون، 2019، القسم 5.3؛ القسم 7.4)</span></p>
+
+<h2 class="h2">أخطاء شائعة</h2>
+<ul>
+<li>قراءة p = 0.03 على أنها «احتمال 97% أن الفرضية صحيحة». <span class="ref">(واسرشتاين ولازار، 2016، ص 131)</span></li>
+<li>اعتبار p = 0.049 نتيجة مهمة وp = 0.051 لا شيء. <span class="ref">(واسرشتاين ولازار، 2016، ص 131)</span></li>
+<li>تفسير «غير دال» على أنه دليل على عدم وجود فرق، خاصة مع عينة صغيرة. <span class="ref">(ألتمان وبلاند، 1995)</span></li>
+<li>الحكم من تداخل فترتي ثقة منفصلتين بدل اختبار الفرق نفسه: التداخل البسيط لا يعني دائمًا غياب فرق دال. <span class="ref">(شنكر وجنتلمان، 2001)</span></li>
+<li>عرض قيمة p دون حجم الفرق وفترة ثقته. <span class="ref">(واسرشتاين ولازار، 2016، ص 132)</span></li>
+</ul>
+<p><b>عودة إلى تجربة الشاي:</b> صمم فيشر تجربته بحيث تكون الصدفة قابلة للعد قبل أن تبدأ السيدة التذوق، فعرف مسبقًا أن إصابة الكل بالتخمين تحدث مرة من 70، وأن خطأً واحدًا يجعل النتيجة غير كافية. وهذا ما يغيب كثيرًا عن قراءة قيمة p اليوم: هي جواب عن سؤال واحد محدد سلفًا، صيغ قبل رؤية البيانات، عن نموذج واحد للصدفة. وحين تُحسب عشرات القيم ويُعرض أصغرها، أو تُقرأ القيمة على أنها احتمال صحة الادعاء، نكون قد خرجنا عن السؤال الذي صُممت للإجابة عنه. <span class="ref">(فيشر، 1956، ص 1514-1521؛ واسرشتاين ولازار، 2016، ص 131-132)</span></p>
+<div class="callout"><b>الخلاصة:</b> قيمة p تقول كم تبدو البيانات مستغربة لو لم يكن هناك فرق، لا أكثر. اقرنها دائمًا بحجم الأثر وفترة الثقة وقوة الاختبار، وأفصح عن عدد المقارنات التي أجريتها. <span class="ref">(واسرشتاين ولازار، 2016، ص 131-132؛ ديز وآخرون، 2019، القسم 5.3؛ القسم 7.4)</span></div>
+
+<div class="srcs"><b>مراجع هذه المحطة</b><ul>
+<li>ديز، ديفيد، وتشيتينكايا-روندل، مين، وبار، كريستوفر (2019). <i>OpenIntro Statistics</i>، الطبعة الرابعة. OpenIntro.</li>
+<li>فريدمان، ديفيد، وبيساني، روبرت، وبيرفز، روجر (2007). <i>Statistics</i>، الطبعة الرابعة. W. W. Norton.</li>
+<li>واسرشتاين، رونالد، ولازار، نيكول (2016). <i>The ASA's Statement on p-Values: Context, Process, and Purpose</i>. The American Statistician، المجلد 70، العدد 2، ص 129-133.</li>
+<li>فيشر، رونالد (1935). <i>The Design of Experiments</i>. Oliver and Boyd، إدنبرة.</li>
+<li>فيشر، رونالد (1956). <i>Mathematics of a Lady Tasting Tea</i>. في: نيومان، جيمس (محرر)، <i>The World of Mathematics</i>، المجلد 3، ص 1514-1521.</li>
+<li>سالسبورغ، ديفيد (2001). <i>The Lady Tasting Tea: How Statistics Revolutionized Science in the Twentieth Century</i>. W. H. Freeman، نيويورك.</li>
+<li>أغريستي، آلان (1992). <i>A Survey of Exact Inference for Contingency Tables</i>. Statistical Science، المجلد 7، العدد 1، ص 131-153.</li>
+<li>كوهين، جاكوب (1988). <i>Statistical Power Analysis for the Behavioral Sciences</i>، الطبعة الثانية. Routledge.</li>
+<li>ألتمان، دوغلاس، وبلاند، مارتن (1995). <i>Absence of Evidence Is Not Evidence of Absence</i>. BMJ، المجلد 311، العدد 7003، ص 485.</li>
+<li>دن، أوليف جين (1961). <i>Multiple Comparisons Among Means</i>. Journal of the American Statistical Association، المجلد 56، العدد 293، ص 52-64.</li>
+<li>بروس، بيتر، وبروس، أندرو، وغيدك، بيتر (2020). <i>Practical Statistics for Data Scientists</i>، الطبعة الثانية. O'Reilly Media.</li>
+<li>شنكر، ناثانيال، وجنتلمان، جين (2001). <i>On Judging the Significance of Differences by Examining the Overlap Between Confidence Intervals</i>. The American Statistician، المجلد 55، العدد 3، ص 182-186.</li>
+<li>نيست/سيماتك (د.ت.). <i>NIST/SEMATECH e-Handbook of Statistical Methods</i>. المعهد الوطني للمعايير والتقنية، الولايات المتحدة.</li>
+<li>داما الدولية (2017). <i>DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية، الفصل 13: جودة البيانات. Technics Publications.</li>
+</ul></div><h2 class="h2">اختبر فهمك لهذه المحطة</h2>
+ <p class="small muted">10 أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p><div class="qz-list"><article class="qz-q" data-q="tests-0" data-s="tests" data-i="0">
+ <header><span class="qz-n">1</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">قيمة p = 0.03. أي قراءة صحيحة؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الفرق يساوي 3%</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لو لم يكن هناك فرق، لظهرت نتيجة بهذا التطرف أو أكثر في نحو 3% من العينات</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>احتمال أن الفرضية الصفرية صحيحة 3%</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>احتمال 97% أن الفرق مهم عمليًا</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-1" data-s="tests" data-i="1">
+ <header><span class="qz-n">2</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">فرق 5 نقاط بين إدارتين (60% و55%) بعينة 300 لكل منهما في جهة كبيرة أعطى p ≈ 0.22. ما الاستنتاج المناسب؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>يجب خفض مستوى الدلالة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لا يوجد فرق بين الإدارتين</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>البيانات لا تكفي للحكم، وقوة الاختبار لكشف فرق بهذا الحجم ضعيفة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الفرق مهم إحصائيًا</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-2" data-s="tests" data-i="2">
+ <header><span class="qz-n">3</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">مع مئة ألف في كل مجموعة، فرق نقطة مئوية واحدة في نسبة الرضا (60% و61%) أعطى p أقل من 0.001. ماذا ينقص الحكم؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>تقدير حجم الأثر وأهميته العملية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لا شيء</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>عينة أكبر</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>اختبار آخر</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-3" data-s="tests" data-i="3">
+ <header><span class="qz-n">4</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">احتمال استنتاج وجود فرق بينما لا فرق في الحقيقة يسمى:</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>خطأ من النوع الأول</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>حجم الأثر</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>خطأ من النوع الثاني</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>قوة الاختبار</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-4" data-s="tests" data-i="4">
+ <header><span class="qz-n">5</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">قارنت 20 تقسيمًا مختلفًا عند مستوى 5% فظهرت نتيجة دالة واحدة. ما الأدق؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>النتيجة مؤكدة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>نتيجة واحدة دالة متوقعة بالصدفة تقريبًا مع 20 مقارنة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>يجب نشرها وحدها</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>مستوى الدلالة غير مهم</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-5" data-s="tests" data-i="5">
+ <header><span class="qz-n">6</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">الفرضية الصفرية في مقارنة رضا إدارتين هي:</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>الفرق بينهما 5 نقاط</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>العينة ممثلة للمجتمع</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الإدارة (أ) أعلى رضا</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لا فرق في الرضا بين الإدارتين في المجتمع</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-6" data-s="tests" data-i="6">
+ <header><span class="qz-n">7</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">خفض مستوى الدلالة من 5% إلى 1% مع العينة نفسها يعني:</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>قوة أكبر لكشف الفروق الحقيقية</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>احتمال أقل للخطأ من النوع الثاني</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لا أثر على القوة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>احتمال أقل للخطأ من النوع الأول، وقوة أقل لكشف الفروق الحقيقية</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-7" data-s="tests" data-i="7">
+ <header><span class="qz-n">8</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">عينة صغيرة لم تُظهر فرقًا دالًّا، مع أن الفرق موجود فعلًا. ماذا حدث؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>قرار صحيح</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>قيمة p منخفضة جدًا</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>خطأ من النوع الثاني، غالبًا بسبب قوة منخفضة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>خطأ من النوع الأول</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-8" data-s="tests" data-i="8">
+ <header><span class="qz-n">9</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">في استبيان مفتوح أجاب بعض الأشخاص عدة مرات من الجهاز نفسه. ما أثر ذلك على اختبار الفرضية؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>يكسر افتراض استقلال الاستجابات، فتصبح قيمة p أصغر مما يجب</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>يغير المتوسط فقط ولا يغير قيمة p</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لا أثر، فالعينة الأكبر أفضل دائمًا</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>يقلل احتمال الخطأ من النوع الأول</span></button></div>
+ 
+ </article><article class="qz-q" data-q="tests-9" data-s="tests" data-i="9">
+ <header><span class="qz-n">10</span><span class="qz-topic">اختبار الفرضيات وقيمة p</span></header>
+ <p class="qz-stem">أي الإجراءات يزيد قوة الاختبار؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>خفض مستوى الدلالة إلى 1%</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>استخدام أداة قياس أقل دقة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>زيادة حجم العينة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>تقسيم العينة إلى مجموعات أصغر</span></button></div>
+ 
+ </article></div><nav class="start-next" aria-label="مسار القراءة"><a href="/library/stats/start/">مسار القراءة: المحطة 10 من 14</a><a class="btn-start" href="/library/stats/choosing-tests/">المحطة التالية: اختيار الاختبار المناسب</a></nav><p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="/library/stats/confidence-intervals/">فترات الثقة</a></p></main>
+    <noscript><p class="small muted">الاختبارات التفاعلية والأدوات تحتاج إلى تفعيل JavaScript في المتصفح، والنص كاملًا معروض أعلاه.</p></noscript>
+  </div>
+</div>
+</div></section>
+
+<script src="/library/stats/data.js?v=fd5ab7e38c"></script>
+<script src="/library/stats/stats.js?v=0827dcd93b"></script>
+
+<script src="/assets/app.js?v=ccfba9d9ce"></script>
+<script>Site.init({ base: "/" });</script>
+</body>
+</html>

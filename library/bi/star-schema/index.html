@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة · ذكاء الأعمال | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="جداول النظام صُممت لتسجيل العمليات، لا للإجابة عن أسئلة الإدارة. النمذجة البُعدية تعيد ترتيب البيانات نفسها حول ما يُقاس وما يصفه، فيصبح السؤال التحليلي استعلامًا بسيطًا.">
+<link rel="canonical" href="https://albashairalawad.com/library/bi/star-schema/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة · ذكاء الأعمال | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="جداول النظام صُممت لتسجيل العمليات، لا للإجابة عن أسئلة الإدارة. النمذجة البُعدية تعيد ترتيب البيانات نفسها حول ما يُقاس وما يصفه، فيصبح السؤال التحليلي استعلامًا بسيطًا.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/bi/star-schema/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المكتبة المعرفية — البشير العوض">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=bcd5ebfb2c">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة", "description": "جداول النظام صُممت لتسجيل العمليات، لا للإجابة عن أسئلة الإدارة. النمذجة البُعدية تعيد ترتيب البيانات نفسها حول ما يُقاس وما يصفه، فيصبح السؤال التحليلي استعلامًا بسيطًا.", "url": "https://albashairalawad.com/library/bi/star-schema/", "inLanguage": "ar", "learningResourceType": "درس", "position": 4, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-20", "isPartOf": {"@id": "https://albashairalawad.com/library/bi/#section"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "ذكاء الأعمال", "item": "https://albashairalawad.com/library/bi/"}, {"@type": "ListItem", "position": 4, "name": "النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة", "item": "https://albashairalawad.com/library/bi/star-schema/"}]}, {"@type": "LearningResource", "@id": "https://albashairalawad.com/library/bi/#section", "name": "ذكاء الأعمال لمن يعمل بالبيانات", "url": "https://albashairalawad.com/library/bi/", "inLanguage": "ar", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}}]}</script>
+</head>
+<body>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › ذكاء الأعمال</div>
+  <h1>ذكاء الأعمال لمن يعمل بالبيانات</h1>
+  <p class="sec-sub">مسار تعليمي مجاني لمن يبدأ: كيف يتحول سؤال العمل إلى بيانات منظمة ومقاييس واضحة التعريف، ثم إلى لوحة معلومات يثق بها من يقرؤها.
+  المفاهيم هنا مستقلة عن الأدوات، وكل محطة تشرح فكرة واحدة مع مثال توضيحي محلول وأسئلة لاختبار الفهم.
+  المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة، والأرقام في الأمثلة توضيحية لا تصف جهة حقيقية.</p>
+  <p class="sec-sub" style="margin-top:8px">المصادر: كتب ومراجع منشورة في النمذجة البعدية وتصميم لوحات المعلومات وحوكمة البيانات، وأدلة رسمية. لكل فقرة مرجعها، والقائمة كاملة في <a href="/library/bi/references/">صفحة المراجع</a>.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand"><div class="mark">ذ</div><div><b>ذكاء الأعمال</b><span>من سؤال العمل إلى القرار</span></div></div>
+    <nav class="nav" id="ndiNav"><h6>ابدأ هنا</h6><a href="/library/bi/start/" data-r="start"><i style="background:var(--accent)"></i>ابدأ هنا: مسار القراءة</a><a href="/library/bi/" data-r="home"><i style="background:var(--accent)"></i>الصفحة الرئيسية للقسم</a><a href="/library/bi/glossary/" data-r="gloss"><i style="background:var(--ink-3)"></i>المصطلحات</a><a href="/library/bi/example/" data-r="example"><i style="background:var(--accent)"></i>المثال المشترك: لوحة دوران الموظفين</a><h6>أ. من السؤال إلى البيانات</h6><a href="/library/bi/what-is-bi/" data-r="what"><i style="background:var(--accent)"></i>ما ذكاء الأعمال، وأنواع التحليلات<small>1</small></a><a href="/library/bi/requirements/" data-r="reqs"><i style="background:var(--accent)"></i>من سؤال العمل إلى المتطلب<small>2</small></a><a href="/library/bi/data-preparation/" data-r="prep"><i style="background:var(--accent)"></i>مصادر البيانات وتجهيزها<small>3</small></a><h6>ب. النمذجة</h6><a href="/library/bi/star-schema/" data-r="dim" class="active"><i style="background:var(--accent)"></i>النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة<small>4</small></a><a href="/library/bi/advanced-dimensions/" data-r="dims2"><i style="background:var(--accent)"></i>الأبعاد المتقدمة: التغير البطيء والهرميات وبُعد التاريخ<small>5</small></a><a href="/library/bi/measures/" data-r="measures"><i style="background:var(--accent)"></i>المقاييس: ما يُجمع وما لا يُجمع<small>6</small></a><h6>ج. القياس والعرض</h6><a href="/library/bi/kpi-design/" data-r="kpi"><i style="background:var(--accent)"></i>تصميم مؤشرات الأداء<small>7</small></a><a href="/library/bi/choosing-charts/" data-r="charts"><i style="background:var(--accent)"></i>اختيار الرسم المناسب<small>8</small></a><a href="/library/bi/dashboard-design/" data-r="dash"><i style="background:var(--accent)"></i>مبادئ تصميم لوحات المعلومات<small>9</small></a><h6>د. السرد والحوكمة</h6><a href="/library/bi/data-storytelling/" data-r="narrative"><i style="background:var(--accent)"></i>السرد القصصي بالبيانات<small>10</small></a><a href="/library/bi/reporting-errors/" data-r="errors"><i style="background:var(--accent)"></i>أخطاء التقارير الشائعة<small>11</small></a><a href="/library/bi/bi-governance/" data-r="gov"><i style="background:var(--accent)"></i>حوكمة ذكاء الأعمال<small>12</small></a><h6>طبّق واختبر</h6><a href="/library/bi/quizzes/" data-r="quizzes"><i style="background:var(--gold)"></i>اختبر فهمك: بنك الأسئلة<small>Q</small></a><h6>عن القسم</h6><a href="/library/bi/references/" data-r="refs"><i style="background:var(--ink-3)"></i>المراجع</a><a href="/library/bi/limits/" data-r="limits"><i style="background:var(--warn)"></i>حدود هذا القسم<small>!</small></a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button><b id="topTitle">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</b></div>
+    <main class="content" id="view"><div class="crumbs"><a href="/library/bi/">ذكاء الأعمال</a> › المحطة 4</div>
+ <div class="page-head"><div class="badge">4</div><div><h1>النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</h1><p>جداول النظام صُممت لتسجيل العمليات، لا للإجابة عن أسئلة الإدارة. النمذجة البُعدية تعيد ترتيب البيانات نفسها حول ما يُقاس وما يصفه، فيصبح السؤال التحليلي استعلامًا بسيطًا.</p></div></div><div class="learn"><b>ما الذي ستتعلمه</b><ul>
+<li>الفرق بين جدول الحقائق وجدول البُعد، ولماذا يُرسم النموذج على هيئة نجمة.</li>
+<li>الخطوات الأربع لتصميم نموذج بُعدي، وتطبيقها على لوحة دوران الموظفين.</li>
+<li>معنى الحبيبية، ولماذا يُفسد خلطُ مستويين من التفصيل في جدول واحد كلَّ مجموع يُبنى عليه.</li></ul></div>
+
+<h2 class="h2">مدرستان لسؤال واحد</h2>
+<div class="story"><div class="story-h">إنمون وكيمبال: ما الذي يحسّنه كل منهما</div>
+<p>في مطلع التسعينيات كانت المؤسسات تملك أنظمة تشغيلية كثيرة، لكل نظام جداوله وتعريفاته، وكان السؤال المطروح: كيف نبني مخزنًا واحدًا يخدم قرارات الإدارة دون أن نثقل الأنظمة التي تخدم العمليات اليومية. يذكر دانيال باور في تأريخه لأنظمة دعم القرار أن بيل إنمون ورالف كيمبال بدآ منذ نحو عام 1990 يروّجان لبناء هذه الأنظمة على قواعد البيانات العلائقية، ثم ارتبط اسم كل منهما ببنية مختلفة للمستودع <span class="ref">(باور، 2003؛ كيمبال وروس، 2013، الفصل 1، ص 28)</span>.</p>
+<p>أصدر إنمون كتابه <bdi>Building the Data Warehouse</bdi> عام 1992، ويعرّف مستودع البيانات في طبعته الرابعة بأنه مجموعة بيانات موجهة نحو الموضوعات، متكاملة، غير متطايرة، ومتغيرة مع الزمن، تدعم قرارات الإدارة. ومن هذه الصفات التكامل، أي أن يتفق كل ما في المستودع على تعريف واحد للعميل والموظف والمنتج قبل أن يُعرض على أحد. وفي البنية التي تُنسب إليه، المعروفة بمصنع المعلومات المؤسسي، تستقر البيانات الذرية في قاعدة مُطبَّعة بالشكل الطبيعي الثالث، ثم تُغذّى منها مستودعات إدارية فرعية تكون في الغالب بُعدية البنية وتحمل بيانات مجمّعة، وقد يستعلم المستخدمون المستودع المركزي نفسه <span class="ref">(إنمون، 1992؛ إنمون، 2005، الفصل 2؛ كيمبال وروس، 2013، الفصل 1، ص 28)</span>.</p>
+<p>بعد أربع سنوات أصدر كيمبال الطبعة الأولى من <bdi>The Data Warehouse Toolkit</bdi> عام 1996، وبدأ من طرف آخر: ما الذي يحتاجه من سيقرأ البيانات. هدفه المعلن أن تُقدَّم البيانات بصورة يفهمها مستخدم العمل، وأن تُجاب استعلاماته بسرعة. لذلك تُخزَّن البيانات الذرية التفصيلية مباشرة في مخططات بُعدية، ويتحقق التكامل عبر أبعاد موحدة تشترك فيها كل الجداول، فيُبنى المستودع على مراحل، عملية أعمال بعد أخرى <span class="ref">(كيمبال وروس، 2002؛ كيمبال وروس، 2013، الفصل 1، ص 7 و21-22)</span>.</p>
+<p>دار بين المدرستين جدل طويل، ووصف كيمبال وروس الشكلَ الأكثر تطرفًا من بنية إنمون بأنه غير عملي «في رأينا»، لكنهما في الفصل نفسه قالا إنهما لا يريدان إذكاء الخلاف الفلسفي، وعرضا بنية هجينة تجمع مخزنًا مُطبَّعًا في الخلف وطبقة عرض بُعدية في الأمام <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 26 و29)</span>.</p>
+<p>القراءة المنصفة أن المدرستين لا تختلفان على وجوب التكامل ولا على وجوب سهولة الاستخدام، بل على ترتيب الأولوية ومكان تحقيق كل منهما: إنمون يضمن التكامل في طبقة مُطبَّعة مركزية قبل أي عرض، وكيمبال يضمنه في أبعاد موحدة داخل النموذج الذي يقرؤه المستخدم مباشرة. وفي الحالتين يكثر أن تكون الطبقة التي يقرأ منها المستخدم بُعدية. فما هذا النموذج، ولماذا يلتقي عنده الطرفان في طبقة العرض؟ <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 28-29؛ شاردا وآخرون، 2020، القسم 3-4)</span>.</p></div>
+
+<h2 class="h2">لماذا لا نحلل من جداول النظام مباشرة؟</h2>
+<p>نظام الموارد البشرية الذي يسجّل التعيينات والإنهاءات والنقل صُمم لتسجيل عملية واحدة في كل مرة بسرعة ودون تكرار. لذلك تتوزع بياناته على جداول كثيرة مُطبَّعة <span class="en">(Normalized)</span>: جدول للموظفين، وآخر للوظائف، وثالث للإدارات، ورابع لحركات الخدمة، يربط بينها عشرات المفاتيح. التطبيع <span class="en">(Normalization)</span> يعني أن تُخزَّن كل معلومة في مكان واحد فقط، فإذا تغير اسم إدارة عُدّل في صف واحد. هذا مناسب لإدخال البيانات، لكنه يجعل سؤالًا بسيطًا مثل «كم موظفًا ترك الإدارة الميدانية طوعًا هذا العام» يحتاج إلى ربط جداول كثيرة بشروط دقيقة <span class="ref">(داما الدولية، 2017، الفصل 5؛ كيمبال وروس، 2013، الفصل 1، ص 8)</span>.</p>
+<p>يصف كيمبال وروس النماذج المُطبَّعة بأنها شديدة التعقيد لاستعلامات ذكاء الأعمال، وأن المستخدمين لا يستطيعون فهمها ولا التنقل فيها ولا تذكرها. والنمذجة البُعدية <span class="en">(Dimensional Modeling)</span> جواب على هذه المشكلة: تُعيد ترتيب البيانات نفسها حول هدفين، أن يفهمها مستخدم العمل، وأن تُجاب استعلاماته بسرعة. هي إذن طريقة عرض، لا مصدر بيانات جديد <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 7-8)</span>.</p>
+<p>وقبل كيمبال بثلاث سنوات نشر إدغار كود وزميلاه ورقة عن المعالجة التحليلية الفورية <span class="en">(OLAP)</span> وضعوا فيها اثنتي عشرة قاعدة، أولاها «العرض المفاهيمي متعدد الأبعاد». الفكرة المشتركة أن مستخدم العمل يفكر في أرقامه عبر أبعاد: المبيعات حسب المنطقة والشهر والمنتج، والإنهاءات حسب الإدارة والسبب والسنة <span class="ref">(كود وآخرون، 1993)</span>.</p>
+
+<h2 class="h2">الحقيقة والبُعد</h2>
+<p>النموذج البُعدي يقسم البيانات إلى نوعين من الجداول. <b>جدول الحقائق</b> <span class="en">(Fact Table)</span> يخزّن قياسات الأداء الناتجة عن أحداث عملية الأعمال، وكل صف فيه يقابل حدث قياس واحدًا: إنهاء خدمة موظف، أو تعيين، أو رصيد موظفين في نهاية شهر. والقيم الرقمية في هذا الصف تُسمى <b>الحقائق</b> <span class="en">(Facts)</span>، وأنفعها ما كان رقميًا يمكن جمعه <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 10-11)</span>.</p>
+<p><b>جدول البُعد</b> <span class="en">(Dimension Table)</span> يحمل السياق الوصفي للحدث: من الموظف، وفي أي إدارة، وما نوع عقده، ومتى وقع الحدث، ولماذا. جداول الأبعاد أقل صفوفًا من جداول الحقائق لكنها عريضة، وقد يحمل البُعد الواحد خمسين إلى مئة سمة. ويصف كيمبال وروس سمات البُعد بأنها «كلمات حسب» في طلب التقرير: الإنهاءات <b>حسب</b> الإدارة، <b>حسب</b> نوع العقد، <b>حسب</b> الشهر. كل كلمة بعد «حسب» عمود في بُعد <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 13)</span>.</p>
+<p>قد يبدو الفصل بين الحقيقة والبُعد واضحًا، لكن الحالات الحدّية كثيرة. القاعدة العملية أن القيمة الرقمية المتصلة التي تتغير مع كل حدث حقيقة، مثل مدة الخدمة بالأشهر عند الإنهاء، أما القيمة الرقمية المأخوذة من قائمة صغيرة ثابتة فهي غالبًا سمة بُعد، مثل الدرجة الوظيفية. والنص لا يوضع في جدول الحقائق إلا إذا كان فريدًا لكل صف، وإلا فمكانه البُعد <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 11-12 و15)</span>.</p>
+
+<h2 class="h2">مخطط النجمة</h2>
+<p>حين يُبنى النموذج البُعدي في قاعدة بيانات علائقية يُسمى <b>مخطط النجمة</b> <span class="en">(Star Schema)</span>: جدول حقائق في الوسط، تحيط به جداول الأبعاد، ويرتبط كل بُعد بجدول الحقائق بمفتاح واحد. اسم «النجمة» وصف للشكل حين يُرسم، والمهم فيه أن أي سؤال يمر عبر قفزة واحدة من البُعد إلى الحقيقة <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 8 و16)</span>.</p>
+<svg viewBox="0 0 360 230" role="img" aria-label="مخطط نجمة لجدول حقائق الإنهاءات وأربعة أبعاد" style="max-width:100%;height:auto;display:block;margin:0 auto">
+<g fill="none" stroke="currentColor" stroke-width="1.2">
+<line x1="125" y1="60" x2="140" y2="90"></line><line x1="235" y1="60" x2="220" y2="90"></line><line x1="125" y1="170" x2="140" y2="140"></line><line x1="235" y1="170" x2="220" y2="140"></line>
+<rect x="15" y="20" width="110" height="40" rx="6"></rect><rect x="235" y="20" width="110" height="40" rx="6"></rect>
+<rect x="15" y="170" width="110" height="40" rx="6"></rect><rect x="235" y="170" width="110" height="40" rx="6"></rect>
+<rect x="115" y="90" width="130" height="50" rx="6" stroke="var(--accent, currentColor)" stroke-width="2"></rect>
+</g>
+<g fill="currentColor" font-size="13" text-anchor="middle">
+<text x="180" y="112">حقيقة الإنهاءات</text><text x="180" y="130" font-size="11">صف لكل إنهاء خدمة</text>
+<text x="70" y="45">بُعد التاريخ</text><text x="290" y="45">بُعد الموظف</text>
+<text x="70" y="195">بُعد الإدارة</text><text x="290" y="195">بُعد سبب الإنهاء</text>
+</g></svg>
+<p class="small muted">مخطط توضيحي: جدول حقائق الإنهاءات في الوسط، وكل بُعد يرتبط به بمفتاح واحد <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 16)</span>.</p>
+<p>جداول الأبعاد في مخطط النجمة <b>غير مُطبَّعة</b> عمدًا <span class="en">(Denormalized)</span>: بُعد الإدارة يحمل اسم الإدارة واسم القطاع الذي تتبعه واسم الجهة في صف واحد، ولو تكرر اسم القطاع في صفوف كثيرة. السبب أن جداول الأبعاد صغيرة مقارنة بجدول الحقائق، فتوفير المساحة بتطبيعها لا يكاد يُذكر، بينما يدفع المستخدم ثمن كل ربط إضافي فهمًا وسرعة. ولهذا ينصح كيمبال وروس بمبادلة مساحة البُعد بالبساطة وسهولة الوصول في أغلب الحالات <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 15)</span>.</p>
+<p>إذا طُبِّع البُعد فقُسمت الإدارة والقطاع والجهة إلى جداول متسلسلة، صار المخطط <b>مخطط ندفة الثلج</b> <span class="en">(Snowflake Schema)</span>. هذا الشكل يمثل الهرمية تمثيلًا دقيقًا، لكنه يصعب على المستخدم فهمه والتنقل فيه وقد يبطئ الاستعلام، والبُعد المسطح يحمل المعلومات نفسها تمامًا <span class="ref">(مجموعة كيمبال، بلا تاريخ، <bdi>Snowflaked Dimensions</bdi>؛ كيمبال وروس، 2013، الفصل 3)</span>.</p>
+
+<h2 class="h2">الخطوات الأربع</h2>
+<p>يقترح كيمبال وروس أربع خطوات لتصميم أي نموذج بُعدي، بالترتيب نفسه في كل مرة <span class="ref">(كيمبال وروس، 2013، الفصل 3؛ كيمبال وآخرون، 2008، الفصل 6)</span>:</p>
+<ol>
+<li><b>اختر عملية الأعمال</b> <span class="en">(Business Process)</span>: نشاط تشغيلي يولّد أحداثًا تُقاس، مثل إنهاء الخدمة، لا قسمًا إداريًا ولا تقريرًا.</li>
+<li><b>أعلن الحبيبية</b> <span class="en">(Grain)</span>: ماذا يمثل الصف الواحد في جدول الحقائق بالضبط.</li>
+<li><b>حدّد الأبعاد</b>: ما الذي يصف الحدث، أي «كلمات حسب».</li>
+<li><b>حدّد الحقائق</b>: ما الذي يُقاس في الحدث، ويجب أن يكون منطبقًا على مستوى الحبيبية المعلنة. <span class="ref">(كيمبال وروس، 2013، الفصل 3؛ مجموعة كيمبال، بلا تاريخ، <bdi>Four-Step Dimensional Design Process</bdi>)</span></li>
+</ol>
+<p>الترتيب ليس شكليًا. الحبيبية تأتي قبل الأبعاد والحقائق لأنها هي التي تحدد ما يمكن أن يصف الصف وما يمكن أن يُقاس فيه. إذا قلت «صف لكل إنهاء خدمة» فبُعد الموظف ممكن، لأن لكل إنهاء موظفًا واحدًا. أما إذا قلت «صف لكل إدارة في كل شهر» فلا مكان لبُعد الموظف، لأن الصف يلخص موظفين كثيرين <span class="ref">(كيمبال وروس، 2013، الفصل 3؛ كيمبال، 2003)</span>.</p>
+<div class="ex"><div class="ex-h">تصميم نجمة الإنهاءات للوحة دوران الموظفين (مثال توضيحي)</div>
+<p>الجهة في المثال الجاري تريد أن تعرف أين يرتفع الدوران، وهل يتزايد، وما الذي يسبقه. نطبق الخطوات الأربع على أول عملية:</p>
+<ul>
+<li><b>العملية:</b> إنهاء الخدمة، كما يسجلها نظام الموارد البشرية.</li>
+<li><b>الحبيبية:</b> صف واحد لكل حدث إنهاء خدمة. في سنة المثال يعني ذلك 132 صفًا: 48 من الإدارة الكبرى، و70 من الميدانية، و14 من الصغرى.</li>
+<li><b>الأبعاد:</b> تاريخ الإنهاء، والموظف (ومنه الدرجة ونوع العقد من نظام الرواتب)، والإدارة، وسبب الإنهاء (طوعي أو غير طوعي، ثم السبب التفصيلي).</li>
+<li><b>الحقائق:</b> عدد الإنهاءات (قيمته 1 في كل صف)، ومدة الخدمة بالأشهر عند الإنهاء.</li>
+</ul>
+<p>بهذا التصميم يصبح سؤال «كم إنهاءً طوعيًا في الإدارة الميدانية» عدًّا لصفوف تحقق شرطين في بُعدين، وجوابه 52. وسؤال «متوسط مدة الخدمة عند الاستقالة حسب نوع العقد» يصبح استعلامًا بسيطًا بلا ربط معقد <span class="ref">(كيمبال وروس، 2013، الفصل 3؛ مجموعة كيمبال، بلا تاريخ، <bdi>Transaction Fact Tables</bdi>)</span>.</p></div>
+
+<h2 class="h2">ثلاثة أنواع لجداول الحقائق</h2>
+<p>يرى كيمبال وروس أن حبيبية أي جدول حقائق تقع في واحدة من ثلاث فئات، ولكل فئة سؤال تجيبه بطبيعتها <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 12؛ الفصل 4)</span>:</p>
+<ul>
+<li><b>جدول المعاملات</b> <span class="en">(Transaction Fact Table)</span>: صف لكل حدث في لحظة ومكان محددين، ولا يُكتب صف إلا إذا وقع حدث. هو أكثر الجداول تفصيلًا ومرونة في التقطيع، مثل نجمة الإنهاءات السابقة.</li>
+<li><b>جدول اللقطة الدورية</b> <span class="en">(Periodic Snapshot)</span>: صف يلخص الحالة في نهاية فترة منتظمة، والحبيبية فيه هي الفترة لا الحدث. ويُكتب الصف لكل فترة ولو لم يحدث شيء.</li>
+<li><b>جدول اللقطة المتراكمة</b> <span class="en">(Accumulating Snapshot)</span>: صف لكل عنصر يمر بمراحل متوقعة من بداية إلى نهاية، يُحدَّث كلما انتقل العنصر إلى مرحلة، ويحمل تاريخًا لكل محطة ومددًا بين المراحل. <span class="ref">(مجموعة كيمبال، بلا تاريخ، <bdi>Transaction Fact Tables</bdi>؛ <bdi>Periodic Snapshot Fact Tables</bdi>؛ <bdi>Accumulating Snapshot Fact Tables</bdi>)</span></li>
+</ul>
+<p>وهناك حالة خاصة تُسمى <b>جدول الحقائق بلا حقائق</b> <span class="en">(Factless Fact Table)</span>: صف يسجل أن عدة كيانات اجتمعت في لحظة، دون قيمة رقمية تُقاس، مثل حضور موظف دورة تدريبية. ويفيد هذا النوع أيضًا في معرفة ما لم يحدث، بطرح ما وقع فعلًا من قائمة كل ما كان يمكن أن يقع <span class="ref">(مجموعة كيمبال، بلا تاريخ، <bdi>Factless Fact Tables</bdi>)</span>.</p>
+<div class="ex"><div class="ex-h">ثلاث حبيبيات للوحة واحدة (مثال توضيحي)</div>
+<p>لوحة الدوران لا تكفيها نجمة واحدة، لأن الدوران نسبة بسطها أحداث ومقامها حالة:</p>
+<ul>
+<li><b>الإنهاءات:</b> جدول معاملات، صف لكل إنهاء (132 صفًا في السنة).</li>
+<li><b>التعيينات:</b> جدول معاملات، صف لكل تعيين (120 صفًا: 54 و54 و12).</li>
+<li><b>رصيد الموظفين:</b> لقطة دورية، صف لكل موظف في نهاية كل شهر. الجهة في بداية السنة 1200 موظف وفي نهايتها 1188، فكل لقطة شهرية تضم قرابة 1200 صف.</li>
+</ul>
+<p>معدل الدوران في المثال يُحسب بقسمة الإنهاءات (من الجدول الأول) على متوسط الرصيد (من الثالث)، فيخرج للجهة كلها 132 ÷ 1194 ≈ 11.06%. لا يمكن أن يأتي البسط والمقام من جدول واحد، لأن أحدهما يعد أحداثًا والآخر يصف حالة. وتشرح <a href="/library/bi/measures/">محطة المقاييس</a> لماذا لا يُجمع الرصيد عبر الأشهر كما تُجمع الإنهاءات <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 12؛ مجموعة كيمبال، بلا تاريخ، <bdi>Periodic Snapshot Fact Tables</bdi>)</span>.</p></div>
+<p>حين تتعدد جداول الحقائق يصبح السؤال: كيف تتفق؟ جواب كيمبال أن تشترك في أبعاد موحدة <span class="en">(Conformed Dimensions)</span>، أي جداول بُعد بالأسماء والمحتوى نفسه، فيُعرض الإنهاء والتعيين والرصيد على صفوف الإدارة نفسها في تقرير واحد. ويُرسم ذلك في <b>مصفوفة الناقل</b> <span class="en">(Bus Matrix)</span>: صفوفها عمليات الأعمال وأعمدتها الأبعاد، وتُبنى صفًا بعد صف <span class="ref">(مجموعة كيمبال، بلا تاريخ، <bdi>Conformed Dimensions</bdi>؛ <bdi>Enterprise Data Warehouse Bus Matrix</bdi>)</span>.</p>
+<div class="tbl-wrap"><table>
+<tbody><tr><th>العملية</th><th>التاريخ</th><th>الموظف</th><th>الإدارة</th><th>سبب الإنهاء</th></tr>
+<tr><td>الإنهاءات</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>التعيينات</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>رصيد نهاية الشهر</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+</tbody></table></div>
+<p class="small muted">مصفوفة ناقل توضيحية للمثال الجاري. الأعمدة المشتركة بين أكثر من صف هي الأبعاد التي يجب أن تُوحَّد <span class="ref">(كيمبال وروس، 2013، الفصل 4)</span>.</p>
+
+<h2 class="h2">تعمّق: الحبيبية، السطر الذي يحمل النموذج كله</h2>
+<p>الحبيبية <span class="en">(Grain)</span> هي مستوى التفصيل الذي يمثله الصف الواحد في جدول الحقائق، ويشترط كيمبال وروس أن تكون كل صفوف الجدول على حبيبية واحدة. كتب كيمبال في مقال عن إعلان الحبيبية أن التصميم كله يقوم على رمل متحرك إذا لم تُعرَّف الحبيبية بوضوح، وأن الحقائق التي لا تنطبق على الحبيبية المعلنة تنتج نتائج عبثية لا فائدة منها <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 10-11؛ كيمبال، 2003)</span>.</p>
+<p>لماذا بهذه الحدة؟ لأن كل عملية تجميع في التقرير تفترض ضمنًا أن الصفوف متجانسة. حين تجمع عمود «عدد الإنهاءات» فأنت تفترض أن كل صف إنهاء واحد. فإذا أُدخل في الجدول نفسه صف إضافي يلخص إنهاءات شهر كامل لإدارة ما، كأن يُرحَّل رقم شهري من جدول قديم، فإن المجموع يعد ذلك الشهر مرتين دون أن يظهر في التقرير أي أثر للخطأ <span class="ref">(كيمبال، 2003؛ كيمبال وروس، 2013، الفصل 1، ص 11)</span>.</p>
+<p>واعتنى إنمون بالمسألة نفسها من زاوية التخزين، فخصص للحبيبية قسمًا في فصل بيئة المستودع: كلما زاد التفصيل زادت الأسئلة الممكنة وزاد الحجم، وكلما زاد التلخيص قلّ الحجم وضاقت الأسئلة. والمدرستان تتفقان هنا على أن التفصيل الذري هو الأساس الذي لا يُستغنى عنه، وإن اختلفتا في الطبقة التي يُحفظ فيها <span class="ref">(إنمون، 2005، الفصل 2، القسم 2.4؛ كيمبال وروس، 2013، الفصل 1، ص 21-22 و28)</span>.</p>
+<div class="ex"><div class="ex-h">حين تتسرب حبيبية أعلى إلى جدول أدنى (مثال توضيحي)</div>
+<p>نتائج استبيان الرضا في المثال الجاري متاحة على مستوى الإدارة فقط، ولا تُربط بالأفراد أبدًا. افترض أن مصممًا أضاف «نسبة رضا الإدارة» عمودًا في جدول الإنهاءات حتى يضعها بجانب الدوران. القيمة صحيحة في كل صف، لكنها لا تنطبق على الحبيبية: هي صفة للإدارة، لا للإنهاء.</p>
+<p>النتيجة تظهر عند أول تجميع. متوسط هذا العمود على مستوى الجهة يحسب رضا كل إدارة بعدد من تركوها: الميدانية تظهر في 70 صفًا من 132، أي نحو 53% من الوزن، مع أن متوسط حصتها من الموظفين نحو 32.8%. الرقم الناتج ليس متوسط رضا الجهة ولا متوسط رضا الإدارات، بل متوسط مرجح بعدد المغادرين، لا يقصده أحد. المكان الصحيح للرضا بُعد الإدارة، أو جدول حقائق مستقل حبيبيته «إدارة في سنة» <span class="ref">(كيمبال، 2003؛ كيمبال وروس، 2013، الفصل 1، ص 11)</span>.</p></div>
+<p>لهذا تُكتب الحبيبية جملة صريحة في توثيق كل جدول حقائق، بلغة العمل لا بلغة الأعمدة: «صف واحد لكل حدث إنهاء خدمة لموظف مسجل في نظام الموارد البشرية، أي دون المتعاقدين، بتاريخ آخر يوم عمل». هذه الجملة هي ما يرجع إليه من يبني تقريرًا بعد سنتين ولا يعرف من صمم الجدول، ولذلك هي جزء من البيانات الوصفية للمستودع، كما تشرح <a href="/library/governance/#mcm">صفحة البيانات الوصفية</a> <span class="ref">(كيمبال، 2003؛ داما الدولية، 2017، الفصل 12)</span>.</p>
+
+<div class="dq"><b>جودة البيانات:</b> النموذج البُعدي لا يصلح بيانات خاطئة، لكنه يكشفها. صف إنهاء بلا إدارة، أو موظف يظهر في رصيد شهرين بعد تاريخ إنهائه، أو تاريخ إنهاء يسبق تاريخ التعيين، كلها تظهر حين تُربط الحقائق بالأبعاد. ولذلك تُعرَّف قواعد الاكتمال والاتساق لمفاتيح الأبعاد قبل التحميل، وتُرصد الصفوف التي تفشل فيها بدل حذفها بصمت. راجع <a href="/library/governance/#dq">أبعاد جودة البيانات</a> <span class="ref">(داما الدولية، 2017، الفصل 13؛ كيمبال وكاسيرتا، 2004، الفصل 4)</span>.</div>
+
+<h2 class="h2">أخطاء شائعة</h2>
+<ul>
+<li>البدء بالتقرير المطلوب بدل عملية الأعمال، فيُبنى جدول لكل تقرير ولا يتفق جدولان.</li>
+<li>ترك الحبيبية دون إعلان، أو خلط صفوف تفصيلية وصفوف ملخصة في جدول واحد.</li>
+<li>وضع سمة وصفية في جدول الحقائق، أو حقيقة متغيرة في جدول البُعد.</li>
+<li>تطبيع الأبعاد إلى سلاسل جداول توفيرًا لمساحة لا تُذكر، على حساب فهم المستخدم.</li>
+<li>بناء نسخة خاصة من بُعد الإدارة لكل جدول حقائق، فتختلف أسماء الإدارات بين التقارير.</li>
+<li>محاولة حساب نسبة من جدول واحد بينما بسطها ومقامها من حبيبيتين مختلفتين. <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 11-15؛ مجموعة كيمبال، بلا تاريخ، <bdi>Conformed Dimensions</bdi>؛ كيمبال، 2003)</span></li>
+</ul>
+
+<h2 class="h2">عودة إلى إنمون وكيمبال</h2>
+<p>ما رأيته في هذه المحطة يفسر لماذا يلتقي الطرفان غالبًا عند نموذج بُعدي في الطبقة التي يقرأ منها المستخدم. جدول الإنهاءات بحبيبية معلنة وأبعاد مسطحة يجيب عن أسئلة الإدارة دون وسيط، وهذا ما أراده كيمبال. والأبعاد الموحدة التي تربط الإنهاءات بالتعيينات والرصيد هي التكامل الذي أصر عليه إنمون، ولكن في موضع آخر. الخلاف الباقي سؤال تصميم مشروع: أين يُضمن التكامل أولًا، وكم طبقة تُبنى قبل أن يرى المستخدم أول تقرير. والبنية الهجينة التي عرضها كيمبال وروس نفساهما تُظهر أن الاختيار بين الطرفين ليس قسمة حادة <span class="ref">(كيمبال وروس، 2013، الفصل 1، ص 21-22 و28-29؛ إنمون، 2005، الفصل 2)</span>.</p>
+
+<div class="callout"><b>الخلاصة:</b> النموذج البُعدي يرتب البيانات حول حدث يُقاس (جدول الحقائق) وسياق يصفه (جداول الأبعاد)، ويُرسم نجمة يصل فيها كل سؤال إلى الأرقام بقفزة واحدة. ابدأ بعملية الأعمال، ثم أعلن الحبيبية جملة صريحة، ثم الأبعاد، ثم الحقائق. وما لا ينطبق على الحبيبية لا يدخل الجدول مهما بدا مفيدًا <span class="ref">(كيمبال وروس، 2013، الفصل 1 والفصل 3؛ كيمبال، 2003)</span>.</div>
+
+<div class="srcs"><b>مراجع هذه المحطة</b><ul>
+<li>كيمبال، رالف، وروس، مارجي (2013). <i>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</i>، الطبعة الثالثة. Wiley.</li>
+<li>كيمبال، رالف، وروس، مارجي (2002). <i>The Data Warehouse Toolkit: The Complete Guide to Dimensional Modeling</i>، الطبعة الثانية. Wiley.</li>
+<li>كيمبال، رالف، وروس، مارجي، وثورنثويت، وارن، وموندي، جوي، وبيكر، بوب (2008). <i>The Data Warehouse Lifecycle Toolkit</i>، الطبعة الثانية. Wiley.</li>
+<li>كيمبال، رالف، وكاسيرتا، جو (2004). <i>The Data Warehouse ETL Toolkit</i>. Wiley.</li>
+<li>مجموعة كيمبال (بلا تاريخ). <i>Kimball Dimensional Modeling Techniques</i>. صفحات التقنيات على موقع مجموعة كيمبال، مستخلصة من كيمبال وروس (2013).</li>
+<li>كيمبال، رالف (2003). <i>Declaring the Grain</i>. مقال، مجموعة كيمبال.</li>
+<li>إنمون، ويليام (1992). <i>Building the Data Warehouse</i>. QED Technical Publishing Group.</li>
+<li>إنمون، ويليام (2005). <i>Building the Data Warehouse</i>، الطبعة الرابعة. Wiley.</li>
+<li>باور، دانيال (2003). <i>A Brief History of Decision Support Systems</i>، الإصدار 2.8. DSSResources.com.</li>
+<li>كود، إ. ف.، وكود، س. ب.، وسالي، ك. ت. (1993). <i>Providing OLAP to User-Analysts: An IT Mandate</i>. ورقة بيضاء، E. F. Codd &amp; Associates.</li>
+<li>شاردا، راميش؛ ديلن، دورسون؛ توربان، إفرايم (2020). <i>ذكاء الأعمال والتحليلات وعلم البيانات: منظور إداري</i>. ترجمة محمد بن عايض القرني، مراجعة حمود بن ظافر الدوسري. الرياض: معهد الإدارة العامة.</li>
+<li>داما الدولية (2017). <i>DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية. Technics Publications.</li>
+</ul></div><h2 class="h2">اختبر فهمك لهذه المحطة</h2>
+ <p class="small muted">10 أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p><div class="qz-list"><article class="qz-q" data-q="dim-0" data-s="dim" data-i="0">
+ <header><span class="qz-n">1</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">يريد فريق لوحة الدوران أن يبدأ تصميم أول نجمة. أي نقطة بداية تتفق مع الخطوات الأربع؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>قائمة الرسوم البيانية التي طلبها المدير في اللوحة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>جدول الموظفين في نظام الموارد البشرية كما هو</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>عملية إنهاء الخدمة بوصفها نشاطًا يولّد أحداثًا تُقاس</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>إدارة الموارد البشرية بوصفها الجهة المالكة للبيانات</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-1" data-s="dim" data-i="1">
+ <header><span class="qz-n">2</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">أُعلنت حبيبية جدول الإنهاءات «صف لكل حدث إنهاء». أي عمود لا ينطبق على هذه الحبيبية؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>نسبة رضا الإدارة في الاستبيان السنوي</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>مدة الخدمة بالأشهر عند الإنهاء</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>مفتاح الموظف الذي انتهت خدمته</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>مفتاح تاريخ آخر يوم عمل</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-2" data-s="dim" data-i="2">
+ <header><span class="qz-n">3</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">في جدول الإنهاءات للسنة 132 صفًا. أُضيف إليه خطأً صف ملخص يحمل «70 إنهاءً للإدارة الميدانية». ماذا يظهر في تقرير «عدد الإنهاءات حسب الإدارة»؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>رسالة خطأ لأن الصف لا يطابق بقية الصفوف</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>يبقى الرقم 70 لأن الصف الملخص يُتجاهل</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الرقم 132 للجهة كلها دون تغيير</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الميدانية 140 حين يُجمع عمود العدد، والخطأ لا يُرى في التقرير</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-3" data-s="dim" data-i="3">
+ <header><span class="qz-n">4</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">يرغب مصمم في فصل بُعد الإدارة إلى ثلاثة جداول: الإدارة، ثم القطاع، ثم الجهة، لتوفير المساحة. ما التقييم الأدق؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>صحيح لأن التطبيع يمنع أي خطأ في التقارير</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>يكسب مساحة لا تُذكر ويضيف ربطًا يصعّب الفهم، والبُعد المسطح يحمل المعلومات نفسها</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>خطأ لأن مخطط ندفة الثلج لا يمكن الاستعلام منه</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لا فرق بين الطريقتين في الفهم ولا في السرعة</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-4" data-s="dim" data-i="4">
+ <header><span class="qz-n">5</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">تريد الإدارة رصيد الموظفين في نهاية كل شهر حسب الإدارة ونوع العقد. أي نوع من جداول الحقائق يناسب؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>جدول معاملات صف لكل تعيين</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لقطة دورية صف لكل موظف في نهاية كل شهر</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لقطة متراكمة صف لكل موظف يُحدَّث عند كل حدث</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>جدول بلا حقائق يسجل حضور الدورات</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-5" data-s="dim" data-i="5">
+ <header><span class="qz-n">6</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">تريد الجهة متابعة طلبات التوظيف من الإعلان إلى المقابلة إلى العرض إلى المباشرة، ومعرفة المدة بين كل مرحلتين. أي تصميم أنسب؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>جدول معاملات صف لكل إنهاء خدمة</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لقطة دورية صف لكل إدارة في كل شهر</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>جدول بلا حقائق صف لكل مقابلة فقط</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لقطة متراكمة صف لكل طلب، فيه تاريخ لكل محطة ومدد بين المراحل</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-6" data-s="dim" data-i="6">
+ <header><span class="qz-n">7</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">تقرير الإنهاءات يعرض «الإدارة الميدانية» وتقرير التعيينات يعرض «الميدانية» لأن كل جدول بنى بُعد الإدارة بنفسه. ما العلاج الذي تقترحه النمذجة البُعدية؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>بُعد إدارة موحد واحد تشترك فيه جداول الحقائق كلها</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>جدول حقائق واحد يجمع الإنهاءات والتعيينات بحبيبية واحدة</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>إعادة تسمية القيم يدويًا في كل تقرير</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>حذف بُعد الإدارة والاكتفاء بالرسوم</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-7" data-s="dim" data-i="7">
+ <header><span class="qz-n">8</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">يُحسب معدل الدوران للجهة 132 ÷ 1194 ≈ 11.06%. لماذا لا يُستخرج البسط والمقام من جدول حقائق واحد في هذا التصميم؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>لأن الأرقام كبيرة على جدول واحد</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>لأن بُعد التاريخ لا يرتبط إلا بجدول واحد</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>لأن البسط يعد أحداث إنهاء والمقام يصف حالة رصيد، فلكل منهما حبيبية مختلفة</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>لأن النسب تُحسب دائمًا خارج المستودع</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-8" data-s="dim" data-i="8">
+ <header><span class="qz-n">9</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">قيمة رقمية «الدرجة الوظيفية» تأخذ قيمًا من قائمة ثابتة قصيرة. أين يضعها التصميم البُعدي غالبًا؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>في جدول الإنهاءات حقيقةً تُجمع</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>في جدول اللقطة الشهرية حقيقةً تُجمع</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>في جدول منفصل لا يرتبط بأي جدول</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>في بُعد الموظف سمةً وصفية يُقطَّع بها</span></button></div>
+ 
+ </article><article class="qz-q" data-q="dim-9" data-s="dim" data-i="9">
+ <header><span class="qz-n">10</span><span class="qz-topic">النمذجة البُعدية: الحقائق والأبعاد ومخطط النجمة</span></header>
+ <p class="qz-stem">في فريق المشروع رأيان: أحدهما يريد مخزنًا مُطبَّعًا مركزيًا أولًا، والآخر يريد تسليم نجمة الإنهاءات خلال أسابيع ثم التوسع بأبعاد موحدة. ما الوصف المنصف للخلاف؟</p>
+ <div class="qz-opts" role="group" aria-label="البدائل"><button class="qz-opt" data-j="0" type="button"><span class="qz-l">أ</span><span>خلاف على أولوية التكامل ومكانه وتوقيت أول تسليم، وتوجد بنية هجينة تجمع الطرفين</span></button><button class="qz-opt" data-j="1" type="button"><span class="qz-l">ب</span><span>أحد الرأيين خاطئ لأنه لا يهتم بالتكامل إطلاقًا</span></button><button class="qz-opt" data-j="2" type="button"><span class="qz-l">ج</span><span>الرأي الأول لا ينتج نموذجًا بُعديًا يقرأ منه المستخدم أبدًا</span></button><button class="qz-opt" data-j="3" type="button"><span class="qz-l">د</span><span>الرأي الثاني يمنع أي ربط بين العمليات مستقبلًا</span></button></div>
+ 
+ </article></div><nav class="start-next" aria-label="مسار القراءة"><a href="/library/bi/start/">مسار القراءة: المحطة 4 من 12</a><a class="btn-start" href="/library/bi/advanced-dimensions/">المحطة التالية: الأبعاد المتقدمة: التغير البطيء والهرميات وبُعد التاريخ</a></nav><p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="/library/bi/data-preparation/">مصادر البيانات وتجهيزها</a></p></main>
+    <noscript><p class="small muted">الاختبارات التفاعلية والأدوات تحتاج إلى تفعيل JavaScript في المتصفح، والنص كاملًا معروض أعلاه.</p></noscript>
+  </div>
+</div>
+</div></section>
+
+<script src="/library/bi/data.js?v=35b186e3f8"></script>
+<script src="/library/bi/bi.js?v=bf0d10176c"></script>
+
+<script src="/assets/app.js?v=ccfba9d9ce"></script>
+<script>Site.init({ base: "/" });</script>
+</body>
+</html>
