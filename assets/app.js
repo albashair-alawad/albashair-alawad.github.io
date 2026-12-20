@@ -77,7 +77,9 @@
   /* pages without a separate English URL (the interactive dashboards) switch in place with ?lang=en */
   const hasAlt = !!document.querySelector('link[rel="alternate"][hreflang]');
   const qLang = new URLSearchParams(location.search).get("lang");
-  let lang = document.documentElement.lang === "en" || (!hasAlt && qLang === "en") ? "en" : "ar";
+  /* صفحات المكتبة العربية لا تتحول إلى الإنجليزية بـ ?lang=en (تدقيق 20 ديسمبر، UX-18) */
+  const isLib = /^\/library\//.test(location.pathname);
+  let lang = document.documentElement.lang === "en" || (!hasAlt && !isLib && qLang === "en") ? "en" : "ar";
   let INLINE = false; /* pages written with data-ar/data-en but no /en/ copy (library tools) */
   function altLink(isDash) {
     const l = document.querySelector('link[rel="alternate"][hreflang="' + (lang === "en" ? "ar" : "en") + '"]');
@@ -109,7 +111,7 @@
   </a>
   <div class="navlinks" id="nav">${links}</div>
   ${sw}
-  <button class="iconbtn" id="theme" aria-label="Theme"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
+  <button class="iconbtn" id="theme" aria-label="${lang === "en" ? "Theme" : "الوضع الليلي"}"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
   <button class="iconbtn" id="burger" type="button" aria-label="${lang === "en" ? "Menu" : "القائمة"}" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
 </nav></div></header>`;
   }
@@ -126,7 +128,7 @@
 <div class="fgrid" style="margin-top:10px;font-size:12.2px">
   <span data-ar="النماذج التفاعلية المنشورة توضيحية وتستخدم بيانات تجريبية مولّدة، ولا تتضمن بيانات تخص أي جهة أو عميل. والمحتوى المرجعي للتوعية والمعرفة، ولا يُعد استشارة تنظيمية رسمية." data-en="The published interactive samples are illustrative and use generated synthetic data; they contain no data belonging to any entity or client. The reference content is for awareness and knowledge and does not constitute formal regulatory advice.">النماذج التفاعلية المنشورة توضيحية وتستخدم بيانات تجريبية مولّدة، ولا تتضمن بيانات تخص أي جهة أو عميل. والمحتوى المرجعي للتوعية والمعرفة، ولا يُعد استشارة تنظيمية رسمية.</span>
 </div></div></footer>
-<button class="totop" id="totop" aria-label="Top"><svg><use href="#i-up"/></svg></button>`;
+<button class="totop" id="totop" aria-label="${lang === "en" ? "Back to top" : "العودة للأعلى"}"><svg><use href="#i-up"/></svg></button>`;
   }
 
   /* ------------------------------------------------------------------- i18n */
@@ -169,7 +171,7 @@
     const html = `
 <div class="modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
   <div class="modal-card">
-    <button class="modal-x" id="cvClose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <button class="modal-x" id="cvClose" aria-label="${lang === "en" ? "Close" : "إغلاق"}"><svg><use href="#i-x"/></svg></button>
     <div class="ci" style="margin-bottom:14px"><svg><use href="#i-doc"/></svg></div>
     <h3 id="cvTitle" data-ar="اطلب نسخة من السيرة الذاتية" data-en="Request a copy of the CV">اطلب نسخة من السيرة الذاتية</h3>
     <p class="modal-sub" data-ar="السيرة الذاتية غير منشورة للجميع. اترك بياناتك وسأرسلها إليك بنفسي." data-en="The CV is not published publicly. Leave your details and I will send it to you myself.">السيرة الذاتية غير منشورة للجميع. اترك بياناتك وسأرسلها إليك بنفسي.</p>
@@ -263,7 +265,7 @@
       if (navEl.scrollWidth > navEl.clientWidth + 1) hdr.classList.add("compact"); else setMenu(false); };
     fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
     $("#yr").textContent = new Date().getFullYear();
-    $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    $("#totop").onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     addEventListener("scroll", () => $("#totop").classList.toggle("show", scrollY > 500));
 
     document.addEventListener("click", e => {

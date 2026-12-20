@@ -509,3 +509,85 @@ html[data-theme="dark"] .ndi{
 .ndi .card{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* UX-01: حجز مكان ترويسة الموقع (70px) إلى أن يحقنها app.js، فلا يُزاح المحتوى بعد الرسم الأول */
 body:not(:has(> header)) > .pghero:first-of-type{margin-top:70px}
+
+/* ===== تدقيق 20 ديسمبر 2026، المرحلة 2: الوصول والطباعة والجوال ===== */
+
+/* UX-06: رابط التخطي، مخفي حتى يُركَّز عليه */
+.skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:2000;padding:10px 16px;border-radius:10px;background:#0f3456;color:#fff;font-weight:600;text-decoration:none;border:2px solid #8fd3ff}
+.skip-link:focus{top:12px}
+.ndi #view:focus{outline:none}
+.ndi #view h1:focus{outline:none}
+
+/* UX-10: عنوان الواجهة العلوية صار فقرة، بمظهر العنوان نفسه؛ وعناوين مجموعات القائمة فقرات */
+.pghero .hero-title{font-family:var(--fd);font-size:clamp(27px,3.6vw,42px);line-height:1.28;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;color:var(--ink)}
+.ndi .rail .nav-h{margin:14px 8px 6px;color:var(--ink-3);font-family:var(--fd);font-size:12.5px;font-weight:600;letter-spacing:0;line-height:1.5}
+
+/* UX-05: تباين الأزرار الوردية (نص داكن 6.2:1) وروابط المحتوى (وردي أفتح ≥4.6:1)، داخل الهوية نفسها */
+.ndi .btn-start,.ndi .qz-f.on{color:#2b0a18}
+.ndi .content p a,.ndi .content li a,.ndi .content td a,.ndi .content dd a{color:#ff85a8}
+
+/* UX-07: البحث داخل القسم وفلتر المسرد والمراجع */
+.ndi .rail-search{padding:4px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ndi .rail-search input,.ndi .list-filter{width:100%;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.ndi .rail-search input::placeholder,.ndi .list-filter::placeholder{color:var(--ink-3)}
+.ndi .search-out{margin-top:8px;display:grid;gap:4px;max-height:50vh;overflow-y:auto}
+.ndi .search-out:empty{display:none}
+.ndi .search-out a{display:block;padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--ink);background:var(--surface-2)}
+.ndi .search-out a:hover,.ndi .search-out a:focus-visible{outline:1px solid var(--accent)}
+.ndi .search-out a b{display:block;font-size:13.5px}
+.ndi .search-out a small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:2px}
+.ndi .search-out mark{background:rgba(255,92,138,.28);color:inherit;border-radius:3px;padding:0 2px}
+.ndi .search-out .search-n{font-size:12.5px;color:var(--ink-3);padding:2px 4px}
+.ndi .list-filter{margin:6px 0 12px;max-width:420px}
+.ndi .filter-n{font-size:12.5px;color:var(--ink-3);margin:-6px 0 10px}
+.ndi .rail-tour{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.ndi .rail-tour button{width:100%;font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;text-align:start}
+.ndi .rail-tour button:hover{border-color:var(--accent);color:var(--ink)}
+
+/* UX-12: حاويات الجداول قابلة للتركيز، والرسوم بعرض أدنى مقروء على الجوال */
+.ndi .tbl-wrap:focus-visible{outline:2px solid #8fd3ff;outline-offset:2px}
+.ndi .chart{overflow-x:auto}
+.ndi .chart svg{min-width:520px}
+
+/* UX-14: شريط القسم في الجوال يلتصق تحت ترويسة الموقع (70px) لا خلفها، ومدخلات بحجم 16px فلا يكبّر iOS الصفحة */
+@media (max-width:980px){
+  .ndi .topbar{top:70px}
+  .ndi .tool input,.ndi .tool select,.ndi .rail-search input,.ndi .list-filter{font-size:16px}
+  .ndi .rail{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+  /* UX-04: القائمة المغلقة مخفية فعلًا عن التركيز وقارئ الشاشة */
+  .ndi .rail{visibility:hidden;transition:transform .25s,visibility 0s linear .25s}
+  .ndi .rail.open{visibility:visible;transition:transform .25s,visibility 0s}
+}
+.tour-card{margin-bottom:max(0px,env(safe-area-inset-bottom))}
+
+/* UX-13: أهداف لمس لا تقل عن 44px في وضع اللمس، دون تغيير سطح المكتب */
+@media (pointer:coarse){
+  .ndi .nav a,.ndi .search-out a{min-height:44px}
+  .ndi .icon-btn,.ndi .qz-f,.ndi .qz-reset,.ndi .btn-start,.ndi .rail-tour button,.tour-card button.tb{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .tour-card .tour-x{width:44px;height:44px}
+}
+
+/* UX-27: الحركة المخفضة تشمل التمرير السلس، والألوان القسرية */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media (forced-colors:active){
+  .ndi .card,.ndi .ex,.ndi .story,.ndi .tbl-wrap,.ndi .qz-opt,.ndi .rail,.ndi .callout,.tour-card{border:1px solid CanvasText}
+  .ndi .btn-start,.ndi .qz-f,.ndi .qz-reset,.ndi .icon-btn{border:1px solid ButtonText}
+  .tour-hole{outline:3px solid Highlight;box-shadow:none}
+  .ndi .nav a.active{outline:2px solid Highlight}
+}
+
+/* UX-03: الطباعة: نص داكن على أبيض، الجداول كاملة، دون الجولة والأزرار والترويسة */
+@media print{
+  .skip-link,.pghero,.tour-layer,.scrim,.totop,.qz-bar,.qz-opts,.start-next,.tour-cta,.rail-search,.rail-tour,header,footer,body>header,body>footer{display:none!important}
+  html body .ndi.ndi{--ink:#111;--ink-2:#333;--ink-3:#555;--surface:#fff;--surface-2:#f4f4f4;--line:#ccc;--accent:#0a2540;--accent-soft:#eef2f7;--gold:#7a5a12;--gold-soft:#f5ead4;--dq:#2e7d32;--dq-soft:#e5f1e5}
+  html,body{background:#fff!important;color:#111!important}
+  .ndi,.ndi *{color:#111!important;text-shadow:none!important}
+  .ndi .main,.ndi .content{max-width:none;padding:0}
+  .ndi .tbl-wrap,.ndi .tbl,.ndi .formula,.ndi .chart{overflow:visible!important;background:none!important}
+  .ndi .chart svg{min-width:0;max-width:100%}
+  .ndi table{font-size:11.5px;width:100%}
+  .ndi th{white-space:normal!important}
+  .ndi .card,.ndi .ex,.ndi .story,.ndi .callout,.ndi .learn,.ndi .dq{break-inside:auto;box-shadow:none!important;backdrop-filter:none!important;background:#fff!important;border:1px solid #bbb!important}
+  .ndi a{text-decoration:underline}
+  .ndi .qz-q{break-inside:avoid}
+}

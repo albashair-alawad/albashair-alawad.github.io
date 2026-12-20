@@ -5,7 +5,8 @@ const PG={};C.pages.forEach(p=>PG[p.id]=p);
 const ID={};for(const k in SLUG)ID[SLUG[k]]=k;
 const url=id=>id==="home"?BASE:BASE+SLUG[id]+"/";
 function idFromPath(p){if(!p.startsWith(BASE))return null;const r=p.slice(BASE.length).replace(/index\.html$/,"").replace(/\/$/,"");return r===""?"home":(ID[r]||null);}
-(function(){const h=(location.hash||"").slice(1).split("/")[0];if(h&&(h==="home"||SLUG[h]))location.replace(url(h));})();
+let NOTFOUND=null;
+(function(){const h=(location.hash||"").slice(1).split("/")[0];if(h&&(h==="home"||SLUG[h]))location.replace(url(h));else if(h&&h!=="view"&&idFromPath(location.pathname)==="home")NOTFOUND=h;})();
 const STN=C.pages.filter(p=>p.n).sort((a,b)=>a.n-b.n);           // المحطات الاثنتا عشرة بالترتيب
 const STAGES=[["أ","من السؤال إلى البيانات"],["ب","النمذجة"],["ج","القياس والعرض"],["د","السرد والحوكمة"]];
 const NAV=[
@@ -21,11 +22,11 @@ const NAV=[
  {r:"refs",t:"المراجع",c:"var(--ink-3)"},
  {r:"limits",t:"حدود هذا القسم",c:"var(--warn)",k:"!"}
 ];
-$("#ndiNav").innerHTML=NAV.map(n=>n.h?`<h6>${n.h}</h6>`:`<a href="${url(n.r)}" data-r="${n.r}"><i style="background:${n.c}"></i>${n.t}${n.k?`<small>${n.k}</small>`:""}</a>`).join("");
+$("#ndiNav").innerHTML=NAV.map(n=>n.h?`<p class="nav-h">${n.h}</p>`:`<a href="${url(n.r)}" data-r="${n.r}"><i aria-hidden="true" style="background:${n.c}"></i>${n.t}${n.k?`<small>${n.k}</small>`:""}</a>`).join("");
 
 function head(o){
- return `<div class="crumbs"><a href="${url("home")}">ذكاء الأعمال</a>${o.crumb?` › ${o.crumb}`:""}</div>
- <div class="page-head"><div class="badge">${o.badge||"◆"}</div><div><h1>${o.title}</h1>${o.sub?`<p>${o.sub}</p>`:""}</div></div>`;
+ return `<nav class="crumbs" aria-label="مسار التنقل"><a href="${url("home")}">ذكاء الأعمال</a>${o.crumb?` › ${o.crumb}`:""}</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">${o.badge||"◆"}</div><div><h1>${o.title}</h1>${o.sub?`<p>${o.sub}</p>`:""}</div></div>`;
 }
 
 /* ============ الأسئلة ============ */
@@ -49,6 +50,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest(".qz-opt");if(!b||b.getAttribute("aria-disabled")==="true")return;
  const art=b.closest(".qz-q");const sid=art.dataset.s,i=+art.dataset.i,j=+b.dataset.j;
  QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();
+ const na=document.querySelector(`.qz-q[data-q="${sid}-${i}"] .qz-why`);if(na){na.setAttribute("tabindex","-1");na.focus({preventScroll:true});}
 });
 function updScore(){const el=document.getElementById("qzScore");if(!el)return;const ids=el.dataset.ids.split(",");const [ok,n]=qScore(ids);
  el.innerHTML=`<b>${ok} / ${n}</b><span>إجابات صحيحة من المجاب عنها</span>`;}
@@ -85,13 +87,15 @@ function quizzesAfter(){updScore();const bar=$("#qzBar");if(!bar)return;
 function route(){
  const r=idFromPath(location.pathname)||"home";
  const p=PG[r];let html;
- if(p&&p.n)html=station(p);
+ if(NOTFOUND)html=notFound();
+ else if(p&&p.n)html=station(p);
  else if(P[r])html=P[r]();
  else if(p)html=head({title:p.title||p.t,crumb:p.t,badge:p.badge||"◆",sub:p.sub})+p.html;
  else html=head({title:PG.home.title,badge:"ذ",sub:PG.home.sub})+PG.home.html;
  $("#view").innerHTML=html;
  const key=PG[r]||P[r]?r:"home";
- document.querySelectorAll("#ndiNav a").forEach(a=>a.classList.toggle("active",a.dataset.r===key));
+ document.querySelectorAll("#ndiNav a").forEach(a=>{const on=a.dataset.r===key&&!NOTFOUND;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ if(key==="gloss"||key==="refs")listFilter(key);
  const act=document.querySelector("#ndiNav a.active");const nm=act?act.textContent.replace(/(\d+|Q|!)$/,""):"ذكاء الأعمال";
  $("#topTitle").textContent=nm;document.title=(key!=="home"?nm+" · ":"")+"ذكاء الأعمال | المكتبة المعرفية — البشير العوض";
  
@@ -102,15 +106,50 @@ function route(){
 }
 let TOURNAV=false;
 function count(){if(TOURNAV)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title});}catch(e){}}
-function go(id){const u=url(id);if(location.pathname!==u)history.pushState(null,"",u);route();window.scrollTo(0,0);count();}
-addEventListener("popstate",()=>{route();count();});
+try{history.scrollRestoration="manual";}catch(e){}
+function go(id,opt){opt=opt||{};NOTFOUND=null;const u=url(id);
+ if(location.pathname!==u||location.hash){if(TOURNAV)history.replaceState({y:0},"",u);else{history.replaceState({y:scrollY},"");history.pushState({y:0},"",u);}}
+ route();window.scrollTo(0,0);count();
+ if(!opt.nofocus){const h=document.querySelector("#view h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}}
+addEventListener("popstate",e=>{NOTFOUND=null;route();window.scrollTo(0,(e.state&&e.state.y)||0);count();});
+addEventListener("pagehide",()=>{try{history.replaceState({y:scrollY},"");}catch(e){}});
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;const id=idFromPath(u.pathname);if(id===null)return;
  if(u.hash&&u.pathname===location.pathname)return;e.preventDefault();go(id);});
 let scrim=null;
-function closeRail(){$("#rail").classList.remove("open");if(scrim){scrim.remove();scrim=null;}}
-$("#menuBtn").onclick=()=>{$("#rail").classList.add("open");scrim=document.createElement("div");scrim.className="scrim";scrim.onclick=closeRail;document.body.appendChild(scrim);};
+function closeRail(back){const r=$("#rail"),open=r.classList.contains("open");r.classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");if(scrim){scrim.remove();scrim=null;}if(open&&back===true)$("#menuBtn").focus();}
+$("#menuBtn").onclick=()=>{if($("#rail").classList.contains("open")){closeRail(true);return;}$("#rail").classList.add("open");$("#menuBtn").setAttribute("aria-expanded","true");scrim=document.createElement("div");scrim.className="scrim";scrim.onclick=()=>closeRail(true);document.body.appendChild(scrim);
+ setTimeout(()=>{const f=$("#libSearch")||document.querySelector("#ndiNav a");if(f)f.focus();},60);};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#rail").classList.contains("open")&&tourI<0)closeRail(true);});
+/* ============ UX-07: البحث داخل القسم، وفلتر المسرد والمراجع ============ */
+const AR=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+let SIDX=null;
+function sIndex(){if(SIDX)return SIDX;const d=document.createElement("div");
+ SIDX=C.pages.map(p=>{d.innerHTML=p.html;const txt=(d.textContent||"").replace(/\s+/g," ").trim();return {id:p.id,t:p.id==="home"?(p.title||p.t):p.t,n:p.n,txt,ntxt:AR(txt),nt:AR(p.id==="home"?(p.title||p.t):p.t)};});
+ SIDX.push({id:"quizzes",t:"اختبر فهمك: بنك الأسئلة",txt:"",ntxt:"",nt:AR("اختبر فهمك: بنك الأسئلة")});return SIDX;}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function snip(it,q){const i=it.ntxt.indexOf(q);if(i<0)return "";const a=Math.max(0,i-60),b=Math.min(it.txt.length,i+q.length+80);
+ const pre=esc(it.txt.slice(a,i)),hit=esc(it.txt.slice(i,i+q.length)),post=esc(it.txt.slice(i+q.length,b));return (a?"…":"")+pre+"<mark>"+hit+"</mark>"+post+(b<it.txt.length?"…":"");}
+function doSearch(v){const out=$("#libSearchOut");if(!out)return;const q=AR(v.trim());if(q.length<2){out.innerHTML="";return;}
+ const ws=q.split(/\s+/).filter(w=>w.length>1);const res=[];sIndex().forEach(it=>{let sc=0,c=0,k=-1;while((k=it.ntxt.indexOf(q,k+1))>-1&&c<99)c++;if(it.nt.includes(q))sc+=100;sc+=c*10;
+  if(ws.length>1&&ws.every(w=>it.nt.includes(w)||it.ntxt.includes(w))){ws.forEach(w=>{let j=-1,m=0;while((j=it.ntxt.indexOf(w,j+1))>-1&&m<99)m++;sc+=m;if(it.nt.includes(w))sc+=20;});if(!c){const j=ws.map(w=>it.ntxt.indexOf(w)).filter(x=>x>-1);c=j.length?1:0;}}
+  if(sc)res.push([sc,c,it]);});
+ res.sort((a,b)=>b[0]-a[0]);
+ out.innerHTML=`<p class="search-n">${res.length?`${res.length} صفحة فيها «${esc(v.trim())}»`:`لا نتائج لـ«${esc(v.trim())}» في هذا القسم`}</p>`+
+  res.slice(0,15).map(([sc,c,it])=>`<a href="${url(it.id)}"><b>${it.n?it.n+". ":""}${esc(it.t)}</b>${c?`<small>${snip(it,it.ntxt.includes(q)?q:(ws.find(w=>it.ntxt.includes(w))||q))}</small>`:""}</a>`).join("");}
+(function(){const i=$("#libSearch");if(!i)return;let t=null;i.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>doSearch(i.value),150);});
+ i.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=document.querySelector("#libSearchOut a");if(a){e.preventDefault();a.click();}}});})();
+function listFilter(key){const v=$("#view");const tg=key==="gloss"?v.querySelector("table"):null;const items=key==="gloss"?[...v.querySelectorAll("table tbody tr")]:[...v.querySelectorAll("ol.srcs>li,ul.srcs>li")];
+ if(!items.length)return;const first=key==="gloss"?tg.closest(".tbl-wrap")||tg:items[0].parentElement;
+ const lab=key==="gloss"?"صفِّ المصطلحات بكلمة":"صفِّ المراجع بكلمة";
+ first.insertAdjacentHTML("beforebegin",`<input type="search" class="list-filter" aria-label="${lab}" placeholder="${lab}"><p class="filter-n" aria-live="polite"></p>`);
+ const inp=first.previousElementSibling.previousElementSibling,n=first.previousElementSibling;
+ inp.addEventListener("input",()=>{const q=AR(inp.value.trim());let k=0;items.forEach(r=>{const on=!q||AR(r.textContent).includes(q);r.hidden=!on;if(on)k++;});
+  if(key==="refs")v.querySelectorAll("ol.srcs,ul.srcs").forEach(l=>{const h=l.previousElementSibling;const any=[...l.children].some(x=>!x.hidden);if(h&&/^H[23]$/.test(h.tagName))h.hidden=!any;});
+  n.textContent=q?`${k} من ${items.length}`:"";});}
+function notFound(){return head({title:"الصفحة غير موجودة",badge:"؟",sub:`لا توجد في هذا القسم صفحة باسم «${esc(NOTFOUND)}». ربما تغير الرابط أو كُتب خطأً.`})+
+ `<p>يمكنك أن تبدأ من <a href="${url("start")}">مسار القراءة</a>، أو تعود إلى <a href="${url("home")}">الصفحة الرئيسية للقسم</a>، أو تبحث من خانة البحث في القائمة.</p>`;}
 
 /* ============ الجولة التعريفية: المحرك نفسه المستخدم في قسم الحوكمة، بمحطات هذا القسم ============ */
 const TOUR_KEY="bi-tour-v1";
@@ -119,19 +158,20 @@ const TOUR=[{r:"start",sel:".start-path",eb:"جولة تعريفية · ابدأ
  .concat(TOUR_STOPS.map((id,i)=>{const p=PG[id];return {r:id,sel:".page-head",eb:`جولة تعريفية · ${i+1} من ${TOUR_STOPS.length}`+(p&&p.n?` · المحطة ${p.n} من ${STN.length}`:""),t:p?p.t:"اختبر فهمك: بنك الأسئلة",x:p&&p.n?p.short:"الأسئلة التي تجدها آخر كل محطة، مجموعة في مكان واحد مع عدّاد لإجاباتك الصحيحة."};}));
 let tourI=-1,tourEl=null,tourPrevFocus=null;
 function tourSeen(){try{localStorage.setItem(TOUR_KEY,"1");}catch(e){}}
-function tourStart(){tourSeen();tourPrevFocus=document.activeElement;closeRail();
+function tourStart(){tourPrevFocus=document.activeElement;closeRail();
+ document.querySelectorAll("body > *").forEach(x=>{if(x!==tourEl)x.inert=true;});document.documentElement.style.overflow="hidden";
  if(!tourEl){tourEl=document.createElement("div");tourEl.className="tour-layer";tourEl.innerHTML=`<div class="tour-shade"></div><div class="tour-hole"></div>
  <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT"><button class="tour-x" type="button" data-t="x" aria-label="إغلاق الجولة">✕</button>
- <div class="tour-eyebrow" id="tourE"></div><h3 id="tourT"></h3><p id="tourX"></p><div class="tour-bar"><i id="tourB"></i></div>
+ <div class="tour-eyebrow" id="tourE"></div><h3 id="tourT"></h3><p id="tourX"></p><div class="tour-bar" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" id="tourBar"><i id="tourB" aria-hidden="true"></i></div>
  <div class="tour-foot"><span class="tour-n" id="tourN"></span><button class="tb skip" type="button" data-t="skip">تخطي الجولة</button><button class="tb" type="button" data-t="prev">السابق</button><button class="tb primary" type="button" data-t="next">التالي</button></div></div>`;
   tourEl.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const a=b.dataset.t;if(a==="next")tourGo(tourI+1);else if(a==="prev")tourGo(tourI-1);else tourEnd(false);});}
- document.body.appendChild(tourEl);tourGo(0);}
+ document.body.appendChild(tourEl);tourEl.inert=false;tourGo(0);}
 function tourGo(i){if(i<0)return;if(i>=TOUR.length){tourEnd(true);return;}
  tourI=i;const st=TOUR[i];const done=()=>setTimeout(()=>tourShow(st),70);
- if(location.pathname!==url(st.r)){TOURNAV=true;go(st.r);TOURNAV=false;}done();}
+ if(location.pathname!==url(st.r)){TOURNAV=true;go(st.r,{nofocus:true});TOURNAV=false;}done();}
 function tourShow(st){if(!tourEl)return;const n=TOUR.length-1,i=tourI;
  $("#tourE").textContent=st.eb;$("#tourT").textContent=st.t;$("#tourX").textContent=st.x;
- $("#tourB").style.width=(i/n*100)+"%";$("#tourN").textContent=i?`${i} من ${n}`:"";
+ $("#tourB").style.width=(i/n*100)+"%";const pb=$("#tourBar");pb.setAttribute("aria-valuemax",n);pb.setAttribute("aria-valuenow",i);$("#tourN").textContent=i?`${i} من ${n}`:"";
  const prev=tourEl.querySelector('[data-t="prev"]'),next=tourEl.querySelector('[data-t="next"]');
  prev.disabled=i===0;next.textContent=i===n?"إنهاء الجولة":(i===0?"ابدأ":"التالي");
  const tg=document.querySelector("#view "+st.sel);
@@ -146,7 +186,8 @@ function tourPlace(){if(!tourEl||tourI<0)return;const st=TOUR[tourI];const tg=do
  if(y+ch>vh-12){y=top-ch-12;if(y<12){const side=vw-r.right-pad-16>=cw?Math.min(vw-cw-12,r.right+pad+16):(r.left-pad-16>=cw?r.left-pad-16-cw:null);
   if(side!==null){x=side;y=Math.min(Math.max(12,top),vh-ch-12);}else y=Math.max(12,vh-ch-12);}}
  x=Math.min(Math.max(12,x),vw-cw-12);card.style.top=y+"px";card.style.left=x+"px";}
-function tourEnd(finished){if(!tourEl)return;tourEl.remove();tourI=-1;if(finished&&location.pathname!==url("start"))go("start");
+function tourEnd(finished){if(!tourEl)return;tourSeen();tourEl.remove();tourI=-1;
+ document.querySelectorAll("body > *").forEach(x=>{x.inert=false;});document.documentElement.style.overflow="";if(finished&&location.pathname!==url("start"))go("start");
  if(tourPrevFocus&&tourPrevFocus.focus&&document.contains(tourPrevFocus))tourPrevFocus.focus({preventScroll:true});}
 addEventListener("resize",tourPlace);addEventListener("scroll",tourPlace,{passive:true});
 document.addEventListener("keydown",e=>{if(tourI<0)return;
@@ -157,3 +198,4 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-tour-start]")){
  const h=idFromPath(location.pathname);if(!seen&&(h==="home"||h==="start"))setTimeout(()=>{if(tourI<0)tourStart();},900);})();
 
 route();
+if(history.state&&history.state.y)setTimeout(()=>window.scrollTo(0,history.state.y),0);
