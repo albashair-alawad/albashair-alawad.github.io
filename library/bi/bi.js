@@ -49,7 +49,7 @@ function qScore(ids){let n=0,ok=0;ids.forEach(sid=>(C.quiz[sid]||[]).forEach((q,
 document.addEventListener("click",e=>{
  const b=e.target.closest(".qz-opt");if(!b||b.disabled)return;
  const art=b.closest(".qz-q");const sid=art.dataset.s,i=+art.dataset.i,j=+b.dataset.j;
- QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();
+ QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();progress(null);
  const na=document.querySelector(`.qz-q[data-q="${sid}-${i}"] .qz-why`);if(na){na.setAttribute("tabindex","-1");na.focus({preventScroll:true});}
 });
 function updScore(){const el=document.getElementById("qzScore");if(!el)return;const ids=el.dataset.ids.split(",");const [ok,n]=qScore(ids);
@@ -59,17 +59,20 @@ function updScore(){const el=document.getElementById("qzScore");if(!el)return;co
 function station(p){
  const i=STN.indexOf(p),nx=STN[i+1],pv=STN[i-1];
  const qs=C.quiz[p.id]||[];
- return head({title:p.t,crumb:`المحطة ${p.n}`,badge:String(p.n),sub:p.sub})+p.html+
+ return head({title:p.t,crumb:`المحطة ${p.n}`,badge:String(p.n),sub:p.sub})+
+ `<div class="page-tools"><button class="copy-link" type="button" data-copy="${url(p.id)}">انسخ رابط المحطة</button><span class="copy-msg" role="status" aria-live="polite"></span></div>`+p.html+
  (qs.length?`<h2 class="h2">اختبر فهمك لهذه المحطة</h2>
  <p class="small muted">${qs.length} أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p>${qList(p.id)}`:"")+
  `<nav class="start-next" aria-label="مسار القراءة"><a href="${url("start")}">مسار القراءة: المحطة ${p.n} من ${STN.length}</a>${nx?`<a class="btn-start" href="${url(nx.id)}">المحطة التالية: ${nx.t}</a>`:`<a class="btn-start" href="${url("quizzes")}">انتقل إلى بنك الأسئلة</a>`}</nav>`+
- (pv?`<p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="${url(pv.id)}">${pv.t}</a></p>`:"");
+ (pv?`<p class="prev-st"><a class="btn-prev" href="${url(pv.id)}">المحطة السابقة: ${pv.t}</a></p>`:"")+
+ (typeof UPD!=="undefined"?`<p class="tiny muted page-updated">آخر مراجعة لهذه المحطة: ${UPD}</p>`:"");
 }
 
 /* ============ صفحات عامة ============ */
 const P={};
 P.start=()=>head({title:"ابدأ هنا",crumb:"ابدأ هنا",badge:"←",sub:PG.start.sub})+PG.start.html+
  `<div class="tour-cta"><button class="btn-start" type="button" data-tour-start>ابدأ الجولة التعريفية</button><span class="tiny muted">جولة قصيرة تمر على أبرز محطات المسار.</span></div>`+
+ `<div class="resume" id="resumeBox" hidden></div><p class="small muted kbd-help">اختصارات لوحة المفاتيح: «/» أو Ctrl+K لفتح البحث داخل القسم، والسهم الأيسر للانتقال إلى المحطة التالية والأيمن للعودة إلى السابقة، حين لا يكون المؤشر في حقل كتابة أو جدول.</p>`+
  STAGES.map(s=>`<div class="stage">${s[0]}. ${s[1]}</div><div class="start-path">${STN.filter(p=>p.stage===s[0]).map(p=>`<a class="start-step" href="${url(p.id)}"><span class="fn">${p.n}</span><span><b>${p.t}</b><small>${p.short}</small></span></a>`).join("")}</div>`).join("")+
  (PG.start.after||"");
 P.quizzes=()=>{const ids=STN.map(p=>p.id);const total=ids.reduce((a,s)=>a+(C.quiz[s]||[]).length,0);
@@ -82,6 +85,29 @@ function quizzesAfter(){updScore();const bar=$("#qzBar");if(!bar)return;
  bar.addEventListener("click",e=>{const b=e.target.closest(".qz-f");if(!b)return;bar.querySelectorAll(".qz-f").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("[data-qs]").forEach(s=>s.hidden=b.dataset.f!=="all"&&s.dataset.qs!==b.dataset.f);});
  $("#qzReset").addEventListener("click",()=>{const k=Object.keys(QA).length;if(!k)return;if(!confirm(`ستُمسح إجاباتك المحفوظة (${k}) في هذا القسم. هل تريد المتابعة؟`))return;QA={};saveQA();route();});}
+
+/* ============ أداة تفاعلية: حاسبة معدل الدوران بمقامات مختلفة (تدقيق 20 ديسمبر، UX-26) ============ */
+function toolTurnover(el){
+ const n=toolTurnover.n=(toolTurnover.n||0)+1,oid="tvOut"+n,eid="tvErr"+n;
+ const F=[["L","عدد المغادرين في الفترة","132"],["S","عدد الموظفين في بداية الفترة","1200"],["E","عدد الموظفين في نهاية الفترة","1188"],["K","المتعاقدون في بداية الفترة","90"]];
+ el.innerHTML=`<div class="tool"><h4>حاسبة معدل الدوران: أثر اختيار المقام</h4>
+ <div class="row">${F.map(f=>`<label>${f[1]}<input type="text" inputmode="decimal" autocomplete="off" value="${f[2]}" data-k="${f[0]}"></label>`).join("")}</div>
+ <div class="out" id="${oid}" aria-live="polite"></div>
+ <p class="tiny muted" style="margin:8px 0 0">القيم المبدئية من المثال التوضيحي المشترك للجهة كلها. جرّب أرقام الإدارة الميدانية (70 و400 و384) لترى الفروق تكبر حين يتغير العدد خلال السنة، واجعل المتعاقدين 0 لأن المثال لا يذكر عددهم في كل إدارة. والحاسبة تغيّر المقام وحده: إذا عُدّ المتعاقدون في المقام فالمتسق أن يُسأل هل يُعد من غادر منهم في البسط.</p></div>`;
+ const num=s=>{s=String(s).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[,٬\s]/g,"").replace(/٫/g,".");return s!==""&&/^\d*\.?\d+$/.test(s)?+s:NaN;};
+ const f2=x=>x.toLocaleString("en-US",{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
+ const f1=x=>x.toLocaleString("en-US",{useGrouping:false,maximumFractionDigits:1});
+ const MSG={L:"أدخل عدد المغادرين رقمًا صفرًا أو أكبر.",S:"أدخل عدد الموظفين في بداية الفترة رقمًا أكبر من الصفر.",E:"أدخل عدد الموظفين في نهاية الفترة رقمًا أكبر من الصفر.",K:"أدخل عدد المتعاقدين رقمًا صفرًا أو أكبر."};
+ const calc=()=>{const v={},bad=[];const ins=[...el.querySelectorAll("[data-k]")];
+  ins.forEach(i=>{const k=i.dataset.k,x=num(i.value);v[k]=x;if(isNaN(x)||((k==="S"||k==="E")&&x<=0))bad.push(i);});
+  ins.forEach(i=>{if(bad.includes(i)){i.setAttribute("aria-invalid","true");i.setAttribute("aria-describedby",eid);}else{i.removeAttribute("aria-invalid");i.removeAttribute("aria-describedby");}});
+  const out=el.querySelector("#"+oid);
+  if(bad.length){out.innerHTML=`<span id="${eid}">${bad.map(i=>MSG[i.dataset.k]).join(" ")}</span>`;return;}
+  const A=(v.S+v.E)/2,SK=v.S+v.K,R=[[`على عدد بداية الفترة (${f1(v.S)})`,v.L/v.S*100],[`على عدد نهاية الفترة (${f1(v.E)})`,v.L/v.E*100],[`على متوسط العدد، (${f1(v.S)} + ${f1(v.E)}) ÷ 2 = ${f1(A)}، وهو تعريف بطاقة المؤشر`,v.L/A*100],[`على عدد بداية الفترة شاملًا المتعاقدين (${f1(v.S)} + ${f1(v.K)} = ${f1(SK)})`,v.L/SK*100]];
+  const ps=R.map(r=>+f2(r[1])),mx=Math.max(...ps),mn=Math.min(...ps);
+  out.innerHTML=`المغادرون أنفسهم (${f1(v.L)})، والمعدل بحسب المقام:<br>`+R.map(r=>`${r[0]}: <b>${f2(r[1])}%</b>`).join("<br>")+`<br>الفرق بين أعلى المعدلات الأربعة وأدناها بعد التقريب: <b>${f2(mx-mn)}</b> نقطة مئوية`;};
+ el.addEventListener("input",calc);calc();
+}
 
 /* ============ التوجيه ============ */
 function route(){
@@ -96,8 +122,10 @@ function route(){
  const key=PG[r]||P[r]?r:"home";
  document.querySelectorAll("#ndiNav a").forEach(a=>{const on=a.dataset.r===key&&!NOTFOUND;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  if(key==="gloss"||key==="refs")listFilter(key);
+ progress(PG[r]&&PG[r].n?r:null);
  const act=document.querySelector("#ndiNav a.active");const nm=act?act.textContent.replace(/(\d+|Q|!)$/,""):"ذكاء الأعمال";
  $("#topTitle").textContent=nm;document.title=(key!=="home"?nm+" · ":"")+"ذكاء الأعمال | المكتبة المعرفية — البشير العوض";
+ document.querySelectorAll('#view [data-tool="turnover"]').forEach(toolTurnover);
  
  
  
@@ -201,3 +229,20 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-tour-start]")){
 
 route();
 if(history.state&&history.state.y)setTimeout(()=>window.scrollTo(0,history.state.y),0);
+
+/* ============ UX-23 وUX-30: التقدم والاستئناف ونسخ الرابط والاختصارات ============ */
+function progress(cur){const LAST_KEY=QZ_KEY.replace("-qz-","-last-");if(cur){try{localStorage.setItem(LAST_KEY,cur);}catch(e){}}
+ const done=STN.filter(p=>{const qs=C.quiz[p.id]||[];return qs.length&&qs.every((q,i)=>QA[p.id+"-"+i]!==undefined);}).map(p=>p.id);
+ if(!document.getElementById("navDoneLbl")){const sp=document.createElement("span");sp.id="navDoneLbl";sp.className="sr";sp.textContent="أسئلة المحطة مكتملة";$("#ndiNav").appendChild(sp);}
+ document.querySelectorAll("#ndiNav a[data-r]").forEach(a=>{const d=done.includes(a.dataset.r);a.classList.toggle("done",d);if(d)a.setAttribute("aria-describedby","navDoneLbl");else a.removeAttribute("aria-describedby");});
+ const box=document.getElementById("resumeBox");if(!box)return;let last=null;try{last=localStorage.getItem(LAST_KEY);}catch(e){}
+ const lp=last&&PG[last]&&PG[last].n?PG[last]:null;if(!lp&&!done.length){box.hidden=true;return;}
+ box.hidden=false;box.innerHTML=(lp?`<p>آخر محطة فتحتها: <a href="${url(lp.id)}">المحطة ${lp.n}: ${lp.t}</a></p>`:"")+`<p class="small muted">أكملت أسئلة ${done.length} من ${STN.length} محطة في هذا المتصفح.</p>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const u=location.origin+b.dataset.copy,m=b.parentElement.querySelector(".copy-msg");
+ const ok=()=>{if(m)m.textContent="نُسخ رابط المحطة.";},fb=()=>{if(m)m.textContent="انسخ الرابط من شريط العنوان: "+u;};
+ try{navigator.clipboard.writeText(u).then(ok,fb);}catch(err){fb();}});
+document.addEventListener("keydown",e=>{if(tourI>=0||e.altKey||e.metaKey)return;const t=e.target,typing=t.closest&&t.closest("input,textarea,select,[contenteditable],.tbl-wrap,[role=region]");
+ if((e.key==="/"&&!typing&&!e.ctrlKey)||((e.ctrlKey)&&(e.key==="k"||e.key==="K"))){const i=$("#libSearch");if(!i)return;e.preventDefault();if(getComputedStyle($("#rail")).visibility==="hidden")$("#menuBtn").click();i.focus();return;}
+ if(typing||e.ctrlKey||e.shiftKey||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;
+ const cur=STN.find(p=>url(p.id)===location.pathname);if(!cur)return;const k=STN.indexOf(cur)+(e.key==="ArrowLeft"?1:-1);
+ if(STN[k]){e.preventDefault();go(STN[k].id);}});

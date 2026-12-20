@@ -49,7 +49,7 @@ function qScore(ids){let n=0,ok=0;ids.forEach(sid=>(C.quiz[sid]||[]).forEach((q,
 document.addEventListener("click",e=>{
  const b=e.target.closest(".qz-opt");if(!b||b.disabled)return;
  const art=b.closest(".qz-q");const sid=art.dataset.s,i=+art.dataset.i,j=+b.dataset.j;
- QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();
+ QA[sid+"-"+i]=j;saveQA();art.outerHTML=qCard(sid,C.quiz[sid][i],i);updScore();progress(null);
  const na=document.querySelector(`.qz-q[data-q="${sid}-${i}"] .qz-why`);if(na){na.setAttribute("tabindex","-1");na.focus({preventScroll:true});}
 });
 function updScore(){const el=document.getElementById("qzScore");if(!el)return;const ids=el.dataset.ids.split(",");const [ok,n]=qScore(ids);
@@ -59,17 +59,20 @@ function updScore(){const el=document.getElementById("qzScore");if(!el)return;co
 function station(p){
  const i=STN.indexOf(p),nx=STN[i+1],pv=STN[i-1];
  const qs=C.quiz[p.id]||[];
- return head({title:p.t,crumb:`المحطة ${p.n}`,badge:String(p.n),sub:p.sub})+p.html+
+ return head({title:p.t,crumb:`المحطة ${p.n}`,badge:String(p.n),sub:p.sub})+
+ `<div class="page-tools"><button class="copy-link" type="button" data-copy="${url(p.id)}">انسخ رابط المحطة</button><span class="copy-msg" role="status" aria-live="polite"></span></div>`+p.html+
  (qs.length?`<h2 class="h2">اختبر فهمك لهذه المحطة</h2>
  <p class="small muted">${qs.length} أسئلة. اختر إجابة لترى الشرح. تُحفظ إجاباتك في متصفحك فقط.</p>${qList(p.id)}`:"")+
  `<nav class="start-next" aria-label="مسار القراءة"><a href="${url("start")}">مسار القراءة: المحطة ${p.n} من ${STN.length}</a>${nx?`<a class="btn-start" href="${url(nx.id)}">المحطة التالية: ${nx.t}</a>`:`<a class="btn-start" href="${url("quizzes")}">انتقل إلى بنك الأسئلة</a>`}</nav>`+
- (pv?`<p class="tiny muted" style="margin-top:6px">المحطة السابقة: <a href="${url(pv.id)}">${pv.t}</a></p>`:"");
+ (pv?`<p class="prev-st"><a class="btn-prev" href="${url(pv.id)}">المحطة السابقة: ${pv.t}</a></p>`:"")+
+ (typeof UPD!=="undefined"?`<p class="tiny muted page-updated">آخر مراجعة لهذه المحطة: ${UPD}</p>`:"");
 }
 
 /* ============ صفحات عامة ============ */
 const P={};
 P.start=()=>head({title:"ابدأ هنا",crumb:"ابدأ هنا",badge:"←",sub:PG.start.sub})+PG.start.html+
  `<div class="tour-cta"><button class="btn-start" type="button" data-tour-start>ابدأ الجولة التعريفية</button><span class="tiny muted">جولة قصيرة تمر على أبرز محطات المسار.</span></div>`+
+ `<div class="resume" id="resumeBox" hidden></div><p class="small muted kbd-help">اختصارات لوحة المفاتيح: «/» أو Ctrl+K لفتح البحث داخل القسم، والسهم الأيسر للانتقال إلى المحطة التالية والأيمن للعودة إلى السابقة، حين لا يكون المؤشر في حقل كتابة أو جدول.</p>`+
  STAGES.map(s=>`<div class="stage">${s[0]}. ${s[1]}</div><div class="start-path">${STN.filter(p=>p.stage===s[0]).map(p=>`<a class="start-step" href="${url(p.id)}"><span class="fn">${p.n}</span><span><b>${p.t}</b><small>${p.short}</small></span></a>`).join("")}</div>`).join("")+
  (PG.start.after||"");
 P.quizzes=()=>{const ids=STN.map(p=>p.id);const total=ids.reduce((a,s)=>a+(C.quiz[s]||[]).length,0);
@@ -84,19 +87,24 @@ function quizzesAfter(){updScore();const bar=$("#qzBar");if(!bar)return;
  $("#qzReset").addEventListener("click",()=>{const k=Object.keys(QA).length;if(!k)return;if(!confirm(`ستُمسح إجاباتك المحفوظة (${k}) في هذا القسم. هل تريد المتابعة؟`))return;QA={};saveQA();route();});}
 
 /* ============ أدوات تفاعلية ============ */
-const fmt=(x,d=1)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
+/* تنسيق الأرقام كما في نص المحطة: أرقام لاتينية ونقطة عشرية، وفاصل الآلاف للأعداد من خمس خانات فأكثر فقط (1200 و292 كما في النص، و100,000) */
+const fmt=(x,d=1)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0,useGrouping:Math.abs(Number(x))>=10000});
+let ssN=0;
 const Z={"90":1.645,"95":1.96,"99":2.576};
 function toolSS(el){
  el.innerHTML=`<div class="tool"><h4>حاسبة حجم العينة لتقدير نسبة</h4>
- <div class="row"><label>حجم المجتمع (N)<input type="number" min="1" value="1200" data-k="N"></label>
- <label>هامش الخطأ المقبول (%)<input type="number" min="0.5" max="20" step="0.5" value="5" data-k="e"></label>
+ <div class="row"><label>حجم المجتمع (N)<input type="number" inputmode="decimal" min="1" value="1200" data-k="N"></label>
+ <label>هامش الخطأ المقبول (%)<input type="number" inputmode="decimal" min="0.5" max="20" step="0.5" value="5" data-k="e"></label>
  <label>مستوى الثقة<select data-k="c"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></label>
- <label>النسبة المتوقعة (%)<input type="number" min="1" max="99" value="50" data-k="p"></label>
- <label>معدل الاستجابة المتوقع (%)<input type="number" min="5" max="100" value="60" data-k="r"></label></div>
- <div class="out" aria-live="polite"></div>
+ <label>النسبة المتوقعة (%)<input type="number" inputmode="decimal" min="1" max="99" value="50" data-k="p"></label>
+ <label>معدل الاستجابة المتوقع (%)<input type="number" inputmode="decimal" min="5" max="100" value="60" data-k="r"></label></div>
+ <div class="out" aria-live="polite" id="ss-out-${++ssN}"></div>
  <p class="tiny muted" style="margin:8px 0 0">إذا لم تعرف النسبة المتوقعة فاترك 50%، لأنها تعطي أكبر حجم عينة وأحوط تقدير. الحاسبة للعينة العشوائية البسيطة؛ التصاميم الأخرى تحتاج تعديلًا يشرحه النص أعلاه.</p></div>`;
  const calc=()=>{const v={};el.querySelectorAll("[data-k]").forEach(i=>v[i.dataset.k]=+i.value);
-  const z=Z[String(v.c)]||1.96,p=v.p/100,e=v.e/100;if(!(v.N>0&&e>0&&p>0&&p<1&&v.r>0)){el.querySelector(".out").textContent="أدخل قيمًا صحيحة.";return;}
+  const z=Z[String(v.c)]||1.96,p=v.p/100,e=v.e/100,out=el.querySelector(".out");
+  const bad={N:!(v.N>0),e:!(e>0),p:!(p>0&&p<1),r:!(v.r>0)};
+  el.querySelectorAll("input[data-k]").forEach(i=>{if(bad[i.dataset.k]){i.setAttribute("aria-invalid","true");i.setAttribute("aria-describedby",out.id);}else{i.removeAttribute("aria-invalid");i.removeAttribute("aria-describedby");}});
+  if(bad.N||bad.e||bad.p||bad.r){out.textContent="أدخل قيمًا صحيحة.";return;}
   const n0=z*z*p*(1-p)/(e*e),n=n0/(1+(n0-1)/v.N),nn=Math.ceil(n),inv=Math.min(v.N,Math.ceil(nn/(v.r/100)));
   el.querySelector(".out").innerHTML=`الحجم دون تصحيح المجتمع المحدود: <b>${fmt(Math.ceil(n0),0)}</b><br>بعد التصحيح لمجتمع حجمه ${fmt(v.N,0)}: <b>${fmt(nn,0)}</b> استجابة مكتملة<br>عدد من تدعوهم بمعدل استجابة ${fmt(v.r,0)}%: <b>${fmt(inv,0)}</b>${inv>=v.N?" (أي المجتمع كله تقريبًا)":""}`;};
  el.addEventListener("input",calc);calc();
@@ -150,7 +158,7 @@ function chartData(c){const T=(h,rows)=>`<table class="sr"><caption>بيانات
  if(c.bars)return T(["الفئة","القيمة"],c.bars.map(b=>[b[0],b[1]]));
  if(c.vals)return T(["الترتيب","القيمة"],[...c.vals].sort((a,b)=>a-b).map((v,i)=>[i+1,v]));
  if(c.pts)return T(["سنوات الخدمة","القيمة"],c.pts.map(p=>[p[0],p[1]]));
- if(c.y)return T(["النقطة","القيمة"],c.y.map((v,i)=>[c.cl!==undefined?"أ"+(i+1):"ش"+(i%12+1),v]));
+ if(c.y)return T(["النقطة","القيمة"],c.y.map((v,i)=>[c.cl!==undefined?"أ"+(i+1):"س"+(Math.floor(i/12)+1)+"-ش"+(i%12+1),v]));
  return "";}
 function drawChart(el){const c=CHARTS[el.dataset.chart];if(!c)return;const W=560,H=240,L=46,R=16,T=14,B=40;let s="";
  const ax=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="currentColor" opacity=".35"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="currentColor" opacity=".35"/>`;
@@ -173,7 +181,7 @@ function drawChart(el){const c=CHARTS[el.dataset.chart];if(!c)return;const W=560
   if(c.cl!==undefined){[["cl","الخط المركزي",c.cl,"var(--ink-3)"],["ucl","الحد الأعلى",c.ucl,"var(--bad)"],["lcl","الحد الأدنى",c.lcl,"var(--bad)"]].forEach(l=>{s+=`<line x1="${L}" y1="${Y(l[2])}" x2="${W-R}" y2="${Y(l[2])}" stroke="${l[3]}" stroke-dasharray="5 4"/>`+svgText(W-R-2,Y(l[2])-4,l[1]+" "+l[2]+"%","end");});}
   s+=`<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${c.y.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
   c.y.forEach((v,i)=>{const out=c.ucl&&(v>c.ucl||v<c.lcl);s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${out?6:3.5}" fill="${out?"var(--bad)":"var(--accent)"}"/>`;});
-  for(let i=0;i<n;i+=c.cl!==undefined?1:3)s+=svgText(X(i),H-B+16,c.cl!==undefined?"أ"+(i+1):"ش"+(i%12+1));
+  for(let i=0;i<n;i+=c.cl!==undefined?1:3)s+=svgText(X(i),H-B+16,c.cl!==undefined?"أ"+(i+1):"س"+(Math.floor(i/12)+1)+"-ش"+(i%12+1));
   [0,1,2,3,4,5].forEach(t=>{s+=svgText(L-8,Y(t)+4,t,"end");});s+=ax;}
  el.innerHTML=`<figure class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.title}" style="color:var(--ink-2)">${s}</svg><figcaption>${c.title}</figcaption>${chartData(c)}</figure>`;
 }
@@ -191,6 +199,7 @@ function route(){
  const key=PG[r]||P[r]?r:"home";
  document.querySelectorAll("#ndiNav a").forEach(a=>{const on=a.dataset.r===key&&!NOTFOUND;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  if(key==="gloss"||key==="refs")listFilter(key);
+ progress(PG[r]&&PG[r].n?r:null);
  const act=document.querySelector("#ndiNav a.active");const nm=act?act.textContent.replace(/(\d+|Q|!)$/,""):"الإحصاء التطبيقي";
  $("#topTitle").textContent=nm;document.title=(key!=="home"?nm+" · ":"")+"الإحصاء التطبيقي | المكتبة المعرفية — البشير العوض";
  document.querySelectorAll("#view [data-chart]").forEach(drawChart);
@@ -296,3 +305,20 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-tour-start]")){
 
 route();
 if(history.state&&history.state.y)setTimeout(()=>window.scrollTo(0,history.state.y),0);
+
+/* ============ UX-23 وUX-30: التقدم والاستئناف ونسخ الرابط والاختصارات ============ */
+function progress(cur){const LAST_KEY=QZ_KEY.replace("-qz-","-last-");if(cur){try{localStorage.setItem(LAST_KEY,cur);}catch(e){}}
+ const done=STN.filter(p=>{const qs=C.quiz[p.id]||[];return qs.length&&qs.every((q,i)=>QA[p.id+"-"+i]!==undefined);}).map(p=>p.id);
+ if(!document.getElementById("navDoneLbl")){const sp=document.createElement("span");sp.id="navDoneLbl";sp.className="sr";sp.textContent="أسئلة المحطة مكتملة";$("#ndiNav").appendChild(sp);}
+ document.querySelectorAll("#ndiNav a[data-r]").forEach(a=>{const d=done.includes(a.dataset.r);a.classList.toggle("done",d);if(d)a.setAttribute("aria-describedby","navDoneLbl");else a.removeAttribute("aria-describedby");});
+ const box=document.getElementById("resumeBox");if(!box)return;let last=null;try{last=localStorage.getItem(LAST_KEY);}catch(e){}
+ const lp=last&&PG[last]&&PG[last].n?PG[last]:null;if(!lp&&!done.length){box.hidden=true;return;}
+ box.hidden=false;box.innerHTML=(lp?`<p>آخر محطة فتحتها: <a href="${url(lp.id)}">المحطة ${lp.n}: ${lp.t}</a></p>`:"")+`<p class="small muted">أكملت أسئلة ${done.length} من ${STN.length} محطة في هذا المتصفح.</p>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const u=location.origin+b.dataset.copy,m=b.parentElement.querySelector(".copy-msg");
+ const ok=()=>{if(m)m.textContent="نُسخ رابط المحطة.";},fb=()=>{if(m)m.textContent="انسخ الرابط من شريط العنوان: "+u;};
+ try{navigator.clipboard.writeText(u).then(ok,fb);}catch(err){fb();}});
+document.addEventListener("keydown",e=>{if(tourI>=0||e.altKey||e.metaKey)return;const t=e.target,typing=t.closest&&t.closest("input,textarea,select,[contenteditable],.tbl-wrap,[role=region]");
+ if((e.key==="/"&&!typing&&!e.ctrlKey)||((e.ctrlKey)&&(e.key==="k"||e.key==="K"))){const i=$("#libSearch");if(!i)return;e.preventDefault();if(getComputedStyle($("#rail")).visibility==="hidden")$("#menuBtn").click();i.focus();return;}
+ if(typing||e.ctrlKey||e.shiftKey||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;
+ const cur=STN.find(p=>url(p.id)===location.pathname);if(!cur)return;const k=STN.indexOf(cur)+(e.key==="ArrowLeft"?1:-1);
+ if(STN[k]){e.preventDefault();go(STN[k].id);}});
