@@ -163,86 +163,6 @@
     document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: th } }));
   }
 
-  /* ------------------------------------------------- CV request dialog */
-  /* The CV is not published as a public file. A visitor leaves their details
-     and the request is sent on to Albashair, who sends the file himself. */
-  function cvDialog() {
-    if ($("#cvModal")) return $("#cvModal");
-    const html = `
-<div class="modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
-  <div class="modal-card">
-    <button class="modal-x" id="cvClose" aria-label="${lang === "en" ? "Close" : "إغلاق"}"><svg><use href="#i-x"/></svg></button>
-    <div class="ci" style="margin-bottom:14px"><svg><use href="#i-doc"/></svg></div>
-    <h3 id="cvTitle" data-ar="اطلب نسخة من السيرة الذاتية" data-en="Request a copy of the CV">اطلب نسخة من السيرة الذاتية</h3>
-    <p class="modal-sub" data-ar="السيرة الذاتية غير منشورة للجميع. اترك بياناتك وسأرسلها إليك بنفسي." data-en="The CV is not published publicly. Leave your details and I will send it to you myself.">السيرة الذاتية غير منشورة للجميع. اترك بياناتك وسأرسلها إليك بنفسي.</p>
-    <form id="cvForm" novalidate>
-      <div class="field"><label for="cvName" data-ar="الاسم" data-en="Name">الاسم</label>
-        <input id="cvName" type="text" required autocomplete="name"
-          data-ph-ar="الاسم الكامل" data-ph-en="Full name" placeholder="الاسم الكامل"></div>
-      <div class="field"><label for="cvMail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
-        <input id="cvMail" type="email" required autocomplete="email" dir="ltr"
-          data-ph-ar="name@company.com" data-ph-en="name@company.com" placeholder="name@company.com"></div>
-      <div class="field"><label for="cvOrg" data-ar="الجهة (اختياري)" data-en="Organization (optional)">الجهة (اختياري)</label>
-        <input id="cvOrg" type="text" autocomplete="organization"
-          data-ph-ar="اسم الجهة" data-ph-en="Organization name" placeholder="اسم الجهة"></div>
-      <div class="field"><label for="cvWhy" data-ar="سبب الطلب (اختياري)" data-en="Reason (optional)">سبب الطلب (اختياري)</label>
-        <input id="cvWhy" type="text"
-          data-ph-ar="فرصة وظيفية · مشروع استشاري · تدريب" data-ph-en="A role · a consulting project · training"
-          placeholder="فرصة وظيفية · مشروع استشاري · تدريب"></div>
-      <p class="modal-err" id="cvErr" hidden data-ar="يرجى إدخال الاسم وبريد إلكتروني صحيح." data-en="Please enter your name and a valid email address.">يرجى إدخال الاسم وبريد إلكتروني صحيح.</p>
-      <button class="btn btn-p" type="submit" style="width:100%;justify-content:center">
-        <svg><use href="#i-mail"/></svg>
-        <span data-ar="أرسل الطلب" data-en="Send the request">أرسل الطلب</span></button>
-      <p class="modal-note" data-ar="يُفتح برنامج البريد لديك برسالة جاهزة. بياناتك لا تُحفظ في الموقع ولا تُرسل إلى أي طرف آخر." data-en="Your mail app opens with the message ready. Your details are not stored on this site and are not sent to any third party.">يُفتح برنامج البريد لديك برسالة جاهزة. بياناتك لا تُحفظ في الموقع ولا تُرسل إلى أي طرف آخر.</p>
-    </form>
-    <div id="cvDone" hidden>
-      <p class="modal-sub" data-ar="تم تجهيز الرسالة في برنامج البريد لديك — أرسلها وسأعود إليك بالسيرة الذاتية. وإن لم يفتح البرنامج، راسلني مباشرة على albashair.alawad@gmail.com" data-en="The message is ready in your mail app — send it and I will come back to you with the CV. If the app did not open, email me directly at albashair.alawad@gmail.com">تم تجهيز الرسالة في برنامج البريد لديك — أرسلها وسأعود إليك بالسيرة الذاتية. وإن لم يفتح البرنامج، راسلني مباشرة على albashair.alawad@gmail.com</p>
-    </div>
-  </div>
-</div>`;
-    document.body.insertAdjacentHTML("beforeend", html);
-    const m = $("#cvModal");
-    const close = () => { m.classList.remove("open"); document.body.style.overflow = ""; };
-    $("#cvClose").onclick = close;
-    m.addEventListener("click", e => { if (e.target === m) close(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("open")) close(); });
-    $("#cvForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = $("#cvName").value.trim(), mail = $("#cvMail").value.trim();
-      const org = $("#cvOrg").value.trim(), why = $("#cvWhy").value.trim();
-      const ok = name && /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail);
-      $("#cvErr").hidden = ok;
-      if (!ok) return;
-      const subject = t("طلب السيرة الذاتية — " + name, "CV request — " + name);
-      const body = [
-        t("السلام عليكم أستاذ البشير،", "Hello Albashair,"),
-        "",
-        t("أرجو تزويدي بنسخة من سيرتك الذاتية.", "I would like to request a copy of your CV."),
-        "",
-        t("الاسم: ", "Name: ") + name,
-        t("البريد: ", "Email: ") + mail,
-        org ? t("الجهة: ", "Organization: ") + org : "",
-        why ? t("سبب الطلب: ", "Reason: ") + why : "",
-        "",
-        t("شكراً لك.", "Thank you.")
-      ].filter(Boolean).join("\n");
-      location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) +
-                      "&body=" + encodeURIComponent(body);
-      $("#cvForm").hidden = true; $("#cvDone").hidden = false;
-      applyLangTo(m);
-    });
-    applyLangTo(m);
-    return m;
-  }
-
-  function openCv() {
-    const m = cvDialog();
-    $("#cvForm").hidden = false; $("#cvDone").hidden = true; $("#cvErr").hidden = true;
-    m.classList.add("open");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => $("#cvName").focus(), 60);
-  }
-
   /* ------------------------------------------------------------------- init */
   function init(opt = {}) {
     const isDash = !!opt.dash;
@@ -267,13 +187,6 @@
     $("#yr").textContent = new Date().getFullYear();
     $("#totop").onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     addEventListener("scroll", () => $("#totop").classList.toggle("show", scrollY > 500));
-
-    document.addEventListener("click", e => {
-      const a = e.target.closest("[data-cv]");
-      if (!a) return;
-      e.preventDefault();
-      openCv();
-    });
 
     /* the design is built light-first; the toggle still offers a soft evening mode,
        but nothing opts the visitor into it automatically */
@@ -305,7 +218,7 @@
     if (lang === "en") document.addEventListener("DOMContentLoaded", () => applyLangTo(document));
   }
 
-  global.Site = { init, applyLang, applyLangTo, openCv, t, store, get lang() { return lang; }, LINKEDIN, WHATSAPP, EMAIL, $, $$ };
+  global.Site = { init, applyLang, applyLangTo, t, store, get lang() { return lang; }, LINKEDIN, WHATSAPP, EMAIL, $, $$ };
 })(window);
 
 /* 3D tilt for cards on pointer devices; off for touch and reduced motion */
