@@ -1,0 +1,97 @@
+schema,tbl,col,description,codes,owner,level
+erp,vendor,vendor_no,رقم المورد في نظام المشتريات، ويبدأ بالحرف V,,S1,مقيدة
+erp,vendor,nm,nm,,S1,مقيدة
+erp,vendor,cr_no,رقم السجل التجاري كما كُتب في طلب التسجيل، عشر خانات,,S1,مقيدة
+erp,vendor,iban,رقم الآيبان الذي تُحوَّل إليه المستحقات,,S1,سرية
+erp,vendor,city_cd,رمز مدينة المورد,C1|C2|C3|C4,S1,عامة
+erp,vendor,st_cd,حالة المورد: A نشط، وS موقوف,A|S,S1,مقيدة
+erp,vendor,upd_dt,upd_dt,,S1,
+erp,po,po_no,رقم أمر الشراء,,S1,مقيدة
+erp,po,vendor_no,رقم المورد في نظام المشتريات، ويبدأ بالحرف V,,S1,مقيدة
+erp,po,dept_cd,رمز الإدارة الطالبة كما في نظام الموارد البشرية,,S1,عامة
+erp,po,amt,المبلغ,,S1,مقيدة
+erp,po,cur,عملة أمر الشراء,SAR,S1,عامة
+erp,po,crt_dt,,,S1,مقيدة
+erp,po,st_cd,حالة أمر الشراء: O مفتوح، وC مغلق,O|C,S1,مقيدة
+erp,inv,inv_no,رقم الفاتورة في النظام المالي، وليس رقمها عند المورد,,S2,مقيدة
+erp,inv,po_no,رقم أمر الشراء الذي صدرت عليه الفاتورة,,S2,مقيدة
+erp,inv,amt,المبلغ,,S2,مقيدة
+erp,inv,vat_rt,نسبة ضريبة القيمة المضافة كسرًا عشريًا، فتُكتب 15% هكذا 0.15,,S2,عامة
+erp,inv,inv_dt,تاريخ إصدار الفاتورة,,S2,مقيدة
+erp,inv,due_dt,تاريخ استحقاق السداد,,S2,مقيدة
+erp,inv,st_cd,حالة الفاتورة: A معتمدة، وP مدفوعة، وX ملغاة,A|P|X,S2,مقيدة
+erp,pay,pay_no,رقم الدفعة,,S2,مقيدة
+erp,pay,inv_no,رقم الفاتورة في النظام المالي، وليس رقمها عند المورد,,S2,مقيدة
+erp,pay,pay_dt,تاريخ خروج الدفعة من الحساب,,S2,مقيدة
+erp,pay,amt,المبلغ,,S2,مقيدة
+erp,pay,mth_cd,طريقة الدفع: T تحويل، وK شيك,T|K,S2,مقيدة
+hr,dept,dept_cd,رمز الإدارة، حرف D ورقمان,,S3,عامة
+hr,dept,dept_nm,اسم الإدارة في الهيكل المعتمد,,S3,عامة
+hr,dept,sector,القطاع الذي تتبعه الإدارة,,S3,عامة
+hr,dept,mgr_no,قيد الإعداد,,S3,
+hr,dept,active_yn,هل الإدارة قائمة؟,Y|N,S3,عامة
+portal,survey,survey_no,,,S4,مقيدة
+portal,survey,cr_no,رقم السجل التجاري الذي أدخله مرسل التقييم,,S4,مقيدة
+portal,survey,score,درجة رضا الإدارة عن المورد من 1 إلى 5، و5 أعلاها,1|2|3|4|5,S4,مقيدة
+portal,survey,sent_dt,,,S4,مقيدة
+portal,survey,note,قيد الإعداد,,S4,
+stg,vendor,vendor_no,,,S1,
+stg,vendor,vendor_name,,,S1,
+stg,vendor,cr_no,,,S1,
+stg,vendor,iban,,,S1,
+stg,vendor,city_code,,,S1,
+stg,vendor,is_active,صحيح حين تكون حالة المورد A في المصدر,,S1,
+stg,invoice,invoice_no,,,S2,
+stg,invoice,po_no,,,S2,
+stg,invoice,gross_amount,,,S2,
+stg,invoice,vat_rate,,,S2,
+stg,invoice,invoice_date,,,S2,
+stg,invoice,due_date,,,S2,
+stg,po,po_no,,,S1,
+stg,po,vendor_no,,,S1,
+stg,po,dept_code,,,S1,
+core,dim_vendor,vendor_no,رقم المورد في نظام المشتريات، ويبدأ بالحرف V,,S1,
+core,dim_vendor,vendor_name,اسم المورد بعد حذف الفراغات من طرفيه,,S1,
+core,dim_vendor,cr_no,رقم السجل التجاري كما كُتب في طلب التسجيل، عشر خانات,,S1,
+core,dim_vendor,iban,رقم الآيبان الذي تُحوَّل إليه المستحقات,,S1,
+core,dim_vendor,city_code,city code,,S1,
+core,dim_dept,dept_code,رمز الإدارة، حرف D ورقمان,,S3,
+core,dim_dept,dept_name,اسم الإدارة في الهيكل المعتمد,,S3,
+core,dim_dept,sector,القطاع الذي تتبعه الإدارة,,S3,
+core,fact_invoice,invoice_no,رقم الفاتورة في النظام المالي، وليس رقمها عند المورد,,S2,
+core,fact_invoice,vendor_no,رقم المورد في نظام المشتريات، ويبدأ بالحرف V,,S2,
+core,fact_invoice,dept_code,رمز الإدارة، حرف D ورقمان,,S2,
+core,fact_invoice,gross_amount,مبلغ الفاتورة بالريال شاملًا ضريبة القيمة المضافة,,S2,
+core,fact_invoice,net_amount,مبلغ الفاتورة بالريال قبل الضريبة: الشامل مقسومًا على واحد زائد النسبة,,S2,
+core,fact_invoice,vat_amount,الفرق بين المبلغ الشامل والمبلغ قبل الضريبة، بالريال,,S2,
+core,fact_invoice,invoice_date,تاريخ إصدار الفاتورة,,S2,
+core,fact_invoice,due_date,تاريخ استحقاق السداد,,S2,
+core,fact_payment,invoice_no,رقم الفاتورة في النظام المالي، وليس رقمها عند المورد,,S2,
+core,fact_payment,paid_on,تاريخ آخر دفعة على الفاتورة,,S2,
+core,fact_payment,paid_amount,مجموع ما دُفع على الفاتورة بالريال,,S2,
+core,vendor_score,cr_no,رقم السجل التجاري الذي أدخله مرسل التقييم,,S4,
+core,vendor_score,score,متوسط درجات المورد من 1 إلى 5، لمن له ثلاثة تقييمات فأكثر,,S4,
+core,vendor_score,answers,عدد التقييمات التي دخلت في المتوسط,,S4,
+mart,v_dept_spend,dept_name,اسم الإدارة في الهيكل المعتمد,,S2,
+mart,v_dept_spend,sector,القطاع الذي تتبعه الإدارة,,S2,
+mart,v_dept_spend,invoices,عدد الفواتير المعتمدة والمدفوعة,,S2,
+mart,v_dept_spend,net_spend,مجموع الفواتير المعتمدة والمدفوعة بالريال قبل الضريبة,,S2,
+mart,v_vendor_card,vendor_name,اسم المورد بعد حذف الفراغات من طرفيه,,S1,
+mart,v_vendor_card,city_code,رمز مدينة المورد,,S1,
+mart,v_vendor_card,net_spend,مجموع الفواتير المعتمدة والمدفوعة بالريال قبل الضريبة,,S1,
+mart,v_vendor_card,avg_days_to_pay,متوسط الأيام من إصدار الفاتورة إلى آخر دفعة عليها,,S1,
+mart,v_vendor_card,score,متوسط درجات المورد من 1 إلى 5، لمن له ثلاثة تقييمات فأكثر,,S1,
+mart,v_top_vendor,vendor_name,اسم المورد بعد حذف الفراغات من طرفيه,,S1,
+mart,v_top_vendor,net_spend,مجموع الفواتير المعتمدة والمدفوعة بالريال قبل الضريبة,,S1,
+mart,v_top_vendor,position,ترتيب المورد بالإنفاق بين من متوسط درجته 4 فأكثر,,S1,
+mart,v_late_payment,invoice_no,رقم الفاتورة في النظام المالي، وليس رقمها عند المورد,,S2,
+mart,v_late_payment,vendor_name,اسم المورد بعد حذف الفراغات من طرفيه,,S2,
+mart,v_late_payment,iban_last4,آخر أربع خانات من آيبان المورد، للمطابقة عند السداد,,S2,
+mart,v_late_payment,days_late,أيام التأخر: تاريخ آخر دفعة ناقص تاريخ الاستحقاق,,S2,
+mart,v_late_payment,paid_amount,مجموع ما دُفع على الفاتورة بالريال,,S2,
+mart,v_open_payable,dept_name,اسم الإدارة في الهيكل المعتمد,,S2,
+mart,v_open_payable,open_amount,المبلغ,,S2,
+mart,v_open_payable,oldest_due,أقدم تاريخ استحقاق بين الفواتير غير المدفوعة,,S2,
+mart,m_month_spend,month,أول يوم من شهر إصدار الفاتورة,,S2,
+mart,m_month_spend,net_spend,مجموع الفواتير المعتمدة والمدفوعة بالريال قبل الضريبة,,S2,
+mart,m_month_spend,vat_amount,مجموع ضريبة الفواتير بالريال,,S2,

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدليل يبدأ من قاعدة البيانات نفسها · معمل البيانات الوصفية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="بناء دليل البيانات (Data Catalog) من فهرس PostgreSQL: حصاد البيانات الوصفية التقنية، وقياس اكتمال الشرح وفائدته، ومقارنة الرموز الموثقة بالقيم الفعلية، وتقدير عدد الحقول التي تُعرَّف أولًا، على بيانات مولّدة.">
+<link rel="canonical" href="https://albashairalawad.com/library/mcm/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="الدليل يبدأ من قاعدة البيانات نفسها · معمل البيانات الوصفية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="بناء دليل البيانات (Data Catalog) من فهرس PostgreSQL: حصاد البيانات الوصفية التقنية، وقياس اكتمال الشرح وفائدته، ومقارنة الرموز الموثقة بالقيم الفعلية، وتقدير عدد الحقول التي تُعرَّف أولًا، على بيانات مولّدة.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mcm/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "الدليل يبدأ من قاعدة البيانات نفسها", "description": "بناء دليل البيانات (Data Catalog) من فهرس PostgreSQL: حصاد البيانات الوصفية التقنية، وقياس اكتمال الشرح وفائدته، ومقارنة الرموز الموثقة بالقيم الفعلية، وتقدير عدد الحقول التي تُعرَّف أولًا، على بيانات مولّدة.", "url": "https://albashairalawad.com/library/mcm/", "inLanguage": "ar", "position": 1, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الوصفية", "item": "https://albashairalawad.com/library/mcm/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الوصفية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الوصفية: دليل يُحصد من قاعدة البيانات، وخط نسب يُختبر بتغيير البيانات فعلًا، وتحليل أثر لتسعة تغييرات، ثم تشغيل الدليل وشهاداته.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">و</div><div><b>معمل البيانات الوصفية</b><span>من حصاد الأعمدة إلى شهادة تُحسب ويمكن أن تسقط</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mcm/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--mcm)"></i>الحصاد والشرح<small>1</small></a><a href="/library/mcm/lineage/"><i aria-hidden="true" style="background:var(--mcm)"></i>خط النسب<small>2</small></a><a href="/library/mcm/impact/"><i aria-hidden="true" style="background:var(--mcm)"></i>الأثر والتغيير<small>3</small></a><a href="/library/mcm/operate/"><i aria-hidden="true" style="background:var(--mcm)"></i>التشغيل والشهادة<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mcm/files/mcm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mcm/files/mcm-catalog.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>القاموس وخط النسب والشهادات (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#mcm"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات الوصفية ودليل البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a><a href="/library/pdp/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل التصنيف وحماية البيانات الشخصية</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">الدليل يبدأ من قاعدة البيانات نفسها</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="mcm"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mcm/">معمل البيانات الوصفية</a> › الحصاد والشرح</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">1</div><div><h1>الدليل يبدأ من قاعدة البيانات نفسها</h1><p>96 عمودًا في ثلاثة أنظمة ومستودع وستة تقارير. نحصدها باستعلام، ونفحص شرحها، ثم نقارن الشرح بالبيانات.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>حصاد كل عمود من فهرس قاعدة البيانات، ومعرفة ما يفوت الاستعلام المعتاد.</li>
+<li>قياس الشرح مرتين: هل هو موجود؟ وهل يفيد من يقرؤه؟</li>
+<li>مقارنة الرموز المكتوبة في القاموس بالقيم الموجودة في الجداول.</li></ul></div>
+
+<h2 class="h2">الحالة</h2>
+<p>إدارة مالية افتراضية تأخذ بياناتها من ثلاثة أنظمة: المشتريات والمالية، والموارد البشرية، ومنصة تقييم الموردين. تمر البيانات بمنطقة تجهيز ثم مستودع، وتخرج في ستة تقارير. الضوابط الوطنية تطلب لدليل كهذا أربعة أشياء مكتوبة: مصادر البيانات الوصفية، ومستودعها، وسير إجراءاتها بينهما، ونموذجها <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة MCM.1.3)</span>.</p>
+<p>البيانات كلها مولّدة: 300 مورد مرقّم، و2000 أمر شراء، و3205 فواتير، و1100 تقييم. وكتبنا معها قاموسًا فيه النقص الذي تجده عادة: أعمدة بلا شرح، وشرح يكرر اسم العمود، ورمز لم يوثقه أحد. فنسب هذه الصفحة تصف قاموسنا، والذي يفيدك هو طريقة الفحص <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/generate.py">ملف التوليد</a>)</span>.</p>
+<div class="callout info"><b>الملفات</b>
+<p><a href="files/mcm-lab.zip" download>حمّل المعمل كاملًا (ZIP)</a>، و<a href="files/mcm-catalog.xlsx" download>القاموس وخط النسب والشهادات (Excel)</a> معبأً بأعمدة المعمل وفيه صفوف فارغة لجهتك. يحتاج التشغيل إلى PostgreSQL 16 وPython 3، ومدته أقل من دقيقة على أربع أنوية. شغّله على خادم تجربة، لأنه يحتاج إلى مستخدم أعلى، ويحذف مخططاته السبعة ويعيد بناءها، وينشئ دورًا على مستوى الخادم:</p>
+<figure class="code"><figcaption><span dir="ltr">bash</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">pip install psycopg2-binary sqlglot==30.41.0 openlineage-python==1.56.0</span><span class="ln">createdb mcmlab</span><span class="ln">export DATABASE_URL=postgresql://USER@localhost/mcmlab</span><span class="ln">bash reproduce.sh</span></code></pre></figure></div>
+
+<h2 class="h2">1. الحصاد</h2>
+<p>داما تفرّق بين ثلاثة أنواع من البيانات الوصفية: وصفية الأعمال، والتقنية، والتشغيلية <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 12·1.3.2، ص 399 إلى 402)</span>. التقنية وحدها تملكها قاعدة البيانات جاهزة، فلا تكتبها بيدك. هذا الاستعلام يحصدها في جدول، ومع كل عمود رقمه الثابت الذي سنحتاج إليه في <a href="/library/mcm/impact/">الصفحة الثالثة</a>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/02_catalog.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE PROCEDURE cat.harvest(p_no int) LANGUAGE sql AS $$</span><span class="ln">INSERT INTO cat.scan SELECT p_no, n.nspname, r.relname, r.oid,</span><span class="ln">  CASE r.relkind WHEN 'v' THEN '<bdi>عرض</bdi>' WHEN 'm' THEN '<bdi>عرض مخزّن</bdi>' WHEN 'f' THEN '<bdi>جدول خارجي</bdi>' ELSE '<bdi>جدول</bdi>' END,</span><span class="ln">  a.attname, a.attnum, format_type(a.atttypid,a.atttypmod), col_description(r.oid,a.attnum)</span><span class="ln">FROM pg_attribute a JOIN pg_class r ON r.oid=a.attrelid JOIN pg_namespace n ON n.oid=r.relnamespace</span><span class="ln">WHERE n.nspname IN ('erp','hr','portal','stg','core','mart') AND r.relkind IN ('r','p','f','v','m') AND NOT r.relispartition</span><span class="ln">  AND a.attnum&gt;0 AND NOT a.attisdropped $$;</span></code></pre></figure>
+<p>انتبه إلى سطر <code>relkind</code>. الحروف فيه هي أنواع الكائنات: الجدول، والجدول المقسّم، والجدول الخارجي، والعرض (<span lang="en" dir="ltr">View</span>)، والعرض المخزّن. أي نوع تنساه يسقط من الدليل بلا خطأ. ليس في المعمل جدول مقسّم ولا خارجي، وقد يكون في قاعدتك <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/sql/02_catalog.sql">ملف الحصاد</a>)</span>.</p>
+<p>خرج 20 كائنًا و96 عمودًا: 36 في الأنظمة المصدرية، و15 في التجهيز، و22 في المستودع، و23 في التقارير <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/1_catalog.txt">التشغيل 1، الجدول 1</a>)</span>.</p>
+
+<h2 class="h2">2. الاستعلام المعتاد لا يرى كل شيء</h2>
+<p>الاستعلام الأبسط هو <code>information_schema.columns</code>. جرّبناه مع الاستعلام السابق، مرة بالمستخدم الأعلى (<span lang="en" dir="ltr">Superuser</span>)، ومرة بحساب مخصص للدليل لم يُمنح صلاحية على جدولين <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/1_catalog.txt">التشغيل 1، الجدول 2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>من يشغّله</th><th class="c">information_schema</th><th class="c">pg_attribute</th></tr></thead><tbody>
+<tr><td>المستخدم الأعلى</td><td class="c">93</td><td class="c">96</td></tr>
+<tr><td>حساب الدليل</td><td class="c"><b>81</b></td><td class="c">96</td></tr></tbody></table></div>
+<p>الثلاثة الناقصة في الصف الأول أعمدة تقرير «الإنفاق الشهري»، لأنه عرض مخزّن (<span lang="en" dir="ltr">Materialized View</span>). والاثنا عشر الأخرى في الصف الثاني جدولا الموردين والإدارات: هذا العرض لا يُظهر إلا ما للمستخدم صلاحية عليه <span class="ref">(<a class="ref-a" href="#r-pgcol">وثائق PostgreSQL 16، القسم 37.17</a>)</span>. لم تظهر رسالة خطأ في أي حالة. فقبل أن تعلن أن الدليل كامل، قارن عدد أعمدته بعدد أعمدة المصدر من حساب يرى كل شيء <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/sql/02_catalog.sql">ملف الحصاد</a>)</span>.</p>
+<div class="callout"><b>الشرح يراه الجميع.</b> كتبنا الشرح في قاعدة البيانات نفسها بأمر <code>COMMENT</code> حتى ينتقل معها. والوثائق تنبّه إلى أن أي مستخدم متصل يرى كل الشروح، فلا تكتب فيها شيئًا حساسًا <span class="ref">(<a class="ref-a" href="#r-pgcom">وثائق PostgreSQL 16، أمر COMMENT</a>)</span>.</div>
+
+<h2 class="h2">3. مشروح، لكن هل يفيد؟</h2>
+<p>من مقاييس داما للبيانات الوصفية اكتمال المستودع وجودة التوثيق <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 12·6.4، ص 422 و423)</span>، وهما رقمان لا رقم واحد. فحصنا الشرح بأربع قواعد: موجود، ولا يكرر اسم العمود، وليس نصًا مؤقتًا، وليس كلمة واحدة <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/1_catalog.txt">التشغيل 1، الجدول 3</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الطبقة</th><th class="c">الأعمدة</th><th class="c">مشروح</th><th class="c">اجتاز الفحص</th></tr></thead><tbody>
+<tr><td>الأنظمة المصدرية</td><td class="c">36</td><td class="c">91.7%</td><td class="c"><b>72.2%</b></td></tr>
+<tr><td>منطقة التجهيز</td><td class="c">15</td><td class="c">6.7%</td><td class="c">6.7%</td></tr>
+<tr><td>المستودع</td><td class="c">22</td><td class="c">100%</td><td class="c">95.5%</td></tr>
+<tr><td>التقارير</td><td class="c">23</td><td class="c">100%</td><td class="c">95.7%</td></tr>
+<tr><td>المجموع</td><td class="c">96</td><td class="c">82.3%</td><td class="c">72.9%</td></tr></tbody></table></div>
+<p>الفرق تسعة أعمدة: ثلاثة شرحها اسم العمود نفسه مثل <code>upd_dt</code>، واثنان «قيد الإعداد»، وأربعة شرحها كلمة واحدة هي «المبلغ» <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/1_catalog.txt">التشغيل 1، الجدول 4</a>)</span>. والأربعة الأخيرة أخطرها، لأن <code>amt</code> يظهر في ثلاثة جداول بثلاثة معانٍ: قيمة الأمر قبل الضريبة، ومبلغ الفاتورة شاملًا الضريبة، وما دُفع فعلًا <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/1_catalog.txt">التشغيل 1، الجدول 5</a>)</span>. من يجمع الأول مع الثاني لن يوقفه شيء.</p>
+<p>والفحص الآلي يجد الشرح الفارغ، ولا يعرف الشرح الخاطئ. ولهذا تطلب الضوابط آلية للإبلاغ عن ملاحظات جودة البيانات الوصفية وإصلاحها ضمن اتفاقيات مستوى الخدمة <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة MCM.4.5)</span>، ومختصي بيانات (<span lang="en" dir="ltr">Data Stewards</span>) للأعمال وللجانب التقني، لكل ما سُجل في الدليل <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة MCM.4.1)</span>.</p>
+
+<h2 class="h2">4. حين يخالف الشرح البيانات</h2>
+<p>من الأخطاء التي يمكن كشفها آليًا قائمة الرموز. قارنّا الرموز المكتوبة في القاموس بالقيم الموجودة في ثمانية أعمدة. سبعة تطابقت، وواحد لا: القاموس يقول إن حالة الفاتورة A أو P أو X، وفي الجدول 152 فاتورة حالتها D <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/2_codes.txt">التشغيل 2، الجدول 1</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/03_codes.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">EXECUTE format($q$INSERT INTO cat.code_check SELECT %L, %L, string_agg(v,'|' ORDER BY v),</span><span class="ln">  string_agg(v,'|' ORDER BY v) FILTER (WHERE v&lt;&gt;ALL(string_to_array(%L,'|'))),</span><span class="ln">  coalesce(sum(n) FILTER (WHERE v&lt;&gt;ALL(string_to_array(%L,'|'))),0)</span><span class="ln">FROM (SELECT %I::text AS v, count(*) n FROM %I.%I GROUP BY 1) x$q$,</span><span class="ln">  r.schema||'.'||r.tbl||'.'||r.col, r.codes, r.codes, r.codes, r.col, r.schema, r.tbl); END LOOP; END $$;</span></code></pre></figure>
+<p>أمر التحميل يأخذ A وP وحدهما، فهذه الفواتير خارج كل تقرير <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/pipeline/10_stage.sql">أمر التجهيز</a>)</span>. قد تكون D مسودات واستبعادها صحيح، وقد تكون حالة جديدة لم يخبر بها أحد. الاستعلام يجد السؤال، والجواب عند مختص بيانات المالية. وسنرى في <a href="/library/mcm/operate/">الصفحة الرابعة</a> أن هذا الرمز وحده يمنع الشهادة عن التقارير الستة.</p>
+
+<h2 class="h2">5. كم حقلًا تعرّف أولًا؟</h2>
+<p>افتراضات الدورة الثانية من معايير التميز التشغيلي وضعت لفهرس البيانات الوطني حدًا كميًا: حقول الأعمال المطلوبة 10% من أعمدة كل نظام، والمقاييس المطلوبة ثلاثة أضعاف الأنظمة. وقصرت الأنظمة المهمة على ما يخدم مستفيدين خارجيين، واستثنت مقاييس الوظائف الداخلية، فأنظمة مثل أنظمة معملنا قد لا تدخل أصلًا <span class="ref">(<a class="ref-a" href="#r-ndi">معايير التميز التشغيلي</a>، MCM.OE.01 إلى MCM.OE.03)</span>. نستخدم النسبتين هنا مقياسًا للتخطيط. في المعمل 36 عمودًا تقنيًا تعطي خمسة حقول بعد التقريب إلى أعلى في كل نظام، وثلاثة أنظمة تعطي تسعة مقاييس، والمعرّف منها ستة <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/2_codes.txt">التشغيل 2، الجدول 2</a>)</span>.</p>
+<p>ولا تنقل الأعداد كما هي. الإصدار 5.0 يربط عدد الأنظمة بحجم الجهة وطبيعة أعمالها، وعدد الحقول بوظائف الأعمال في كل نظام وتعقيدها، ويحدد عدد المقاييس عند انضمام الجهة إلى الفهرس <span class="ref">(<a class="ref-a" href="#r-ndi">معايير التميز التشغيلي</a>، MCM.OE.01 إلى MCM.OE.03)</span>. وصدر إصدار 6.0 في نوفمبر 2026 أضاف معيارين إلى هذا المجال وحذف اثنين غير هذين، ولم تُنقل تفاصيله إلى المكتبة بعد، فراجعه <span class="ref">(<a class="ref-a" href="#r-ndi">معايير التميز التشغيلي</a>، سجل الإصدارات)</span>. أما أي خمسة حقول تختار، فتجيب عنه <a href="/library/mcm/operate/">الصفحة الرابعة</a>.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل عدد الأعمدة في دليلك يساوي عددها في المصدر، ومعها العروض المخزّنة والجداول المقسّمة؟</li>
+<li>هل يرى حساب الحصاد كل المخططات، أم يسقط بعضها بلا رسالة؟</li>
+<li>هل تقيس فائدة الشرح مع وجوده؟</li>
+<li>هل تقارن قوائم الرموز بالقيم الفعلية في كل مسح؟</li>
+<li>هل لكل نظام مختص مسمّى يجيب حين تختلف البيانات عن الشرح؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال البيانات الوصفية ودليل البيانات. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة، الفصل 12. Technics Publications.</li>
+<li id="r-pgcol">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, 37.17 columns</i> <a href="https://www.postgresql.org/docs/16/infoschema-columns.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pgcom">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, COMMENT</i> <a href="https://www.postgresql.org/docs/16/sql-comment.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-ndi">سدايا. معايير التميز التشغيلي في المؤشر الوطني للبيانات، كما نُقلت في هذه المكتبة: حساب المعايير عن الإصدار 5.0، والأعداد المطلوبة عن افتراضات الدورة الثانية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mcm/">معمل البيانات الوصفية: 1 من 4</a><a class="btn-start" href="/library/mcm/lineage/">التالي: خط النسب: ابنِه ثم اختبره</a></nav><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

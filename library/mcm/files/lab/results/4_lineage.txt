@@ -1,0 +1,65 @@
+الجدول 1. كل طريقة مقابل العلاقات التي أثبتها تغيير البيانات
+          method           | claimed | confirmed | proven | recall_pct | confirmed_pct 
+---------------------------+---------+-----------+--------+------------+---------------
+ أ. تطابق الاسم‎            ‎‎|‎       2 ‎|‎         2 ‎|‎    199 ‎|‎        1.0 ‎|‎         100.0
+ ب. فهرس قاعدة البيانات‎    ‎‎|‎       0 ‎|‎         0 ‎|‎    199 ‎|‎        0.0 ‎|‎              
+ ج. قراءة SQL، مصدر القيمة ‎|‎      27 ‎|‎        25 ‎|‎    199 ‎|‎       12.6 ‎|‎          92.6
+ د. ومعها الشروط والربط‎    ‎‎|‎     206 ‎|‎       176 ‎|‎    199 ‎|‎       88.4 ‎|‎          85.4
+ هـ. ومعها الإدخال اليدوي‎  ‎‎|‎     241 ‎|‎       199 ‎|‎    199 ‎|‎      100.0 ‎|‎          82.6
+
+الجدول 2. ما فات الطريقة د
+    source_column    | missed 
+---------------------+--------
+ erp.pay.inv_no      |      8
+ erp.pay.pay_dt      |      6
+ portal.survey.cr_no |      4
+ portal.survey.score |      4
+ erp.pay.amt         |      1
+
+الجدول 3. علاقات أعلنتها الطريقة هـ ولم يثبتها التغيير
+    source_column    | n |                                                                                           report_columns                                                                                            
+---------------------+---+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ erp.inv.amt         | 1 | v_top_vendor.position
+ erp.inv.inv_no      | 8 | v_open_payable.dept_name، v_top_vendor.net_spend، v_top_vendor.position، v_top_vendor.vendor_name، v_vendor_card.city_code، v_vendor_card.net_spend، v_vendor_card.score، v_vendor_card.vendor_name
+ erp.inv.vat_rt      | 1 | v_top_vendor.position
+ erp.pay.inv_no      | 8 | v_open_payable.dept_name، v_top_vendor.net_spend، v_top_vendor.position، v_top_vendor.vendor_name، v_vendor_card.city_code، v_vendor_card.net_spend، v_vendor_card.score، v_vendor_card.vendor_name
+ erp.vendor.city_cd  | 7 | v_top_vendor.net_spend، v_top_vendor.position، v_top_vendor.vendor_name، v_vendor_card.avg_days_to_pay، v_vendor_card.net_spend، v_vendor_card.score، v_vendor_card.vendor_name
+ erp.vendor.cr_no    | 4 | v_vendor_card.avg_days_to_pay، v_vendor_card.city_code، v_vendor_card.net_spend، v_vendor_card.vendor_name
+ erp.vendor.nm       | 6 | v_top_vendor.net_spend، v_top_vendor.position، v_vendor_card.avg_days_to_pay، v_vendor_card.city_code، v_vendor_card.net_spend، v_vendor_card.score
+ hr.dept.sector      | 3 | v_dept_spend.dept_name، v_dept_spend.invoices، v_dept_spend.net_spend
+ portal.survey.cr_no | 4 | v_vendor_card.avg_days_to_pay، v_vendor_card.city_code، v_vendor_card.net_spend، v_vendor_card.vendor_name
+
+الجدول 4. أعمدة مصدرية لا يصل منها شيء إلى أي تقرير
+                                                                                           unused                                                                                           | count 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------
+ erp.pay.mth_cd، erp.pay.pay_no، erp.po.amt، erp.po.crt_dt، erp.po.cur، erp.po.st_cd، erp.vendor.upd_dt، hr.dept.mgr_no، portal.survey.note، portal.survey.sent_dt، portal.survey.survey_no |    11
+
+الجدول 5. كم عمودًا في التقارير تغيّر عند تغيير كل عمود مصدري؟ في كل التجارب معًا، ثم في كل تجربة
+    source_column     | changed_in_any | per_trial  
+----------------------+----------------+------------
+ erp.inv.po_no        |             23 | 17، 23، 19
+ erp.inv.st_cd        |             23 | 19، 23، 19
+ erp.po.po_no         |             23 | 17، 23، 19
+ erp.po.vendor_no     |             13 | 13، 13، 13
+ erp.vendor.st_cd     |             13 | 13، 13، 13
+ erp.vendor.vendor_no |             13 | 9، 13، 13
+ erp.inv.inv_no       |              9 | 8، 8، 9
+ erp.pay.inv_no       |              8 | 8، 8، 8
+ erp.po.dept_cd       |              7 | 4، 7، 4
+ hr.dept.active_yn    |              7 | 0، 7، 7
+ hr.dept.dept_cd      |              7 | 4، 7، 7
+ hr.dept.dept_nm      |              7 | 4، 7، 2
+ erp.inv.amt          |              6 | 6، 6
+ erp.inv.due_dt       |              6 | 6، 6
+ erp.pay.pay_dt       |              6 | 6، 6
+ erp.inv.vat_rt       |              5 | 5، 5
+ erp.inv.inv_dt       |              4 | 4، 4
+ erp.vendor.cr_no     |              4 | 4، 4، 4
+ portal.survey.cr_no  |              4 | 4، 4، 4
+ portal.survey.score  |              4 | 4، 4
+ erp.vendor.nm        |              3 | 3، 3، 3
+ erp.pay.amt          |              1 | 1، 1
+ erp.vendor.city_cd   |              1 | 1، 1، 1
+ erp.vendor.iban      |              1 | 1، 1، 1
+ hr.dept.sector       |              1 | 1، 1، 1
+

@@ -1,0 +1,7 @@
+metric,object,col,definition
+الإنفاق قبل الضريبة,v_dept_spend,net_spend,مجموع الفواتير المعتمدة والمدفوعة قبل الضريبة، بالريال
+متوسط أيام السداد,v_vendor_card,avg_days_to_pay,من إصدار الفاتورة إلى آخر دفعة
+درجة المورد,v_vendor_card,score,متوسط ثلاثة تقييمات فأكثر
+أيام التأخر,v_late_payment,days_late,آخر دفعة ناقص الاستحقاق
+المستحق المفتوح,v_open_payable,open_amount,مجموع الفواتير بلا دفعة، شاملًا الضريبة
+الضريبة الشهرية,m_month_spend,vat_amount,مجموع ضريبة الفواتير حسب شهر الإصدار

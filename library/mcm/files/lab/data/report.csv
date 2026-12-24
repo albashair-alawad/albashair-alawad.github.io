@@ -1,0 +1,7 @@
+report,title,object,cols,owner
+R1,الإنفاق حسب الإدارة,v_dept_spend,dept_name|sector|net_spend|invoices,مدير المالية
+R2,بطاقة المورد,v_vendor_card,vendor_name|net_spend|avg_days_to_pay|score,مدير المشتريات
+R3,أفضل الموردين,v_top_vendor,vendor_name|net_spend|position,لجنة المنافسات
+R4,الدفعات المتأخرة,v_late_payment,invoice_no|vendor_name|iban_last4|days_late|paid_amount,وحدة الخزينة
+R5,المستحقات المفتوحة,v_open_payable,dept_name|open_amount|oldest_due,مدير المالية
+R6,الإنفاق الشهري,m_month_spend,month|net_spend|vat_amount,الإدارة العليا

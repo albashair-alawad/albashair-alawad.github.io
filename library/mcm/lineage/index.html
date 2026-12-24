@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خط النسب: ابنِه ثم اختبره · معمل البيانات الوصفية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="بناء خط النسب على مستوى العمود (Column-Level Lineage) من نص SQL بمكتبة sqlglot، ومقارنته بفهرس PostgreSQL، وقياس ما فات كل طريقة بتجارب تغيير فعلية على بيانات مولّدة، ونشره بمواصفة OpenLineage.">
+<link rel="canonical" href="https://albashairalawad.com/library/mcm/lineage/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="خط النسب: ابنِه ثم اختبره · معمل البيانات الوصفية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="بناء خط النسب على مستوى العمود (Column-Level Lineage) من نص SQL بمكتبة sqlglot، ومقارنته بفهرس PostgreSQL، وقياس ما فات كل طريقة بتجارب تغيير فعلية على بيانات مولّدة، ونشره بمواصفة OpenLineage.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mcm/lineage/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "خط النسب: ابنِه ثم اختبره", "description": "بناء خط النسب على مستوى العمود (Column-Level Lineage) من نص SQL بمكتبة sqlglot، ومقارنته بفهرس PostgreSQL، وقياس ما فات كل طريقة بتجارب تغيير فعلية على بيانات مولّدة، ونشره بمواصفة OpenLineage.", "url": "https://albashairalawad.com/library/mcm/lineage/", "inLanguage": "ar", "position": 2, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الوصفية", "item": "https://albashairalawad.com/library/mcm/"}, {"@type": "ListItem", "position": 5, "name": "خط النسب: ابنِه ثم اختبره", "item": "https://albashairalawad.com/library/mcm/lineage/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الوصفية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الوصفية: دليل يُحصد من قاعدة البيانات، وخط نسب يُختبر بتغيير البيانات فعلًا، وتحليل أثر لتسعة تغييرات، ثم تشغيل الدليل وشهاداته.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">و</div><div><b>معمل البيانات الوصفية</b><span>من حصاد الأعمدة إلى شهادة تُحسب ويمكن أن تسقط</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mcm/"><i aria-hidden="true" style="background:var(--mcm)"></i>الحصاد والشرح<small>1</small></a><a href="/library/mcm/lineage/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--mcm)"></i>خط النسب<small>2</small></a><a href="/library/mcm/impact/"><i aria-hidden="true" style="background:var(--mcm)"></i>الأثر والتغيير<small>3</small></a><a href="/library/mcm/operate/"><i aria-hidden="true" style="background:var(--mcm)"></i>التشغيل والشهادة<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mcm/files/mcm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mcm/files/mcm-catalog.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>القاموس وخط النسب والشهادات (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#mcm"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات الوصفية ودليل البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a><a href="/library/pdp/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل التصنيف وحماية البيانات الشخصية</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">خط النسب: ابنِه ثم اختبره</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="mcm"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mcm/">معمل البيانات الوصفية</a> › خط النسب</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">2</div><div><h1>خط النسب: ابنِه ثم اختبره</h1><p>خمس طرق لمعرفة أي عمود يغذي أي تقرير، تقاس كلها على 97 تجربة غيّرنا فيها البيانات ونظرنا ماذا تغيّر.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>إثبات العلاقات بالتجربة: غيّر عمودًا، وأعد التحميل، وانظر ما تغيّر.</li>
+<li>استخراج النسب من نص SQL، ومعرفة ما لا يراه.</li>
+<li>كتابة الباقي يدويًا، ونشر النسب بمواصفة تقرؤها الأدلة.</li></ul></div>
+
+<h2 class="h2">1. حقيقة لا تعتمد على أداة</h2>
+<p>كل أداة نسب ترسم خريطة، والخريطة لا تقول ما الذي فاتها. فبدأنا من التجربة: نغيّر عمودًا واحدًا في المصدر، ونعيد تشغيل خط البيانات كله، ونقارن كل عمود في التقارير بما كان. كل تجربة داخل معاملة (<span lang="en" dir="ltr">Transaction</span>) نتراجع عنها، فلا يبقى أثر <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/truth.py">برنامج التجارب</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">truth.py</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">for s,t,col,cat in cols(cur,["erp","hr","portal"]):</span><span class="ln">    for w in ways(s,t,col,cat):</span><span class="ln">        cur.execute("SAVEPOINT x"); cur.execute(f"UPDATE {s}.{t} SET {w}"); run.load(cur); runs+=1</span><span class="ln">        hit={(s,t,col,*k) for k,h in picture(cur).items() if h!=before[k]}; seen|=hit; trials.append((runs,f"{s}.{t}.{col}",w,len(hit))); cur.execute("ROLLBACK TO x")</span></code></pre></figure>
+<p>جرّبنا الأعمدة الـ36 بطريقتين أو ثلاث لكل عمود، فكانت 97 تجربة. ثبتت 199 علاقة بين عمود مصدري وعمود في تقرير <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/3_lineage_runs.txt">التشغيل 3</a>)</span>. هذا الاختبار ممكن عندك أيضًا إن كان لك بيئة تجربة تستطيع إعادة التحميل فيها.</p>
+<p>وله حد نعرفه: يقارن مجموعة القيم في العمود، فلا يرى قيمتين تبادلتا مكانيهما. والعلاقة التي لا تظهر على هذه البيانات قد تظهر على غيرها. فالعدد 199 حد أدنى مثبت، وليس كل ما هو موجود <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/truth.py">برنامج التجارب</a>)</span>.</p>
+
+<h2 class="h2">2. خمس طرق على المقياس نفسه</h2>
+<p>قارنّا كل طريقة بالعلاقات المثبتة. الاستدعاء نسبة ما وجدته منها، والمثبت نسبة ما أعلنته وأكدته التجربة <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/4_lineage.txt">التشغيل 4، الجدول 1</a>)</span>:</p>
+<figure class="chart"><div class="chart-box" tabindex="0"><svg viewBox="0 0 760 196" role="img" aria-label="عدد العلاقات المثبتة التي وجدتها كل طريقة من أصل 199" style="color:var(--ink-2);direction:ltr"><text x="756" y="26" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">أ. تطابق الاسم</text><rect x="50" y="10" width="470" height="22" rx="3" fill="var(--line)"></rect><rect x="515.3" y="10" width="4.7" height="22" rx="3" fill="var(--mcm)"><title>أ. تطابق الاسم: وجدت 2 من 199</title></rect><text x="507.3" y="26" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">2</text><text x="756" y="63" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">ب. فهرس قاعدة البيانات</text><rect x="50" y="47" width="470" height="22" rx="3" fill="var(--line)"></rect><rect x="520.0" y="47" width="1.5" height="22" rx="3" fill="var(--mcm)"><title>ب. فهرس قاعدة البيانات: وجدت 0 من 199</title></rect><text x="512.0" y="63" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">0</text><text x="756" y="100" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">ج. قراءة SQL، مصدر القيمة</text><rect x="50" y="84" width="470" height="22" rx="3" fill="var(--line)"></rect><rect x="461.0" y="84" width="59.0" height="22" rx="3" fill="var(--mcm)"><title>ج. قراءة SQL، مصدر القيمة: وجدت 25 من 199</title></rect><text x="453.0" y="100" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">25</text><text x="756" y="137" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">د. ومعها الشروط والربط</text><rect x="50" y="121" width="470" height="22" rx="3" fill="var(--line)"></rect><rect x="104.3" y="121" width="415.7" height="22" rx="3" fill="var(--mcm)"><title>د. ومعها الشروط والربط: وجدت 176 من 199</title></rect><text x="112.3" y="137" text-anchor="start" font-size="13" font-weight="700" fill="#06223D">176</text><text x="756" y="174" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">هـ. ومعها الإدخال اليدوي</text><rect x="50" y="158" width="470" height="22" rx="3" fill="var(--line)"></rect><rect x="50.0" y="158" width="470.0" height="22" rx="3" fill="var(--mcm)"><title>هـ. ومعها الإدخال اليدوي: وجدت 199 من 199</title></rect><text x="58.0" y="174" text-anchor="start" font-size="13" font-weight="700" fill="#06223D">199</text></svg></div><figcaption><b>كم وجدت كل طريقة من 199 علاقة ثبتت بتغيير البيانات؟</b> الطول الكامل 199.</figcaption></figure>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الطريقة</th><th class="c">أعلنت</th><th class="c">ثبت منها</th><th class="c">الاستدعاء</th><th class="c">نسبة المثبت</th></tr></thead><tbody>
+<tr><td>أ. تطابق اسم العمود</td><td class="c">2</td><td class="c">2</td><td class="c">1.0%</td><td class="c">100%</td></tr>
+<tr><td>ب. فهرس قاعدة البيانات</td><td class="c">0</td><td class="c">0</td><td class="c">0%</td><td class="c">لا يوجد</td></tr>
+<tr><td>ج. قراءة SQL، مصدر القيمة</td><td class="c">27</td><td class="c">25</td><td class="c">12.6%</td><td class="c">92.6%</td></tr>
+<tr><td>د. ومعها الشروط والربط والتجميع</td><td class="c">206</td><td class="c">176</td><td class="c"><b>88.4%</b></td><td class="c">85.4%</td></tr>
+<tr><td>هـ. ومعها الإدخال اليدوي</td><td class="c">241</td><td class="c">199</td><td class="c"><b>100%</b></td><td class="c">82.6%</td></tr></tbody></table></div>
+<p>الطريقة ب فشلت لسبب محدد. فهرس قاعدة البيانات يسجل الأعمدة المستخدمة في تعريف كل عرض <span class="ref">(<a class="ref-a" href="#r-pgvcu">وثائق PostgreSQL 16، القسم 37.63</a>)</span>، والتقارير عروض على المستودع. أما المستودع فيُملأ بأوامر تحميل، والفهرس لا يسجلها، فينقطع الخط قبل أن يصل إلى أي نظام مصدري <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/sql/04_compare.sql">ملف المقارنة</a>)</span>. وحتى في العروض لا يُظهر إلا أعمدة الجداول التي يملكها دور المستخدم <span class="ref">(<a class="ref-a" href="#r-pgvcu">وثائق PostgreSQL 16، القسم 37.63</a>)</span>.</p>
+<p>والوصول إلى 100% في الطريقة هـ ليس إنجازًا للطريقة. نحن من كتب خط البيانات، فعرفنا ما نكتبه يدويًا. في جهتك سيبقى جزء لا يعرفه أحد، وداما تنبّه إلى أن اكتمال النسب تحدّه تغطية نظام البيانات الوصفية نفسه <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 12·4.1، ص 417 و418)</span>.</p>
+
+<h2 class="h2">3. مصدر القيمة، أم ما يغيّرها؟</h2>
+<p>القفزة الكبيرة من 12.6% إلى 88.4% جاءت من سؤال مختلف، لا من أداة أفضل. مواصفة OpenLineage تسمي الأول مباشرًا: القيمة اشتُقت من الحقل. وتسمي الثاني غير مباشر: القيمة تتأثر بالحقل ولم تُشتق منه، كما في الشرط والربط والتجميع والترتيب <span class="ref">(<a class="ref-a" href="#r-ol">مواصفة OpenLineage</a>)</span>.</p>
+<p>مثاله في المعمل حالة الفاتورة <code>st_cd</code>. لا تظهر قيمتها في أي تقرير، وهي شرط في أمر تجهيز الفواتير. حين غيّرناها في خُمس الفواتير تغيّر 19 عمودًا من 23، وحين صارت كلها رمزًا لا يعرفه الشرط فرغت التقارير وتغيّرت الأعمدة كلها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/4_lineage.txt">التشغيل 4، الجدول 5</a>)</span>. الخريطة التي تعرض المباشر وحده تقول إن هذا العمود بلا أثر.</p>
+<p>فاسأل أداتك أي النوعين تعرض. DataHub مثلًا يقول في وثائقه إنه لا يعد الأعمدة المذكورة في الشروط والربط والتجميع والترتيب جزءًا من نسب العمود <span class="ref">(<a class="ref-a" href="#r-datahub">وثائق DataHub</a>)</span>. هذا اختيار معقول لسؤال «من أين جاء الرقم؟»، وناقص لسؤال «ما الذي يغيّره؟».</p>
+
+<h2 class="h2">4. قراءة SQL</h2>
+<p>النص يُحوَّل إلى شجرة، ويُنسب كل عمود إلى جدوله، ثم نأخذ من كل أمر شيئين: أعمدة التعبير نفسه، وأعمدة الشرط والربط والتجميع. مكتبة sqlglot تقوم بالخطوتين الأوليين، وتسمي نسبة الأعمدة إلى جداولها أهم قواعد المُحسِّن عندها <span class="ref">(<a class="ref-a" href="#r-sqlglot">وثائق sqlglot</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">lineage.py</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">effect={}</span><span class="ln">for key in ("where","group","having","order"):</span><span class="ln">    for s in src(q.args[key]) if q.args.get(key) else (): effect.setdefault(s,set()).add(key)</span><span class="ln">for j in q.args.get("joins") or []:</span><span class="ln">    for s in src(j): effect.setdefault(s,set()).add("join")</span><span class="ln">for name,e in outs:</span><span class="ln">    win=set().union(*[src(x) for w in e.find_all(exp.Window) for x in (w.args.get("order"),*(w.args.get("partition_by") or [])) if x])</span><span class="ln">    for s in src(e): edges[(*s,*to,name)]=("value",",".join(sorted(effect.get(s,()))),f)</span><span class="ln">    for s in (effect.keys()|win)-src(e): edges[(*s,*to,name)]=("effect",",".join(sorted(effect.get(s,{"window"}))),f)</span></code></pre></figure>
+<p>خرجت 186 علاقة بين كل جدول والذي يليه: 58 قيمة و128 أثر. وقارنّا علاقات القيمة في العروض الستة بدالة النسب الجاهزة في المكتبة: 25 عندنا و25 عندها، وهي نفسها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/3_lineage_runs.txt">التشغيل 3</a>)</span>. أما علاقات الأثر فلا دالة جاهزة نقارنها بها، ويفحصها جدول القسم الثاني.</p>
+<p>والبرنامج قصير لأن أوامر المعمل بسيطة. لا يقرأ أمرًا فيه <code>WITH</code> أو <code>UNION</code> أو أكثر من استعلام، وقد تجد مثلها في أوامر جهتك. لذلك يطبع كل أمر لم يقرأه مع السبب: ثلاثة في المعمل، اثنان يفرغان الجداول ولا يكتبان بيانات، والثالث هو الإجراء الذي يحمّل المدفوعات <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/3_lineage_runs.txt">التشغيل 3</a>)</span>. وأي أداة تختارها، اسألها عن قائمة ما لم تقرأه قبل أن تنظر إلى خريطتها.</p>
+
+<h2 class="h2">5. ما لا يظهر في أي نص</h2>
+<p>فات الطريقة د 23 علاقة، كلها من جدولين: المدفوعات والتقييمات <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/4_lineage.txt">التشغيل 4، الجدول 2</a>)</span>. المدفوعات يحمّلها إجراء يصله اسم الجدول وقت التشغيل، والتقييمات يحسبها برنامج بايثون خارج قاعدة البيانات:</p>
+<figure class="code"><figcaption><span dir="ltr">pipeline/25_payment.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">EXECUTE format('INSERT INTO core.fact_payment SELECT inv_no, max(pay_dt), sum(amt) FROM erp.%I GROUP BY inv_no', src);</span></code></pre></figure>
+<p>اسم الجدول المصدر غائب عن هذا السطر. وثائق DataHub تذكر الحد نفسه: يحلل المراجع الثابتة إلى الجداول، وما يُحسب اسمه وقت التشغيل لا ينتج نسبًا <span class="ref">(<a class="ref-a" href="#r-datahub">وثائق DataHub</a>)</span>. والحل تسع علاقات كتبناها بأيدينا، مع كل واحدة اسم الملف الذي يثبتها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/sql/04_compare.sql">ملف المقارنة</a>)</span>. وابحث في شيفرتك عن كلمة <code>EXECUTE</code> وعن كل برنامج يكتب في المستودع، فهذه قائمة ما تكتبه يدويًا.</p>
+
+<h2 class="h2">6. حين تعلن الخريطة أكثر مما ثبت</h2>
+<p>أعلنت الطريقة هـ 42 علاقة لم تثبتها التجربة <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/4_lineage.txt">التشغيل 4، الجدول 3</a>)</span>. بعضها حذر زائد: اسم المورد مذكور في تجميع بطاقة المورد، لكن التجميع برقم المورد أيضًا، فتغيير الاسم لا يغيّر المبلغ. وبعضها حقيقي لم يره الاختبار: رفعنا خُمس الفواتير 10%، فتغيّر مركز 24 موردًا من 66 في تقرير أفضل الموردين، ومجموعة المراكز بقيت من 1 إلى 66 <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 3</a>)</span>.</p>
+<p>لتحليل الأثر، العلاقة الزائدة تكلف مراجعة، والناقصة تكلف رقمًا خاطئًا في تقرير. فاقبل الزيادة واعرف نسبتها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/4_lineage.txt">التشغيل 4، الجدول 1</a>)</span>.</p>
+
+<h2 class="h2">7. أخرج النسب من المعمل</h2>
+<p>خط النسب في جدول خاص بك لا يقرؤه غيرك. كتبنا نسب تقرير الدفعات المتأخرة بمواصفة OpenLineage وفيه النوعان، المباشر وغير المباشر <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/7_openlineage.json">التشغيل 7</a>)</span>. الملف مثال على الخطوة الأخيرة وحدها، من المستودع إلى التقرير، وكل خطوة قبلها تحتاج إلى ملفها. وجرّب ملفًا واحدًا على دليلك قبل أن تعتمد الصيغة. ولوصف مجموعات البيانات نفسها يوجد معيار DCAT من W3C، وغرضه أن تتفاهم الفهارس المنشورة على الويب <span class="ref">(<a class="ref-a" href="#r-dcat">معيار DCAT 3</a>)</span>.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل تعرف أي النوعين تعرضه أداتك: مصدر القيمة وحده، أم معه الشروط والربط؟</li>
+<li>هل جرّبت النسب على تغيير فعلي في بيئة تجربة؟</li>
+<li>هل عندك قائمة بالإجراءات الديناميكية والبرامج التي تكتب خارج SQL؟</li>
+<li>هل مع كل علاقة يدوية ملف يثبتها واسم من كتبها؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-pgvcu">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, 37.63 view_column_usage</i> <a href="https://www.postgresql.org/docs/16/infoschema-view-column-usage.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة، الفصل 12. Technics Publications.</li>
+<li id="r-ol">OpenLineage. <i lang="en" dir="ltr">Column Level Lineage Dataset Facet</i>، وثائق الإصدار 1.56.0. <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-datahub">DataHub. <i lang="en" dir="ltr">SQL Parsing</i>، وثائق المشروع على GitHub. <a href="https://github.com/datahub-project/datahub/blob/master/docs/lineage/sql_parsing.md" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-sqlglot">SQLGlot. <i lang="en" dir="ltr">Onboarding</i>، وثائق المشروع على GitHub. <a href="https://github.com/tobymao/sqlglot/blob/main/posts/onboarding.md" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dcat">اتحاد شبكة الويب العالمية W3C (22 أغسطس 2024). <i lang="en" dir="ltr">Data Catalog Vocabulary (DCAT), Version 3</i>. <a href="https://www.w3.org/TR/vocab-dcat/" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mcm/">معمل البيانات الوصفية: 2 من 4</a><a class="btn-start" href="/library/mcm/impact/">التالي: تحليل الأثر: أخطر التغييرات لا تُظهر خطأ</a></nav><p class="prev-st"><a class="btn-prev" href="/library/mcm/">السابق: الدليل يبدأ من قاعدة البيانات نفسها</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

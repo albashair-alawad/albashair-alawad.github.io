@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تحليل الأثر: أخطر التغييرات لا تُظهر خطأ · معمل البيانات الوصفية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="تحليل أثر التغيير (Impact Analysis) وكشف انحراف البيانات الوصفية (Metadata Drift) بمقارنة الهيكل والمحتوى في PostgreSQL، وتجربة تسعة تغييرات فعلية وقياس أثرها على التقارير ببيانات مولّدة.">
+<link rel="canonical" href="https://albashairalawad.com/library/mcm/impact/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="تحليل الأثر: أخطر التغييرات لا تُظهر خطأ · معمل البيانات الوصفية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="تحليل أثر التغيير (Impact Analysis) وكشف انحراف البيانات الوصفية (Metadata Drift) بمقارنة الهيكل والمحتوى في PostgreSQL، وتجربة تسعة تغييرات فعلية وقياس أثرها على التقارير ببيانات مولّدة.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mcm/impact/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "تحليل الأثر: أخطر التغييرات لا تُظهر خطأ", "description": "تحليل أثر التغيير (Impact Analysis) وكشف انحراف البيانات الوصفية (Metadata Drift) بمقارنة الهيكل والمحتوى في PostgreSQL، وتجربة تسعة تغييرات فعلية وقياس أثرها على التقارير ببيانات مولّدة.", "url": "https://albashairalawad.com/library/mcm/impact/", "inLanguage": "ar", "position": 3, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الوصفية", "item": "https://albashairalawad.com/library/mcm/"}, {"@type": "ListItem", "position": 5, "name": "تحليل الأثر: أخطر التغييرات لا تُظهر خطأ", "item": "https://albashairalawad.com/library/mcm/impact/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الوصفية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الوصفية: دليل يُحصد من قاعدة البيانات، وخط نسب يُختبر بتغيير البيانات فعلًا، وتحليل أثر لتسعة تغييرات، ثم تشغيل الدليل وشهاداته.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">و</div><div><b>معمل البيانات الوصفية</b><span>من حصاد الأعمدة إلى شهادة تُحسب ويمكن أن تسقط</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mcm/"><i aria-hidden="true" style="background:var(--mcm)"></i>الحصاد والشرح<small>1</small></a><a href="/library/mcm/lineage/"><i aria-hidden="true" style="background:var(--mcm)"></i>خط النسب<small>2</small></a><a href="/library/mcm/impact/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--mcm)"></i>الأثر والتغيير<small>3</small></a><a href="/library/mcm/operate/"><i aria-hidden="true" style="background:var(--mcm)"></i>التشغيل والشهادة<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mcm/files/mcm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mcm/files/mcm-catalog.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>القاموس وخط النسب والشهادات (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#mcm"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات الوصفية ودليل البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a><a href="/library/pdp/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل التصنيف وحماية البيانات الشخصية</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">تحليل الأثر: أخطر التغييرات لا تُظهر خطأ</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="mcm"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mcm/">معمل البيانات الوصفية</a> › الأثر والتغيير</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">3</div><div><h1>تحليل الأثر: أخطر التغييرات لا تُظهر خطأ</h1><p>تسعة تغييرات في الأنظمة المصدرية. واحد أوقف التحميل، وأربعة غيّرت معنى أرقام التقارير والتحميل يقول «نجح».</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>تشغيل تسعة تغييرات واحدًا واحدًا، ومقارنة ما توقعه خط النسب بما حدث.</li>
+<li>مقارنة مسحين للهيكل، وتمييز إعادة التسمية من الحذف.</li>
+<li>مقارنة المحتوى وقاعدة بين جدولين، لكشف التغيير الذي لا يمس الهيكل.</li></ul></div>
+
+<h2 class="h2">الحالة</h2>
+<p>الضوابط الوطنية تطلب مراقبة التغييرات على البيانات الوصفية بإشعار آلي يصل إلى مستخدمي الدليل <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة MCM.5.2)</span>. السؤال العملي: أي تغيير يراه هذا الإشعار؟ جهّزنا تسعة تغييرات قد تصل من فريق المصدر، وشغّلنا كلًا منها على حدة داخل معاملة، ثم أعدنا التحميل وقرأنا التقارير <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/changes.py">برنامج التغييرات</a>)</span>.</p>
+
+<h2 class="h2">1. النتيجة</h2>
+<p>مقارنة الهيكل تنظر إلى الأسماء والأنواع. ومقارنة المحتوى تنظر إلى نسبة الفارغ في كل عمود، وقائمة القيم في الأعمدة قليلة القيم، والوسيط (<span lang="en" dir="ltr">Median</span>) في الأعمدة الرقمية. وقاعدة المطابقة تقول إن ما دُفع على الفاتورة يساوي مبلغها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدولان 1 و2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>التغيير</th><th>مقارنة الهيكل</th><th>مقارنة المحتوى</th><th>قاعدة المطابقة</th><th>التحميل</th><th>التقارير</th></tr></thead><tbody>
+<tr><td>إعادة تسمية <code>due_dt</code></td><td>كشفته</td><td>لا شيء</td><td>لا شيء</td><td><b>فشل</b></td><td>توقفت</td></tr>
+<tr><td>حذف <code>upd_dt</code></td><td>كشفته</td><td>لا شيء</td><td>لا شيء</td><td>نجح</td><td>لم تتغير</td></tr>
+<tr><td>إضافة <code>project_no</code></td><td>كشفته</td><td>لا شيء</td><td>لا شيء</td><td>نجح</td><td>لم تتغير</td></tr>
+<tr><td>توسيع <code>sector</code></td><td>كشفته</td><td>لا شيء</td><td>لا شيء</td><td>نجح</td><td>لم تتغير</td></tr>
+<tr><td>مبلغ الفاتورة صار قبل الضريبة</td><td>لا شيء</td><td>الوسيط انخفض 13%</td><td>2334 فاتورة</td><td>نجح</td><td><b>الإنفاق انخفض 13%</b></td></tr>
+<tr><td>حالة جديدة H لفواتير موقوفة</td><td>لا شيء</td><td>قيمة جديدة H</td><td>لا شيء</td><td>نجح</td><td><b>المستحق المفتوح انخفض 37%</b></td></tr>
+<tr><td>درجة المورد صارت من 100</td><td>لا شيء</td><td>كشفته</td><td>لا شيء</td><td>نجح</td><td><b>أفضل الموردين: 196 بدل 66</b></td></tr>
+<tr><td>شهر عادي: 200 فاتورة جديدة</td><td>لا شيء</td><td>لا شيء</td><td>لا شيء</td><td>نجح</td><td>زادت بفواتيره</td></tr>
+<tr><td>200 فاتورة جديدة مبلغها قبل الضريبة</td><td>لا شيء</td><td><b>لا شيء</b></td><td>148 فاتورة</td><td>نجح</td><td><b>الإنفاق أقل بـ273 ألفًا من الشهر العادي نفسه</b></td></tr></tbody></table></div>
+<p>اقرأ عمود الهيكل مع العمود الأخير. التغييرات الأربعة التي كشفتها مقارنة الهيكل لم تنتج رقمًا خاطئًا واحدًا: ثلاثة بلا أثر، والرابع أوقف التحميل فعرف به الجميع. والأربعة التي غيّرت معنى الأرقام لم تظهر في الهيكل ولا في سجل التحميل. والحالة H مثال على أن الحكم ليس آليًا دائمًا: قد يكون استبعاد الموقوف صحيحًا، لكن على صاحب التقرير أن يعرف أن رقمه تغيّر لهذا السبب <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 1</a>)</span>.</p>
+<div class="callout"><b>«التحميل نجح» لا تعني أن الأرقام صحيحة.</b> صار الإنفاق 29.3 مليون بدل 33.7، لأن أمر التحميل قسم على 1.15 مبلغًا أُزيلت ضريبته من قبل. كل خطوة نفّذت ما كُتب لها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 2</a>)</span>.</div>
+
+<h2 class="h2">2. قارن المحتوى أيضًا</h2>
+<p>بصمة المحتوى تحفظ لكل عمود نسبة الفارغ، ومعها مجموعة القيم إن كانت 20 فأقل، والوسيط إن كان رقمًا. والإنذار عند قيمة جديدة، أو تجاوز العشرين، أو تغيّر الوسيط بأكثر من 5%، أو زيادة الفارغ أو نقصه بأكثر من خمس نقاط مئوية <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/changes.py">برنامج التغييرات</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">changes.py</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">cur.execute(f"SELECT count(DISTINCT {col}), avg(({col} IS NULL)::int) FROM {t}"); n,empty=cur.fetchone(); out[t,col,"<bdi>الفارغ</bdi>"]=float(empty)</span><span class="ln">cur.execute(f"SELECT string_agg(DISTINCT {col}::text,'|' ORDER BY {col}::text) FROM {t}")</span><span class="ln">out[t,col,"<bdi>القيم</bdi>"]=cur.fetchone()[0] if n&lt;=20 else "<bdi>أكثر من</bdi> 20"</span><span class="ln">if ty.startswith(("numeric","int")):</span><span class="ln">    cur.execute(f"SELECT percentile_cont(.5) WITHIN GROUP (ORDER BY {col}) FROM {t}"); out[t,col,"<bdi>الوسيط</bdi>"]=float(cur.fetchone()[0])</span></code></pre></figure>
+<p>كشفت البصمة ثلاثة من التغييرات الأربعة الصامتة، ولم تنذر في الشهر العادي <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 1</a>)</span>. والرابع حالة ينبغي أن تتوقعها: ألا يعدّل فريق المصدر القديم، بل يبدأ بالفواتير الجديدة. مئتا فاتورة لا تحرك وسيط ثلاثة آلاف بما يبلغ الحد، فلم تنذر البصمة <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 1</a>)</span>.</p>
+<p><b>القاعدة بين جدولين تراه في كل فاتورة مدفوعة.</b> المدفوع على الفاتورة يساوي مبلغها، فإن اختلف معنى المبلغ في أحد الطرفين ظهر الفرق فاتورةً فاتورة: 148 من الـ200، وهي المدفوعة منها <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 1</a>)</span>. ولها حدّان: لا ترى الفاتورة المعتمدة قبل دفعها، وتحتاج إلى تعديل إن كنتم تدفعون على أجزاء، فتقارن بعد الدفعة الأخيرة. ابحث في بياناتك عن كل رقم يُكتب في مكانين، واكتب العلاقة بينهما قاعدة دائمة.</p>
+<p>ولهذا الفحص حدود. نحن اخترنا 5% و20 قيمة، والشهر العادي هنا عيّنة من فواتير سابقة، فلا يقيس عدد الإنذارات الخاطئة عندك <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/changes.py">برنامج التغييرات</a>)</span>. والتواريخ وأرقام السجلات لا يُفحص منها إلا الفارغ. جرّب الحدود على أشهر سابقة من بياناتك قبل أن تعتمد عليها، كما فعلنا بالخط الأساس في <a href="/library/dq/monitoring/">معمل جودة البيانات</a>.</p>
+
+<h2 class="h2">3. إعادة تسمية، أم حذف وإضافة؟</h2>
+<p>من يقارن الأسماء بين مسحين يرى عمودًا حُذف وعمودًا أُضيف <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 4</a>)</span>. فيسقط الشرح والمختص والتصنيف من العمود القديم، ويبدأ الجديد فارغًا. ولكل عمود في PostgreSQL رقم في جدوله <span class="ref">(<a class="ref-a" href="#r-pgatt">وثائق PostgreSQL 16، pg_attribute</a>)</span>، وقد بقي 6 بعد إعادة التسمية، وبقي معه الشرح <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 5</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_changes.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT a.schema||'.'||a.tbl AS tbl, a.attnum, a.col AS old_name, b.col AS new_name, b.description FROM cat.scan a JOIN cat.scan b USING(tbl_oid,attnum) WHERE a.scan_no=1 AND b.scan_no=2 AND a.col&lt;&gt;b.col;</span></code></pre></figure>
+<p>هذا يصلح ما دام الجدول نفسه باقيًا. إن حذف الفريق الجدول وأنشأه من جديد بدأ الترقيم من أوله، ولهذا يحفظ الحصاد رقم الجدول مع رقم العمود ويقارن بهما معًا. واربط المختص والرموز والتصنيف بالرقمين أيضًا لا بالاسم، وفي المعمل ما زالت مربوطة بالاسم <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/sql/02_catalog.sql">ملف الحصاد</a>)</span>.</p>
+
+<h2 class="h2">4. ماذا توقع خط النسب؟</h2>
+<p>سألنا <a href="/library/mcm/lineage/">خط النسب</a> عن الأعمدة التي قد تتأثر قبل كل تغيير يمس عمودًا قائمًا، ثم عددنا ما تغيّر. إعادة التسمية أوقفت التحميل فلا شيء يُعد، والعمود الجديد والفواتير الجديدة لا تبدأ من عمود واحد <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>التغيير</th><th class="c">المتوقع</th><th class="c">تغيّر فعلًا</th><th class="c">تغيّر ولم يُتوقع</th></tr></thead><tbody>
+<tr><td>حذف <code>upd_dt</code></td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>توسيع <code>sector</code></td><td class="c">4</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>مبلغ الفاتورة قبل الضريبة</td><td class="c">7</td><td class="c">6</td><td class="c">0</td></tr>
+<tr><td>حالة جديدة H</td><td class="c">23</td><td class="c">8</td><td class="c">0</td></tr>
+<tr><td>درجة المورد من 100</td><td class="c">4</td><td class="c">4</td><td class="c">0</td></tr></tbody></table></div>
+<p>لم يتغير عمود لم يكن في القائمة. والقائمة أوسع من الواقع أحيانًا، لأنها تقول ما قد يتأثر لا ما سيتأثر. وأفادت أيضًا في الاتجاه الآخر: لا يصل أي أثر من <code>upd_dt</code> إلى تقرير، ومثله عشرة أعمدة مصدرية أخرى <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/4_lineage.txt">التشغيل 4، الجدول 4</a>)</span>. هذا لا يعني أنها بلا فائدة، فقد يستخدمها النظام نفسه.</p>
+
+<h2 class="h2">5. أبلغ من يعنيه الأمر</h2>
+<p>الإشعار العام يقول إن شيئًا تغيّر، ولا يقول لمن يقرؤه هل يعنيه. خط النسب يحوّل التغيير إلى أسماء <span class="ref">(<a class="ref-a" href="/library/mcm/files/lab/results/5_changes.txt">التشغيل 5، الجدول 6</a>)</span>: مبلغ الفاتورة يمس خمسة تقارير وأربعة أصحاب، والقطاع يمس تقريرًا واحدًا عند مدير المالية. ومن يستلم الإشعار يحتاج إلى ثلاثة أشياء: ما تغيّر، وأي رقم عنده يتأثر، ومتى يسري. وهذا يضاف إلى الإشعار العام الذي تطلبه الضوابط لمستخدمي الدليل بأي تحديث، ولا يحل محله <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة MCM.5.2)</span>.</p>
+<p>والمعنى الذي تغيّر بلا هيكل لا يعرفه مسبقًا إلا فريق المصدر. فاجعل في إجراء التغيير عندهم سؤالًا واحدًا إلزاميًا: هل تغيّر معنى حقل أو وحدته أو قائمة رموزه؟ وداما توصي بأن تدخل البيانات الوصفية في دورة تطوير الأنظمة حتى يُلتقط التغيير عند حدوثه <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 12·6.1، ص 421)</span>. في <a href="/library/mcm/files/mcm-catalog.xlsx">ملف الدليل</a> سجل للتغييرات يعلّم الصامت منها.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل تقارن المحتوى مع الهيكل بين كل مسحين؟</li>
+<li>هل عندك قاعدة تطابق كل رقم مهم يُكتب في مكانين؟</li>
+<li>هل يحفظ دليلك الشرح والمختص حين يُعاد تسمية العمود؟</li>
+<li>هل يصل إلى أصحاب التقارير المتأثرة إشعار يسمّي أرقامهم، مع الإشعار العام؟</li>
+<li>هل يسأل إجراء التغيير في المصدر عن المعنى والوحدة والرموز؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال البيانات الوصفية ودليل البيانات. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pgatt">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, 53.7 pg_attribute</i> <a href="https://www.postgresql.org/docs/16/catalog-pg-attribute.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة، الفصل 12. Technics Publications.</li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mcm/">معمل البيانات الوصفية: 3 من 4</a><a class="btn-start" href="/library/mcm/operate/">التالي: تشغيل الدليل: شهادة تُحسب ومؤشر لا يخدع</a></nav><p class="prev-st"><a class="btn-prev" href="/library/mcm/lineage/">السابق: خط النسب: ابنِه ثم اختبره</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

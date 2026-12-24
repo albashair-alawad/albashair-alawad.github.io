@@ -1,0 +1,368 @@
+{
+ "dataset": {
+  "facets": {
+   "columnLineage": {
+    "_producer": "https://github.com/OpenLineage/OpenLineage/tree/1.56.0/client/python",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+    "dataset": [],
+    "fields": {
+     "days_late": {
+      "inputFields": [
+       {
+        "field": "due_date",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "DIRECT"
+         }
+        ]
+       },
+       {
+        "field": "paid_on",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "DIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       }
+      ]
+     },
+     "iban_last4": {
+      "inputFields": [
+       {
+        "field": "iban",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "DIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "due_date",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "paid_on",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       }
+      ]
+     },
+     "invoice_no": {
+      "inputFields": [
+       {
+        "field": "invoice_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "DIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "due_date",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "paid_on",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       }
+      ]
+     },
+     "paid_amount": {
+      "inputFields": [
+       {
+        "field": "paid_amount",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "DIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "due_date",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "paid_on",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       }
+      ]
+     },
+     "vendor_name": {
+      "inputFields": [
+       {
+        "field": "vendor_name",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "DIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.dim_vendor",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "due_date",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "vendor_no",
+        "name": "core.fact_invoice",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "invoice_no",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       },
+       {
+        "field": "paid_on",
+        "name": "core.fact_payment",
+        "namespace": "postgres://mcmlab",
+        "transformations": [
+         {
+          "type": "INDIRECT"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "name": "mart.v_late_payment",
+  "namespace": "postgres://mcmlab"
+ },
+ "eventTime": "2026-12-24T09:00:00Z",
+ "producer": "https://albashairalawad.com/library/mcm/",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetEvent"
+}
