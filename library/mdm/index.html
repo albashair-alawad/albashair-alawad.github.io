@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>من ثلاثة أنظمة إلى سجل واحد: التجهيز والمطابقة · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="تطبيق عملي لإدارة البيانات الرئيسية على PostgreSQL: توحيد الأسماء العربية، وتنظيف القيم الوهمية، وقواعد المطابقة، وطابور المراجعة، والتراجع عن الدمج الخاطئ، مع البيانات والاستعلامات للتنزيل.">
+<link rel="canonical" href="https://albashairalawad.com/library/mdm/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="من ثلاثة أنظمة إلى سجل واحد: التجهيز والمطابقة · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="تطبيق عملي لإدارة البيانات الرئيسية على PostgreSQL: توحيد الأسماء العربية، وتنظيف القيم الوهمية، وقواعد المطابقة، وطابور المراجعة، والتراجع عن الدمج الخاطئ، مع البيانات والاستعلامات للتنزيل.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mdm/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "من ثلاثة أنظمة إلى سجل واحد: التجهيز والمطابقة", "description": "تطبيق عملي لإدارة البيانات الرئيسية على PostgreSQL: توحيد الأسماء العربية، وتنظيف القيم الوهمية، وقواعد المطابقة، وطابور المراجعة، والتراجع عن الدمج الخاطئ، مع البيانات والاستعلامات للتنزيل.", "url": "https://albashairalawad.com/library/mdm/", "inLanguage": "ar", "position": 1, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الرئيسية", "item": "https://albashairalawad.com/library/mdm/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الرئيسية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الرئيسية: مطابقة، وقواعد بقاء، وتسوية، وإعداد أدوات، على بيانات يمكنك تنزيلها واستعلامات يمكنك تشغيلها.
+  البيانات مولّدة ولا تصف جهة أو منشأة حقيقية. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ر</div><div><b>معمل البيانات الرئيسية</b><span>من ثلاثة أنظمة إلى سجل واحد</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mdm/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--rmd)"></i>التجهيز والمطابقة<small>1</small></a><a href="/library/mdm/survivorship/"><i aria-hidden="true" style="background:var(--rmd)"></i>قواعد البقاء<small>2</small></a><a href="/library/mdm/reconciliation/"><i aria-hidden="true" style="background:var(--rmd)"></i>التسوية بين المصادر<small>3</small></a><a href="/library/mdm/tool-setup/"><i aria-hidden="true" style="background:var(--rmd)"></i>إعداد الأدوات<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mdm/files/mdm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mdm/files/mdm-config.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>ورقة الإعداد (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#rmd"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات المرجعية والرئيسية</a><a href="/library/governance/#mdmskills"><i aria-hidden="true" style="background:var(--ink-3)"></i>مهارات البيانات الرئيسية ونضيء</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">من ثلاثة أنظمة إلى سجل واحد: التجهيز والمطابقة</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="rmd"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mdm/">معمل البيانات الرئيسية</a> › التجهيز والمطابقة</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">1</div><div><h1>من ثلاثة أنظمة إلى سجل واحد: التجهيز والمطابقة</h1><p>839 سجلًا لـ400 منشأة موزعة على ثلاثة أنظمة لا تتفق على الاسم ولا على الرقم. هذه الصفحة تجهّزها وتطابقها خطوة خطوة، وكل رقم فيها خرج من تشغيل فعلي يمكنك إعادته.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>تحميل ثلاثة مصادر وتوحيد أسمائها العربية وتنظيف معرّفاتها.</li>
+<li>كتابة قواعد مطابقة لها ثلاثة مخارج: دمج آلي، أو مراجعة بشرية، أو منع.</li>
+<li>التراجع عن دمج خاطئ دون لمس السجل الذهبي باليد.</li></ul></div>
+
+<h2 class="h2">الحالة</h2>
+<p>جهة تتعامل مع منشآت مورّدة، وبيانات المنشأة الواحدة موجودة في ثلاثة أنظمة: إدارة علاقات المستفيدين <code>CRM</code>، والنظام المالي <code>FIN</code>، وبوابة الموردين <code>PRT</code>. المطلوب سجل واحد لكل منشأة، وهو ما تشترطه الضوابط الوطنية حين تطلب توثيق قواعد الربط والدمج التي تُنشئ السجل المتكامل من المصادر المختلفة <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة RMD.2.1)</span>.</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>النظام</th><th class="c">السجلات</th><th>ما يعرفه جيدًا</th><th>عيبه في هذه البيانات</th></tr></thead><tbody>
+<tr><td><code>CRM</code></td><td class="c">325</td><td>بيانات التواصل</td><td>معرّفات ناقصة، وتكرار داخلي، ومهمة دفعية غيّرت تاريخ 163 سجلًا دون أن يراجعها أحد</td></tr>
+<tr><td><code>FIN</code></td><td class="c">272</td><td>الرقم الضريبي والآيبان والفواتير</td><td>مورّد مسجّل مرتين، وأخطاء إدخال في السجل التجاري</td></tr>
+<tr><td><code>PRT</code></td><td class="c">242</td><td>الاسم النظامي والرقم الموحد</td><td>لا يغطي إلا جزءًا من المنشآت</td></tr></tbody></table></div>
+<p>البيانات مولّدة، ولا تصف أي منشأة أو جهة حقيقية: الأسماء مركّبة آليًا، والأرقام خارج النطاقات المستخدمة. ميزة التوليد أن الحقيقة معروفة سلفًا، فيمكن عدّ الخطأ بدل تقديره. لكن نسب النجاح هنا تخص هذه البيانات وأعطالها المزروعة، ولا تصلح توقعًا لبيانات جهتك <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/generate_data.py">ملف التوليد</a>)</span>.</p>
+
+<div class="callout info"><b>الملفات</b>
+<p><a href="files/mdm-lab.zip" download>حمّل المعمل كاملًا (ZIP)</a>: البيانات والاستعلامات والنتائج. و<a href="files/mdm-config.xlsx" download>ورقة الإعداد (Excel)</a> التي تُملأ قبل فتح أي أداة. يحتاج التشغيل إلى PostgreSQL 16 وPython 3، وهذا أمر واحد يعيد كل نتيجة في هذه الصفحات:</p>
+<figure class="code"><figcaption><span dir="ltr">bash</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">export DATABASE_URL=postgresql://USER@localhost/mdmlab</span><span class="ln">bash reproduce.sh</span></code></pre></figure></div>
+
+<h2 class="h2">1. حمّل كما هو، واجعل كل معرّف نصًا</h2>
+<p>القاعدة الأولى أن يدخل المصدر دون تعديل في طبقة خاصة به، ثم يجري كل تغيير في طبقة بعدها، حتى يبقى الأصل متاحًا للمقارنة. والمعرّفات والرموز البريدية أعمدة نصية: العمود الرقمي يحوّل <code>08715</code> إلى <code>8715</code>، وسيظهر هذا العطل نفسه في <a href="/library/mdm/reconciliation/">صفحة التسوية</a> <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيل 7</a>)</span>.</p>
+
+<h2 class="h2">2. وحّد قبل أن تقارن</h2>
+<p>«شركة إيلاف الصفوة لتقنية المعلومات» و«شركه إيلاف الصفوه لتقنيه المعلومات» اسم واحد عند القارئ، ونصان مختلفان عند قاعدة البيانات. التوحيد يبني مفتاح مقارنة ولا يغيّر الاسم الأصلي: ردّ الألف المهموزة إلى ألف، والتاء المربوطة إلى هاء، والألف المقصورة إلى ياء، وحذف التشكيل والتطويل. وهي الخطوات الخمس نفسها في محلّل العربية في مكتبة البحث <bdi>Lucene</bdi> <span class="ref">(<a class="ref-a" href="#r-lucene">وثائق Lucene</a>)</span>. ويُحذف معها الشكل النظامي مثل «شركة» و«ذ.م.م»، لأنه يتكرر في معظم الأسماء فلا يميّز بينها.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/02_standardize.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE FUNCTION mdm.norm_name(t text) RETURNS text LANGUAGE sql IMMUTABLE AS $$</span><span class="ln">  SELECT btrim(regexp_replace(</span><span class="ln">           regexp_replace(</span><span class="ln">             regexp_replace(</span><span class="ln">               translate(coalesce(t,''), '<bdi>أإآىةـ</bdi>', '<bdi>ااايه</bdi>'),        <span class="cm">--<bdi dir="rtl"> الألف والياء والتاء المربوطة، وحذف التطويل</bdi></span></span><span class="ln">               '[\u064B-\u0652]', '', 'g'),                          <span class="cm">--<bdi dir="rtl"> حذف التشكيل</bdi></span></span><span class="ln">             '(^| )(<bdi>شركه</bdi>|<bdi>موسسه</bdi>|<bdi>مؤسسه</bdi>|<bdi>المحدوده</bdi>|<bdi>ذ</bdi>\.?\s?<bdi>م</bdi>\.?\s?<bdi>م</bdi>\.?)(?= |$)', ' ', 'g'),  <span class="cm">--<bdi dir="rtl"> الشكل النظامي ليس جزءًا مميزًا</bdi></span></span><span class="ln">           '\s+', ' ', 'g'))</span><span class="ln">$$;</span></code></pre></figure>
+<p>ثم تأتي القيم الوهمية. الموظف الذي لا يعرف السجل التجاري يكتب <code>0000000000</code> ليتجاوز الحقل الإلزامي، فيصير هذا الرقم رابطًا بين منشآت لا علاقة بينها. في هذه البيانات 56 سجلًا بسجل تجاري وهمي، و22 برقم ضريبي افتراضي، وهذا أثرها لو طابقنا على الرقم مباشرة <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/2_matching.txt">التشغيل 2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>المطابقة على</th><th class="c">أزواج متطابقة</th><th class="c">منها خاطئ</th></tr></thead><tbody>
+<tr><td>السجل التجاري الخام</td><td class="c">1145</td><td class="c"><b>760</b></td></tr><tr><td>السجل التجاري بعد التنظيف</td><td class="c">385</td><td class="c">0</td></tr>
+<tr><td>الرقم الضريبي الخام</td><td class="c">546</td><td class="c"><b>261</b></td></tr><tr><td>الرقم الضريبي بعد التنظيف</td><td class="c">315</td><td class="c"><b>30</b></td></tr></tbody></table></div>
+<p>بقي 30 زوجًا خاطئًا بعد التنظيف، وليست خطأ إدخال. المواصفة الفنية للفاتورة الإلكترونية تجيز أن يكون رقم البائع رقم مجموعة ضريبية، فتشترك فيه أكثر من منشأة. لذلك لا يصلح الرقم الضريبي وحده دليلًا على أن السجلين لمنشأة واحدة، مع أن صيغته ثابتة: 15 خانة تبدأ وتنتهي بالرقم 3 <span class="ref">(<a class="ref-a" href="#r-zatca">هيئة الزكاة والضريبة والجمارك، 2023</a>، القاعدتان BR-KSA-39 وBR-KSA-40)</span>.</p>
+<div class="callout"><b>انتبه لرقمي المنشأة في السعودية.</b> منذ نفاذ نظام السجل التجاري الجديد في أبريل 2025 صار الرقم الموحد الذي يبدأ بـ7 هو رقم السجل التجاري، ومُنحت السجلات الفرعية القائمة خمس سنوات لتصحيح أوضاعها <span class="ref">(<a class="ref-a" href="#r-jaz">صحيفة الجزيرة، 2025</a>)</span>. فقد تجد الرقم القديم في نظام والموحد في آخر للمنشأة نفسها. خزّنهما في عمودين، ولا تقارن أحدهما بالآخر.</div>
+
+<h2 class="h2">3. اكتب قواعد لها ثلاثة مخارج</h2>
+<p>وضع فيليجي وسنتر أساس هذا الباب عام 1969 بثلاثة قرارات لا اثنين: رابط، أو ليس رابطًا، أو رابط محتمل حين لا يكفي الدليل <span class="ref">(<a class="ref-a" href="#r-fs">فيليجي وسنتر، 1969</a>، القسم 2)</span>. المخرج الثالث هو طابور المراجعة، وحذفه يعني أن النظام سيخمّن بدل أن يسأل.</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الرمز</th><th>الشرط</th><th>القرار</th><th class="c">الأزواج</th></tr></thead><tbody>
+<tr><td><code>X1</code></td><td>رقمان موحدان مختلفان، ولو اشتركا في رقم آخر</td><td>منع</td><td class="c">16</td></tr>
+<tr><td><code>M1</code></td><td>الرقم الموحد نفسه</td><td>دمج آلي</td><td class="c">191</td></tr>
+<tr><td><code>M2</code></td><td>السجل التجاري نفسه، وتشابه الاسم 0.30 فأعلى</td><td>دمج آلي</td><td class="c">253</td></tr>
+<tr><td><code>M3</code></td><td>الرقم الضريبي نفسه، وتشابه الاسم 0.80 فأعلى، ولا تعارض في السجل التجاري</td><td>دمج آلي</td><td class="c">53</td></tr>
+<tr><td><code>M4</code></td><td>المدينة والهاتف نفسهما، وتشابه الاسم 0.80 فأعلى، ولا تعارض في السجل التجاري</td><td>دمج آلي</td><td class="c">53</td></tr>
+<tr><td><code>R1</code></td><td>سجل تجاري مشترك باسم مختلف، أو رقم ضريبي مشترك مع تشابه 0.50 فأعلى، أو تشابه 0.80 فأعلى في المدينة نفسها</td><td>مراجعة</td><td class="c">29</td></tr></tbody></table></div>
+<p>الترتيب جزء من القاعدة: المنع يُفحص قبل الدمج، فلا يغلب تشابهُ الاسم اختلافَ الرقم الموحد. والتشابه محسوب بدالة <code>similarity</code> في إضافة <bdi>pg_trgm</bdi>، وهي تعدّ المقاطع الثلاثية المشتركة بين النصين وتعيد رقمًا من 0 إلى 1 <span class="ref">(<a class="ref-a" href="#r-trgm">وثائق PostgreSQL 16، الملحق F.35</a>)</span>. والعتبتان 0.30 و0.80 اختيار لهذا المعمل، وتُضبطان على عيّنة من بيانات جهتك راجعها أشخاص <span class="ref">(<a class="ref-a" href="#r-splinkeval">وثائق Splink، تقييم الروابط</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/03_match.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT sa, ka, sb, kb, round(name_sim::numeric,2) AS name_sim,</span><span class="ln">  CASE</span><span class="ln">    WHEN d.verdict = 'split'                        THEN 'X2'  <span class="cm">--<bdi dir="rtl"> قرار بشري بالفصل</bdi></span></span><span class="ln">    WHEN d.verdict = 'merge'                        THEN 'M9'  <span class="cm">--<bdi dir="rtl"> قرار بشري بالدمج</bdi></span></span><span class="ln">    WHEN ua &lt;&gt; ub AND (same_cr OR same_vat)         THEN 'X1'  <span class="cm">--<bdi dir="rtl"> رقمان موحدان مختلفان: منشأتان</bdi></span></span><span class="ln">    WHEN ua &lt;&gt; ub                                   THEN NULL</span><span class="ln">    WHEN same_uni                                   THEN 'M1'</span><span class="ln">    WHEN same_cr AND name_sim &gt;= 0.30               THEN 'M2'</span><span class="ln">    WHEN same_vat AND name_sim &gt;= 0.80 AND (ca = cb OR ca IS NULL OR cb IS NULL) THEN 'M3'</span><span class="ln">    WHEN same_city AND same_phone AND name_sim &gt;= 0.80 AND (ca = cb OR ca IS NULL OR cb IS NULL) THEN 'M4'</span><span class="ln">    WHEN same_cr OR (same_vat AND name_sim &gt;= 0.50)</span><span class="ln">      OR (same_city AND name_sim &gt;= 0.80)           THEN 'R1'  <span class="cm">--<bdi dir="rtl"> مراجعة بشرية</bdi></span></span><span class="ln">  END AS rule</span></code></pre></figure>
+<p>النتيجة: 575 زوجًا مرتبطًا كلها صحيحة، من أصل 600 زوج صحيح في الحقيقة، و419 سجلًا ذهبيًا لـ400 منشأة. القواعد فضّلت أن تترك 25 زوجًا دون ربط على أن تربط زوجًا خاطئًا، وأرسلت إلى المراجعة 13 زوجًا <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/2_matching.txt">التشغيل 2</a>)</span>.</p>
+
+<h2 class="h2">4. ثبّت المعرّف الذهبي</h2>
+<p>الأنظمة المستهلكة ستحفظ المعرّف الذهبي عندها. فإذا أُعيد ترقيمه في كل تشغيل انكسرت كل الروابط دون رسالة خطأ. لذلك يُحفظ سجل للمعرّفات خارج الجداول التي يُعاد بناؤها: العنقود يرث أقدم معرّف كان لأحد أعضائه، وكل انتقال يُكتب في تاريخ المعرّفات. وعلى المركز نفسه أن يتتبع التغيرات على سجلاته طوال الوقت <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة RMD.2.5)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/03_match.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">WITH prior AS (SELECT x.root, min(h.golden_id) AS g FROM mdm.xref x JOIN hub.registry h USING (src,src_key) GROUP BY 1),</span><span class="ln">keep AS (SELECT root, g FROM (SELECT root, g, row_number() OVER (PARTITION BY g ORDER BY root) AS k FROM prior) q WHERE k = 1),</span><span class="ln">ids AS (SELECT root, coalesce(k.g, 'G'||lpad(nextval('hub.golden_seq')::text,4,'0')) AS golden_id</span><span class="ln">        FROM (SELECT DISTINCT root FROM mdm.xref ORDER BY root) c LEFT JOIN keep k USING (root))</span><span class="ln">UPDATE mdm.xref x SET golden_id = i.golden_id FROM ids i WHERE i.root = x.root;</span></code></pre></figure>
+<p>والاختبار بسيط: شغّل مرتين متتاليتين وقارن بصمة جدول السجلات الذهبية. خرجت البصمة نفسها في المرتين <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/3_idempotent.txt">التشغيل 3</a>)</span>.</p>
+
+<h2 class="h2">5. راجع، ثم تراجع حين تخطئ</h2>
+<p>في الطابور 13 زوجًا، منها 12 صحيحًا وواحد خاطئ: «شركة أوتاد الإتقان للأغذية» و«شركة أوتاد الإتقان للنقليات». العنوان واحد، والهاتف واحد، والرقم الضريبي واحد، والمنشأتان مختلفتان. افترض أن المشرف اعتمد الطابور كله بضغطة واحدة <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/4_wrong_merge.txt">التشغيل 4</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>المرحلة</th><th class="c">السجلات الذهبية</th><th class="c">أزواج صحيحة</th><th class="c">أزواج خاطئة</th><th>اختبار القبول 3</th></tr></thead><tbody>
+<tr><td>القواعد وحدها</td><td class="c">419</td><td class="c">575</td><td class="c">0</td><td>ناجح</td></tr>
+<tr><td>بعد اعتماد الطابور كله</td><td class="c">408</td><td class="c">588</td><td class="c"><b>8</b></td><td><b>فاشل</b>: السجل <code>G0028</code> يجمع رقمين موحدين</td></tr>
+<tr><td>بعد عكس القرار الخاطئ</td><td class="c">409</td><td class="c">588</td><td class="c">0</td><td>ناجح</td></tr></tbody></table></div>
+<p>قرار واحد خاطئ أنتج ثمانية أزواج خاطئة، لأن الدمج ينتقل: كل سجل مرتبط بالطرف الأول صار مرتبطًا بكل سجل عند الطرف الثاني. ولم يكتشفه المشرف، بل اختبار يبحث عن سجل ذهبي فيه رقمان موحدان. ولهذا تُشغَّل اختبارات القبول بعد قرارات البشر أيضًا، لا بعد تعديل القواعد فقط <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/4_wrong_merge.txt">التشغيل 4</a>)</span>.</p>
+<p>التراجع يكون بتغيير القرار ثم إعادة التشغيل. لو عُدّل السجل الذهبي مباشرة لعاد الخطأ في التشغيل التالي. ويصف <bdi>DAMA-DMBOK</bdi> الدمج والفصل بأنهما تغييران مضبوطان قابلان للعكس، ويدعو إلى حفظ تاريخ المطابقات لإمكان التراجع <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 1.2، ص 331–332، والقسم 1.3.3.4.4، ص 343–345)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/09_unmerge.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">UPDATE hub.decision SET verdict='split', steward='steward2', reason='<bdi>سجلان تجاريان مختلفان</bdi>: <bdi>أغذية ونقليات</bdi>'</span><span class="ln">WHERE (sa,ka,sb,kb) = ('CRM','C0028','PRT','P0026');</span></code></pre></figure>
+<p>بعد الفصل احتفظت الأغذية بالمعرّف <code>G0028</code>، وأخذت النقليات معرّفًا جديدًا هو <code>G0420</code>، ولم تستعد معرّفها القديم <code>G0029</code>. المعرّف المتقاعد لا يعود إلى الاستخدام، وجدول التاريخ يدل كل نظام على ما آل إليه <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/5_after_unmerge.txt">التشغيل 5</a>)</span>.</p>
+
+<h2 class="h2">ما لم تلتقطه القواعد، وكيف يُقاس تعديلها</h2>
+<p>بقي 12 زوجًا صحيحًا لم يُربط ولم يظهر في الطابور. مثاله «غيمة الشرق للنقلايت» و«شركه غيمه الشرق للنقليات»: المدينة والهاتف متطابقان، لكن حرفين مقلوبين أنزلا تشابه الاسم إلى 0.67، والقواعد تشترط 0.80 <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/5_after_unmerge.txt">التشغيل 5</a>)</span>.</p>
+<p>التعديل المقترح: أرسل إلى المراجعة كل زوج يشترك في الهاتف ويبلغ تشابه اسميه 0.50 فأعلى. وقبل اعتماده يُقاس أثره باستعلام: سيصل إلى المشرف 13 زوجًا جديدًا، منها 9 صحيحة و4 خاطئة. أي أنه يلتقط 9 من الأزواج الـ12 الفائتة، وثمنه أربعة أزواج يرفضها المشرف. ولو جُعل دمجًا آليًا لأدخل الأربعة الخاطئة إلى السجل الذهبي <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/11_rule_change.txt">التشغيل 11</a>)</span>. وهذه الموازنة بين التقاط الصحيح وتجنب الخاطئ يحسمها غرض الاستخدام لا الأداة <span class="ref">(<a class="ref-a" href="#r-splinkeval">وثائق Splink، تقييم الروابط</a>)</span>.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل كل المعرّفات والرموز محمّلة نصًا، والأصل محفوظ دون تعديل؟</li>
+<li>هل لديك قائمة بالقيم الوهمية المستخدمة في كل نظام؟</li>
+<li>هل لكل قاعدة مطابقة رمز يظهر بجانب كل زوج ربطته؟</li>
+<li>هل يبقى المعرّف الذهبي نفسه إذا شغّلت مرتين؟</li>
+<li>هل جرّبت التراجع عن دمج خاطئ قبل أن تحتاج إليه؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال البيانات المرجعية والرئيسية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-lucene">مؤسسة أباتشي. <i lang="en" dir="ltr">ArabicNormalizer, Lucene 8.5.1 API</i> <a href="https://lucene.apache.org/core/8_5_1/analyzers-common/org/apache/lucene/analysis/ar/ArabicNormalizer.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-zatca">هيئة الزكاة والضريبة والجمارك (2023). <i lang="en" dir="ltr">Electronic Invoice XML Implementation Standard</i>، 19 مايو 2023. <a href="https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/20230519_ZATCA_Electronic_Invoice_XML_Implementation_Standard_%20vF.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-jaz">صحيفة الجزيرة (1 أبريل 2025). دخول نظامي السجل التجاري والأسماء التجارية الجديدين حيز التنفيذ. <a href="https://www.al-jazirah.com/2025/20250401/ec1.htm" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-fs">فيليجي، إيفان، وسنتر، ألان (1969). <i lang="en" dir="ltr">A Theory for Record Linkage</i>. Journal of the American Statistical Association، المجلد 64، العدد 328، ص 1183-1210. <a href="https://cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-trgm">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, F.35 pg_trgm</i> <a href="https://www.postgresql.org/docs/16/pgtrgm.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-splinkeval">وزارة العدل البريطانية. <i lang="en" dir="ltr">Splink: Edge Evaluation</i> <a href="https://moj-analytical-services.github.io/splink/topic_guides/evaluation/edge_overview.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة، الفصل 10. Technics Publications.</li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mdm/">معمل البيانات الرئيسية: 1 من 4</a><a class="btn-start" href="/library/mdm/survivorship/">التالي: قواعد البقاء: أي قيمة تدخل السجل الذهبي</a></nav><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+ new_pairs_to_review | correct | wrong | golden_pairs 
+---------------------+---------+-------+--------------
+                  13 |       9 |     4 |            8
+(1 row)
+

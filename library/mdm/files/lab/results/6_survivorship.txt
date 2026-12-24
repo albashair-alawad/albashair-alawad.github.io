@@ -1,0 +1,75 @@
+ way |  n  | phone_ok | address_ok | vat_ok | name_ok | address_in_no_source 
+-----+-----+----------+------------+--------+---------+----------------------
+ A   | 285 |      249 |        224 |    176 |     134 |                    0
+ B   | 285 |      262 |        266 |    281 |     134 |                    4
+ C   | 285 |      271 |        272 |    281 |     230 |                    0
+(3 rows)
+
+ status | count 
+--------+-------
+ auto   |   334
+ review |     4
+(2 rows)
+
+ attribute  |    strategy     | golden_values | conflicts 
+------------+-----------------+---------------+-----------
+ legal_name | source_priority |           409 |       236
+ address    | most_recent     |           409 |       114
+ phone      | most_recent     |           393 |        42
+ iban       | agree_or_review |           338 |         4
+ cr_no      | source_priority |           377 |         1
+ unified_no | source_priority |           338 |         0
+ vat_no     | source_priority |           365 |         0
+(7 rows)
+
+ src | src_key |              name_ar               |           iban           |  city  | district | postal_code |   phone    | confirmed_at | updated_at | updated_by 
+-----+---------+------------------------------------+--------------------------+--------+----------+-------------+------------+--------------+------------+------------
+ CRM | C0173   | شركة إيلاف الصفوة لتقنية المعلومات |                          | الرياض | العليا   |             | 0110198005 | 2024-05-01   | 2026-06-01 | batch
+ CRM | C0174   | شركة ايلاف الصفوة لتقنية المعلومات |                          | الرياض | العليا   |             | 0110198005 | 2024-04-13   | 2024-04-13 | user
+ FIN | F0159   | شركه إيلاف الصفوه لتقنيه المعلومات | SA0099000000001000004218 | الرياض | العليا   | 11105       | 0110999977 | 2025-05-13   | 2025-05-13 | user
+ PRT | P0132   | شركة إيلاف الصفوة لتقنية المعلومات | SA0099000000001000004218 | الرياض | العليا   | 11105       | 0110999977 | 2025-01-12   | 2025-01-12 | user
+(4 rows)
+
+ attribute  |               value                | status |    strategy     | src | src_key | confirmed_at | conflict 
+------------+------------------------------------+--------+-----------------+-----+---------+--------------+----------
+ address    | الرياض | العليا | 11105            | auto   | most_recent     | FIN | F0159   | 2025-05-13   | t
+ cr_no      | 9900202886                         | auto   | source_priority | PRT | P0132   | 2025-01-12   | f
+ iban       | SA0099000000001000004218           | auto   | agree_or_review | PRT | P0132   | 2025-01-12   | f
+ legal_name | شركة إيلاف الصفوة لتقنية المعلومات | auto   | source_priority | PRT | P0132   | 2025-01-12   | t
+ phone      | 0110999977                         | auto   | most_recent     | FIN | F0159   | 2025-05-13   | t
+ unified_no | 7999101554                         | auto   | source_priority | PRT | P0132   | 2025-01-12   | f
+ vat_no     | 399900010037743                    | auto   | source_priority | FIN | F0159   | 2025-05-13   | f
+(7 rows)
+
+ src | src_key |             name_ar             |           iban           | city | district | postal_code |   phone    | confirmed_at | updated_at | updated_by 
+-----+---------+---------------------------------+--------------------------+------+----------+-------------+------------+--------------+------------+------------
+ CRM | C0212   | جسور الجزيرة للأغذية            |                          | تبوك | المروج   |             | 0110480397 | 2024-09-23   | 2026-06-01 | batch
+ FIN | F0184   | شركه جسور الجزيره للاغذيه ذ م م | SA0099000000001000004997 | أبها | الموظفين | 61710       | 0110480397 | 2026-04-19   | 2026-04-19 | user
+(2 rows)
+
+ attribute  |              value              | status |    strategy     | src | src_key | confirmed_at | conflict 
+------------+---------------------------------+--------+-----------------+-----+---------+--------------+----------
+ address    | أبها | الموظفين | 61710         | auto   | most_recent     | FIN | F0184   | 2026-04-19   | t
+ cr_no      | 9900203419                      | auto   | source_priority | FIN | F0184   | 2026-04-19   | f
+ iban       | SA0099000000001000004997        | auto   | agree_or_review | FIN | F0184   | 2026-04-19   | f
+ legal_name | شركه جسور الجزيره للاغذيه ذ م م | auto   | source_priority | FIN | F0184   | 2026-04-19   | t
+ phone      | 0110480397                      | auto   | most_recent     | FIN | F0184   | 2026-04-19   | f
+ vat_no     | 399900010044713                 | auto   | source_priority | FIN | F0184   | 2026-04-19   | f
+(6 rows)
+
+ src | src_key |                  name_ar                  |           iban           | city | district | postal_code |   phone    | confirmed_at | updated_at | updated_by 
+-----+---------+-------------------------------------------+--------------------------+------+----------+-------------+------------+--------------+------------+------------
+ FIN | F0142   | شركة أوتاد الشمال للأثاث المكتبي المحدودة | SA0099000000001000003838 | أبها | الموظفين | 62661       | 0110760989 | 2024-08-01   | 2024-08-01 | user
+ FIN | F0143   | شركه أوتاد الشمال للأثاث المكتبي          | SA0099000000001000003057 | أبها | الموظفين | 62661       | 0110760989 | 2026-07-12   | 2026-07-12 | user
+(2 rows)
+
+ attribute  |              value               | status |    strategy     | src | src_key | confirmed_at | conflict 
+------------+----------------------------------+--------+-----------------+-----+---------+--------------+----------
+ address    | أبها | الموظفين | 62661          | auto   | most_recent     | FIN | F0143   | 2026-07-12   | f
+ cr_no      | 9900202626                       | auto   | source_priority | FIN | F0143   | 2026-07-12   | f
+ iban       |                                  | review | agree_or_review | FIN | F0143   | 2026-07-12   | t
+ legal_name | شركه أوتاد الشمال للأثاث المكتبي | auto   | source_priority | FIN | F0143   | 2026-07-12   | t
+ phone      | 0110760989                       | auto   | most_recent     | FIN | F0143   | 2026-07-12   | f
+ vat_no     | 399900010034343                  | auto   | source_priority | FIN | F0143   | 2026-07-12   | f
+(6 rows)
+

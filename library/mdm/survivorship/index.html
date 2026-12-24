@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قواعد البقاء: أي قيمة تدخل السجل الذهبي · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="قواعد البقاء (Survivorship) عمليًا: لماذا تفشل قاعدة الأحدث، وكيف تُكتب قاعدة لكل خاصية، وتنفيذها بلغة SQL من جدول إعداد، ونسب كل قيمة إلى مصدرها، ومقارنة ثلاث طرق على بيانات معروفة الحقيقة.">
+<link rel="canonical" href="https://albashairalawad.com/library/mdm/survivorship/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="قواعد البقاء: أي قيمة تدخل السجل الذهبي · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="قواعد البقاء (Survivorship) عمليًا: لماذا تفشل قاعدة الأحدث، وكيف تُكتب قاعدة لكل خاصية، وتنفيذها بلغة SQL من جدول إعداد، ونسب كل قيمة إلى مصدرها، ومقارنة ثلاث طرق على بيانات معروفة الحقيقة.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mdm/survivorship/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "قواعد البقاء: أي قيمة تدخل السجل الذهبي", "description": "قواعد البقاء (Survivorship) عمليًا: لماذا تفشل قاعدة الأحدث، وكيف تُكتب قاعدة لكل خاصية، وتنفيذها بلغة SQL من جدول إعداد، ونسب كل قيمة إلى مصدرها، ومقارنة ثلاث طرق على بيانات معروفة الحقيقة.", "url": "https://albashairalawad.com/library/mdm/survivorship/", "inLanguage": "ar", "position": 2, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الرئيسية", "item": "https://albashairalawad.com/library/mdm/"}, {"@type": "ListItem", "position": 5, "name": "قواعد البقاء: أي قيمة تدخل السجل الذهبي", "item": "https://albashairalawad.com/library/mdm/survivorship/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الرئيسية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الرئيسية: مطابقة، وقواعد بقاء، وتسوية، وإعداد أدوات، على بيانات يمكنك تنزيلها واستعلامات يمكنك تشغيلها.
+  البيانات مولّدة ولا تصف جهة أو منشأة حقيقية. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ر</div><div><b>معمل البيانات الرئيسية</b><span>من ثلاثة أنظمة إلى سجل واحد</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mdm/"><i aria-hidden="true" style="background:var(--rmd)"></i>التجهيز والمطابقة<small>1</small></a><a href="/library/mdm/survivorship/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--rmd)"></i>قواعد البقاء<small>2</small></a><a href="/library/mdm/reconciliation/"><i aria-hidden="true" style="background:var(--rmd)"></i>التسوية بين المصادر<small>3</small></a><a href="/library/mdm/tool-setup/"><i aria-hidden="true" style="background:var(--rmd)"></i>إعداد الأدوات<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mdm/files/mdm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mdm/files/mdm-config.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>ورقة الإعداد (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#rmd"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات المرجعية والرئيسية</a><a href="/library/governance/#mdmskills"><i aria-hidden="true" style="background:var(--ink-3)"></i>مهارات البيانات الرئيسية ونضيء</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">قواعد البقاء: أي قيمة تدخل السجل الذهبي</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="rmd"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mdm/">معمل البيانات الرئيسية</a> › قواعد البقاء</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">2</div><div><h1>قواعد البقاء: أي قيمة تدخل السجل الذهبي</h1><p>بعد أن عرفنا أي السجلات لمنشأة واحدة، يبقى سؤال كل حقل: أي هاتف، وأي عنوان، وأي اسم؟ الإجابة قاعدة مكتوبة لكل خاصية، تُنفَّذ وتُختبر.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>قياس الفرق بين ثلاث طرق للبقاء على البيانات نفسها.</li>
+<li>كتابة قاعدة لكل خاصية في جدول إعداد يقرؤه الاستعلام.</li>
+<li>حفظ مصدر كل قيمة، وحجب ما لا يجوز حسمه آليًا.</li></ul></div>
+
+<h2 class="h2">«نأخذ الأحدث» ليست قاعدة</h2>
+<p>هذه منشأة واحدة في أربعة سجلات بعد <a href="/library/mdm/">المطابقة</a>. الهاتف الصحيح هو <code>0110999977</code> <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيل 6</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>السجل</th><th>الهاتف</th><th>آخر تعديل في النظام</th><th>آخر تحقق فعلي</th><th>عدّله</th></tr></thead><tbody>
+<tr><td><code>CRM C0173</code></td><td><code>0110198005</code></td><td><b>2026-06-01</b></td><td>2024-05-01</td><td>مهمة دفعية</td></tr>
+<tr><td><code>CRM C0174</code></td><td><code>0110198005</code></td><td>2024-04-13</td><td>2024-04-13</td><td>موظف</td></tr>
+<tr><td><code>FIN F0159</code></td><td><code>0110999977</code></td><td>2025-05-13</td><td><b>2025-05-13</b></td><td>موظف</td></tr>
+<tr><td><code>PRT P0132</code></td><td><code>0110999977</code></td><td>2025-01-12</td><td>2025-01-12</td><td>موظف</td></tr></tbody></table></div>
+<p>قاعدة «الأحدث» تختار الهاتف القديم، لأن مهمة دفعية مرّت على السجل في يونيو 2026 وغيّرت تاريخه دون أن تغيّر الهاتف. النظام لم يكذب: السجل عُدّل فعلًا. الخطأ في القاعدة التي قرأت «عُدّل» على أنها «تُحقق منه». وتاريخ التعديل هو الأساس نفسه الذي تعمل به استراتيجية «آخر تحديث» الجاهزة في الأدوات <span class="ref">(<a class="ref-a" href="#r-reltio">Reltio: أنواع قواعد البقاء</a>، الاستراتيجية LUD)</span>، فاسأل عن معنى العمود قبل أن تختارها.</p>
+
+<h2 class="h2">ثلاث طرق على البيانات نفسها</h2>
+<p>جرّبنا ثلاث طرق على 285 سجلًا ذهبيًا يجمع كل منها أكثر من سجل مصدر، وعددنا القيم التي وافقت الحقيقة <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيل 6</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الطريقة</th><th class="c">الهاتف</th><th class="c">العنوان</th><th class="c">الرقم الضريبي</th><th class="c">الاسم النظامي</th><th class="c">عناوين لا وجود لها في أي مصدر</th></tr></thead><tbody>
+<tr><td>أ. السجل الأحدث تعديلًا يفوز كله</td><td class="c">249</td><td class="c">224</td><td class="c">176</td><td class="c">134</td><td class="c">0</td></tr>
+<tr><td>ب. كل حقل وحده، الأحدث تعديلًا غير الفارغ</td><td class="c">262</td><td class="c">266</td><td class="c">281</td><td class="c">134</td><td class="c"><b>4</b></td></tr>
+<tr><td>ج. قاعدة لكل خاصية</td><td class="c"><b>271</b></td><td class="c"><b>272</b></td><td class="c">281</td><td class="c"><b>230</b></td><td class="c">0</td></tr></tbody></table></div>
+<p>الطريقة «أ» تفقد الرقم الضريبي في أكثر من ثلث السجلات، لأن السجل الأحدث كثيرًا ما يكون من نظام لا يعرف هذا الرقم. والطريقة «ب» تصلح ذلك، لكنها تصنع عناوين لم يكتبها أحد <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيل 6</a>)</span>.</p>
+
+<h2 class="h2">العنوان وحدة واحدة</h2>
+<p>شركة جسور الجزيرة للأغذية مسجّلة في المستفيدين في «تبوك، المروج» بلا رمز بريدي، وفي المالية في «أبها، الموظفين، 61710». الطريقة «ب» أخذت المدينة والحي من السجل الأول لأن المهمة الدفعية لمسته، وأخذت الرمز من الثاني لأنه الوحيد غير الفارغ، فخرج «تبوك، المروج، 61710»: عنوان في تبوك برمز من أبها <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيل 6</a>)</span>.</p>
+<p>الحقول التي تصف شيئًا واحدًا تبقى معًا أو تسقط معًا. في المعمل صار العنوان مرشحًا واحدًا من ثلاثة أجزاء. وفي الأدوات يُضبط المعنى نفسه بربط الحقل بحقل أساس يتبعه، كاستراتيجية <code>OtherAttributeWinnerCrosswalk</code> التي تأخذ قيمة الحقل التابع من المصدر الذي فاز في الحقل الأساس <span class="ref">(<a class="ref-a" href="#r-reltioadv">Reltio: استراتيجيات البقاء المتقدمة</a>)</span>.</p>
+
+<h2 class="h2">اكتب القاعدة بحيث لا تحتمل تفسيرين</h2>
+<p>قواعد البقاء جزء من قواعد الربط والدمج التي تطلب الضوابط الوطنية توثيقها، لا قرار يتخذه المطوّر وحده <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفتان RMD.2.1 وRMD.2.4)</span>. وهذه قواعد المعمل كما اعتُمدت:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الخاصية</th><th>القاعدة</th><th>لماذا</th></tr></thead><tbody>
+<tr><td>الاسم النظامي</td><td>البوابة، ثم المالية، ثم المستفيدون</td><td>المنشأة تكتب اسمها في البوابة كما في سجلها</td></tr>
+<tr><td>الرقم الموحد والسجل التجاري</td><td>البوابة، ثم المالية، ثم المستفيدون، بعد اجتياز الصيغة</td><td>قيمة لا تتغير، فالمصدر أهم من التاريخ</td></tr>
+<tr><td>الرقم الضريبي</td><td>المالية، ثم البوابة، ثم المستفيدون</td><td>المالية تستخدمه في كل فاتورة، فينكشف خطؤه</td></tr>
+<tr><td>العنوان، وحدة واحدة</td><td>المكتمل قبل الناقص، ثم الأحدث <b>تحققًا</b></td><td>المنشآت تنتقل، فالتاريخ أهم من المصدر</td></tr>
+<tr><td>الهاتف</td><td>الأحدث <b>تحققًا</b></td><td>كالعنوان</td></tr>
+<tr><td>الآيبان</td><td>ينتقل إن اتفقت المصادر، وإلا يُحجب للمراجعة</td><td>الخطأ فيه تحويل مالي إلى حساب آخر</td></tr></tbody></table></div>
+<p>لكل قاعدة أربعة أجزاء: ترتيب، وشرط أهلية، وعمود تاريخ مسمّى، وفاصل للتعادل. الفاصل ليس تفصيلًا: وثائق <bdi>PostgreSQL</bdi> تنص على أن الصفوف المتساوية في كل شروط الترتيب تعود بترتيب يتوقف على التنفيذ <span class="ref">(<a class="ref-a" href="#r-pgorder">وثائق PostgreSQL 16، أمر SELECT</a>، فقرة ORDER BY)</span>. فإن تساوى سجلان ولم تحدد من يفوز، قد يتغير السجل الذهبي بين تشغيلين دون أن يتغير مصدر.</p>
+
+<h2 class="h2">نفّذها من جدول إعداد</h2>
+<p>القاعدة المكتوبة داخل الاستعلام لا يراها مالك البيانات ولا يستطيع مراجعتها. ضعها في جدول، واجعل الاستعلام يقرؤها. تغيير أولوية مصدر يصير تعديل صف له تاريخ ومعتمِد، ويدخل في سجل طلبات التغيير الذي تطلبه الضوابط <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة RMD.6.1)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/04_survivorship.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">INSERT INTO mdm.survivorship_rule VALUES</span><span class="ln"> ('legal_name','source_priority'), ('unified_no','source_priority'), ('cr_no','source_priority'),</span><span class="ln"> ('vat_no','source_priority'), ('address','most_recent'), ('phone','most_recent'), ('iban','agree_or_review');</span><span class="ln"> </span><span class="ln">CREATE TABLE mdm.source_rank (attribute text, src text, rank int, PRIMARY KEY (attribute, src));</span><span class="ln">INSERT INTO mdm.source_rank</span><span class="ln">SELECT a, s, r FROM unnest(ARRAY['legal_name','unified_no','cr_no','address','phone','iban']) a,</span><span class="ln">     (VALUES ('PRT',1),('FIN',2),('CRM',3)) v(s,r)</span><span class="ln">UNION ALL VALUES ('vat_no','FIN',1),('vat_no','PRT',2),('vat_no','CRM',3);</span></code></pre></figure>
+<p>والاختيار نفسه ترتيب واحد داخل كل منشأة وكل خاصية، والصف الأول هو الباقي <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/sql/04_survivorship.sql">ملف القواعد</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/04_survivorship.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">row_number() OVER (PARTITION BY c.golden_id, c.attribute ORDER BY</span><span class="ln">  CASE WHEN r.strategy = 'most_recent' AND c.complete THEN 0 ELSE 1 END,  <span class="cm">--<bdi dir="rtl"> المكتمل قبل الناقص</bdi></span></span><span class="ln">  CASE WHEN r.strategy = 'most_recent' THEN c.confirmed_at END DESC,     <span class="cm">--<bdi dir="rtl"> الأحدث تحققًا</bdi></span></span><span class="ln">  k.rank, c.confirmed_at DESC, c.src_key) AS rn                          <span class="cm">--<bdi dir="rtl"> ثم الترتيب، ثم فاصل ثابت</bdi></span></span></code></pre></figure>
+
+<h2 class="h2">احفظ نسب كل قيمة</h2>
+<p>أول سؤال سيُطرح عن السجل الذهبي: من أين جاء هذا الهاتف؟ الجواب يجب أن يكون استعلامًا لا بحثًا. هذه المنشأة نفسها بعد البقاء، ولكل قيمة مصدرها وتاريخها وقاعدتها <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيل 6</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الخاصية</th><th>القيمة الباقية</th><th>المصدر</th><th>تاريخ التحقق</th><th>القاعدة</th><th>كان فيها تعارض؟</th></tr></thead><tbody>
+<tr><td>الاسم النظامي</td><td>شركة إيلاف الصفوة لتقنية المعلومات</td><td><code>P0132</code></td><td>2025-01-12</td><td>أولوية المصدر</td><td>نعم</td></tr>
+<tr><td>الهاتف</td><td><code>0110999977</code></td><td><code>F0159</code></td><td>2025-05-13</td><td>الأحدث تحققًا</td><td>نعم</td></tr>
+<tr><td>العنوان</td><td>الرياض، العليا، 11105</td><td><code>F0159</code></td><td>2025-05-13</td><td>الأحدث تحققًا</td><td>نعم</td></tr>
+<tr><td>الرقم الضريبي</td><td><code>399900010037743</code></td><td><code>F0159</code></td><td>2025-05-13</td><td>أولوية المصدر</td><td>لا</td></tr></tbody></table></div>
+
+<h2 class="h2">ما لا يُحسم آليًا</h2>
+<p>في أربع منشآت اختلف الآيبان بين مصدرين. القاعدة لا تختار، بل تترك القيمة فارغة وتضع حالتها «مراجعة»، فلا يصل إلى نظام الدفع رقم لم يعتمده أحد. ويحسمها مشرف بعد تحقق خارج النظام، بسبب مكتوب وتاريخ انتهاء <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/8_override.txt">التشغيل 8</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/10_override.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">INSERT INTO hub.override VALUES ('G0347','iban','SA0099000000001000003057','steward1','<bdi>تأكيد مكتوب من المنشأة عبر قناة مسجلة سابقًا</bdi>','2027-06-30');</span></code></pre></figure>
+<p>وتاريخ الانتهاء مقصود: التجاوز الذي لا ينتهي يصير بعد سنة قيمة قديمة تغلب كل مصدر. وتعرض الأدوات هذا القرار خيارًا صريحًا، فمنها ما يُبقي تجاوز المستخدم حتى تتغير القيمة المدمجة، ومنها ما يُبقيه حتى يغيّره مستخدم <span class="ref">(<a class="ref-a" href="#r-semarchy">Semarchy: قواعد البقاء</a>)</span>.</p>
+
+<h2 class="h2">حدود القواعد</h2>
+<p>أفضل الطرق الثلاث أخطأت في 14 هاتفًا و13 عنوانًا، لأن المنشأة غيّرت بياناتها ولم يعلم أي نظام. وأخطأت في 55 اسمًا، كلها لمنشآت لا سجل لها في البوابة، فبقي اسمها كما كتبه الموظف: «شركه جسور الجزيره للاغذيه ذ م م». قواعد البقاء تختار من الموجود ولا تصحّحه <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيل 6</a>)</span>. ويقول <bdi>DAMA-DMBOK</bdi> المعنى نفسه: الدمج لا يعني اكتمالًا ودقة بنسبة 100% <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 1.3.3.2، ص 339–340)</span>.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل تعرف لكل عمود تاريخ ما الحدث الذي يغيّره؟</li>
+<li>هل لكل خاصية قاعدة مكتوبة فيها ترتيب وشرط أهلية وفاصل تعادل؟</li>
+<li>هل الحقول التي تصف شيئًا واحدًا تنتقل معًا؟</li>
+<li>هل تستطيع أن تجيب باستعلام واحد: من أين جاءت هذه القيمة؟</li>
+<li>هل حددت الخصائص التي لا يحسمها إلا شخص، ومن هو؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-reltio">ريلتيو. <i lang="en" dir="ltr">Survivorship rule types</i> <a href="https://docs.reltio.com/model/consolidate-data/design-survivorship-rules/survivorship-rule-types" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-reltioadv">ريلتيو. <i lang="en" dir="ltr">Advanced survivorship strategies</i> <a href="https://docs.reltio.com/en/model/consolidate-data/design-survivorship-rules/advanced-survivorship-strategies" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال البيانات المرجعية والرئيسية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pgorder">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, SELECT</i> <a href="https://www.postgresql.org/docs/16/sql-select.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-semarchy">سيمارشي. <i lang="en" dir="ltr">Semarchy xDM 5.3 Documentation: Survivorship Rules</i> <a href="https://www.semarchy.com/doc/xdm/5.3.14/xdm/5.3/Design/matching/survivorship.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة، الفصل 10. Technics Publications.</li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mdm/">معمل البيانات الرئيسية: 2 من 4</a><a class="btn-start" href="/library/mdm/reconciliation/">التالي: التسوية: إثبات أن ما وصل هو ما أُرسل</a></nav><p class="prev-st"><a class="btn-prev" href="/library/mdm/">السابق: من ثلاثة أنظمة إلى سجل واحد: التجهيز والمطابقة</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

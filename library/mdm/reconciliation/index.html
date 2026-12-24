@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التسوية: إثبات أن ما وصل هو ما أُرسل · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="تسوية البيانات (Reconciliation) عمليًا: ضوابط العدد والمبلغ والحقل بلغة SQL، والخطأ الذي يضاعف الأرصدة عند الربط، ولماذا لا يكفي تطابق المجموع، وتحويل الفروق إلى أسباب، مع نتائج تشغيل فعلية.">
+<link rel="canonical" href="https://albashairalawad.com/library/mdm/reconciliation/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="التسوية: إثبات أن ما وصل هو ما أُرسل · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="تسوية البيانات (Reconciliation) عمليًا: ضوابط العدد والمبلغ والحقل بلغة SQL، والخطأ الذي يضاعف الأرصدة عند الربط، ولماذا لا يكفي تطابق المجموع، وتحويل الفروق إلى أسباب، مع نتائج تشغيل فعلية.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mdm/reconciliation/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "التسوية: إثبات أن ما وصل هو ما أُرسل", "description": "تسوية البيانات (Reconciliation) عمليًا: ضوابط العدد والمبلغ والحقل بلغة SQL، والخطأ الذي يضاعف الأرصدة عند الربط، ولماذا لا يكفي تطابق المجموع، وتحويل الفروق إلى أسباب، مع نتائج تشغيل فعلية.", "url": "https://albashairalawad.com/library/mdm/reconciliation/", "inLanguage": "ar", "position": 3, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الرئيسية", "item": "https://albashairalawad.com/library/mdm/"}, {"@type": "ListItem", "position": 5, "name": "التسوية: إثبات أن ما وصل هو ما أُرسل", "item": "https://albashairalawad.com/library/mdm/reconciliation/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الرئيسية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الرئيسية: مطابقة، وقواعد بقاء، وتسوية، وإعداد أدوات، على بيانات يمكنك تنزيلها واستعلامات يمكنك تشغيلها.
+  البيانات مولّدة ولا تصف جهة أو منشأة حقيقية. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ر</div><div><b>معمل البيانات الرئيسية</b><span>من ثلاثة أنظمة إلى سجل واحد</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mdm/"><i aria-hidden="true" style="background:var(--rmd)"></i>التجهيز والمطابقة<small>1</small></a><a href="/library/mdm/survivorship/"><i aria-hidden="true" style="background:var(--rmd)"></i>قواعد البقاء<small>2</small></a><a href="/library/mdm/reconciliation/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--rmd)"></i>التسوية بين المصادر<small>3</small></a><a href="/library/mdm/tool-setup/"><i aria-hidden="true" style="background:var(--rmd)"></i>إعداد الأدوات<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mdm/files/mdm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mdm/files/mdm-config.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>ورقة الإعداد (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#rmd"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات المرجعية والرئيسية</a><a href="/library/governance/#mdmskills"><i aria-hidden="true" style="background:var(--ink-3)"></i>مهارات البيانات الرئيسية ونضيء</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">التسوية: إثبات أن ما وصل هو ما أُرسل</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="rmd"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mdm/">معمل البيانات الرئيسية</a> › التسوية بين المصادر</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">3</div><div><h1>التسوية: إثبات أن ما وصل هو ما أُرسل</h1><p>تساوى مجموع الأرصدة في الجهتين إلى آخر هللة، وتحته 94 فرقًا. هذه الصفحة تبني التسوية على ثلاثة مستويات، وتتتبع كل فرق إلى سببه حتى يُغلق.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>ضوابط تقارن العدد، ثم المبلغ، ثم كل حقل في كل صف.</li>
+<li>كشف ربط خاطئ يضاعف الأرصدة دون رسالة خطأ.</li>
+<li>تحويل قائمة الفروق إلى أسباب، ومعالجة السبب، ثم إعادة المقارنة.</li></ul></div>
+
+<h2 class="h2">ما التسوية</h2>
+<p>تعرّفها لجنة بازل في مبادئ تجميع بيانات المخاطر بأنها مقارنة العناصر أو النتائج وتفسير الفروق بينها، وتطلب تسوية بيانات المخاطر مع مصادر البنك، ومنها البيانات المحاسبية حيث يلزم <span class="ref">(<a class="ref-a" href="#r-bcbs">لجنة بازل، 2013</a>، المبدأ 3، الفقرة 36(ج) وحاشيتها 17)</span>. الشق الثاني من التعريف هو العمل: المقارنة تُنتج قائمة، والتفسير هو الذي يغلقها.</p>
+<p>وهي غير المطابقة. <a href="/library/mdm/">المطابقة</a> تسأل: هل هذان السجلان لمنشأة واحدة؟ والتسوية تسأل: هل وصل كل ما أُرسل، وبقيمته؟ <span class="ref">(<a class="ref-a" href="#r-fs">فيليجي وسنتر، 1969</a>، القسم 2)</span> <span class="ref">(<a class="ref-a" href="#r-dms">وثائق AWS DMS</a>)</span></p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>المستوى</th><th>السؤال</th><th>ما يكشفه</th><th>ما يفوته</th></tr></thead><tbody>
+<tr><td>1. العدد</td><td>هل دخل كل صف أو رُفض بسبب؟</td><td>صفوف ضائعة ودفعات ناقصة</td><td>صف ضائع يقابله صف زائد</td></tr>
+<tr><td>2. المبلغ</td><td>هل المجموع قبل النقل يساويه بعده؟</td><td>التكرار والفقد في القيمة</td><td>خطأان متعاكسان</td></tr>
+<tr><td>3. الصف والحقل</td><td>هل كل قيمة في مكانها؟</td><td>كل ما سبق، والقيم المقصوصة والمحوّلة</td><td>خطأ موجود في المصدر نفسه</td></tr></tbody></table></div>
+
+<h2 class="h2">المستوى 1: كل صف له مصير</h2>
+<p>المعادلة: صفوف المصدر = المربوط بسجل ذهبي + المرفوض. ومن غير جدول للمرفوض وأسبابه لا تتوازن المعادلة، ويبقى الفرق بلا تفسير <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيل 7</a>)</span>.</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>النظام</th><th class="c">المحمّل</th><th class="c">المربوط</th><th class="c">المرفوض</th><th class="c">الفرق</th></tr></thead><tbody>
+<tr><td><code>CRM</code></td><td class="c">325</td><td class="c">321</td><td class="c">4 (اسم فارغ أو تجريبي)</td><td class="c">0</td></tr>
+<tr><td><code>FIN</code></td><td class="c">272</td><td class="c">272</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td><code>PRT</code></td><td class="c">242</td><td class="c">242</td><td class="c">0</td><td class="c">0</td></tr></tbody></table></div>
+
+<h2 class="h2">المستوى 2: المبلغ لا يزيد بالربط</h2>
+<p>بعد إنشاء السجل الذهبي طُلب تقرير بأرصدة المنشآت. هذا استعلام يبدو سليمًا: من الفاتورة إلى السجل الذهبي، ومنه إلى بيانات المنشأة <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/sql/05_reconcile.sql">ملف التسوية</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_reconcile.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT (SELECT sum(open_amount) FROM stg.invoice) AS correct, sum(i.open_amount) AS inflated, count(*) AS joined_rows</span><span class="ln">FROM stg.invoice i JOIN mdm.xref f ON f.src='FIN' AND f.src_key=i.fin_key JOIN mdm.xref x ON x.golden_id=f.golden_id;</span></code></pre></figure>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th></th><th class="c">الصفوف</th><th class="c">المجموع</th></tr></thead><tbody>
+<tr><td>الفواتير في النظام المالي</td><td class="c">1,500</td><td class="c">66,040,069.12</td></tr>
+<tr><td>بعد الربط السابق</td><td class="c">3,751</td><td class="c"><b>164,740,155.21</b></td></tr>
+<tr><td>بعد الربط الصحيح</td><td class="c">1,500</td><td class="c">66,040,069.12</td></tr></tbody></table></div>
+<p>صار المبلغ نحو مرتين ونصف مبلغه الصحيح، لأن كل فاتورة تكررت بعدد سجلات المنشأة في الأنظمة الثلاثة. لا رسالة خطأ، والتقرير يبدو مكتملًا. وهذا نظير ما يحذّر منه كيمبال وروس في ربط جدول حقائق بجدول حقائق آخر: لا يمكن ضبط عدد الصفوف الناتجة <span class="ref">(<a class="ref-a" href="#r-kimball">كيمبال وروس، 2013</a>، الفصل 2)</span>. الصواب أن يُربط كل رصيد بسجل نظامه وحده، وأن يقارن ضابط آلي المجموع قبل الربط وبعده في كل تشغيل <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيل 7</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_reconcile.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT 'C2-<bdi>ربط صحيح</bdi>', '<bdi>رصيد الفواتير</bdi> = <bdi>رصيدها بعد الربط بالسجل الذهبي</bdi>', (SELECT sum(open_amount) FROM stg.invoice),</span><span class="ln">       (SELECT sum(i.open_amount) FROM stg.invoice i JOIN mdm.xref x ON x.src='FIN' AND x.src_key=i.fin_key), 0.01;</span></code></pre></figure>
+
+<h2 class="h2">المستوى 3: المجموع متطابق والبيانات خاطئة</h2>
+<p>نُشر السجل الذهبي إلى نظام مستهلك، ثم قُرئ منه وقورن بالأصل. زرعنا في النقل أعطالًا معلنة في ملف الاستعلام. نتيجة المستويين الأول والثاني <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيل 7</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الضابط</th><th class="c">المصدر</th><th class="c">الهدف</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>عدد السجلات</td><td class="c">409</td><td class="c">407</td><td>فرق 2</td></tr>
+<tr><td>مجموع الأرصدة للسجلات الموجودة في الجهتين</td><td class="c">65,663,316.96</td><td class="c">65,663,316.96</td><td>متطابق</td></tr></tbody></table></div>
+<p>من يكتفي بهذا الجدول يبحث عن سجلين ناقصين. الواقع ثلاثة ناقصة وواحد زائد، ورصيدان خاطئان عوّض أحدهما الآخر: زاد الأول 5,000 ونقص الثاني 5,000. ومقارنة كل صف بمفتاحه تكشف الفروق كلها، وتصنفها: مفقود في الهدف، أو مفقود في المصدر، أو صف مختلف القيمة. والأسماء الثلاثة في الاستعلام هي نفسها في خدمة التحقق بعد الترحيل <bdi>AWS DMS</bdi> <span class="ref">(<a class="ref-a" href="#r-dms">وثائق AWS DMS</a>، جدول حالات الإخفاق)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_compare.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT golden_id, 'MISSING_TARGET' AS type, NULL::text AS field, s.legal_name AS source_value, NULL::text AS target_value</span><span class="ln">  FROM rec.src s LEFT JOIN rec.tgt t USING (golden_id) WHERE t.golden_id IS NULL</span><span class="ln">UNION ALL SELECT golden_id, 'MISSING_SOURCE', NULL, NULL, t.legal_name</span><span class="ln">  FROM rec.tgt t LEFT JOIN rec.src s USING (golden_id) WHERE s.golden_id IS NULL</span><span class="ln">UNION ALL SELECT golden_id, 'RECORD_DIFF', v.field, v.a, v.b</span><span class="ln">  FROM rec.src s JOIN rec.tgt t USING (golden_id)</span><span class="ln">  CROSS JOIN LATERAL (VALUES ('legal_name',s.legal_name,t.legal_name), ('vat_no',s.vat_no,t.vat_no),</span><span class="ln">     ('postal_code',s.postal_code,t.postal_code), ('balance',s.balance::text,t.balance::text)) v(field,a,b)</span><span class="ln">  WHERE v.a IS DISTINCT FROM v.b;</span></code></pre></figure>
+<p>في السطر الأخير خطأ شائع لو كُتب بالعلامة <code>&lt;&gt;</code>: مقارنة أي قيمة بـ<code>NULL</code> لا تعيد صحيحًا ولا خطأ، فيسقط الصف من النتيجة ويبدو متطابقًا. العبارة <code>IS DISTINCT FROM</code> تعامل الفراغ قيمة عادية <span class="ref">(<a class="ref-a" href="#r-pgcmp">وثائق PostgreSQL، القسم 9.2</a>)</span>.</p>
+
+<h2 class="h2">من الفرق إلى السبب</h2>
+<p>خرج 94 فرقًا على 89 سجلًا. معالجتها واحدًا واحدًا عمل أيام، ومعظمه يعود بعد التحميل التالي. وعند تجميعها حسب الحقل والنمط صارت خمسة أسباب <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيل 7</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th class="c">الفروق</th><th>النمط</th><th>السبب</th><th>المعالجة</th></tr></thead><tbody>
+<tr><td class="c">70</td><td>الاسم مقصوص عند الحرف 40: «شركة أصداء الجنوب للصيانة والتشغيل المحد»</td><td>عمود الاسم في الهدف أقصر</td><td>توسيع العمود، ثم إعادة التحميل</td></tr>
+<tr><td class="c">18</td><td><code>08715</code> صار <code>8715</code></td><td>الرمز البريدي حُفظ رقمًا</td><td>تحويل العمود إلى نص، ثم إعادة التحميل</td></tr>
+<tr><td class="c">3</td><td>سجلات غير موجودة في الهدف</td><td>دفعة لم تكتمل</td><td>إعادة الدفعة، وضابط عدد لكل دفعة</td></tr>
+<tr><td class="c">2</td><td>رصيدان بفرق 5,000 متعاكس</td><td>تعديل يدوي في الهدف</td><td>إعادة القيمة من المصدر، ومنع التعديل في الهدف</td></tr>
+<tr><td class="c">1</td><td>«شركة اختبار النقل»</td><td>سجل تجريبي لم يُحذف</td><td>حذفه، وفحص الهدف قبل التحميل الأول</td></tr></tbody></table></div>
+<p>المعالجة في العمود الأخير تصيب السبب لا الصف. ومن يصحّح الرمز البريدي يدويًا في 18 سجلًا سيصحّحها مرة أخرى بعد التحميل التالي. وتطلب معايير القبول في مجال جودة البيانات تحليل السبب الجذري قبل اختيار المعالجة <span class="ref">(<a class="ref-a" href="#r-ndi">المؤشر الوطني للبيانات، الإصدار 1.1</a>، الدليل DQ.C.2.3.1)</span>.</p>
+
+<h2 class="h2">أغلق الفرق بإعادة المقارنة</h2>
+<p>بعد معالجة الأسباب أُعيد التحميل وشُغّلت المقارنة نفسها: صفر فروق، ونجح اختبار القبول الثامن الذي كان يسجل 89 إخفاقًا <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيل 7</a>)</span>. الفرق لا يُغلق لأن أحدًا قال إنه أصلحه، بل لأن المقارنة لم تعد تجده. وفي <a href="../files/mdm-config.xlsx" download>ورقة الإعداد</a> سجل جاهز للفروق: القيمتان، والسبب، والمعالجة، والمالك، وتاريخا الفتح والإغلاق.</p>
+
+<h2 class="h2">التسامح رقم مكتوب</h2>
+<p>المعرّفات والنصوص تسامحها صفر. والمبالغ قد تحتاج إلى هامش للتقريب، وهو في المعمل 0.01. القاعدة أن يُكتب الهامش قبل التشغيل، وأن يُطبّق على الصف لا على المجموع وحده: هامش 0.01 على المجموع لم يمنع مرور خطأين مقدار كل منهما 5,000. وإن بقيت خطوات يدوية في المسار، فالمطلوب توثيقها وبيان أثرها في دقة البيانات وما سيُتخذ لتقليله <span class="ref">(<a class="ref-a" href="#r-bcbs">لجنة بازل، 2013</a>، الفقرة 39)</span>.</p>
+<div class="callout"><b>ما لا تثبته التسوية.</b> نجاحها يعني أن الهدف يطابق المصدر، لا أن المصدر صحيح. هاتف قديم في السجل الذهبي سيصل كما هو إلى كل نظام، وتقول التسوية إن كل شيء متطابق. صحة القيمة نفسها عمل <a href="/library/governance/#dq">جودة البيانات</a>.</div>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل لكل صف مرفوض سبب مسجّل؟</li>
+<li>هل يقارن ضابط آلي مجموع المبالغ قبل كل ربط وبعده؟</li>
+<li>هل تصل المقارنة إلى مستوى الحقل، أم تقف عند العدد والمجموع؟</li>
+<li>هل تتعامل المقارنة مع القيم الفارغة صراحةً؟</li>
+<li>هل يُغلق الفرق بإعادة المقارنة، وله مالك وسبب؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-bcbs">لجنة بازل للرقابة المصرفية (2013). <i lang="en" dir="ltr">Principles for effective risk data aggregation and risk reporting (BCBS 239)</i>. بنك التسويات الدولية. <a href="https://www.bis.org/publications/201301-guidelines-principles-effective-risk-data-aggregation-and-risk-reporting.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-fs">فيليجي، إيفان، وسنتر، ألان (1969). <i lang="en" dir="ltr">A Theory for Record Linkage</i>. Journal of the American Statistical Association، المجلد 64، العدد 328، ص 1183-1210. <a href="https://cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dms">أمازون. <i lang="en" dir="ltr">AWS Database Migration Service User Guide: Data validation</i> <a href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-kimball">كيمبال، رالف، وروس، مارجي (2013). <i lang="en" dir="ltr">The Data Warehouse Toolkit</i>، الطبعة الثالثة. Wiley.</li>
+<li id="r-pgcmp">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 17 Documentation, 9.2 Comparison Functions and Operators</i> <a href="https://www.postgresql.org/docs/17/functions-comparison.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-ndi">سدايا. وثيقة المؤشر الوطني للبيانات «نضيء»، الإصدار 1.1، معايير قبول مجال جودة البيانات. الرابط الرسمي يعرض الآن الإصدار 2.0. <a href="https://sdaia.gov.sa/ar/Research/Documents/National-Data-Index_v1.0_AR.PDF" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mdm/">معمل البيانات الرئيسية: 3 من 4</a><a class="btn-start" href="/library/mdm/tool-setup/">التالي: إعداد الأداة: من ورقة القرارات إلى الشاشة</a></nav><p class="prev-st"><a class="btn-prev" href="/library/mdm/survivorship/">السابق: قواعد البقاء: أي قيمة تدخل السجل الذهبي</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

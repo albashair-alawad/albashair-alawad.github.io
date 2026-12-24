@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إعداد الأداة: من ورقة القرارات إلى الشاشة · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="إعداد أدوات إدارة البيانات الرئيسية عمليًا: ورقة إعداد جاهزة، ومقابلة إعدادات Informatica وReltio وSAP وSemarchy من وثائقها، وتناقص الثقة بالأرقام، وتشغيل Splink، وثمانية اختبارات قبول.">
+<link rel="canonical" href="https://albashairalawad.com/library/mdm/tool-setup/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="إعداد الأداة: من ورقة القرارات إلى الشاشة · معمل البيانات الرئيسية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="إعداد أدوات إدارة البيانات الرئيسية عمليًا: ورقة إعداد جاهزة، ومقابلة إعدادات Informatica وReltio وSAP وSemarchy من وثائقها، وتناقص الثقة بالأرقام، وتشغيل Splink، وثمانية اختبارات قبول.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/mdm/tool-setup/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "إعداد الأداة: من ورقة القرارات إلى الشاشة", "description": "إعداد أدوات إدارة البيانات الرئيسية عمليًا: ورقة إعداد جاهزة، ومقابلة إعدادات Informatica وReltio وSAP وSemarchy من وثائقها، وتناقص الثقة بالأرقام، وتشغيل Splink، وثمانية اختبارات قبول.", "url": "https://albashairalawad.com/library/mdm/tool-setup/", "inLanguage": "ar", "position": 4, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الرئيسية", "item": "https://albashairalawad.com/library/mdm/"}, {"@type": "ListItem", "position": 5, "name": "إعداد الأداة: من ورقة القرارات إلى الشاشة", "item": "https://albashairalawad.com/library/mdm/tool-setup/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل البيانات الرئيسية</p>
+  <p class="sec-sub">الجزء العملي من إدارة البيانات الرئيسية: مطابقة، وقواعد بقاء، وتسوية، وإعداد أدوات، على بيانات يمكنك تنزيلها واستعلامات يمكنك تشغيلها.
+  البيانات مولّدة ولا تصف جهة أو منشأة حقيقية. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ر</div><div><b>معمل البيانات الرئيسية</b><span>من ثلاثة أنظمة إلى سجل واحد</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/mdm/"><i aria-hidden="true" style="background:var(--rmd)"></i>التجهيز والمطابقة<small>1</small></a><a href="/library/mdm/survivorship/"><i aria-hidden="true" style="background:var(--rmd)"></i>قواعد البقاء<small>2</small></a><a href="/library/mdm/reconciliation/"><i aria-hidden="true" style="background:var(--rmd)"></i>التسوية بين المصادر<small>3</small></a><a href="/library/mdm/tool-setup/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--rmd)"></i>إعداد الأدوات<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/mdm/files/mdm-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/mdm/files/mdm-config.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>ورقة الإعداد (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#rmd"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال البيانات المرجعية والرئيسية</a><a href="/library/governance/#mdmskills"><i aria-hidden="true" style="background:var(--ink-3)"></i>مهارات البيانات الرئيسية ونضيء</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">إعداد الأداة: من ورقة القرارات إلى الشاشة</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="rmd"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/mdm/">معمل البيانات الرئيسية</a> › إعداد الأدوات</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">4</div><div><h1>إعداد الأداة: من ورقة القرارات إلى الشاشة</h1><p>كل أداة لإدارة البيانات الرئيسية تطلب القرارات نفسها بأسماء مختلفة. هذه الصفحة تترجم قرارات المعمل إلى إعدادات أربع أدوات من وثائقها الرسمية، وتشغّل أداة مفتوحة المصدر، ثم تختبر الإعداد قبل النشر.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>تعبئة ورقة إعداد تُنقل منها القيم إلى أي أداة.</li>
+<li>معرفة اسم كل قرار في أربع أدوات تجارية.</li>
+<li>تشغيل مطابقة احتمالية بأداة مجانية وقراءة خطئها.</li>
+<li>تشغيل ثمانية اختبارات قبول قبل النشر.</li></ul></div>
+
+<h2 class="h2">ابدأ بالورقة لا بالشاشة</h2>
+<p>الأداة تنفّذ قرارًا، ولا تتخذه. من يفتح شاشة قواعد المطابقة قبل أن يعرف أي نظام يُصدَّق في الرقم الضريبي سيملؤها بالقيم الافتراضية. ويصف <bdi>DAMA-DMBOK</bdi> إدارة البيانات الرئيسية بأنها انضباط يعمل فيه الأعمال والتقنية معًا، وأن تطبيق الأداة لا يضمن وحده أن البيانات تُدار وفق الاحتياج <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 1.3.3.3، ص 340)</span>.</p>
+<p><a href="../files/mdm-config.xlsx" download>ورقة الإعداد (Excel)</a> فيها ست أوراق: المصادر، وقواعد المطابقة، وقواعد البقاء، وضوابط التسوية، وسجل الفروق، واختبارات القبول. وهي معبأة بإعداد هذا المعمل لتستبدله بإعداد جهتك <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفتان RMD.2.1 وRMD.2.5)</span>.</p>
+
+<h2 class="h2">القرار الواحد بأربعة أسماء</h2>
+<p>الجدول مأخوذ من الوثائق الرسمية المنشورة، والمراجع أسفله. هذه الأدوات التجارية لم تُشغَّل في هذا المعمل لأنها تحتاج إلى تراخيص، وأسماء الإعدادات تتغير بين الإصدارات، فراجع وثيقة إصدارك. وعبارة «لم يرد» تعني أن المقابل لم يظهر في الصفحات التي قُرئت، لا أن الأداة تخلو منه.</p>
+<div class="tbl-wrap" tabindex="0"><table class="map"><thead><tr><th>القرار</th><th>في المعمل</th><th><bdi>Informatica Multidomain MDM</bdi></th><th><bdi>Reltio</bdi></th><th><bdi>SAP MDG</bdi></th><th><bdi>Semarchy xDM</bdi></th></tr></thead><tbody>
+<tr><td>أي مصدر يُصدَّق</td><td><code>source_rank</code></td><td>درجة <code>Trust</code> من 0 إلى 100 لكل عمود ومصدر</td><td>استراتيجية <code>SRC_SYS</code></td><td><bdi>Source system reliability</bdi></td><td><code>Preferred Publisher</code></td></tr>
+<tr><td>أثر القِدم</td><td><code>confirmed_at</code></td><td><code>Maximum Trust</code> و<code>Minimum Trust</code> و<code>Decay</code> و<code>Graph Type</code></td><td>استراتيجية <code>LUD</code></td><td><bdi>Recency</bdi></td><td><code>Custom Ranking</code></td></tr>
+<tr><td>قيمة لا تجتاز الصيغة</td><td><code>clean_id</code></td><td><code>Validation rules</code> تخفض الثقة بنسبة محددة</td><td><code>filter</code> في مجموعة البقاء</td><td class="muted">لم يرد</td><td class="muted">لم يرد</td></tr>
+<tr><td>حقول تنتقل معًا</td><td>العنوان مرشح واحد</td><td class="muted">لم يرد</td><td><code>OtherAttributeWinnerCrosswalk</code></td><td class="muted">لم يرد</td><td class="muted">لم يرد</td></tr>
+<tr><td>آلي أم مراجعة</td><td>القواعد <code>M</code> و<code>R1</code></td><td><code>Automerge</code> أو <code>Manual merge</code> لكل قاعدة</td><td>نوع القاعدة: <code>automatic</code> أو <code>suspect</code> أو <code>relevance_based</code></td><td><bdi>Match review</bdi></td><td class="muted">لم يرد</td></tr>
+<tr><td>تجاوز بشري</td><td><code>hub.override</code></td><td class="muted">لم يرد</td><td>قيمة مثبّتة (<bdi>pinned</bdi>) تُلغي القواعد</td><td class="muted">لم يرد</td><td>أربع استراتيجيات <code>Override</code></td></tr>
+<tr><td>فك الدمج</td><td><code>hub.decision</code></td><td><code>Unmerge</code>: سجل واحد أو مجموعته، وينشأ سجل رئيسي جديد</td><td><bdi>Unmerge entity records</bdi></td><td>رفض مجموعة المطابقة أو فصل سجلاتها قبل الدمج</td><td class="muted">لم يرد</td></tr></tbody></table></div>
+<p>المراجع: <span class="ref">(<a class="ref-a" href="#r-infatrust">Informatica: الثقة</a>)</span> <span class="ref">(<a class="ref-a" href="#r-infaprops">Informatica: خصائص الثقة</a>)</span> <span class="ref">(<a class="ref-a" href="#r-infavalid">Informatica: قواعد التحقق</a>)</span> <span class="ref">(<a class="ref-a" href="#r-infamerge">Informatica: خيارات الدمج</a>)</span> <span class="ref">(<a class="ref-a" href="#r-infaunmerge">Informatica: فك الدمج</a>)</span> <span class="ref">(<a class="ref-a" href="#r-reltio">Reltio: أنواع قواعد البقاء</a>)</span> <span class="ref">(<a class="ref-a" href="#r-reltiogroups">Reltio: مجموعات البقاء</a>)</span> <span class="ref">(<a class="ref-a" href="#r-reltioadv">Reltio: استراتيجيات البقاء المتقدمة</a>)</span> <span class="ref">(<a class="ref-a" href="#r-reltiomatch">Reltio: عناصر مجموعة المطابقة</a>)</span> <span class="ref">(<a class="ref-a" href="#r-sap">SAP: التوحيد في MDG</a>)</span> <span class="ref">(<a class="ref-a" href="#r-semarchy">Semarchy: قواعد البقاء</a>)</span></p>
+<div class="callout warn"><b>تحقق من عمر الأداة قبل إعدادها.</b> أزالت مايكروسوفت خدمتي <bdi>Master Data Services</bdi> و<bdi>Data Quality Services</bdi> من <bdi>SQL Server 2025</bdi>، ويستمر دعمهما في إصدار 2022 وما قبله <span class="ref">(<a class="ref-a" href="#r-mssql">مايكروسوفت، الميزات المتوقفة</a>)</span>. من يبني عليهما اليوم يخطط لترحيل من اليوم الأول.</div>
+
+<h2 class="h2">درجة الثقة بالأرقام</h2>
+<p>في <bdi>Informatica</bdi> تبدأ القيمة عند تغيّرها بأعلى ثقة، ثم تنخفض خلال مدة التناقص حتى أدنى ثقة، والنمط الخطي أبسط الأنماط الثلاثة <span class="ref">(<a class="ref-a" href="#r-infaprops">Informatica: خصائص الثقة</a>)</span>. طبّقنا المعادلة الخطية بلغة SQL على هاتف <a href="/library/mdm/survivorship/">شركة إيلاف الصفوة</a>، بقيم اخترناها للتوضيح: المالية والبوابة من 80 إلى 40، والمستفيدون من 70 إلى 20، والمدة 730 يومًا، والحساب في 24 ديسمبر 2026 <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/10_trust_decay.txt">التشغيل 10</a>)</span>:</p>
+<div class="formula">trust = max - (max - min) × min(age / decay, 1)</div>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>السجل</th><th>الهاتف</th><th class="c">الثقة بتاريخ التعديل</th><th class="c">الثقة بتاريخ التحقق</th></tr></thead><tbody>
+<tr><td><code>C0173</code></td><td><code>0110198005</code> (قديم)</td><td class="c"><b>55.9</b></td><td class="c">20.0</td></tr>
+<tr><td><code>C0174</code></td><td><code>0110198005</code> (قديم)</td><td class="c">20.0</td><td class="c">20.0</td></tr>
+<tr><td><code>F0159</code></td><td><code>0110999977</code> (صحيح)</td><td class="c">47.7</td><td class="c"><b>47.7</b></td></tr>
+<tr><td><code>P0132</code></td><td><code>0110999977</code> (صحيح)</td><td class="c">41.0</td><td class="c">41.0</td></tr></tbody></table></div>
+<p>درجات الثقة نفسها، والمصادر نفسها، والفائز تغيّر بتغيّر عمود التاريخ وحده. المهمة الدفعية جدّدت ثقة هاتف قديم. لذلك أول ما يُضبط في الأداة ليس الدرجات، بل العمود الذي تحسب منه العمر <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/10_trust_decay.txt">التشغيل 10</a>)</span>.</p>
+
+<h2 class="h2">شغّل أداة مجانية: <bdi>Splink</bdi></h2>
+<p><bdi>Splink</bdi> مكتبة مفتوحة المصدر للمطابقة الاحتمالية. بدل أن تكتب عتبة لكل قاعدة، تتعلم وزن كل حقل من البيانات: ما نسبة اتفاق الحقل بين السجلات المتطابقة، وما نسبتها بين غير المتطابقة <span class="ref">(<a class="ref-a" href="#r-splink">وثائق Splink، تقدير المعاملات</a>)</span>. هذا إعداد المعمل على الإصدار 5.0.0 كما شُغّل:</p>
+<figure class="code"><figcaption><span dir="ltr">splink_match.py</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">settings = SettingsCreator(</span><span class="ln">    link_type="dedupe_only",</span><span class="ln">    blocking_rules_to_generate_predictions=[block_on("unified_no"), block_on("cr_no"), block_on("vat_no"), block_on("phone"), block_on("city", "substr(name_key,1,4)")],</span><span class="ln">    comparisons=[</span><span class="ln">        cl.JaroWinklerAtThresholds("name_key", [0.97, 0.90]),</span><span class="ln">        cl.ExactMatch("unified_no"),</span><span class="ln">        cl.DamerauLevenshteinAtThresholds("cr_no", [1]),</span><span class="ln">        cl.ExactMatch("vat_no"), cl.ExactMatch("phone"), cl.ExactMatch("city")],</span><span class="ln">    retain_intermediate_calculation_columns=True)</span><span class="ln">k = Linker(DuckDBAPI().register(df), settings)</span><span class="ln">k.training.estimate_probability_two_random_records_match([block_on("unified_no"), block_on("cr_no", "name_key")], recall=0.8)</span><span class="ln">k.training.estimate_u_using_random_sampling(max_pairs=1e6, seed=1)</span><span class="ln">for rule in (block_on("cr_no"), block_on("name_key"), block_on("vat_no", "city")):</span><span class="ln">    k.training.estimate_parameters_using_expectation_maximisation(rule)</span><span class="ln">pred = k.inference.predict(threshold_match_probability=0.001)</span></code></pre></figure>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الطريقة</th><th class="c">أزواج صحيحة من 600</th><th class="c">أزواج خاطئة</th><th class="c">أزواج فائتة</th></tr></thead><tbody>
+<tr><td><bdi>Splink</bdi> بعتبة 0.99</td><td class="c">581</td><td class="c"><b>28</b></td><td class="c">19</td></tr>
+<tr><td><bdi>Splink</bdi> بعتبة 0.999</td><td class="c">561</td><td class="c"><b>23</b></td><td class="c">39</td></tr>
+<tr><td><bdi>Splink</bdi> بعتبة 0.99 مع منع الأرقام المتعارضة</td><td class="c">579</td><td class="c"><b>14</b></td><td class="c">21</td></tr>
+<tr><td>قواعد المعمل قبل المراجعة</td><td class="c">575</td><td class="c">0</td><td class="c">25</td></tr></tbody></table></div>
+<p>الأزواج الخاطئة التي فُحصت كلها شركات شقيقة: «أوتاد الإتقان للأغذية» و«أوتاد الإتقان للنقليات»، بعنوان وهاتف ورقم ضريبي واحد، منحها النموذج احتمالًا بلغ 0.99996. رفع العتبة لم يحل المشكلة، لأن الدليل الذي يراه النموذج متطابق فعلًا <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/9_splink.txt">التشغيل 9</a>)</span>. ومقياس <bdi>Jaro-Winkler</bdi> المستخدم هنا يعطي بداية النص وزنًا أكبر، بينما يقع الفرق بين الشقيقتين في آخر الاسم <span class="ref">(<a class="ref-a" href="#r-splinkcmp">وثائق Splink، مقاييس تشابه النصوص</a>)</span>.</p>
+<p>العلاج من خارج النموذج: قاعدة منع صريحة حين يختلف الرقم الموحد أو السجل التجاري. خفّضت الخطأ من 28 إلى 14، وما بقي أزواج ينقص الرقم في أحد طرفيها، ومكانها المراجعة لا الدمج الآلي <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/9_splink.txt">التشغيل 9</a>)</span>.</p>
+<div class="callout">لا يُستنتج من الجدول أن القواعد أفضل من النموذج. قواعد المعمل كُتبت بمعرفة الأعطال المزروعة، وهذه ميزة لن تكون لديك. ما يُستنتج أن النموذج يحتاج إلى قاعدة منع، وأن العتبة العالية وحدها ليست ضمانًا.</div>
+
+<h2 class="h2">اختبر الإعداد قبل النشر</h2>
+<p>ثمانية استعلامات، وكل واحد يعدّ الإخفاقات، والمقبول صفر. تُشغَّل بعد كل تعديل في القواعد وكل دفعة قرارات بشرية. وهذه نتائجها في ثلاث لحظات من المعمل <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/7_reconciliation.txt">التشغيلات 1 و4 و7</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th class="c">م</th><th>الاختبار</th><th class="c">أول تشغيل</th><th class="c">بعد اعتماد خاطئ</th><th class="c">بعد المعالجة</th></tr></thead><tbody>
+<tr><td class="c">1</td><td>كل سجل مصدر له سجل ذهبي واحد لا أكثر</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">2</td><td>لا سجل مصدر ضائع بين التحميل والربط والرفض</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">3</td><td>لا سجل ذهبي يجمع رقمين موحدين مختلفين</td><td class="c">0</td><td class="c"><b>1</b></td><td class="c">0</td></tr>
+<tr><td class="c">4</td><td>لا قيمة وهمية في السجل الذهبي</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">5</td><td>كل قيمة ذهبية آلية موجودة نصًا في مصدرها المسجّل</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">6</td><td>كل تعارض في الآيبان محجوب للمراجعة</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">7</td><td>المبلغ بعد الربط يساوي المبلغ قبله</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">8</td><td>لا فرق غير مفسَّر بين السجل الذهبي والنظام المستهلك</td><td class="c"><b>89</b></td><td class="c"><b>89</b></td><td class="c">0</td></tr></tbody></table></div>
+<p>الاختبارات لا تخص أداة. إن كانت أداتك تجارية فاستخرج منها جدول الربط وجدول السجلات الذهبية، وشغّل الاستعلامات نفسها عليهما من خارجها. الأداة التي تختبر نفسها لا تكشف خطأ إعدادها <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/sql/06_accept.sql">ملف الاختبارات</a>)</span>.</p>
+
+<h2 class="h2">ترتيب التشغيل</h2>
+<p>تحدد الضوابط ما يشمله تجهيز المركز كحد أدنى: المكونات، والنموذج، والتحميل، والنسخ من المصادر، والمزامنة مع الأنظمة المستهلكة <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة RMD.4.3)</span>. وهذا ترتيبها مع نقطة توقف لكل خطوة، وهو ترتيب المعمل نفسه:</p>
+<ol>
+<li><b>الورقة:</b> اعتمد أوراق المصادر والمطابقة والبقاء من مالكي البيانات. لا تبدأ والآيبان بلا مالك.</li>
+<li><b>التحميل الأول:</b> حمّل وشغّل ضابط العدد. توقف عند أي صف بلا مصير.</li>
+<li><b>المطابقة على عيّنة:</b> اضبط العتبات على عيّنة راجعها أشخاص، ثم شغّل الاختبارات من 1 إلى 4.</li>
+<li><b>طابور المراجعة:</b> قرارات فردية بأسباب، ثم الاختبار 3 مرة أخرى.</li>
+<li><b>البقاء:</b> راجع أكثر الخصائص تعارضًا مع مالكها. في المعمل كان الاسم أولًا بـ236 تعارضًا، ثم العنوان بـ114.</li>
+<li><b>النشر إلى نظام واحد:</b> سوِّ حقلًا بحقل حتى صفر فروق، ثم انتقل إلى النظام التالي.</li>
+<li><b>التراجع:</b> جرّب فك دمج واحد في بيئة الاختبار قبل الإطلاق. <span class="ref">(<a class="ref-a" href="/library/mdm/files/lab/results/6_survivorship.txt">التشغيلان 5 و6</a>)</span></li></ol>
+
+<h2 class="h2">قبل أن تطلق</h2>
+<ul class="checklist">
+<li>هل تستطيع إعادة بناء إعداد الأداة كاملًا من الورقة؟</li>
+<li>هل تعرف العمود الذي تحسب منه الأداة عمر القيمة؟</li>
+<li>هل في المطابقة قاعدة منع صريحة، لا عتبة فقط؟</li>
+<li>هل تعمل اختبارات القبول من خارج الأداة؟</li>
+<li>هل إصدار أداتك مدعوم طوال مدة المشروع؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة، الفصل 10. Technics Publications.</li>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال البيانات المرجعية والرئيسية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-infatrust">إنفورماتيكا. <i lang="en" dir="ltr">Multidomain MDM 10.3 Configuration Guide: About Trust</i> <a href="https://docs.informatica.com/master-data-management/multidomain-mdm/10-3/configuration-guide/configuring_the_data_flow/configuring_the_load_process/configuring_trust_for_source_systems_1/about_trust.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-infaprops">إنفورماتيكا. <i lang="en" dir="ltr">Multidomain MDM 10.5 Configuration Guide: Trust Properties</i> <a href="https://docs.informatica.com/master-data-management/multidomain-mdm/10-5/configuration-guide/part-4--configuring-the-data-flow/configuring-the-load-process/configuring-trust-for-source-systems/trust-properties.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-infavalid">إنفورماتيكا. <i lang="en" dir="ltr">Multidomain MDM 10.4 HF2 Configuration Guide: Validation Rules</i> <a href="https://docs.informatica.com/master-data-management/multidomain-mdm/10-4-hotfix-2/configuration-guide/part-4--configuring-the-data-flow/mdm-hub-processes/load-process/trust-settings-and-validation-rules/validation-rules.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-infamerge">إنفورماتيكا. <i lang="en" dir="ltr">Multidomain MDM 10.4 Configuration Guide: Set Merge Options for Match Rules</i> <a href="https://docs.informatica.com/master-data-management/multidomain-mdm/10-4/configuration-guide/part-4--configuring-the-data-flow/match-rule-configuration-example/step-8--set-merge-options-for-match-rules.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-infaunmerge">إنفورماتيكا. <i lang="en" dir="ltr">Multidomain MDM 10.3 Data Director User Guide: Unmerge Cross-reference Records</i> <a href="https://docs.informatica.com/master-data-management/multidomain-mdm/10-3/data-director-user-guide/data-director-with-business-entities/establishing-the-best-version-of-the-truth/unmerge-cross-reference-records.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-reltio">ريلتيو. <i lang="en" dir="ltr">Survivorship rule types</i> <a href="https://docs.reltio.com/model/consolidate-data/design-survivorship-rules/survivorship-rule-types" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-reltiogroups">ريلتيو. <i lang="en" dir="ltr">Survivorship groups</i> <a href="https://docs.reltio.com/model/consolidate-data/design-survivorship-rules/survivorship-groups" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-reltioadv">ريلتيو. <i lang="en" dir="ltr">Advanced survivorship strategies</i> <a href="https://docs.reltio.com/en/model/consolidate-data/design-survivorship-rules/advanced-survivorship-strategies" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-reltiomatch">ريلتيو. <i lang="en" dir="ltr">Match group elements: description and configuration</i> <a href="https://docs.reltio.com/en/reltio/what-does-reltio-do/what-reltio-does-at-a-glance/data-unification-and-mdm-at-a-glance/data-unification-and-mdm-in-detail/reltio-match-and-merge/match-group-elements---description-and-configuration" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-sap">ساب. <i lang="en" dir="ltr">SAP Learning: Explaining Consolidation in Master Data Governance</i> <a href="https://learning.sap.com/courses/sap-master-data-governance-on-sap-s-4hana/explaining-consolidation-in-master-data-governance" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-semarchy">سيمارشي. <i lang="en" dir="ltr">Semarchy xDM 5.3 Documentation: Survivorship Rules</i> <a href="https://www.semarchy.com/doc/xdm/5.3.14/xdm/5.3/Design/matching/survivorship.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-mssql">مايكروسوفت. <i lang="en" dir="ltr">Discontinued Database Engine functionality in SQL Server</i> <a href="https://learn.microsoft.com/en-us/sql/database-engine/discontinued-database-engine-functionality-in-sql-server" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-splink">وزارة العدل البريطانية. <i lang="en" dir="ltr">Splink: Specifying and estimating a linkage model</i> <a href="https://moj-analytical-services.github.io/splink/demos/tutorials/04_Estimating_model_parameters.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-splinkcmp">وزارة العدل البريطانية. <i lang="en" dir="ltr">Splink: String Comparators</i> <a href="https://moj-analytical-services.github.io/splink/topic_guides/comparisons/comparators.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/mdm/">معمل البيانات الرئيسية: 4 من 4</a><a class="btn-start" href="/library/governance/#mdmskills">العودة إلى مهارات البيانات الرئيسية ونضيء</a></nav><p class="prev-st"><a class="btn-prev" href="/library/mdm/reconciliation/">السابق: التسوية: إثبات أن ما وصل هو ما أُرسل</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>
