@@ -187,7 +187,7 @@ Site.init({ base: "../" });
 
   /* ---------------- dashboards ---------------- */
   const DASH = [
-    { f: "governance.html", kind: "compliance", icon: "i-shield",
+    { f: "../dashboards/governance.html", kind: "compliance", icon: "i-shield",
       ar: "حوكمة البيانات والامتثال", en: "Data Governance & Compliance",
       qAr: "أين تقف الجهة من ضوابط إدارة البيانات الوطنية، وما أقصر طريق لرفع النضج قبل التقييم القادم؟",
       qEn: "Where does the organisation stand against the national data management controls, and what is the shortest path to higher maturity before the next assessment?",
@@ -196,7 +196,7 @@ Site.init({ base: "../" });
       ctxAr: "مبني على: ضوابط إدارة البيانات الوطنية (سدايا) · الخدمة: التشخيص وجاهزية المؤشر الوطني",
       ctxEn: "Built on: National Data Management controls (SDAIA) · Service: diagnosis and national index readiness",
       tags: ["NDMO", "الامتثال", "النضج", "المشاركة"], tagsEn: ["NDMO", "Compliance", "Maturity", "Sharing"] },
-    { f: "data-quality.html", kind: "quality", icon: "i-check",
+    { f: "../dashboards/data-quality.html", kind: "quality", icon: "i-check",
       ar: "جودة البيانات التشغيلية", en: "Operational Data Quality",
       qAr: "أي بيانات لا يمكن الوثوق بها اليوم، ولماذا تعود أخطاؤها بعد كل تنظيف؟",
       qEn: "Which data cannot be trusted today, and why do its errors return after every clean-up?",
@@ -205,7 +205,7 @@ Site.init({ base: "../" });
       ctxAr: "مبني على: DAMA-DMBOK · الخدمة: تقييم جودة البيانات وتحسينها",
       ctxEn: "Built on: DAMA-DMBOK · Service: data quality assessment and improvement",
       tags: ["جودة البيانات", "DMBOK", "العتبات", "باريتو"], tagsEn: ["Data Quality", "DMBOK", "Thresholds", "Pareto"] },
-    { f: "business-intelligence.html", kind: "kpi", icon: "i-chart",
+    { f: "../dashboards/business-intelligence.html", kind: "kpi", icon: "i-chart",
       ar: "ذكاء الأعمال والأداء", en: "Business Intelligence & Performance",
       qAr: "هل تحقق الإدارات مستهدفاتها، وأين يضيع الوقت في دورة العمل؟",
       qEn: "Are departments hitting their targets, and where is time lost in the work cycle?",
@@ -214,7 +214,7 @@ Site.init({ base: "../" });
       ctxAr: "مبني على: منهجيات قياس الأداء وإدارة المحافظ · الخدمة: لوحات ذكاء الأعمال",
       ctxEn: "Built on: performance measurement and portfolio management methods · Service: BI dashboards",
       tags: ["مؤشرات الأداء", "Power BI", "إدارة المحافظ", "زمن الدورة"], tagsEn: ["KPIs", "Power BI", "Portfolio", "Cycle time"] },
-    { f: "statistics.html", kind: "sem", icon: "i-sigma",
+    { f: "../dashboards/statistics.html", kind: "sem", icon: "i-sigma",
       ar: "التحليل الإحصائي والقياس", en: "Statistical Analysis & Measurement",
       qAr: "متى يكون الفرق في الأرقام حقيقيًا، ومتى يكون مجرد ضجيج؟",
       qEn: "When is a difference in the numbers real, and when is it just noise?",
@@ -226,7 +226,7 @@ Site.init({ base: "../" });
   ];
 
   $("#projGrid").innerHTML = DASH.map((d, i) => `
-    <a class="proj" href="../dashboards/${d.f}">
+    <a class="proj">
       <div class="proj-thumb" id="th-${i}"></div>
       <div class="proj-body">
         <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
@@ -243,6 +243,7 @@ Site.init({ base: "../" });
         </div>
       </div>
     </a>`).join("");
+  $$("#projGrid > a.proj").forEach((a, i) => a.setAttribute("href", DASH[i].f));
   function drawThumbs() { DASH.forEach((d, i) => Chart.thumb($("#th-" + i), d.kind)); }
   drawThumbs();
   document.addEventListener("themechange", drawThumbs);

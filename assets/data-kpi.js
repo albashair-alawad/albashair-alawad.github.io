@@ -121,7 +121,7 @@ window.AKPI={
    "ar": "رضا الطلاب عن المقرر",
    "en": "Student satisfaction with the course",
    "p": 2,
-   "unit": "/5",
+   "unit": "of5",
    "target": 4.0,
    "actual": 3.78,
    "dir": "أعلى أفضل"

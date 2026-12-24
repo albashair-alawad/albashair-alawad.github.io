@@ -212,7 +212,7 @@ Site.init({ base: "../", dash: true });
   const att = k => up(k) ? (k.actual / k.target) * 100 : (k.target / Math.max(0.01, k.actual)) * 100;
   const met = k => att(k) >= 100;
   const kName = k => t(k.ar, k.en);
-  const fmtV = (k, v) => k.unit === "%" ? v.toFixed(1) + "%" : k.unit === "/5" ? v.toFixed(2) + "/5" : String(v);
+  const fmtV = (k, v) => k.unit === "%" ? v.toFixed(1) + "%" : k.unit.endsWith("5") ? `${v.toFixed(2)}/5` : String(v);
   const activeKpis = () => K.kpis.filter(k => persp < 0 || k.p === persp);
 
   function fillSel() {
