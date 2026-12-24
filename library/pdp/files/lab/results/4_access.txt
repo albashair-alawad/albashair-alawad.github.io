@@ -1,0 +1,41 @@
+الجدول 1. المحاولات ورد قاعدة البيانات
+ no |  role_name  |                      what                       |                       answer                        
+----+-------------+-------------------------------------------------+-----------------------------------------------------
+  1 ‎|‎ pdp_analyst ‎|‎ عدد المستفيدين في كل مدينة‎                      ‎‎|‎ نجح: مدينة ألف 2812، مدينة باء 1771، مدينة جيم 1417
+  2 ‎|‎ pdp_analyst ‎|‎ قراءة رقم الهوية‎                                ‎‎|‎ رُفض: permission denied for table beneficiary
+  3 ‎|‎ pdp_analyst ‎|‎ البحث برقم الهوية دون عرضه‎                      ‎‎|‎ رُفض: permission denied for table beneficiary
+  4 ‎|‎ pdp_analyst ‎|‎ قراءة كل الأعمدة‎                                ‎‎|‎ رُفض: permission denied for table visit
+  5 ‎|‎ pdp_desk    ‎|‎ عدد المستفيدين الذين يراهم‎                      ‎‎|‎ نجح: 1771
+  6 ‎|‎ pdp_desk    ‎|‎ مستفيدو مدينة أخرى‎                              ‎‎|‎ نجح: 0
+  7 ‎|‎ pdp_desk    ‎|‎ نوع الخدمة الصحية‎                               ‎‎|‎ رُفض: permission denied for table visit
+  8 ‎|‎ pdp_report  ‎|‎ نوع الخدمة بعد سحب العمود من منح على الجدول كله ‎|‎ نجح: 11288
+  9 ‎|‎ pdp_report  ‎|‎ المحاولة نفسها بعد منح الأعمدة وحدها‎            ‎‎|‎ رُفض: permission denied for table visit
+ 10 ‎|‎ pdp_desk    ‎|‎ عدد المستفيدين من خلال عرض عادي‎                 ‎‎|‎ نجح: 6000
+ 11 ‎|‎ pdp_desk    ‎|‎ العرض نفسه بعد security_invoker                 ‎|‎ نجح: 1771
+ 12 ‎|‎ pdp_desk    ‎|‎ نوع الخدمة من خلال عرض قائمة الانتظار‎           ‎‎|‎ نجح: 11288
+ 13 ‎|‎ pdp_desk    ‎|‎ العرض نفسه بعد security_invoker                 ‎|‎ رُفض: permission denied for table visit
+
+الجدول 2. ما مُنح كل دور مباشرة من أعمدة الجداول
+  role_name  | level | readable | columns 
+-------------+-------+----------+---------
+ pdp_analyst ‎|‎ سرية‎  ‎‎|‎        0 ‎|‎       2
+ pdp_analyst ‎|‎ مقيدة ‎|‎        9 ‎|‎      35
+ pdp_analyst ‎|‎ عامة‎  ‎‎|‎        8 ‎|‎       8
+ pdp_desk    ‎|‎ سرية‎  ‎‎|‎        0 ‎|‎       2
+ pdp_desk    ‎|‎ مقيدة ‎|‎        4 ‎|‎      35
+ pdp_desk    ‎|‎ عامة‎  ‎‎|‎        8 ‎|‎       8
+ pdp_report  ‎|‎ سرية‎  ‎‎|‎        0 ‎|‎       2
+ pdp_report  ‎|‎ مقيدة ‎|‎        3 ‎|‎      35
+ pdp_report  ‎|‎ عامة‎  ‎‎|‎        8 ‎|‎       8
+
+الجدول 3. أعمدة كل عرض مُنح لدور
+ role_name | view_name |     source_column     | level 
+-----------+-----------+-----------------------+-------
+ pdp_desk  ‎|‎ v_queue   ‎|‎ visit.service_code    ‎|‎ سرية
+ pdp_desk  ‎|‎ v_contact ‎|‎ beneficiary.ben_id    ‎|‎ مقيدة
+ pdp_desk  ‎|‎ v_contact ‎|‎ beneficiary.city      ‎|‎ مقيدة
+ pdp_desk  ‎|‎ v_contact ‎|‎ beneficiary.full_name ‎|‎ مقيدة
+ pdp_desk  ‎|‎ v_contact ‎|‎ beneficiary.mobile    ‎|‎ مقيدة
+ pdp_desk  ‎|‎ v_queue   ‎|‎ visit.visit_date      ‎|‎ مقيدة
+ pdp_desk  ‎|‎ v_queue   ‎|‎ visit.visit_no        ‎|‎ مقيدة
+

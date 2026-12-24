@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الاكتشاف: أين البيانات الشخصية فعلًا؟ · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="اكتشاف البيانات الشخصية (Personal Data Discovery) في قاعدة بيانات بلغة SQL: البحث بأسماء الأعمدة والأنماط وخانة التحقق والنص الحر، مع قياس الاستدعاء والدقة على بيانات مولّدة، ومقارنة بأداة Presidio.">
+<link rel="canonical" href="https://albashairalawad.com/library/pdp/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="الاكتشاف: أين البيانات الشخصية فعلًا؟ · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="اكتشاف البيانات الشخصية (Personal Data Discovery) في قاعدة بيانات بلغة SQL: البحث بأسماء الأعمدة والأنماط وخانة التحقق والنص الحر، مع قياس الاستدعاء والدقة على بيانات مولّدة، ومقارنة بأداة Presidio.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/pdp/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "الاكتشاف: أين البيانات الشخصية فعلًا؟", "description": "اكتشاف البيانات الشخصية (Personal Data Discovery) في قاعدة بيانات بلغة SQL: البحث بأسماء الأعمدة والأنماط وخانة التحقق والنص الحر، مع قياس الاستدعاء والدقة على بيانات مولّدة، ومقارنة بأداة Presidio.", "url": "https://albashairalawad.com/library/pdp/", "inLanguage": "ar", "position": 1, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل التصنيف وحماية البيانات الشخصية", "item": "https://albashairalawad.com/library/pdp/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل التصنيف وحماية البيانات الشخصية</p>
+  <p class="sec-sub">الجزء العملي من تصنيف البيانات وحماية البيانات الشخصية: العثور على الحقول، وتصنيفها، وضبط الوصول إليها، وإخفاؤها، ثم مهاجمة الملف قبل أن يهاجمه غيرك.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ش</div><div><b>معمل التصنيف وحماية البيانات الشخصية</b><span>من العثور على الحقل إلى اختبار إعادة التعرف</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/pdp/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--pdp)"></i>الاكتشاف<small>1</small></a><a href="/library/pdp/classification/"><i aria-hidden="true" style="background:var(--pdp)"></i>التصنيف والوصول<small>2</small></a><a href="/library/pdp/masking/"><i aria-hidden="true" style="background:var(--pdp)"></i>الإخفاء والترميز<small>3</small></a><a href="/library/pdp/reidentification/"><i aria-hidden="true" style="background:var(--pdp)"></i>إعادة التعرف<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/pdp/files/pdp-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/pdp/files/pdp-register.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>سجل التصنيف وقائمة ما قبل المشاركة (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#pdp"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال حماية البيانات الشخصية</a><a href="/library/governance/#dc"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال تصنيف البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">الاكتشاف: أين البيانات الشخصية فعلًا؟</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="pdp"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية</a> › الاكتشاف</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">1</div><div><h1>الاكتشاف: أين البيانات الشخصية فعلًا؟</h1><p>سبعة جداول و45 عمودًا. نبحث عن المعرّفات باسم العمود، ثم بمحتواه، ثم داخل النص الحر، ونقيس ما فات كل طريقة وإنذاراتها الخاطئة.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>جرد كل عمود في قاعدة البيانات من فهرسها نفسه، لا من ذاكرة الفريق.</li>
+<li>مقارنة طريقتين في العثور على المعرّفات، وقياس ما فات كلًا منهما.</li>
+<li>استخراج أرقام الهوية والهواتف من ملاحظات مكتوبة بأرقام عربية وفواصل.</li></ul></div>
+
+<h2 class="h2">الحالة</h2>
+<p>جهة خدمات صحية افتراضية لديها 6000 مستفيد، و11288 زيارة، و3000 تذكرة دعم فيها ملاحظات حرة، وملف قديم من 2000 صف أسماء أعمدته من <code>f1</code> إلى <code>f8</code>. السؤال الذي تبدأ به أي جهة هو سؤال الضوابط الوطنية نفسه: ما أنواع البيانات الشخصية المجموعة، وأين تُخزَّن، وكيف تُستخدم؟ <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة PDP.1.1)</span></p>
+<p>لا يوجد في المعمل شخص حقيقي. الأسماء مركّبة آليًا، وعائلاتها من مصطلحات الفلك، والمدن والأحياء رموز. رقم الهوية يبدأ بالرقم 9، والهاتف بثلاثة أصفار، والبريد على النطاق المحجوز للأمثلة <code>example.com</code>، والآيبان برقم تحقق غير صالح <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/generate_people.py">ملف التوليد</a>)</span>.</p>
+<div class="callout info"><b>الملفات</b>
+<p><a href="files/pdp-lab.zip" download>حمّل المعمل كاملًا (ZIP)</a>، و<a href="files/pdp-register.xlsx" download>سجل التصنيف وقائمة ما قبل المشاركة (Excel)</a> معبأً بأعمدة المعمل وفيه صفوف فارغة لجهتك. يحتاج التشغيل إلى PostgreSQL 16 وPython 3، ومدته أقل من دقيقة على أربع أنوية. شغّله على خادم تجربة، لأنه يحتاج إلى مستخدم أعلى، ويحذف المخططات src وtruth وpdp وrelease ويعيد بناءها، وينشئ ثلاثة أدوار على مستوى الخادم. التشغيل 9 وحده يحتاج إلى السطر الأول:</p>
+<figure class="code"><figcaption><span dir="ltr">bash</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">pip install presidio-analyzer==2.2.366</span><span class="ln">createdb pdplab</span><span class="ln">export DATABASE_URL=postgresql://USER@localhost/pdplab</span><span class="ln">bash reproduce.sh</span></code></pre></figure></div>
+
+<h2 class="h2">1. ابدأ من فهرس قاعدة البيانات</h2>
+<p>سؤال الإدارات «هل لديكم بيانات شخصية؟» يعطي ما يتذكره الناس. قاعدة البيانات تعطي كل عمود. والضوابط الوطنية تطلب قائمة حصر بكل مجموعات البيانات، وتُلزم الجهة التي أنشأت أداة دليل البيانات باستخدامها لذلك <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DC.3.1)</span>. وقبل الأداة يكفي استعلام واحد، أخرج هنا 45 عمودًا في سبعة جداول <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/1_discover.txt">التشغيل 1، الجدول 1</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/02_discover.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE TABLE pdp.col AS SELECT table_name AS tbl, column_name AS col, ordinal_position AS pos, data_type AS dtype</span><span class="ln">FROM information_schema.columns WHERE table_schema='src';</span></code></pre></figure>
+
+<h2 class="h2">2. اسم العمود لا يكفي</h2>
+<p>الكاشف الأول يبحث في الأسماء عن كلمات مثل <code>nid</code> و<code>name</code> و<code>mobile</code>. والثاني يقرأ المحتوى: أي نمط تطابقه 80% من القيم فأكثر؟ في هذه البيانات 11 عمودًا فيها معرّف مباشر، وهذه نتيجة كل كاشف <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/1_discover.txt">التشغيل 1، الجدول 3</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الكاشف</th><th class="c">أشار إلى</th><th class="c">الصحيح</th><th>ما فاته</th><th>إنذارات خاطئة</th></tr></thead><tbody>
+<tr><td>اسم العمود</td><td class="c">11</td><td class="c">7 من 11</td><td>ثلاثة أعمدة في الملف القديم، والملاحظات</td><td>اسم المركز، واسم الخدمة، وبريد المركز، وتاريخ الميلاد</td></tr>
+<tr><td>محتوى العمود</td><td class="c">12</td><td class="c">10 من 11</td><td>الملاحظات</td><td>هاتف المركز وبريده</td></tr>
+<tr><td>أيهما</td><td class="c">15</td><td class="c">10 من 11</td><td>الملاحظات</td><td>خمسة أعمدة</td></tr></tbody></table></div>
+<p>الكاشف بالاسم فاته الملف القديم كله، وهو أسهل ما يُنسى: هوية واسم وهاتف في أعمدة اسمها <code>f1</code> و<code>f2</code> و<code>f5</code>. وتاريخ الميلاد عُدّ هنا إنذارًا خاطئًا لأنه ليس معرّفًا مباشرًا، وسنرى في <a href="/library/pdp/reidentification/">الصفحة الرابعة</a> أنه مع الجنس والحي يكاد يساوي الاسم <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/1_discover.txt">التشغيل 1، الجدول 3</a>)</span>. والكاشف بالمحتوى تعرّف على أعمدة الأسماء بقائمة أسماء أولى هي نفسها التي ولّدت البيانات، فلا تتوقع منه 10 من 11 على أسماء جهتك.</p>
+
+<h2 class="h2">3. عشر خانات ليست هوية</h2>
+<p>ستة أعمدة في القاعدة كل قيمها من عشر خانات، منها رقم الزيارة ورقم مرجعي في الملف القديم. الأداة التجارية التي تعتمد الشكل وحده ستخلط بينها ما لم تجد كلمة قريبة: تعريف رقم الهوية السعودي في بيرفيو عشر خانات متتالية بلا خانة تحقق، ويشترط لذلك كلمة دالة على مسافة 300 حرف <span class="ref">(<a class="ref-a" href="#r-purview">مايكروسوفت بيرفيو، رقم الهوية السعودي</a>)</span>. وهناك فاصل أقوى تستخدمه حزم المطورين، وهو خانة تحقق بخوارزمية لون <span class="ref">(<a class="ref-a" href="#r-sidv">حزمة saudi-id-validator</a>)</span>، ولم نجد وثيقة رسمية منشورة تصفها. طبّقنا خانة التحقق وحدها، لأن أرقام المعمل تبدأ بـ9 عمدًا <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/1_discover.txt">التشغيل 1، الجدول 2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>العمود</th><th class="c">قيم من عشر خانات</th><th class="c">تجتاز خانة التحقق</th><th>ما هو فعلًا</th></tr></thead><tbody>
+<tr><td><code>legacy_export.f1</code></td><td class="c">100%</td><td class="c"><b>100%</b></td><td>رقم الهوية</td></tr>
+<tr><td><code>beneficiary.nid</code></td><td class="c">100%</td><td class="c"><b>100%</b></td><td>رقم الهوية</td></tr>
+<tr><td><code>beneficiary.mobile</code></td><td class="c">100%</td><td class="c">10.1%</td><td>الهاتف</td></tr>
+<tr><td><code>facility.switchboard</code></td><td class="c">100%</td><td class="c">15.0%، ثلاثة من عشرين</td><td>هاتف المركز</td></tr>
+<tr><td><code>visit.visit_no</code></td><td class="c">100%</td><td class="c">9.6%</td><td>رقم الزيارة</td></tr>
+<tr><td><code>legacy_export.f6</code></td><td class="c">100%</td><td class="c">9.5%</td><td>رقم مرجعي</td></tr></tbody></table></div>
+<p>الرقم العشوائي يجتاز خانة التحقق مرة من كل عشر تقريبًا، لأن للخانة الأخيرة عشر قيم. لذلك تفصل الخانة بين الأعمدة فصلًا تامًا حين تقرأ العمود كله، ولا تكفي للحكم على رقم واحد معزول، وهذا ما سيظهر في النص الحر <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/02_discover.sql">ملف الكشف</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/02_discover.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE OR REPLACE FUNCTION pdp.luhn_ok(v text) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$</span><span class="ln">SELECT v ~ '^[0-9]{10}$' AND (SELECT sum(CASE WHEN i%2=1 THEN (d*2)/10+(d*2)%10 ELSE d END)</span><span class="ln">       FROM (SELECT i, substr(v,i,1)::int AS d FROM generate_series(1,10) i) x) % 10 = 0 $$;</span></code></pre></figure>
+
+<h2 class="h2">4. النص الحر</h2>
+<p>الملاحظات هي العمود الذي فات الكاشفين معًا. في 1096 تذكرة من 3000، أي 36.5%، معرّف واحد على الأقل كتبه موظف: هاتف جديد، أو رقم هوية، أو بريد، أو اسم ولي أمر. ومعها 925 رقمًا مرجعيًا لا تخص أحدًا <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/2_text.txt">التشغيل 2، الجدولان 1 و3</a>)</span>. وبناء كاشف رقم الهوية فيها مرّ بأربع محاولات. نقيس كل محاولة برقمين: الاستدعاء، وهو نسبة ما وُجد من الموجود فعلًا، والدقة، وهي نسبة الصحيح مما وُجد <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/2_text.txt">التشغيل 2، الجدول 2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>المحاولة</th><th class="c">وجد</th><th class="c">الصحيح</th><th class="c">الاستدعاء من 291</th><th class="c">الدقة</th></tr></thead><tbody>
+<tr><td>أ. عشر خانات في النص كما هو</td><td class="c">810</td><td class="c">187</td><td class="c">64.3%</td><td class="c">23.1%</td></tr>
+<tr><td>ب. بعد توحيد الأرقام والفواصل</td><td class="c">1147</td><td class="c">268</td><td class="c">92.1%</td><td class="c">23.4%</td></tr>
+<tr><td>ج. ومعها خانة التحقق</td><td class="c">354</td><td class="c">268</td><td class="c"><b>92.1%</b></td><td class="c">75.7%</td></tr>
+<tr><td>د. ومعها كلمة قريبة مثل «الهوية»</td><td class="c">162</td><td class="c">153</td><td class="c">52.6%</td><td class="c"><b>94.4%</b></td></tr></tbody></table></div>
+<p>المحاولة الأولى فاتها 104 أرقام، منها 81 كاملة الخانات كُتبت بأرقام مشرقية، والنمط <code>[0-9]</code> لا يرى «٩٧٨٣». سطر واحد يوحّد الأرقام ويحذف الفواصل بينها رفع الاستدعاء إلى 92.1%، ورفع استدعاء الهاتف من 48.3% إلى 92.3% <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/2_text.txt">التشغيل 2، الجدول 2</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/03_text.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE OR REPLACE FUNCTION pdp.norm(t text) RETURNS text LANGUAGE sql IMMUTABLE AS $$</span><span class="ln">SELECT regexp_replace(translate(t,'٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789'),'(?&lt;=[0-9])[ ./-](?=[0-9])','','g') $$;</span></code></pre></figure>
+<p>ولا توجد محاولة أفضل من غيرها في كل حال. إن كنت ستحجب الأرقام قبل مشاركة الملف فلا تكفي أي من الأربع، لأن كلها تترك هويات في النص، وترك هوية واحدة تسريب. استخدم للحجب النمط الأوسع في <a href="/library/pdp/masking/">الصفحة الثالثة</a>: كل رقم من تسع خانات فأكثر. وإن كنت ستنبّه موظفًا في كل مرة فالمحاولة د أنسب، لأن ربع إنذارات ج خاطئ وسيتجاهلها الناس. ولا تجد أي محاولة 23 رقمًا سقطت منها خانة عند الكتابة، ولا رقمين كُتبا متجاورين بمسافة واحدة لأن التوحيد يلصقهما. وكلمات المحاولة د اخترناها بعد قراءة هذه الملاحظات، فنصوص جهتك تحتاج إلى كلماتها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/03_text.sql">ملف النص</a>)</span>.</p>
+<p>أما الأسماء فلا شكل ثابتًا لها. بحثنا عنها بقائمة أسماء أولى فوجدناها كلها، 237 من 237 <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/2_text.txt">التشغيل 2، الجدول 2</a>)</span>، والسبب أن المعمل ولّدها من القائمة نفسها. في نصوص حقيقية ستفوت القائمة أسماء كثيرة، وستلتقط كلمات مثل «أمل» و«هدى» في معناها العادي، فتحتاج إلى نموذج يتعرف على الأسماء وإلى عيّنة يقرؤها إنسان. ووثائق Presidio نفسها تقول إنه لا ضمان أن تجد الأداة كل المعلومات الحساسة <span class="ref">(<a class="ref-a" href="#r-presidio">وثائق Presidio</a>)</span>.</p>
+
+<h2 class="h2">5. ما لا يكتشفه أي كاشف</h2>
+<p>الكاشف يجد المعرّفات المباشرة. والنظام يعرّف البيانات الشخصية بأوسع من ذلك: كل بيان من شأنه أن يؤدي إلى معرفة الفرد على وجه التحديد، أو يجعل التعرف عليه ممكنًا بصفة مباشرة أو غير مباشرة <span class="ref">(<a class="ref-a" href="#r-law">نظام حماية البيانات الشخصية</a>، المادة 1، الفقرة 4)</span>. لذلك يحتاج كل عمود إلى دور يكتبه من يعرف البيانات. هذه قراءتنا لأعمدة المعمل <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/1_discover.txt">التشغيل 1، الجدول 4</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الدور</th><th class="c">الأعمدة</th><th>مثال</th><th>لماذا يهم</th></tr></thead><tbody>
+<tr><td>معرّف مباشر</td><td class="c">11</td><td>الهوية، الاسم، الهاتف، الملاحظات</td><td>يدل على الشخص وحده</td></tr>
+<tr><td>معرّف غير مباشر</td><td class="c">9</td><td>تاريخ الميلاد، الجنس، الحي</td><td>يدل عليه حين يجتمع مع غيره</td></tr>
+<tr><td>بيانات حساسة</td><td class="c">1</td><td>رمز الخدمة الصحية في الزيارة</td><td>يدل على حالته الصحية</td></tr>
+<tr><td>مفتاح داخلي</td><td class="c">5</td><td>رقم المستفيد في كل جدول</td><td>يعيد ربط كل شيء بالاسم</td></tr>
+<tr><td>شخصية بالارتباط</td><td class="c">11</td><td>تاريخ الزيارة، الرسوم</td><td>تصف شخصًا معروفًا ما دام المفتاح معها</td></tr>
+<tr><td>ليست شخصية</td><td class="c">8</td><td>المراكز ودليل الخدمات</td><td>لا تتعلق بفرد</td></tr></tbody></table></div>
+<p>لاحظ الصف الثالث. اسم العمود <code>service_code</code> وقيمه <code>S01</code> و<code>S02</code>، ولا شيء فيه يلفت كاشفًا. لكنه يدل على حالة صحية، والبيانات الصحية من البيانات الحساسة في النظام، ويشمل تعريفها ما يتعلق بالخدمات الصحية الخاصة بالفرد <span class="ref">(<a class="ref-a" href="#r-law">نظام حماية البيانات الشخصية</a>، المادة 1، الفقرتان 11 و13)</span>. فتاريخ الزيارة ومركزها ورسومها قد تدخل فيه أيضًا ما دامت مرتبطة بشخص، وهذا سؤال لمسؤول حماية البيانات في جهتك، لا لاستعلام. والحقول التي يعرّف اجتماعها الفرد، كالاسم والعنوان ورقم الهوية والعمر، تُحمى عند داما بعائلة إجراءات واحدة بدل فئة لكل عنصر <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 7·1.3.12.2.1، ص 227)</span>.</p>
+
+<h2 class="h2">6. القاعدة نفسها في أداة</h2>
+<p>كتبنا قاعدة خانة التحقق مكوّنَ تعرّف في Presidio 2.2، وهي مكتبة مفتوحة المصدر صُممت لتُخصَّص بحسب حاجة الجهة <span class="ref">(<a class="ref-a" href="#r-presidio">وثائق Presidio</a>)</span>، وشغّلنا معها مكوّن البريد الجاهز على الملاحظات نفسها. وجدت 354 رقمًا و181 بريدًا، وهي أعداد SQL نفسها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/9_presidio.txt">التشغيل 9</a>)</span>. التطابق متوقع لأن القاعدة واحدة والتوحيد متقارب ولا فرق بينهما على هذه الملاحظات، وفائدته أنك تنقل القاعدة إلى الأداة ومعك أعداد تقارن بها. وانتبه إلى فرق صغير: النمط <code>\d</code> في بايثون يرى الأرقام المشرقية، والنمط <code>[0-9]</code> لا يراها.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل جردك مأخوذ من قواعد البيانات نفسها، ومعها الملفات المصدّرة القديمة؟</li>
+<li>هل قرأ كاشفك محتوى الأعمدة، لا أسماءها فقط؟</li>
+<li>هل يرى الكاشف الأرقام العربية المشرقية والفواصل؟</li>
+<li>هل قست ما فاته على عيّنة قرأها إنسان؟</li>
+<li>هل لكل عمود دور مكتوب، ومنه المعرّف غير المباشر والحساس؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجالا تصنيف البيانات وحماية البيانات الشخصية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-purview">مايكروسوفت. <i lang="en" dir="ltr">Microsoft Purview: Saudi Arabia National ID entity definition</i>. <a href="https://learn.microsoft.com/en-us/purview/sit-defn-saudi-arabia-national-id" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-sidv">بايثون PyPI. <i lang="en" dir="ltr">saudi-id-validator 1.0.6</i>، حزمة مفتوحة المصدر، وليست وثيقة رسمية. <a href="https://pypi.org/project/saudi-id-validator/1.0.6" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-presidio">مايكروسوفت. <i lang="en" dir="ltr">Presidio: Frequently Asked Questions</i>. <a href="https://microsoft.github.io/presidio/faq/" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-law">المملكة العربية السعودية. نظام حماية البيانات الشخصية، المرسوم الملكي م/19 بتاريخ 9/2/1443هـ، المعدّل بالمرسوم م/148 بتاريخ 5/9/1444هـ. قُرئ في نسخة الجمعية العلمية القضائية السعودية. <a href="https://qadha.org.sa/files/shares/%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%D9%87%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة. Technics Publications.</li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية: 1 من 4</a><a class="btn-start" href="/library/pdp/classification/">التالي: التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض</a></nav><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

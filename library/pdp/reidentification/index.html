@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="اختبار إعادة التعرف (Re-identification) على بيانات مولّدة: k-anonymity وl-diversity وهجوم الربط بقائمة علنية، والتعميم وثمنه، وكشف الخلايا المحجوبة في الجداول المجمّعة بالطرح، والتقريب.">
+<link rel="canonical" href="https://albashairalawad.com/library/pdp/reidentification/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="اختبار إعادة التعرف (Re-identification) على بيانات مولّدة: k-anonymity وl-diversity وهجوم الربط بقائمة علنية، والتعميم وثمنه، وكشف الخلايا المحجوبة في الجداول المجمّعة بالطرح، والتقريب.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/pdp/reidentification/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله", "description": "اختبار إعادة التعرف (Re-identification) على بيانات مولّدة: k-anonymity وl-diversity وهجوم الربط بقائمة علنية، والتعميم وثمنه، وكشف الخلايا المحجوبة في الجداول المجمّعة بالطرح، والتقريب.", "url": "https://albashairalawad.com/library/pdp/reidentification/", "inLanguage": "ar", "position": 4, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل التصنيف وحماية البيانات الشخصية", "item": "https://albashairalawad.com/library/pdp/"}, {"@type": "ListItem", "position": 5, "name": "اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله", "item": "https://albashairalawad.com/library/pdp/reidentification/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل التصنيف وحماية البيانات الشخصية</p>
+  <p class="sec-sub">الجزء العملي من تصنيف البيانات وحماية البيانات الشخصية: العثور على الحقول، وتصنيفها، وضبط الوصول إليها، وإخفاؤها، ثم مهاجمة الملف قبل أن يهاجمه غيرك.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ش</div><div><b>معمل التصنيف وحماية البيانات الشخصية</b><span>من العثور على الحقل إلى اختبار إعادة التعرف</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/pdp/"><i aria-hidden="true" style="background:var(--pdp)"></i>الاكتشاف<small>1</small></a><a href="/library/pdp/classification/"><i aria-hidden="true" style="background:var(--pdp)"></i>التصنيف والوصول<small>2</small></a><a href="/library/pdp/masking/"><i aria-hidden="true" style="background:var(--pdp)"></i>الإخفاء والترميز<small>3</small></a><a href="/library/pdp/reidentification/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--pdp)"></i>إعادة التعرف<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/pdp/files/pdp-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/pdp/files/pdp-register.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>سجل التصنيف وقائمة ما قبل المشاركة (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#pdp"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال حماية البيانات الشخصية</a><a href="/library/governance/#dc"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال تصنيف البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="pdp"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية</a> › إعادة التعرف</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">4</div><div><h1>اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله</h1><p>ملف بلا اسم ولا هوية ولا هاتف. بقائمة أعضاء علنية تعرّفنا على 301 من 302 عضو لهم سجل فيه. ثم عمّمناه وأعدنا القياس، وحسبنا ما خسرناه.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>قياس كم شخصًا يبقى وحده بعد حذف كل معرّف مباشر.</li>
+<li>هجوم ربط فعلي بقائمة علنية، وعدّ الإصابات والأخطاء.</li>
+<li>تعميم الملف وقياس ما يبقى للمهاجم من تخمين، ثم اختبار الجداول المجمّعة بالطرح.</li></ul></div>
+
+<h2 class="h2">الحالة</h2>
+<p>طلب باحث ملفًا عن الخدمة الغالبة لكل مستفيد. حذفنا الاسم والهوية والهاتف والبريد والآيبان ورقم المستفيد، وبقي الأخير في جداول القياس وحدها، وأبقينا تاريخ الميلاد والجنس والحي، لأنها «لا تدل على أحد». واللائحة توجب عند إخفاء الهوية التأكد من تعذّر إعادة التعرف، وتقويم فاعلية التقنيات المطبقة، وتربط ذلك بتقويم الأثر <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 9، الفقرة 1)</span>. وهذه الصفحة مثال على الجزء الحسابي من ذلك التقويم.</p>
+
+<h2 class="h2">1. كم شخصًا يبقى وحده؟</h2>
+<p>في ورقة سنة 2000 قدّرت سويني أن 87% من سكان الولايات المتحدة يُرجَّح أن يتفردوا بثلاثة حقول: الرمز البريدي من خمس خانات، والجنس، وتاريخ الميلاد <span class="ref">(<a class="ref-a" href="#r-sw00">سويني، 2000</a>، الملخص)</span>. وأعاد غول الحساب على تعداد سنة 2000 فوجدها 63% <span class="ref">(<a class="ref-a" href="#r-golle">غول، 2006</a>)</span>. النسبة تتغير بالمجتمع والطريقة، وقياسها ذلك في ملفك استعلام واحد: اجمع الصفوف التي تتساوى في هذه الحقول وعدّ كل مجموعة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 1</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/07_reid.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE TABLE release.grp AS SELECT lvl, qi, count(*) AS k, count(DISTINCT service_name) AS services, min(service_name) AS one_service, max(ben_id) AS any_id FROM release.row GROUP BY 1,2;</span></code></pre></figure>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>ما بقي في الملف</th><th class="c">المجموعات</th><th class="c">أصغر مجموعة</th><th class="c">من يبقى وحده</th><th class="c">في مجموعات أقل من 5</th></tr></thead><tbody>
+<tr><td>تاريخ الميلاد والجنس والحي</td><td class="c">5990</td><td class="c">1</td><td class="c"><b>99.7%</b></td><td class="c">6000</td></tr>
+<tr><td>شهر الميلاد والجنس والحي</td><td class="c">5696</td><td class="c">1</td><td class="c">90.1%</td><td class="c">6000</td></tr>
+<tr><td>سنة الميلاد والجنس والحي</td><td class="c">3583</td><td class="c">1</td><td class="c">34.3%</td><td class="c">5623</td></tr>
+<tr><td>فئة خمس سنوات والجنس والمدينة</td><td class="c">102</td><td class="c">2</td><td class="c">0%</td><td class="c">8</td></tr>
+<tr><td>فئة عشر سنوات والجنس والمدينة</td><td class="c">54</td><td class="c">16</td><td class="c">0%</td><td class="c">0</td></tr></tbody></table></div>
+<p>أصغر مجموعة هي قيمة k في ما يسمى إخفاء الهوية بدرجة k: أن تظهر كل توليفة من هذه الحقول في k صفوف على الأقل <span class="ref">(<a class="ref-a" href="#r-sw02">سويني، 2002</a>، التعريف 3)</span>. النسب هنا تخص مجتمعًا مولّدًا من 40 ألف شخص في 40 حيًا، وستختلف في بياناتك، فاحسبها ولا تنقلها.</p>
+
+<h2 class="h2">2. الهجوم</h2>
+<p>أشهر مثال على هذا الهجوم ربط سويني سجلات مستشفيات بلا أسماء بسجل الناخبين في كامبريدج، بالرمز البريدي وتاريخ الميلاد والجنس، حتى وصلت إلى سجل حاكم الولاية <span class="ref">(<a class="ref-a" href="#r-sw02">سويني، 2002</a>، المثال 1)</span>. أعدنا التجربة بقائمة مولّدة لأعضاء نادٍ: 2000 اسم مع تاريخ الميلاد والجنس والحي. منهم 302 في ملفنا، والمهاجم لا يعرف من هم. يدّعي التعرف حين تقابل العضوَ مجموعة من صف واحد <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 2</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/07_reid.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE TABLE release.claim AS SELECT m.*, g.k, g.services, g.one_service, t.person AS true_person</span><span class="ln">FROM release.member m JOIN release.grp g USING(lvl,qi) LEFT JOIN truth.person t ON t.ben_id=g.any_id;</span></code></pre></figure>
+<figure class="chart"><div class="chart-box" tabindex="0"><svg viewBox="0 0 760 262" role="img" aria-label="عدد ادعاءات التعرف والصحيح منها في خمس درجات من التعميم" style="color:var(--ink-2);direction:ltr"><text x="756" y="32" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">تاريخ الميلاد والجنس والحي</text><rect x="308.0" y="14" width="222.0" height="14" rx="3" fill="var(--ink-3)"><title>تاريخ الميلاد والجنس والحي: 307 ادعاء</title></rect><text x="302.0" y="25.5" text-anchor="end" font-size="12" fill="currentColor">307</text><rect x="312.4" y="31" width="217.6" height="14" rx="3" fill="var(--pdp)"><title>تاريخ الميلاد والجنس والحي: 301 صحيح</title></rect><text x="306.4" y="42.5" text-anchor="end" font-size="12" fill="currentColor">301</text><text x="756" y="80" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">شهر الميلاد والجنس والحي</text><rect x="237.9" y="62" width="292.1" height="14" rx="3" fill="var(--ink-3)"><title>شهر الميلاد والجنس والحي: 404 ادعاء</title></rect><text x="231.9" y="73.5" text-anchor="end" font-size="12" fill="currentColor">404</text><rect x="333.3" y="79" width="196.7" height="14" rx="3" fill="var(--pdp)"><title>شهر الميلاد والجنس والحي: 272 صحيح</title></rect><text x="327.3" y="90.5" text-anchor="end" font-size="12" fill="currentColor">272</text><text x="756" y="128" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">سنة الميلاد والجنس والحي</text><rect x="87.5" y="110" width="442.5" height="14" rx="3" fill="var(--ink-3)"><title>سنة الميلاد والجنس والحي: 612 ادعاء</title></rect><text x="81.5" y="121.5" text-anchor="end" font-size="12" fill="currentColor">612</text><rect x="458.4" y="127" width="71.6" height="14" rx="3" fill="var(--pdp)"><title>سنة الميلاد والجنس والحي: 99 صحيح</title></rect><text x="452.4" y="138.5" text-anchor="end" font-size="12" fill="currentColor">99</text><text x="756" y="176" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">فئة خمس سنوات والجنس والمدينة</text><rect x="530.0" y="158" width="1.5" height="14" rx="3" fill="var(--ink-3)"><title>فئة خمس سنوات والجنس والمدينة: 0 ادعاء</title></rect><text x="524.0" y="169.5" text-anchor="end" font-size="12" fill="currentColor">0</text><rect x="530.0" y="175" width="1.5" height="14" rx="3" fill="var(--pdp)"><title>فئة خمس سنوات والجنس والمدينة: 0 صحيح</title></rect><text x="524.0" y="186.5" text-anchor="end" font-size="12" fill="currentColor">0</text><text x="756" y="224" text-anchor="start" style="direction:rtl" font-size="13" fill="currentColor">فئة عشر سنوات والجنس والمدينة</text><rect x="530.0" y="206" width="1.5" height="14" rx="3" fill="var(--ink-3)"><title>فئة عشر سنوات والجنس والمدينة: 0 ادعاء</title></rect><text x="524.0" y="217.5" text-anchor="end" font-size="12" fill="currentColor">0</text><rect x="530.0" y="223" width="1.5" height="14" rx="3" fill="var(--pdp)"><title>فئة عشر سنوات والجنس والمدينة: 0 صحيح</title></rect><text x="524.0" y="234.5" text-anchor="end" font-size="12" fill="currentColor">0</text></svg></div><figcaption><b>هجوم بقائمة علنية من 2000 عضو، منهم 302 في الملف.</b> الشريط الرمادي ما ادعى المهاجم أنه تعرّف عليه، والبنفسجي الصحيح منه.</figcaption></figure>
+<p>بالحقول الثلاثة كاملة ادعى 307 مرات وأصاب في 301، أي أنه وصل إلى خدمة صحية لكل هؤلاء باسمهم من ملف «بلا أسماء». وبشهر الميلاد أصاب 272. وبسنة الميلاد زادت ادعاءاته إلى 612 وأصاب في 99 فقط <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 2</a>)</span>.</p>
+<p>لا تقرأ الصف الثالث على أنه أمان. تعرّف المهاجم على 99 شخصًا، ومشروع الدليل الأوروبي يعد تقنية إعادة التعرف ناجحة ولو نجحت مع فرد واحد في مجموعة كبيرة <span class="ref">(<a class="ref-a" href="#r-edpb">المجلس الأوروبي لحماية البيانات، 2026</a>، الفقرة 87)</span>. والادعاءات الـ513 الخاطئة ضرر آخر: أشخاص ليسوا في الملف أصلًا نُسب إليهم سجل غيرهم.</p>
+
+<h2 class="h2">3. المجموعة الكبيرة قد تكشف أيضًا</h2>
+<p>إن كان كل أفراد المجموعة في خدمة واحدة، فلا يحتاج المهاجم إلى أن يعرف أي صف هو صاحبه. هذا هجوم التجانس، وهو ما لا تمنعه درجة k وحدها <span class="ref">(<a class="ref-a" href="#r-ldiv">ماشانافاجالا وآخرون</a>، القسم 1.1)</span>. في ملف سنة الميلاد 211 مجموعة من شخصين فأكثر كلها في خدمة واحدة، وفيها 436 شخصًا. وفي المجموعات التي بلغت خمسة فأكثر لم توجد مجموعة متجانسة في أي درجة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 4</a>)</span>.</p>
+<p>وقبل التجانس الكامل يوجد الترجيح. في ملف الفئات العشرية مجموعة من 19 طفلًا ذكرًا دون العاشرة، خدمة 14 منهم، أي 73.7%، هي التطعيم <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 5</a>)</span>. هذا متوقع من كل طفل. لو كانت الخدمة صحة نفسية لاختلف الحكم. فافحص في كل مجموعة عدد القيم المختلفة في الحقل الحساس، وأعلى نسبة لقيمة واحدة، واجعل من يعرف المجال يقرأ الناتج.</p>
+
+<h2 class="h2">4. الملف القابل للمشاركة وثمنه</h2>
+<p>أخذنا الفئات العشرية مع الجنس والمدينة، ووضعنا شرطًا يحذف أي مجموعة أقل من عشرة فلم يحذف شيئًا. النتيجة 6000 صف، وأصغر مجموعة 16، وثلاث خدمات على الأقل في كل مجموعة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 6</a>)</span>.</p>
+<p>ادعاءات المهاجم صارت صفرًا، ولا يثبت ذلك شيئًا وحده: قاعدته أن يدّعي حين تكون المجموعة صفًا واحدًا، ولم تبق مجموعة كذلك. الاختبار الأصعب أن يعرف أن العضو في الملف ثم يخمّن خدمته بأكثر خدمة في مجموعته. هذه إصابته في الأعضاء الـ302 <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 5-ب</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>ما بقي في الملف</th><th class="c">خمّن الخدمة الصحيحة</th></tr></thead><tbody>
+<tr><td>تاريخ الميلاد والجنس والحي</td><td class="c"><b>100%</b></td></tr>
+<tr><td>شهر الميلاد والجنس والحي</td><td class="c">97.0%</td></tr>
+<tr><td>سنة الميلاد والجنس والحي</td><td class="c">66.9%</td></tr>
+<tr><td>فئة خمس سنوات والجنس والمدينة</td><td class="c">25.8%</td></tr>
+<tr><td>فئة عشر سنوات والجنس والمدينة</td><td class="c"><b>25.2%</b></td></tr>
+<tr><td>لا ملف: يختار أكثر خدمة في الجهة للجميع</td><td class="c">17.5%</td></tr></tbody></table></div>
+<p>الفرق بين 25.2% و17.5% هو ما أضافه الملف المعمّم إلى علم المهاجم بشخص معيّن، ومصدره العمر والجنس. وصف السنة يوضح الخطر الذي أخفته دقة الادعاء: من يعرف أن شخصًا في الملف يصيب خدمته مرتين من كل ثلاث <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 5-ب</a>)</span>.</p>
+<p><b>وترتيب الصفوف يفضح أيضًا.</b> لو رتبنا الملف بتجزئة رقم المستفيد بلا مفتاح، وهي حيلة تبدو عشوائية، لأعاد أي أحد حساب الترتيب لأن الأرقام متسلسلة: جرّبنا ذلك فرجعت الصفوف الـ6000 كلها إلى أرقام أصحابها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 6-ب</a>)</span>. والورقة نفسها تصف هجوم الترتيب وتعالجه بترتيب عشوائي <span class="ref">(<a class="ref-a" href="#r-sw02">سويني، 2002</a>، القسم 4.1)</span>، فرتبنا الملف المشارك بقيم عشوائية لا تُحسب من البيانات.</p>
+<p>وثمن التعميم يظهر في الأسئلة التي يعجز الملف عنها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/7_reid.txt">التشغيل 7، الجدول 7</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>السؤال</th><th class="c">الأصل</th><th class="c">الملف المشارك</th></tr></thead><tbody>
+<tr><td>نسبة متابعة السكري لمن هم في الستين فأكثر</td><td class="c">33.6%</td><td class="c">33.6%</td></tr>
+<tr><td>النسبة نفسها لمن هم في الخامسة والستين فأكثر</td><td class="c">37.7%</td><td class="c">لا يُجاب</td></tr>
+<tr><td>أكثر الأحياء طلبًا للصحة النفسية</td><td class="c">ألف-18</td><td class="c">لا يُجاب</td></tr></tbody></table></div>
+<p>لهذا يُسأل الباحث عن سؤاله قبل أن يُعمَّم الملف. لو كان سؤاله عن الأحياء لأبقينا الحي وحذفنا العمر، ثم أعدنا الاختبار. والحقل الذي لا يخدم سؤالًا يُحذف من البداية <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/07_reid.sql">ملف الاختبار</a>)</span>.</p>
+
+<h2 class="h2">5. الجداول المجمّعة تُهاجم بالطرح</h2>
+<p>النشر مجمّعًا أقل خطرًا، وليس بلا خطر: قد تُستنتج بيانات فرد بتحليل بيانات مجمّعة أو بضم بعضها إلى بعض <span class="ref">(<a class="ref-a" href="#r-edpb">المجلس الأوروبي لحماية البيانات، 2026</a>، الفقرة 76)</span>. نشرنا جدولًا من 40 حيًا في 8 خدمات، وحجبنا كل خلية بين 1 و4، وأبقينا المجاميع. حُجبت 12 خلية من 320، واستعاد الطرح ثمانيًا منها بقيمتها الصحيحة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/8_tables.txt">التشغيل 8، الجدول 1</a>)</span>. في الحي ألف-01 مثلًا خلية واحدة محجوبة، ومجموع الصف منشور، فهي 4 <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/8_tables.txt">التشغيل 8، الجدول 2</a>)</span>.</p>
+<p>العلاج المعروف حجب ثانوي: خلية سليمة تُحجب مع الأولى حتى لا يكشفها المجموع <span class="ref">(<a class="ref-a" href="#r-sdc">الإحصاء الحكومي البريطاني، 2026</a>، حجب الخلايا)</span>. حجبنا ثماني خلايا إضافية، فلم يستعد الطرح شيئًا <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/8_tables.txt">التشغيل 8، الجدول 3</a>)</span>.</p>
+<p>ويبقى الفرق بين جدولين. نشرنا عدد متلقي خدمة الصحة النفسية في كل حي مرتين بينهما نحو ثلاثة أسابيع من التسجيل. من 36 حيًا بلغ عدده خمسة فأكثر، زاد 12 حيًا بشخص واحد بالضبط <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/8_tables.txt">التشغيل 8، الجدول 4</a>)</span>. وفي كل حي منها بين 2 و8 مسجلين جدد في كل الخدمات، فمن يعرف أن جاره سجّل في تلك المدة ضاق عليه الاحتمال إلى واحد من اثنين في أضيق حي. ولو كان جاره المسجل الوحيد لعرف خدمته يقينًا <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/8_tables.txt">التشغيل 8، الجدول 4-ب</a>)</span>. والحجب لا يحمي من المقارنة بين جدولين، والتقريب يحمي منها <span class="ref">(<a class="ref-a" href="#r-sdc">الإحصاء الحكومي البريطاني، 2026</a>، حجب الخلايا، والتقريب)</span>. بعد تقريب الجدولين إلى أقرب خمسة ظهر الفرق صفرًا في 34 حيًا وخمسة في حيين، وفي كل حالة أحياء زادت بواحد وأحياء لم تزد به، فلا يُعرف من هذين الجدولين أي حي زاد بواحد <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/8_tables.txt">التشغيل 8، الجدول 5</a>)</span>.</p>
+
+<h2 class="h2">6. الحكم</h2>
+<p>يسأل مشروع الدليل الأوروبي ثلاثة أسئلة: هل في الملف سجل ينفرد بصاحبه؟ وهل يمكن ربط سجل فيه بسجل آخر للشخص نفسه؟ وهل يُستنتج منه شيء محدد وذو معنى عن فرد؟ <span class="ref">(<a class="ref-a" href="#r-edpb">المجلس الأوروبي لحماية البيانات، 2026</a>، الفقرات 55 و60 و67)</span> وهو نسخة استشارية غير ملزمة في المملكة، وأسئلته تصلح ترتيبًا للفحص. أما الملزم فهو النظام ولائحته <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 9)</span>. والأرقام في الجدول من الأقسام السابقة:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الملف</th><th>ينفرد؟</th><th>يُربط؟</th><th>يصيب التخمين</th><th>القرار</th></tr></thead><tbody>
+<tr><td>بلا أسماء، بتاريخ الميلاد والحي</td><td>نعم، 99.7%</td><td>نعم، 301 شخص</td><td>100%</td><td>لا يخرج. هو بيانات شخصية حساسة</td></tr>
+<tr><td>بسنة الميلاد والحي</td><td>نعم، 34.3%</td><td>نعم، 99 شخصًا</td><td>66.9%</td><td>لا يخرج</td></tr>
+<tr><td>بفئات عشرية والمدينة</td><td>لا</td><td>لا، بهذه القائمة</td><td>25.2%، وبلا ملف 17.5%</td><td>يُعرض للاعتماد مع هذا الجدول</td></tr></tbody></table></div>
+<p>«لا، بهذه القائمة» لا تعني أنه مستحيل. جرّبنا قائمة واحدة وطريقتين، وغيرنا قد يملك قائمة أغنى. لذلك تطلب اللائحة تحديث التدابير بما يواكب التطور التقني <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 9، الفقرة 1)</span>. وداما تنبّه إلى أن الإخفاء وحده قد لا يكفي إذا أمكن دمج البيانات مع مجموعات أخرى <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 2·3.4.6، ص 62 و63)</span>. فأعد الاختبار قبل كل ملف جديد من المصدر نفسه، ومعه كل ما نشرته من قبل. في <a href="/library/pdp/files/pdp-register.xlsx" download>ملف السجل</a> قائمة بسبعة أسئلة توقف الإرسال عند أول «لا».</p>
+
+<h2 class="h2">قبل أن ترسل الملف</h2>
+<ul class="checklist">
+<li>هل تعرف قيمة k في ملفك، وكم شخصًا في مجموعات صغيرة؟</li>
+<li>هل جرّبت ربطه بقائمة خارجية يمكن أن يملكها غيرك؟</li>
+<li>هل فحصت تنوع الحقل الحساس داخل كل مجموعة؟</li>
+<li>هل حاولت استعادة الخلايا المحجوبة بالطرح، ومقارنة الجدول بما نُشر قبله؟</li>
+<li>هل أعدّت الجهة تقويم الأثر كتابة، وأشرف عليه مسؤول حماية البيانات ووثّق توصياته؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-regs">المملكة العربية السعودية. اللائحة التنفيذية لنظام حماية البيانات الشخصية. قُرئت في الملف نفسه، وفي نسخة قانونية. <a href="https://qadha.org.sa/files/shares/%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%D9%87%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-sw00">سويني، لاتانيا (2000). <i lang="en" dir="ltr">Simple Demographics Often Identify People Uniquely</i>. Data Privacy Working Paper، جامعة كارنيغي ميلون. <a href="https://dataprivacylab.org/projects/identifiability/paper1.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-golle">غول، فيليب (2006). <i lang="en" dir="ltr">Revisiting the Uniqueness of Simple Demographics in the US Population</i>. <a href="https://crypto.stanford.edu/~pgolle/papers/census.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-sw02">سويني، لاتانيا (2002). <i lang="en" dir="ltr">k-anonymity: a model for protecting privacy</i>. International Journal on Uncertainty, Fuzziness and Knowledge-based Systems، 10(5)، ص 557 إلى 570. <a href="https://www.cs.ubc.ca/~laks/cpsc504/kanonymity.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-edpb">المجلس الأوروبي لحماية البيانات (7 يوليو 2026). <i lang="en" dir="ltr">Guidelines 02/2026 on Anonymisation, Version 1.0</i>، نسخة للاستشارة العامة وليست نهائية. <a href="https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-ldiv">ماشانافاجالا، أشوين، وآخرون. <i lang="en" dir="ltr">ℓ-Diversity: Privacy Beyond k-Anonymity</i>. قسم علوم الحاسب، جامعة كورنيل، نسخة المؤلفين. <a href="https://www.cs.rochester.edu/~muthuv/ldiversity-TKDD.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-sdc">وظيفة التحليل الحكومية، المملكة المتحدة (19 أغسطس 2026). <i lang="en" dir="ltr">Statistical Disclosure Control for tables produced from administrative data</i>. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/sdc-for-tables-produced-from-administrative-data/" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة. Technics Publications.</li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية: 4 من 4</a><a class="btn-start" href="/library/governance/#pdp">العودة إلى مجال حماية البيانات الشخصية</a></nav><p class="prev-st"><a class="btn-prev" href="/library/pdp/masking/">السابق: الإخفاء: ما الذي يبقى بعد حذف الاسم؟</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

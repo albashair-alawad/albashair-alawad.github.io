@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="تطبيق تصنيف البيانات (Data Classification) وفق تقييم الأثر في ضوابط مكتب إدارة البيانات الوطنية، وتنفيذه في PostgreSQL بصلاحيات الأعمدة وسياسات الصفوف (Row-Level Security)، مع تجربة محاولات الوصول ورد قاعدة البيانات.">
+<link rel="canonical" href="https://albashairalawad.com/library/pdp/classification/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="تطبيق تصنيف البيانات (Data Classification) وفق تقييم الأثر في ضوابط مكتب إدارة البيانات الوطنية، وتنفيذه في PostgreSQL بصلاحيات الأعمدة وسياسات الصفوف (Row-Level Security)، مع تجربة محاولات الوصول ورد قاعدة البيانات.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/pdp/classification/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض", "description": "تطبيق تصنيف البيانات (Data Classification) وفق تقييم الأثر في ضوابط مكتب إدارة البيانات الوطنية، وتنفيذه في PostgreSQL بصلاحيات الأعمدة وسياسات الصفوف (Row-Level Security)، مع تجربة محاولات الوصول ورد قاعدة البيانات.", "url": "https://albashairalawad.com/library/pdp/classification/", "inLanguage": "ar", "position": 2, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل التصنيف وحماية البيانات الشخصية", "item": "https://albashairalawad.com/library/pdp/"}, {"@type": "ListItem", "position": 5, "name": "التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض", "item": "https://albashairalawad.com/library/pdp/classification/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل التصنيف وحماية البيانات الشخصية</p>
+  <p class="sec-sub">الجزء العملي من تصنيف البيانات وحماية البيانات الشخصية: العثور على الحقول، وتصنيفها، وضبط الوصول إليها، وإخفاؤها، ثم مهاجمة الملف قبل أن يهاجمه غيرك.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ش</div><div><b>معمل التصنيف وحماية البيانات الشخصية</b><span>من العثور على الحقل إلى اختبار إعادة التعرف</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/pdp/"><i aria-hidden="true" style="background:var(--pdp)"></i>الاكتشاف<small>1</small></a><a href="/library/pdp/classification/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--pdp)"></i>التصنيف والوصول<small>2</small></a><a href="/library/pdp/masking/"><i aria-hidden="true" style="background:var(--pdp)"></i>الإخفاء والترميز<small>3</small></a><a href="/library/pdp/reidentification/"><i aria-hidden="true" style="background:var(--pdp)"></i>إعادة التعرف<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/pdp/files/pdp-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/pdp/files/pdp-register.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>سجل التصنيف وقائمة ما قبل المشاركة (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#pdp"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال حماية البيانات الشخصية</a><a href="/library/governance/#dc"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال تصنيف البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="pdp"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية</a> › التصنيف والوصول</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">2</div><div><h1>التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض</h1><p>المستوى نتيجة تُحسب من الأثر، لا رأي يُكتب في خانة. نصنّف 45 عمودًا وثلاثة منتجات، ثم نحوّل المستويات إلى صلاحيات ونحاول كسرها.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>حساب مستوى التصنيف من تقدير الأثر، ورفعه إلى الجدول ثم إلى المنتج التحليلي.</li>
+<li>مسار البيانات منخفضة الأثر: متى تصير عامة ومتى تبقى مقيدة.</li>
+<li>كتابة الصلاحيات في قاعدة البيانات، وثلاث عشرة محاولة وصول كشفت ثلاث ثغرات.</li></ul></div>
+
+<h2 class="h2">1. المستوى يُحسب من الأثر</h2>
+<p>الضوابط الوطنية لا تطلب منك أن تختار «سرية» أو «مقيدة»، بل أن تقدّر الضرر المحتمل على الجهات والأفراد والبيئة، ثم يخرج المستوى من الأثر: مرتفع يعني سرية للغاية، ومتوسط سرية، ومنخفض مقيدة، ولا يوجد أثر يعني عامة <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DC.3.2)</span>. لذلك خزّنّا الأثر، وتركنا المستوى لقاعدة البيانات:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/04_classify.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">INSERT INTO pdp.level VALUES ('<bdi>لا يوجد</bdi>',0,'<bdi>عامة</bdi>'),('<bdi>منخفض</bdi>',1,'<bdi>مقيدة</bdi>'),('<bdi>متوسط</bdi>',2,'<bdi>سرية</bdi>'),('<bdi>مرتفع</bdi>',3,'<bdi>سرية للغاية</bdi>');</span></code></pre></figure>
+<p>تقدير الأثر حكم بشري. في سياسة التصنيف يضعه ممثل بيانات الأعمال ويعتمده مراجع التصنيف <span class="ref">(<a class="ref-a" href="#r-dcp">سياسة تصنيف البيانات</a>، الأدوار)</span>. وفي المعمل قدّرنا أثر إفشاء رمز الخدمة الصحية على صاحبه متوسطًا، وكذلك الملاحظات الحرة لأنها قد تجمع هوية وحالة صحية، وقدّرنا بقية بيانات الأشخاص منخفضة. واكتفينا بأثرين، على الأفراد وعلى الجهة، والمواصفة تضيف البيئة، والسياسة تضيف المصلحة الوطنية. قد ترى جهتك غير ذلك، والمطلوب أن يكون التقدير مكتوبًا ومنسوبًا إلى شخص <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/04_classify.sql">ملف التصنيف</a>)</span>.</p>
+
+<h2 class="h2">2. الأعلى يغلب</h2>
+<p>حين تجتمع بيانات بمستويات مختلفة تأخذ المجموعة المستوى الأعلى، وهذا من مبادئ السياسة السبعة <span class="ref">(<a class="ref-a" href="#r-dcp">سياسة تصنيف البيانات</a>، المبادئ)</span>. وعند داما تُصنَّف الوثيقة والتقرير بأعلى ما فيهما <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 7·2.3.5.1، ص 242)</span>. وأثر المبدأ ظاهر في الجدول الأخير من هذه القائمة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/3_classify.txt">التشغيل 3، الجدول 1</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الجدول</th><th class="c">الأعمدة</th><th>المستوى</th><th>ما الذي رفعه</th></tr></thead><tbody>
+<tr><td>المراكز، ودليل الخدمات</td><td class="c">8</td><td>عامة</td><td>لا شيء</td></tr>
+<tr><td>المستفيدون</td><td class="c">12</td><td>مقيدة</td><td>كل الأعمدة</td></tr>
+<tr><td>الموظفون، والملف القديم</td><td class="c">13</td><td>مقيدة</td><td>كل الأعمدة</td></tr>
+<tr><td>التذاكر</td><td class="c">5</td><td><b>سرية</b></td><td>عمود الملاحظات وحده</td></tr>
+<tr><td>الزيارات</td><td class="c">7</td><td><b>سرية</b></td><td>رمز الخدمة وحده</td></tr></tbody></table></div>
+<p>عمود واحد من سبعة رفع جدول الزيارات. وهذا مفيد في التصميم: إن فُصل رمز الخدمة في جدول وحده، صارت الأعمدة الستة الباقية مقيدة، واستطاع من يخطط للمواعيد أن يعمل عليها دون أن يرى نوع الخدمة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/3_classify.txt">التشغيل 3، الجدول 1</a>)</span>. هذه نتيجة تقديرنا للأثر، لا حكم نظامي: الأعمدة الباقية تظل بيانات شخصية عن خدمات صحية <span class="ref">(<a class="ref-a" href="#r-law">نظام حماية البيانات الشخصية</a>، المادة 1، الفقرة 13)</span>.</p>
+<p>والقاعدة تتبع البيانات إلى ما يُبنى منها. لوحة متابعة المستفيدين تأخذ من جدولين، فورثت «سرية» من رمز الخدمة، وإن كانت المدينة هي كل ما يظهر في صفحتها الأولى <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/3_classify.txt">التشغيل 3، الجدول 2</a>)</span>. ولهذا يحتاج التصنيف إلى خريطة تقول من أي عمود جاء كل منتج، وهي في المعمل جدول من سبعة صفوف <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/04_classify.sql">جدول المنتجات</a>)</span>.</p>
+
+<h2 class="h2">3. مسار الأثر المنخفض</h2>
+<p>«مقيدة» ليست المستوى النهائي دائمًا. الضوابط تُلزم الجهة بدراسة إمكان تصنيف البيانات منخفضة الأثر عامةً <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DC.3.3)</span>، والسياسة تجعلها سؤالين: هل يخالف الإفصاح نظامًا؟ فإن خالف بقيت مقيدة. وإن لم يخالف، هل ترجح مزاياه؟ فإن رجحت صارت عامة <span class="ref">(<a class="ref-a" href="#r-dcp">سياسة تصنيف البيانات</a>، الخطوتان 4 و5)</span>. طبّقنا المسار على المجموعات الخمس منخفضة الأثر <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/3_classify.txt">التشغيل 3، الجدولان 3 و3-ب</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>المنتج</th><th>يخالف نظامًا؟</th><th>ترجح المزايا؟</th><th>المستوى النهائي</th></tr></thead><tbody>
+<tr><td>جداول المستفيدين والموظفين والملف القديم</td><td>نعم، بيانات شخصية مباشرة</td><td>لا يُسأل</td><td>مقيدة</td></tr>
+<tr><td>قائمة الاتصال اليومية</td><td>نعم، بيانات شخصية مباشرة</td><td>لا يُسأل</td><td>مقيدة</td></tr>
+<tr><td>عدد الزيارات الشهري لكل مركز</td><td>لا، أعداد لا تدل على فرد، وأصغرها 28</td><td>نعم، للتخطيط والبحث</td><td><b>عامة</b></td></tr></tbody></table></div>
+<p>وتقيس الضوابط هذا المسار بمؤشر مستقل: نسبة البيانات منخفضة الأثر التي بقيت مقيدة. ومعه نسبة ما صُنّف، ونسبته في كل مستوى، ونسبة ما روجع واعتُمد <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DC.4.1)</span>. في سجل المعمل عشر مجموعات: كلها مصنفة، وراجع المراجع ثمانيًا منها، وبقيت أربع من خمس منخفضة الأثر مقيدة، أي 80% <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/3_classify.txt">التشغيل 3، الجدول 4</a>)</span>. الرقم هنا مبرر لأن الأربع مرّت بالسؤالين وفيها بيانات أشخاص، غير أن اثنتين منها ما زالتا بلا مراجعة. وفي جهة نسبتها 100% اسأل: هل فُحصت واحدة واحدة، أم كُتبت «مقيدة» احتياطًا؟</p>
+
+<h2 class="h2">4. العمود الذي أُضيف أمس</h2>
+<p>يتقادم السجل مع كل عمود جديد. أضفنا إلى جدول الزيارات عمودًا اسمه <code>referral_reason</code>، وهو سبب الإحالة، ثم قارنّا فهرس قاعدة البيانات بالسجل فظهر وحده <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/3_classify.txt">التشغيل 3، الجدول 5</a>)</span>. والسياسة تعامل غير المصنف على أنه مقيد حتى يُصنَّف <span class="ref">(<a class="ref-a" href="#r-dcp">سياسة تصنيف البيانات</a>، البيانات غير المصنفة)</span>. شغّل هذا الاستعلام مع كل إصدار للنظام:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/04_classify.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT c.table_name AS tbl, c.column_name AS col, '<bdi>مقيدة حتى تُصنف</bdi>' AS treat_as FROM information_schema.columns c</span><span class="ln">WHERE table_schema='src' AND NOT EXISTS (SELECT FROM pdp.class k WHERE (k.tbl,k.col)=(c.table_name,c.column_name));</span></code></pre></figure>
+
+<h2 class="h2">5. من المستوى إلى الصلاحية</h2>
+<p>التصنيف وحده لا يمنع الوصول. والضوابط الوطنية تطلب تخصيص ضوابط الحماية لكل مجموعة بحسب تصنيفها <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DC.2.1)</span>، والسياسة تضيف مبدأين: الحاجة إلى المعرفة، والحد الأدنى من الامتيازات <span class="ref">(<a class="ref-a" href="#r-dcp">سياسة تصنيف البيانات</a>، المبادئ)</span>. وفي البيانات الصحية يخص النظام ذلك بنص: قصر حق الاطلاع على أقل عدد ممكن من العاملين وبالقدر اللازم <span class="ref">(<a class="ref-a" href="#r-law">نظام حماية البيانات الشخصية</a>، المادة 23)</span>. كتبنا ثلاثة أدوار: محلل، وموظف استقبال في مدينة باء، ومُعدّ تقارير. المحلل يأخذ أعمدة مسمّاة، والموظف يأخذ أعمدة أقل وصفوف مدينته فقط:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_access.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">GRANT SELECT (ben_id, gender, city, reg_date) ON src.beneficiary TO pdp_analyst;</span><span class="ln">GRANT SELECT (visit_no, ben_id, visit_date, facility_id, fee) ON src.visit TO pdp_analyst;</span><span class="ln"><span class="cm">--<bdi dir="rtl"> موظف الاستقبال: الاسم والهاتف، وصفوف مدينته فقط</bdi></span></span><span class="ln">CREATE TABLE pdp.desk_city(role_name text PRIMARY KEY, city text); INSERT INTO pdp.desk_city VALUES ('pdp_desk','<bdi>مدينة باء</bdi>');</span><span class="ln">GRANT SELECT ON pdp.desk_city TO pdp_desk;</span><span class="ln">GRANT SELECT (ben_id, full_name, mobile, city) ON src.beneficiary TO pdp_desk;</span><span class="ln">ALTER TABLE src.beneficiary ENABLE ROW LEVEL SECURITY;</span><span class="ln">CREATE POLICY own_city ON src.beneficiary TO pdp_desk USING (city = (SELECT city FROM pdp.desk_city WHERE role_name = current_user));</span><span class="ln">CREATE POLICY analyst_all ON src.beneficiary TO pdp_analyst USING (true);</span></code></pre></figure>
+<p>السطر الأخير ضروري: بعد تفعيل سياسات الصفوف لا يرى الدور الذي بلا سياسة أي صف، ولا تظهر له رسالة خطأ <span class="ref">(<a class="ref-a" href="#r-pgrls">وثائق PostgreSQL 16، القسم 5.8</a>)</span>.</p>
+<p>ثم جرّبنا كل دور بصلاحياته الفعلية وسجّلنا رد قاعدة البيانات <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، الجدول 1</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الدور</th><th>المحاولة</th><th>الرد</th></tr></thead><tbody>
+<tr><td>المحلل</td><td>عدد المستفيدين في كل مدينة</td><td>نجح</td></tr>
+<tr><td>المحلل</td><td>قراءة رقم الهوية</td><td>رُفض</td></tr>
+<tr><td>المحلل</td><td>البحث برقم الهوية دون عرضه</td><td>رُفض</td></tr>
+<tr><td>المحلل</td><td>قراءة كل أعمدة الزيارات</td><td>رُفض</td></tr>
+<tr><td>الموظف</td><td>عدد المستفيدين الذين يراهم</td><td>1771، وهم أهل مدينته</td></tr>
+<tr><td>الموظف</td><td>مستفيدو مدينة أخرى</td><td>صفر، بلا رسالة خطأ</td></tr>
+<tr><td>الموظف</td><td>نوع الخدمة الصحية</td><td>رُفض</td></tr></tbody></table></div>
+<p>المحاولة الثالثة تستحق الانتباه. من يستطيع البحث بحقل يستطيع أن يعرف قيمته بالتخمين وإن لم يره، ولذلك رُفض استخدام العمود في الشرط أيضًا، لأن الصلاحية على العمود لا على عرضه <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، المحاولة 3</a>)</span>.</p>
+
+<h2 class="h2">6. ثغرتان لا يظهر لهما خطأ</h2>
+<p><b>منح الجدول ثم سحب العمود.</b> منحنا مُعدّ التقارير جدول الزيارات كله، ثم سحبنا منه عمود رمز الخدمة. نُفّذ الأمران بلا أي اعتراض، وبقي يقرأ الرموز الـ11288 كلها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، المحاولة 8</a>)</span>. الوثائق تقول ذلك صراحة: المنح على مستوى الجدول لا يتأثر بعملية على مستوى العمود <span class="ref">(<a class="ref-a" href="#r-pggrant">وثائق PostgreSQL 16، أمر GRANT</a>)</span>. الصحيح أن تمنح الأعمدة المسموحة وحدها، وعندها رُفضت المحاولة نفسها:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_access.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">REVOKE SELECT ON src.visit FROM pdp_report; GRANT SELECT (visit_no, visit_date, facility_id) ON src.visit TO pdp_report;</span></code></pre></figure>
+<p><b>عرض يتجاوز قاعدة الصفوف.</b> أنشأنا عرضًا بسيطًا لجهات الاتصال ومنحناه للموظف نفسه، فرأى منه 6000 مستفيد بدل 1771 <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، المحاولة 10</a>)</span>. فالعرض يطبّق سياسات مالكه لا سياسات من يستخدمه، ما لم يُضبط الخيار <code>security_invoker</code> <span class="ref">(<a class="ref-a" href="#r-pgview">وثائق PostgreSQL 16، أمر CREATE VIEW</a>)</span>. والمستخدم الأعلى ومالك الجدول يتجاوزان سياسات الصفوف في الأصل <span class="ref">(<a class="ref-a" href="#r-pgrls">وثائق PostgreSQL 16، القسم 5.8</a>)</span>. بعد ضبط الخيار عاد العدد إلى 1771:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_access.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">ALTER VIEW pdp.v_contact SET (security_invoker = true);</span></code></pre></figure>
+<div class="callout"><b>اختبر الضابط بمحاولة يجب أن تفشل.</b> الأوامر نجحت في الحالتين، والضابط مكتوب في الوثائق، وقد تمر مراجعة الأوامر بالعين دون أن تلاحظهما. ما كشفهما محاولة وصول فعلية بصلاحيات الدور. اجعل هذه المحاولات ملفًا يُشغَّل مع كل تغيير في الصلاحيات <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/05_access.sql">ملف المحاولات</a>)</span>.</div>
+
+<h2 class="h2">7. من يرى السري؟</h2>
+<p>ربط السجل بالصلاحيات يعطي سؤال المراجعة: كم عمودًا سريًا يستطيع كل دور قراءته؟ في منح الجداول المباشر لا أحد من الأدوار الثلاثة مُنح أيًا من العمودين السريين، ومُنح المحلل 9 من 35 عمودًا مقيدًا، وموظف الاستقبال 4، ومُعدّ التقارير 3 <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، الجدول 2</a>)</span>. وعند داما يُوثَّق مستوى السرية في مستودع البيانات الوصفية ليُستخدم في إدارة الصلاحيات <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 7·1.2.2، ص 214)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_access.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT r AS role_name, k.level, count(*) FILTER (WHERE has_column_privilege(r,('src.'||tbl)::regclass,col,'SELECT')) AS readable, count(*) AS columns</span><span class="ln">FROM pdp.col_level k, unnest(ARRAY['pdp_analyst','pdp_desk','pdp_report']) r GROUP BY 1,2,rank ORDER BY 1,rank DESC;</span></code></pre></figure>
+
+<p><b>الثغرة الثالثة: هذا الاستعلام لا يرى العروض.</b> أضفنا عرضًا لقائمة الانتظار فيه رمز الخدمة ومنحناه لموظف الاستقبال. بقي العدد في الاستعلام السابق صفرًا، وقرأ الموظف الرموز الـ11288 كلها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، المحاولة 12</a>)</span>. فأكمل السؤال باستعلام ثانٍ يعيد كل عرض إلى الأعمدة التي أُخذ منها، وقد أظهر الرمز السري أول النتائج <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، الجدول 3</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/05_access.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">SELECT r AS role_name, u.view_name, u.table_name||'.'||u.column_name AS source_column, k.level</span><span class="ln">FROM information_schema.view_column_usage u JOIN pdp.col_level k ON (k.tbl,k.col)=(u.table_name,u.column_name), unnest(ARRAY['pdp_analyst','pdp_desk','pdp_report']) r</span><span class="ln">WHERE u.table_schema='src' AND u.view_schema='pdp' AND has_table_privilege(r,(u.view_schema||'.'||u.view_name)::regclass,'SELECT') ORDER BY k.rank DESC, 1,2,3;</span></code></pre></figure>
+<p>الإصلاح الأول أن تحذف الرمز من العرض إن كان الموظف لا يحتاج إليه. والثاني أن تضبط <code>security_invoker</code>: جرّبناه فرُفضت القراءة، لأن الموظف لا يملك صلاحية على جدول الزيارات <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/4_access.txt">التشغيل 4، المحاولة 13</a>)</span>. وللاستعلام حدود: يرى العروض المباشرة في مخطط واحد، ولا يتتبع عرضًا مبنيًا على عرض، ولا العروض المخزّنة، ولا الدوال التي تعمل بصلاحية مالكها. راجع هذه الثلاثة يدويًا <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/05_access.sql">ملف المحاولات</a>)</span>.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل المستوى في سجلك محسوب من أثر مكتوب، له صاحب ومراجع؟</li>
+<li>هل تعرف أي عمود رفع كل جدول؟</li>
+<li>هل مرّت البيانات منخفضة الأثر على سؤالي المخالفة والمزايا؟</li>
+<li>هل يكشف استعلامك العمود الجديد قبل أن يُستخدم؟</li>
+<li>هل جرّبت كل دور بمحاولات يجب أن تُرفض، ومنها ما يمر بالعروض؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجالا تصنيف البيانات وحماية البيانات الشخصية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dcp">مكتب إدارة البيانات الوطنية، سدايا (2021). سياسة تصنيف البيانات، ضمن سياسات حوكمة البيانات الوطنية. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة. Technics Publications.</li>
+<li id="r-law">المملكة العربية السعودية. نظام حماية البيانات الشخصية، المرسوم الملكي م/19 بتاريخ 9/2/1443هـ، المعدّل بالمرسوم م/148 بتاريخ 5/9/1444هـ. قُرئ في نسخة الجمعية العلمية القضائية السعودية. <a href="https://qadha.org.sa/files/shares/%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%D9%87%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pgrls">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, 5.8 Row Security Policies</i> <a href="https://www.postgresql.org/docs/16/ddl-rowsecurity.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pggrant">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, GRANT</i> <a href="https://www.postgresql.org/docs/16/sql-grant.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pgview">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, CREATE VIEW</i> <a href="https://www.postgresql.org/docs/16/sql-createview.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية: 2 من 4</a><a class="btn-start" href="/library/pdp/masking/">التالي: الإخفاء: ما الذي يبقى بعد حذف الاسم؟</a></nav><p class="prev-st"><a class="btn-prev" href="/library/pdp/">السابق: الاكتشاف: أين البيانات الشخصية فعلًا؟</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

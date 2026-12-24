@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الإخفاء: ما الذي يبقى بعد حذف الاسم؟ · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="إخفاء البيانات والترميز (Masking and Pseudonymisation) عمليًا: كسر تجزئة SHA-256 لأرقام الهوية بتجربة كل الاحتمالات، وHMAC بمفتاح، والرموز المختلفة لكل جهة، وحجب المعرّفات في النص الحر على بيانات مولّدة.">
+<link rel="canonical" href="https://albashairalawad.com/library/pdp/masking/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="الإخفاء: ما الذي يبقى بعد حذف الاسم؟ · معمل التصنيف وحماية البيانات الشخصية | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="إخفاء البيانات والترميز (Masking and Pseudonymisation) عمليًا: كسر تجزئة SHA-256 لأرقام الهوية بتجربة كل الاحتمالات، وHMAC بمفتاح، والرموز المختلفة لكل جهة، وحجب المعرّفات في النص الحر على بيانات مولّدة.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/pdp/masking/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+@media (max-width:700px){.ndi .tbl-wrap tr:has(>:nth-child(5))>*{min-width:92px}}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "الإخفاء: ما الذي يبقى بعد حذف الاسم؟", "description": "إخفاء البيانات والترميز (Masking and Pseudonymisation) عمليًا: كسر تجزئة SHA-256 لأرقام الهوية بتجربة كل الاحتمالات، وHMAC بمفتاح، والرموز المختلفة لكل جهة، وحجب المعرّفات في النص الحر على بيانات مولّدة.", "url": "https://albashairalawad.com/library/pdp/masking/", "inLanguage": "ar", "position": 3, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل التصنيف وحماية البيانات الشخصية", "item": "https://albashairalawad.com/library/pdp/"}, {"@type": "ListItem", "position": 5, "name": "الإخفاء: ما الذي يبقى بعد حذف الاسم؟", "item": "https://albashairalawad.com/library/pdp/masking/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل التصنيف وحماية البيانات الشخصية</p>
+  <p class="sec-sub">الجزء العملي من تصنيف البيانات وحماية البيانات الشخصية: العثور على الحقول، وتصنيفها، وضبط الوصول إليها، وإخفاؤها، ثم مهاجمة الملف قبل أن يهاجمه غيرك.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ش</div><div><b>معمل التصنيف وحماية البيانات الشخصية</b><span>من العثور على الحقل إلى اختبار إعادة التعرف</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/pdp/"><i aria-hidden="true" style="background:var(--pdp)"></i>الاكتشاف<small>1</small></a><a href="/library/pdp/classification/"><i aria-hidden="true" style="background:var(--pdp)"></i>التصنيف والوصول<small>2</small></a><a href="/library/pdp/masking/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--pdp)"></i>الإخفاء والترميز<small>3</small></a><a href="/library/pdp/reidentification/"><i aria-hidden="true" style="background:var(--pdp)"></i>إعادة التعرف<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/pdp/files/pdp-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/pdp/files/pdp-register.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>سجل التصنيف وقائمة ما قبل المشاركة (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#pdp"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال حماية البيانات الشخصية</a><a href="/library/governance/#dc"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال تصنيف البيانات</a><a href="/library/dq/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل جودة البيانات</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">الإخفاء: ما الذي يبقى بعد حذف الاسم؟</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="pdp"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية</a> › الإخفاء والترميز</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">3</div><div><h1>الإخفاء: ما الذي يبقى بعد حذف الاسم؟</h1><p>جرّبنا خمس طرق على رقم الهوية، وحاولنا عكس ثلاث منها. التجزئة المعتادة انكشفت كلها في ثوانٍ، والباقي يعتمد على من يملك المفتاح.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>تجربة 100 مليون رقم على تجزئة رقم الهوية، لمعرفة ما تخفيه فعلًا.</li>
+<li>ترميز يحفظ الربط بين الجداول، ويمنع الربط بالرمز بين الجهات.</li>
+<li>حجب المعرّفات في الملاحظات، وعدّ ما بقي بعد الحجب.</li></ul></div>
+
+<h2 class="h2">الترميز وإخفاء الهوية</h2>
+<p>في اللائحة التنفيذية كلمتان مختلفتان. <b>الترميز</b> تحويل المعرّفات الرئيسية إلى رموز لا تدل على الشخص إلا بمعلومات إضافية تُحفظ منفصلة. و<b>إخفاء الهوية</b> إزالة المعرّفات المباشرة وغير المباشرة إزالة نهائية <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 1، الفقرتان 7 و8)</span>. الفرق عملي: ما أُخفيت هويته لا يُعد بيانات شخصية <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 9، الفقرة 2)</span>، والمرمَّز يبقى بيانات شخصية عليه كل الالتزامات. ولا شيء في هذه الصفحة إخفاء هوية بهذا التعريف. أما إخفاء الهوية فاختباره في <a href="/library/pdp/reidentification/">الصفحة التالية</a>.</p>
+
+<h2 class="h2">1. التجزئة لا تخفي رقم الهوية</h2>
+<p>من الطرق المستخدمة أن يُستبدل رقم الهوية بناتج دالة تجزئة مثل SHA-256، لأنها «باتجاه واحد». وهي كذلك، لكن المهاجم لا يعكسها. يجزّئ كل رقم ممكن ويقارن. وكلما صغر عدد الاحتمالات سهل ذلك، والدليل المشترك للهيئة الإسبانية والمشرف الأوروبي يضرب المثل بأرقام هواتف مشغّل واحد يمكن إعداد دليل بكل تجزئاتها <span class="ref">(<a class="ref-a" href="#r-hash">هيئة حماية البيانات الإسبانية والمشرف الأوروبي، 2019</a>، القسم 4، ص 12)</span>.</p>
+<p>لرقم الهوية في المعمل ثماني خانات حرة بعد الرقم الأول وخانة التحقق، أي 100 مليون احتمال. جرّبناها كلها على تجزئات المستفيدين الستة آلاف <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/6_brute.txt">التشغيل 6</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الطريقة</th><th class="c">كُشف من 6000</th><th>ما يحتاجه المهاجم</th></tr></thead><tbody>
+<tr><td>SHA-256 بلا مفتاح</td><td class="c"><b>6000</b></td><td>شكل الرقم فقط</td></tr>
+<tr><td>SHA-256 مع نص ثابت أُضيف إلى الرقم، وعرفه المهاجم</td><td class="c"><b>6000</b></td><td>النص المضاف</td></tr>
+<tr><td>HMAC-SHA-256 بمفتاح لا يعرفه</td><td class="c">0</td><td>المفتاح، ودونه لا يستطيع حساب ناتج واحد للمقارنة</td></tr></tbody></table></div>
+<p>استغرق كل فحص نحو 11 ثانية على أربع أنوية، ببرنامج بايثون من صفحة واحدة. ولو كانت الخانة الأولى تحتمل رقمين بدل رقم واحد لصارت الاحتمالات 200 مليون، أي ضعف الزمن فقط. الزمن قياس على جهاز المعمل يطبعه البرنامج عند تشغيله ولا يُحفظ مع النتائج، وسيختلف على جهازك <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/brute.py">برنامج التجربة</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">brute.py</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">def block(hi):</span><span class="ln">    sha=hashlib.sha256; hits=[]; p="9%04d"%hi; base=ck(p,0); T=TARGET; pre=sha(SALT+p.encode())</span><span class="ln">    for tail,ts in TAILS:</span><span class="ln">        h=pre.copy(); h.update(tail+DIG[(base+ts)%10])</span><span class="ln">        if h.digest() in T: hits.append((h.hexdigest(),p+(tail+DIG[(base+ts)%10]).decode()))</span><span class="ln">    return hits</span></code></pre></figure>
+<p>والنص الثابت المضاف، ويسمى الملح، لا ينقذ الطريقة إن عُرف. الدليل نفسه يشترط أن يبقى سريًا، ويذكّر أن حجم الاحتمالات لا يتغير بإضافته <span class="ref">(<a class="ref-a" href="#r-hash">هيئة حماية البيانات الإسبانية والمشرف الأوروبي، 2019</a>، القسم 6، ص 17)</span>.</p>
+
+<h2 class="h2">2. المفتاح هو الفرق</h2>
+<p>دالة HMAC تشبه التجزئة، لكن ناتجها لا يُعاد حسابه إلا بمعرفة المفتاح <span class="ref">(<a class="ref-a" href="#r-pgcrypto">وثائق PostgreSQL 16، الملحق pgcrypto</a>، الدالة hmac)</span>. والمفتاح ينبغي أن يكون عشوائيًا وطويلًا، 256 بت مثلًا <span class="ref">(<a class="ref-a" href="#r-hash">هيئة حماية البيانات الإسبانية والمشرف الأوروبي، 2019</a>، الملحق، ص 30)</span>، واللائحة تطلب حفظ المعلومات الإضافية منفصلة <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 1، الفقرة 7)</span>، فلا يُحفظ المفتاح في قاعدة البيانات نفسها ولا في الشيفرة. في المعمل مفتاحان ثابتان مكتوبان حتى تتكرر النتائج، وهذا مقبول في معمل فقط <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/06_mask.sql">ملف الإخفاء</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/06_mask.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE FUNCTION pdp.token(v text, who text) RETURNS text LANGUAGE sql STABLE AS $$</span><span class="ln">SELECT encode(hmac(convert_to(v,'UTF8'), k, 'sha256'),'hex') FROM pdp.secret WHERE name=who $$;</span></code></pre></figure>
+<p>ومن يملك المفتاح يستطيع تكرار هجوم القسم الأول كاملًا، فيرجع كل رمز إلى صاحبه. لذلك يبقى الناتج ترميزًا بتعريف اللائحة، والمفتاح هو المعلومات الإضافية التي تُحفظ منفصلة وعليها ضوابط تمنع الربط <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 1، الفقرة 7)</span>.</p>
+
+<h2 class="h2">3. هل يبقى الربط بين الجداول؟</h2>
+<p>سبب الترميز بدل الحذف أن المحلل يحتاج إلى ربط الجداول. ربطنا المستفيدين بالملف القديم بعد كل طريقة، وبينهما 2000 شخص مشترك <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيل 5، الجدول 1</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الطريقة</th><th class="c">أزواج تطابقت</th><th class="c">الصحيح منها</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>HMAC بمفتاح واحد</td><td class="c">2000</td><td class="c"><b>2000</b></td><td>الربط كامل</td></tr>
+<tr><td>إظهار آخر أربع خانات</td><td class="c">3153</td><td class="c">2000</td><td>1153 ربطًا بشخص آخر</td></tr>
+<tr><td>قيمة عشوائية لكل صف</td><td class="c">0</td><td class="c">0</td><td>لا ربط، ويصلح لملف وحيد</td></tr></tbody></table></div>
+<p>وآخر أربع خانات أسوأ في الاتجاهين: يخطئ الربط، ولا يخفي الشخص. وحدها تترك 56.5% من المستفيدين بلا شريك في الخانات الأربع، ومع المدينة 81.0%، ومع الحي 98.2% <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيل 5، الجدول 2</a>)</span>. إظهارها على شاشة موظف يتحقق من شخص أمامه استخدام سليم، وهو من أمثلة داما على الإخفاء الديناميكي الذي لا يغيّر الأصل <span class="ref">(<a class="ref-a" href="#r-dmbok">داما الدولية، 2024</a>، القسم 7·1.3.9، ص 219)</span>. ووضعها في ملف يُشارك أمر آخر.</p>
+
+<h2 class="h2">4. مفتاح لكل جهة</h2>
+<p>لو أعطيت جهة البحث وجهة التخطيط ملفين بالمفتاح نفسه، لاستطاعتا أن تضما ملفيهما وتبنيا صورة أوسع عن كل شخص، دون أن تعرفا اسمًا واحدًا. بالمفتاح نفسه يشترك الملفان في 6000 رمز، وبمفتاح لكل جهة في صفر <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيل 5، الجدول 3</a>)</span>. لكن المفتاح يمنع الربط بالرمز وحده. إن بقي في الملفين تاريخ الميلاد والجنس والحي أمكن ربطهما بها، كما في <a href="/library/pdp/reidentification/">الصفحة التالية</a>. وربط مجموعتي بيانات شخصية من مصدرين مختلفين من الحالات التي توجب اللائحة لها تقويم أثر مكتوبًا <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 25، الفقرة 1(ب))</span>، ومعالجة البيانات الحساسة وحدها توجبه أيضًا <span class="ref">(<a class="ref-a" href="#r-regs">اللائحة التنفيذية للنظام</a>، المادة 25، الفقرة 1(أ))</span>.</p>
+
+<h2 class="h2">5. عمود قليل القيم لا تخفيه أي تجزئة</h2>
+<p>أحيانًا يُجزّأ الحي أو رمز الخدمة «احتياطًا». للحي أربعون قيمة، وقائمة المراكز المنشورة فيها عشرون حيًا، فكشفت حي 2775 مستفيدًا من 6000. ورمز الخدمة ثماني قيم في دليل منشور، فانكشفت الزيارات الـ11288 كلها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيل 5، الجدول 4</a>)</span>. هنا يصير الهجوم قائمة قصيرة لا حسابًا. مثل هذا العمود يُحذف أو يُعمَّم، ولا يُجزّأ. وحتى مع المفتاح يبقى تكرار كل رمز ظاهرًا، فيدل الرمز الأكثر تكرارًا على الخدمة الأكثر طلبًا.</p>
+
+<h2 class="h2">6. النص الحر بعد حذف الأعمدة</h2>
+<p>بعد حذف أعمدة المعرّفات من كل الجداول تبقى الملاحظات كما كتبها الموظفون. حجبنا فيها كل عنوان بريد وكل رقم من تسع خانات فأكثر، بعد توحيد الأرقام كما في <a href="/library/pdp/">الصفحة الأولى</a> <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/06_mask.sql">ملف الإخفاء</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/06_mask.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE FUNCTION pdp.redact(t text) RETURNS text LANGUAGE sql IMMUTABLE AS $$</span><span class="ln">SELECT regexp_replace(regexp_replace(pdp.norm(t),'[A-Za-z0-9._]+@[A-Za-z0-9.-]+\.[a-z]+','[<bdi>بريد</bdi>]','g'),'\+?[0-9]{9,}','[<bdi>رقم</bdi>]','g') $$;</span></code></pre></figure>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>ما في الملاحظات</th><th class="c">قبل الحجب</th><th class="c">بعده</th></tr></thead><tbody>
+<tr><td>أرقام هوية</td><td class="c">291</td><td class="c">0</td></tr>
+<tr><td>هواتف</td><td class="c">545</td><td class="c">0</td></tr>
+<tr><td>بريد</td><td class="c">181</td><td class="c">0</td></tr>
+<tr><td>أسماء أشخاص</td><td class="c">237</td><td class="c"><b>237</b></td></tr>
+<tr><td>أرقام مرجعية لا تخص أحدًا</td><td class="c">925</td><td class="c">0</td></tr></tbody></table></div>
+<p>توسيع النمط التقط الأرقام الناقصة التي فاتت الصفحة الأولى، وثمنه ضياع الأرقام المرجعية كلها <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيل 5، الجدول 5</a>)</span>. والأصفار في العمود الأخير لأن الملاحظات المولّدة لا تحوي إلا صيغًا نعرفها. جرّبنا سبع صيغ أخرى، منها رمز الدولة والأرقام الفارسية والآيبان، فحُجبت، وبقي رقم مكتوب بالكلمات كما هو <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيل 5، الجدول 6</a>)</span>. وبقيت الأسماء كاملة: «ولي الأمر منى ماجد المداري يتابع الطلب. رقمه الجديد [رقم]». لذلك لا تخرج الملاحظات من جهتك محجوبة بالأنماط وحدها. القرار الأسلم ألا تُشارك أصلًا، وأن يُستخرج منها ما يحتاجه الباحث، كنوع الطلب، في عمود مستقل <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/sql/06_mask.sql">ملف الإخفاء</a>)</span>.</p>
+
+<h2 class="h2">أي طريقة لأي غرض؟</h2>
+<p>هذا الجدول يجمع ما قيس في الصفحة مع توصيات نقترحها، وليس قاعدة عامة <span class="ref">(<a class="ref-a" href="/library/pdp/files/lab/results/5_mask.txt">التشغيلان 5 و6</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الغرض</th><th>الطريقة</th><th>ما يبقى عليك</th></tr></thead><tbody>
+<tr><td>موظف يتحقق من شخص أمامه</td><td>آخر أربع خانات على الشاشة</td><td>الأصل في قاعدة البيانات بصلاحياته</td></tr>
+<tr><td>بيئة اختبار</td><td>بيانات مولّدة، أو قيم عشوائية</td><td>لا تنسخ الملاحظات الحرة</td></tr>
+<tr><td>تحليل داخلي يربط الجداول</td><td>HMAC بمفتاح في خزنة</td><td>الناتج بيانات شخصية مرمّزة</td></tr>
+<tr><td>مشاركة مع جهتين</td><td>HMAC بمفتاح لكل جهة</td><td>اتفاقية مشاركة، وتقويم أثر</td></tr>
+<tr><td>نشر أو مشاركة واسعة</td><td>لا يكفي الترميز</td><td>اختبار إعادة التعرف في الصفحة التالية</td></tr></tbody></table></div>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل في ملفاتك تجزئة بلا مفتاح لرقم هوية أو هاتف؟</li>
+<li>هل المفتاح خارج قاعدة البيانات والشيفرة، وله مالك وتاريخ تغيير؟</li>
+<li>هل تستخدم كل جهة رموزًا مختلفة؟</li>
+<li>هل تعرف ما بقي في النص الحر بعد الحجب؟</li>
+<li>هل تصف الناتج في وثائقك ترميزًا، لا إخفاءً للهوية؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-regs">المملكة العربية السعودية. اللائحة التنفيذية لنظام حماية البيانات الشخصية. قُرئت في الملف نفسه، وفي نسخة قانونية. <a href="https://qadha.org.sa/files/shares/%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%D9%87%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-hash">الهيئة الإسبانية لحماية البيانات والمشرف الأوروبي على حماية البيانات (أكتوبر 2019). <i lang="en" dir="ltr">Introduction to the hash function as a personal data pseudonymisation technique</i>. <a href="https://edps.europa.eu/sites/edp/files/publication/19-10-30_aepd-edps_paper_hash_final_en.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-pgcrypto">PostgreSQL. <i lang="en" dir="ltr">PostgreSQL 16 Documentation, F.28 pgcrypto</i> <a href="https://www.postgresql.org/docs/16/pgcrypto.html" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-dmbok">داما الدولية (2024). <i lang="en" dir="ltr">DAMA-DMBOK: Data Management Body of Knowledge</i>، الطبعة الثانية المنقحة. Technics Publications.</li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/pdp/">معمل التصنيف وحماية البيانات الشخصية: 3 من 4</a><a class="btn-start" href="/library/pdp/reidentification/">التالي: اختبار إعادة التعرف: هاجم ملفك قبل أن ترسله</a></nav><p class="prev-st"><a class="btn-prev" href="/library/pdp/classification/">السابق: التصنيف والوصول: من مستوى الأثر إلى صلاحية تُرفض</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

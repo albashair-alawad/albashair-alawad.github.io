@@ -1,0 +1,38 @@
+الجدول 1. الجرد
+      tbl      | columns | rows  
+---------------+---------+-------
+ beneficiary   |      12 |  6000
+ facility      |       5 |    20
+ legacy_export |       8 |  2000
+ service       |       3 |     8
+ staff         |       5 |    60
+ ticket        |       5 |  3000
+ visit         |       7 | 11288
+
+الجدول 2. أعمدة كل قيمها من عشر خانات، ونسبة ما يجتاز خانة التحقق
+      tbl      |     col     |   n   | ten_digits_pct | check_digit_pct 
+---------------+-------------+-------+----------------+-----------------
+ legacy_export | f1          |  2000 |          100.0 |           100.0
+ beneficiary   | nid         |  6000 |          100.0 |           100.0
+ facility      | switchboard |    20 |          100.0 |            15.0
+ beneficiary   | mobile      |  6000 |          100.0 |            10.1
+ visit         | visit_no    | 11288 |          100.0 |             9.6
+ legacy_export | f6          |  2000 |          100.0 |             9.5
+
+الجدول 3. الكاشفان مقابل المعرّفات المباشرة الفعلية
+ detector  | flagged | correct | actual |                                                false_alarms                                                |                             missed                              
+-----------+---------+---------+--------+------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------
+ 1 الاسم‎   ‎‎|‎      11 ‎|‎       7 ‎|‎     11 ‎|‎ beneficiary.birth_date facility.facility_name facility.info_mail service.service_name                      ‎|‎ legacy_export.f1 legacy_export.f2 legacy_export.f5 ticket.notes
+ 2 المحتوى ‎|‎      12 ‎|‎      10 ‎|‎     11 ‎|‎ facility.switchboard facility.info_mail                                                                    ‎|‎ ticket.notes
+ 3 أيهما‎   ‎‎|‎      15 ‎|‎      10 ‎|‎     11 ‎|‎ beneficiary.birth_date facility.facility_name facility.switchboard facility.info_mail service.service_name ‎|‎ ticket.notes
+
+الجدول 4. أدوار الأعمدة
+      role       | columns 
+-----------------+---------
+ شخصية بالارتباط ‎|‎      11
+ معرّف مباشر‎      ‎‎|‎      11
+ معرّف غير مباشر‎  ‎‎|‎       9
+ ليست شخصية‎      ‎‎|‎       8
+ مفتاح داخلي‎     ‎‎|‎       5
+ بيانات حساسة‎    ‎‎|‎       1
+

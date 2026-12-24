@@ -1,0 +1,21 @@
+facility_id,facility_name,district,switchboard,info_mail
+F01,مركز ألف-01,ألف-01,0009780113,info01@example.com
+F02,مركز ألف-03,ألف-03,0009867516,info02@example.com
+F03,مركز ألف-05,ألف-05,0009661059,info03@example.com
+F04,مركز ألف-07,ألف-07,0009881964,info04@example.com
+F05,مركز ألف-09,ألف-09,0009044874,info05@example.com
+F06,مركز ألف-11,ألف-11,0009978155,info06@example.com
+F07,مركز ألف-13,ألف-13,0009892470,info07@example.com
+F08,مركز ألف-15,ألف-15,0009073586,info08@example.com
+F09,مركز ألف-17,ألف-17,0009377477,info09@example.com
+F10,مركز باء-01,باء-01,0009571230,info10@example.com
+F11,مركز باء-03,باء-03,0009236853,info11@example.com
+F12,مركز باء-05,باء-05,0009412210,info12@example.com
+F13,مركز باء-07,باء-07,0009091772,info13@example.com
+F14,مركز باء-09,باء-09,0009313739,info14@example.com
+F15,مركز باء-11,باء-11,0009589076,info15@example.com
+F16,مركز باء-13,باء-13,0009069286,info16@example.com
+F17,مركز جيم-02,جيم-02,0009342383,info17@example.com
+F18,مركز جيم-04,جيم-04,0009873157,info18@example.com
+F19,مركز جيم-06,جيم-06,0009178280,info19@example.com
+F20,مركز جيم-08,جيم-08,0009289159,info20@example.com
