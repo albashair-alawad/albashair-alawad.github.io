@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القواعد: ما تقيسه الدرجة وما لا تقيسه · معمل جودة البيانات | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="كتابة قواعد جودة البيانات (Data Quality Rules) في جدول وتشغيلها بلغة SQL، وقياسها على الحقيقة: الصحة مقابل الدقة، والإنذار الخاطئ، ومتوسط الدرجات المضلل، وعيّنة لقياس الدقة، ومطابقة النتائج مع أداة Great Expectations.">
+<link rel="canonical" href="https://albashairalawad.com/library/dq/rules/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="القواعد: ما تقيسه الدرجة وما لا تقيسه · معمل جودة البيانات | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="كتابة قواعد جودة البيانات (Data Quality Rules) في جدول وتشغيلها بلغة SQL، وقياسها على الحقيقة: الصحة مقابل الدقة، والإنذار الخاطئ، ومتوسط الدرجات المضلل، وعيّنة لقياس الدقة، ومطابقة النتائج مع أداة Great Expectations.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/dq/rules/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "القواعد: ما تقيسه الدرجة وما لا تقيسه", "description": "كتابة قواعد جودة البيانات (Data Quality Rules) في جدول وتشغيلها بلغة SQL، وقياسها على الحقيقة: الصحة مقابل الدقة، والإنذار الخاطئ، ومتوسط الدرجات المضلل، وعيّنة لقياس الدقة، ومطابقة النتائج مع أداة Great Expectations.", "url": "https://albashairalawad.com/library/dq/rules/", "inLanguage": "ar", "position": 2, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل جودة البيانات", "item": "https://albashairalawad.com/library/dq/"}, {"@type": "ListItem", "position": 5, "name": "القواعد: ما تقيسه الدرجة وما لا تقيسه", "item": "https://albashairalawad.com/library/dq/rules/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل جودة البيانات</p>
+  <p class="sec-sub">الجزء العملي من جودة البيانات: تنميط، وقواعد تُقاس، ومراقبة تكشف السبب، وتصحيح يمنع التكرار، على بيانات يمكنك تنزيلها واستعلامات يمكنك تشغيلها.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ج</div><div><b>معمل جودة البيانات</b><span>من فحص الأعمدة إلى منع العيب</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/dq/"><i aria-hidden="true" style="background:var(--dq)"></i>التنميط<small>1</small></a><a href="/library/dq/rules/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--dq)"></i>القواعد والقياس<small>2</small></a><a href="/library/dq/monitoring/"><i aria-hidden="true" style="background:var(--dq)"></i>المراقبة والسبب الجذري<small>3</small></a><a href="/library/dq/fix/"><i aria-hidden="true" style="background:var(--dq)"></i>المعالجة والمنع<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/dq/files/dq-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/dq/files/dq-register.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>سجل القواعد والمشكلات (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#dq"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال جودة البيانات</a><a href="/library/mdm/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل البيانات الرئيسية</a><a href="/library/stats/quality-control/"><i aria-hidden="true" style="background:var(--ink-3)"></i>محطة ضبط الجودة الإحصائي</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">القواعد: ما تقيسه الدرجة وما لا تقيسه</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="dq"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/dq/">معمل جودة البيانات</a> › القواعد والقياس</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">2</div><div><h1>القواعد: ما تقيسه الدرجة وما لا تقيسه</h1><p>إحدى عشرة قاعدة في جدول واحد، ومحرك صغير يقرؤه ويشغّلها. ثم نقارن حكمها بالحقيقة المعروفة: أي قاعدة تكذب، وأي خطأ يمر من تحتها كلها.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>كتابة القاعدة صفًا له مالك ونطاق وعتبة، وتشغيلها من الجدول.</li>
+<li>كشف قاعدة سليمة في ظاهرها وثلث إنذاراتها خاطئ.</li>
+<li>قياس الدقة بعيّنة، لأن قواعد الصيغة لا تقيسها.</li></ul></div>
+
+<h2 class="h2">1. القاعدة صف، لا سطر داخل استعلام</h2>
+<p>تحدد الضوابط الوطنية ما يجب أن تحمله كل قاعدة: صاحبها، ووصف الأعمال، وبُعد الجودة، والسمات التي تفحصها، وطريقة حساب درجتها، ومستوى التصعيد الذي يطلق التنبيه <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DQ.2.1)</span>. هذه أعمدة جدول، فاجعلها جدولًا. المالك في جدولنا هو إدارة الأعمال، والمواصفة تسمّي صاحب القاعدة محلل جودة البيانات الذي وضعها، فأضف اسمه في جهتك. وأضفنا عمودين يحتاجهما التشغيل: النطاق، أي السجلات التي تنطبق عليها القاعدة، ودرجة الخطورة.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/03_rules.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE TABLE dq.rule(rule_id text PRIMARY KEY, title text, dimension text, col text, scope text, pass text,</span><span class="ln">  owner text, threshold numeric, severity text);</span><span class="ln">INSERT INTO dq.rule VALUES</span><span class="ln">('R01','<bdi>السجل التجاري مذكور</bdi>','<bdi>الاكتمال</bdi>','cr_no',$$src IN ('CRM','FIN')$$,$$NULLIF(cr_no,'') IS NOT NULL$$,'<bdi>إدارة الموردين</bdi>',90,'<bdi>تحذير</bdi>'),</span><span class="ln">('R02','<bdi>السجل التجاري المذكور ليس قيمة وهمية</bdi>','<bdi>الصلاحية</bdi>','cr_no',$$NULLIF(cr_no,'') IS NOT NULL$$,$$NOT EXISTS (SELECT FROM dq.placeholder p WHERE p.col='cr_no' AND p.val=cr_no)$$,'<bdi>إدارة الموردين</bdi>',100,'<bdi>إيقاف</bdi>'),</span><span class="ln">('R03','<bdi>صيغة السجل التجاري غير الوهمي</bdi>','<bdi>الصلاحية</bdi>','cr_no',$$NULLIF(cr_no,'') IS NOT NULL AND cr_no NOT IN (SELECT val FROM dq.placeholder WHERE col='cr_no')$$,$$cr_no ~ '^9900[0-9]{6}$'$$,'<bdi>إدارة الموردين</bdi>',100,'<bdi>إيقاف</bdi>'),</span><span class="ln">('R04','<bdi>صيغة الرقم الضريبي</bdi>','<bdi>الصلاحية</bdi>','vat_no',$$NULLIF(vat_no,'') IS NOT NULL$$,$$vat_no ~ '^3[0-9]{13}3$' AND NOT EXISTS (SELECT FROM dq.placeholder p WHERE p.col='vat_no' AND p.val=vat_no)$$,'<bdi>المالية</bdi>',98,'<bdi>عزل</bdi>'),</span></code></pre></figure>
+<p>والمحرك يقرأ كل صف وينفذه، ويحفظ عدد ما فُحص وعدد ما نجح، ويحفظ السجل المخالف نفسه مع قيمته، لأن الدرجة وحدها لا تقول لأحد ماذا يصلح <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/sql/04_run.sql">ملف المحرك</a>)</span>:</p>
+<figure class="code"><figcaption><span dir="ltr">sql/04_run.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">FOR r IN SELECT * FROM dq.rule ORDER BY rule_id LOOP</span><span class="ln">  EXECUTE format('INSERT INTO dq.result SELECT %L, %L, src, count(*), count(*) FILTER (WHERE %s) FROM dq.supplier s WHERE %s GROUP BY src',</span><span class="ln">                 p_run, r.rule_id, r.pass, r.scope);</span><span class="ln">  EXECUTE format('INSERT INTO dq.violation SELECT %L, %L, src, src_key, %I FROM dq.supplier s WHERE (%s) AND NOT (%s)',</span><span class="ln">                 p_run, r.rule_id, r.col, r.scope, r.pass);</span><span class="ln">END LOOP;</span></code></pre></figure>
+
+<h2 class="h2">2. نتيجة التشغيل الأول</h2>
+<p>الدرجة هي عدد السجلات الناجحة مقسومًا على عدد المفحوصة، وهي الطريقة نفسها التي يحسب بها المؤشر الوطني جودة بيانات الجهة على قناة التكامل، ثم يجمعها بأوزان للحقول والقواعد <span class="ref">(<a class="ref-a" href="#r-ndi">المؤشر الوطني للبيانات، الإصدار 1.1</a>، المعيار DQ.OE.01)</span>. في التشغيل الأول بلغت قاعدتان من إحدى عشرة عتبتيهما <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/2_scorecard.txt">التشغيل 2</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الرمز</th><th>القاعدة</th><th>البُعد</th><th class="c">فُحص</th><th class="c">خالف</th><th class="c">الدرجة</th><th class="c">العتبة</th></tr></thead><tbody>
+<tr><td><code>R01</code></td><td>السجل التجاري مذكور</td><td>الاكتمال</td><td class="c">597</td><td class="c">104</td><td class="c">82.6%</td><td class="c">90%</td></tr>
+<tr><td><code>R02</code></td><td>السجل التجاري المذكور ليس قيمة وهمية</td><td>الصلاحية</td><td class="c">735</td><td class="c">56</td><td class="c">92.4%</td><td class="c">100%</td></tr>
+<tr><td><code>R03</code></td><td>صيغة السجل التجاري غير الوهمي</td><td>الصلاحية</td><td class="c">679</td><td class="c">0</td><td class="c"><b>100%</b></td><td class="c">100%</td></tr>
+<tr><td><code>R04</code></td><td>صيغة الرقم الضريبي</td><td>الصلاحية</td><td class="c">625</td><td class="c">27</td><td class="c">95.7%</td><td class="c">98%</td></tr>
+<tr><td><code>R05</code></td><td>الآيبان مذكور</td><td>الاكتمال</td><td class="c">514</td><td class="c">29</td><td class="c">94.4%</td><td class="c">95%</td></tr>
+<tr><td><code>R06</code></td><td>صيغة الرمز البريدي</td><td>الصلاحية</td><td class="c">756</td><td class="c">0</td><td class="c"><b>100%</b></td><td class="c">99%</td></tr>
+<tr><td><code>R07</code></td><td>الهاتف مذكور</td><td>الاكتمال</td><td class="c">839</td><td class="c">86</td><td class="c">89.7%</td><td class="c">95%</td></tr>
+<tr><td><code>R08</code></td><td>السجل التجاري لا يتكرر داخل النظام</td><td>الانفراد</td><td class="c">679</td><td class="c">54</td><td class="c">92.0%</td><td class="c">99%</td></tr>
+<tr><td><code>R09</code></td><td>الرقم الضريبي لا يتكرر داخل النظام</td><td>الانفراد</td><td class="c">598</td><td class="c">66</td><td class="c">89.0%</td><td class="c">99%</td></tr>
+<tr><td><code>R10</code></td><td>بيانات التواصل تُحقق منها خلال سنة</td><td>الجدة</td><td class="c">839</td><td class="c">508</td><td class="c">39.5%</td><td class="c">80%</td></tr>
+<tr><td><code>R11</code></td><td>الآيبان واحد في النظامين لمن اتفق سجلهما التجاري</td><td>الاتساق</td><td class="c">97</td><td class="c">2</td><td class="c">97.9%</td><td class="c">100%</td></tr></tbody></table></div>
+<p>عمود «فُحص» يختلف بين القواعد لأن لكل قاعدة نطاقًا. قاعدة الصيغة لا تفحص الفارغ، وإلا حُسب العيب مرتين: مرة ناقصًا ومرة خاطئ الصيغة. والعتبات هنا اختيار لهذا المعمل، ويحددها في جهتك من يستخدم البيانات. ومن المتوقع ألا تصيب القواعد كلها من المحاولة الأولى <span class="ref">(<a class="ref-a" href="#r-plan">دليل خطة عمل الجودة البريطاني، 2025</a>، الخطوة 2)</span>.</p>
+
+<h2 class="h2">3. متوسط الدرجات لا يجيب عن سؤال</h2>
+<p>متوسط الدرجات الإحدى عشرة 88.5%. الرقم صحيح حسابيًا ولا يقول لأحد ماذا يفعل. أما جودة البيانات فمعناها الملاءمة للغرض <span class="ref">(<a class="ref-a" href="#r-gov">إطار جودة البيانات الحكومي البريطاني، 2020</a>)</span>، والغرض هنا الصرف: كم ريالًا من المستحقات يخص موردين اجتازت سجلاتهم القواعد الأربع التي تمس الدفع، وهي <code>R01</code> و<code>R04</code> و<code>R08</code> و<code>R11</code>؟ الجواب 59.8% من 66.04 مليون، أي أن 26.6 مليونًا تنتظر المراجعة <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/4_fitness.txt">التشغيل 4</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/06_fitness.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">WITH open AS (SELECT fin_key, sum(open_amount) AS amount FROM dq.invoice GROUP BY 1),</span><span class="ln">     bad  AS (SELECT DISTINCT src_key FROM dq.violation WHERE run_at='2026-12-15 06:00+03' AND src='FIN' AND rule_id IN ('R04','R08','R11')),</span><span class="ln">     nocr AS (SELECT src_key FROM dq.supplier WHERE src='FIN' AND NULLIF(cr_no,'') IS NULL)</span></code></pre></figure>
+<p>القواعد نفسها والبيانات نفسها، والرقم الثاني يحدد مبلغًا وموردين يمكن العمل عليهم. اعرضه على الإدارة، واحتفظ بالدرجة لمن يصلح. والغاية من الإبلاغ أن يعرف من يقرر بالبيانات إلى أي حد يعتمد عليها <span class="ref">(<a class="ref-a" href="#r-plan">دليل خطة عمل الجودة البريطاني، 2025</a>، الخطوة 6)</span>.</p>
+
+<h2 class="h2">4. سليم الصيغة وخاطئ القيمة</h2>
+<p>الصلاحية أن تكون القيمة في النطاق والصيغة المتوقعين، والدقة أن تطابق الواقع <span class="ref">(<a class="ref-a" href="#r-gov">إطار جودة البيانات الحكومي البريطاني، 2020</a>)</span>. وهذا الفرق بالأرقام، بمقارنة القيم سليمة الصيغة بالحقيقة المعروفة في المعمل <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/3_rules_vs_truth.txt">التشغيل 3</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الحقل</th><th class="c">قيم سليمة الصيغة</th><th class="c">منها خاطئ</th><th class="c">الدقة</th></tr></thead><tbody>
+<tr><td>الهاتف</td><td class="c">753</td><td class="c"><b>88</b></td><td class="c">88.3%</td></tr>
+<tr><td>الرمز البريدي</td><td class="c">756</td><td class="c"><b>76</b></td><td class="c">89.9%</td></tr>
+<tr><td>الآيبان</td><td class="c">485</td><td class="c">8</td><td class="c">98.4%</td></tr>
+<tr><td>السجل التجاري</td><td class="c">679</td><td class="c">1</td><td class="c">99.9%</td></tr>
+<tr><td>الرقم الضريبي</td><td class="c">598</td><td class="c">0</td><td class="c">100%</td></tr></tbody></table></div>
+<p>قاعدة الرمز البريدي نجحت بنسبة 100% وتحتها 76 رمزًا خاطئًا، كلها أرقام صحيحة الشكل لعناوين تركتها المنشآت. والآيبانات الخاطئة ثمانية، والتقطت قاعدة الاتساق <code>R11</code> اثنين فقط، لأنها لا تعمل إلا حين يكون للمورد سجل في النظامين وسجله التجاري مذكور فيهما <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/3_rules_vs_truth.txt">التشغيلان 2 و3</a>)</span>. وفي الآيبان الفعلي يكشف رقم التحقق معظم أخطاء الكتابة، أما آيبانات المعمل فرقم التحقق فيها 00 عمدًا حتى لا تكون صالحة، فلا تُختبر به.</p>
+
+<h2 class="h2">5. لا تُقاس الدقة من داخل البيانات</h2>
+<p>في جهتك لا يوجد عمود اسمه الحقيقة. تحتاج إلى مصدر مرجعي تطابقه، فإن لم يوجد فاسحب عيّنة عشوائية يتصل موظف بأصحابها، ثم احسب النسبة وفترة الثقة. سحبنا 150 هاتفًا من 753 وقارناها بالحقيقة، كأننا اتصلنا: الصحيح 128، أي 85.3%، وفترة الثقة 95% بين 78.8% و90.1%، والنسبة الفعلية في الكل 88.3% وقعت داخلها <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/5_sample.txt">التشغيل 5</a>)</span>. وحُسبت الفترة بطريقة ويلسون التي يوصي بها دليل نيست للنسب، ومن مزاياها أن حدها الأدنى لا ينزل تحت الصفر <span class="ref">(<a class="ref-a" href="#r-nistw">نيست/سيماتك، فترات الثقة للنسبة</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/07_sample.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">WITH frame AS (SELECT src, src_key, phone, t_phone FROM dq.checked WHERE phone ~ '^0110[0-9]{6}$'),</span><span class="ln">     pick  AS (SELECT * FROM frame ORDER BY md5(src||src_key||'2026-12') LIMIT 150),</span><span class="ln">     s     AS (SELECT count(*)::numeric AS n, count(*) FILTER (WHERE phone=t_phone)::numeric AS ok, 1.96 AS z FROM pick)</span></code></pre></figure>
+<p>عيّنة من 150 سجلًا أعطت جوابًا لا تعطيه القواعد. والترتيب ببصمة المفتاح يجعل السحب قابلًا للإعادة ولا يترك لأحد أن يختار السجلات. واختيار حجم العيّنة مشروح في <a href="/library/stats/sampling/">محطة المعاينة</a> <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/sql/07_sample.sql">ملف العيّنة</a>)</span>.</p>
+
+<h2 class="h2">6. قاعدة تُنذر كذبًا</h2>
+<p>القاعدة <code>R09</code> تقول إن الرقم الضريبي لا يتكرر داخل النظام، وتبدو بديهية. من 66 إنذارًا أطلقتها كان 21 خاطئًا: منشآت مختلفة في مجموعة ضريبية واحدة تشترك في الرقم نظامًا. أما قاعدة السجل التجاري <code>R08</code> فكانت إنذاراتها الـ54 صحيحة كلها <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/3_rules_vs_truth.txt">التشغيل 3</a>)</span>. وقد عرضنا أساس المجموعة الضريبية في <a href="/library/mdm/">معمل البيانات الرئيسية</a>.</p>
+<p>إنذار خاطئ في كل ثلاثة يعلّم الفريق أن يتجاهل القاعدة. وتعريف القواعد كلها صحيحة من المرة الأولى غير متوقع أصلًا <span class="ref">(<a class="ref-a" href="#r-plan">دليل خطة عمل الجودة البريطاني، 2025</a>، الخطوة 2)</span>. ونقترح قبل تعميم أي قاعدة أن تراجع عشرين من إنذاراتها يدويًا مع صاحب البيانات، وتعدّل النطاق حتى يختفي النمط الخاطئ. التعديل ونتيجته في <a href="/library/dq/fix/">صفحة المعالجة</a>.</p>
+<p>والقاعدتان معًا التقطتا 68 من 100 سجل مكرر فعلًا. الباقي 32 سجلًا كلها في <code>CRM</code>، منها 26 يجمعها الهاتف. لكن قاعدة انفراد على الهاتف هناك تعطي 15 إنذارًا خاطئًا من 63، فالأنسب لهذه الحالات <a href="/library/mdm/">مطابقة تجمع أكثر من حقل</a> <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/3_rules_vs_truth.txt">التشغيل 3</a>)</span>.</p>
+
+<h2 class="h2">7. العمود الخطأ يعطي نتيجة أجمل</h2>
+<p>قاعدة الجدة <code>R10</code> على عمود «آخر تحقق» تعطي نظام المستفيدين 34.5%. ولو كُتبت على عمود «آخر تعديل» لأعطته 72.6%، بفضل المهمة الدفعية التي ظهرت في التنميط. والعمود الأول هو الذي يقيس شيئًا: الهواتف التي تُحقق منها خلال سنة صحيحة بنسبة 98.7%، والأقدم 81.2% <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/3_rules_vs_truth.txt">التشغيل 3</a>)</span>. هذا اختبار يصلح لأي قاعدة: هل السجلات التي ترسب فيها أسوأ فعلًا من التي تنجح؟</p>
+
+<h2 class="h2">8. هل نحتاج أداة؟</h2>
+<p>كتبنا سبعًا من القواعد نفسها في <bdi>Great Expectations 1.25</bdi>، وهي مكتبة مفتوحة المصدر، وشغّلناها على الملف نفسه. تطابقت الأعداد السبعة مع محرك <bdi>SQL</bdi> عددًا بعدد <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/12_great_expectations.txt">التشغيل 12</a>)</span>. والعتبة فيها معامل اسمه <code>mostly</code>، ينجح به التوقع إذا بلغت نسبة الصفوف الناجحة حدًا تحدده <span class="ref">(<a class="ref-a" href="#r-gx">وثائق Great Expectations</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">gx_check.py</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CHECKS=[("R01",erp,E.ExpectColumnValuesToNotBeNull(column="cr_no",mostly=.90)),</span><span class="ln"> ("R02",df,E.ExpectColumnValuesToNotBeInSet(column="cr_no",value_set=FAKE)),</span><span class="ln"> ("R04",df,E.ExpectColumnValuesToMatchRegex(column="vat_no",regex=r"^3(?!00000000000003$)\d{13}3$",mostly=.98)),</span></code></pre></figure>
+<p>الأداة لا تكتب القاعدة بدلًا منك. ما تضيفه هو ما بعد الحساب: توثيق، وسجل نتائج، وتكامل مع خطوط التحميل. ابدأ بالجدول، وفكرة كتابة القواعد اختبارات وحدة للبيانات، تُشغَّل مع كل تحميل، هي أساس هذه الأدوات <span class="ref">(<a class="ref-a" href="#r-deequ">شيلتر وآخرون، 2018</a>، القسم 3.1)</span>. فإن احتجت إلى أداة نقلت القواعد إليها، ومعك أعداد تقارن بها.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل لكل قاعدة مالك ونطاق وعتبة وخطورة في جدول واحد؟</li>
+<li>هل تُحفظ السجلات المخالفة نفسها، لا عددها فقط؟</li>
+<li>هل راجعت يدويًا عيّنة من إنذارات كل قاعدة قبل تعميمها؟</li>
+<li>هل تعرف أي حقولك سليم الصيغة ولم تُقس دقته قط؟</li>
+<li>هل تعرض على الإدارة أثر العيب في عملها، لا متوسط الدرجات؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال جودة البيانات. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-ndi">سدايا. وثيقة المؤشر الوطني للبيانات «نضيء»، الإصدار 1.1، معايير قبول مجال جودة البيانات. الرابط الرسمي يعرض الآن الإصدار 2.0. <a href="https://sdaia.gov.sa/ar/Research/Documents/National-Data-Index_v1.0_AR.PDF" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-plan">الخدمة الرقمية الحكومية، المملكة المتحدة (2025). <i lang="en" dir="ltr">Implementing a data quality action plan</i>. GOV.UK، نُشر 11 نوفمبر 2025، وحُدّث 16 أبريل 2026. <a href="https://www.gov.uk/government/publications/implementing-a-data-quality-action-plan/data-quality-action-plan-implementation-guide" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-gov">مركز جودة البيانات الحكومي، المملكة المتحدة (3 ديسمبر 2020). <i lang="en" dir="ltr">The Government Data Quality Framework</i>. GOV.UK. <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-nistw">المعهد الوطني للمعايير والتقنية (نيست/سيماتك). <i lang="en" dir="ltr">e-Handbook of Statistical Methods, 7.2.4.1 Confidence intervals</i> <a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-gx">غريت إكسبكتيشنز. <i lang="en" dir="ltr">GX Core: Create an Expectation</i> <a href="https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation/" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-deequ">شيلتر، سباستيان، وآخرون (2018). <i lang="en" dir="ltr">Automating Large-Scale Data Quality Verification</i>. Proceedings of the VLDB Endowment، المجلد 11. <a href="https://www.vldb.org/pvldb/vol11/p1781-schelter.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/dq/">معمل جودة البيانات: 2 من 4</a><a class="btn-start" href="/library/dq/monitoring/">التالي: المراقبة والسبب الجذري: حين يرتفع المؤشر لأن البيانات ساءت</a></nav><p class="prev-st"><a class="btn-prev" href="/library/dq/">السابق: التنميط: ماذا في الأعمدة قبل أن تكتب قاعدة</a></p><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>

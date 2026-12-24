@@ -1,0 +1,50 @@
+1. لو طُبقت البوابة على الأسابيع السبعة بعد 6 سبتمبر
+ verdict |  n   | pct  
+---------+------+------
+ مرور‎    ‎‎|‎ 1556 ‎|‎ 74.0
+ ملاحظة‎  ‎‎|‎  332 ‎|‎ 15.8
+ عزل‎     ‎‎|‎  214 ‎|‎ 10.2
+(3 rows)
+
+2. حد الدفعة: الأيام التي تتجاوز نسبة العزل فيها 5%
+   month    | days | stopped 
+------------+------+---------
+ 2026-05-01 |    1 |       0
+ 2026-06-01 |   22 |       1
+ 2026-07-01 |   22 |       0
+ 2026-08-01 |   22 |       4
+ 2026-09-01 |   22 |      19
+ 2026-10-01 |   21 |      15
+ 2026-11-01 |   20 |       0
+(7 rows)
+
+2-ب. كم إنذارًا يوميًا قبل التغيير، ومتى أوقفت البوابة أول دفعة بعده؟
+ days_before | stopped_before | first_stop_after | days_while_open | stopped_while_open 
+-------------+----------------+------------------+-----------------+--------------------
+          70 |              5 | 2026-09-06       |              35 |                 34
+(1 row)
+
+2-ج. ما الذي كان قيد «رقم أو سبب» سيرفضه بعد 25 أكتوبر، حسب القناة؟
+ channel | requests | blank_without_reason 
+---------+----------+----------------------
+ counter |      635 |                    0
+ file    |      265 |                   46
+ web     |      634 |                  124
+(3 rows)
+
+3. قيد في الجدول نفسه: يمنع الجديد ولا يفشل بسبب القديم
+3-أ رقم وهمي
+psql:sql/11_gate.sql:24: ERROR:  new row for relation "registration" violates check constraint "cr_real"
+3-ب فراغ بلا سبب
+psql:sql/11_gate.sql:26: ERROR:  new row for relation "registration" violates check constraint "cr_or_reason"
+3-ج فراغ بسبب مكتوب
+3-د فراغان من نوع NULL: القيد يمررهما
+3-هـ سد الثغرة
+psql:sql/11_gate.sql:34: ERROR:  null value in column "cr_no" of relation "registration" violates not-null constraint
+3-و محاولة اعتماد القيد على القديم قبل تنظيفه
+psql:sql/11_gate.sql:36: ERROR:  check constraint "cr_real" of relation "registration" is violated by some row
+ request_id | no_cr_reason 
+------------+--------------
+ T3         ‎|‎ وثيقة عمل حر
+(1 row)
+

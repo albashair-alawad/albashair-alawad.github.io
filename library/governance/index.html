@@ -2850,6 +2850,7 @@ const NAV=[
  {h:"طبّق واختبر"},
  {r:"mdmskills",t:"مهارات البيانات الرئيسية ونضيء",c:"var(--rmd)"},
  {u:"../mdm/",t:"معمل البيانات الرئيسية",c:"var(--rmd)",k:"جديد"},
+ {u:"../dq/",t:"معمل جودة البيانات",c:"var(--dq)",k:"جديد"},
  {r:"impl",t:"خطة التطبيق بالأولوية",c:"var(--accent)",k:"جديد"},
  {u:"../templates/",t:"قوالب قابلة للتنزيل",c:"var(--gold)"},
  {u:"../playbook/",t:"دليل تشغيل مكتب البيانات",c:"var(--dg)"},
@@ -3198,6 +3199,9 @@ function domainPage(k,tab){
  return h;
 }
 const DT={};
+const LAB={
+ dq:["../dq/","معمل جودة البيانات","تنميط وقواعد ومراقبة وسبب جذري على بيانات يمكنك تشغيلها"],
+};
 DT.overview=d=>{
  const s=stat(d);
  const qbars=d.qs.map(q=>{const E=d.E.filter(e=>e.q===q.n);const byL=[1,2,3,4,5].map(l=>E.filter(e=>e.l===l).length);const tot=E.length;
@@ -3206,6 +3210,7 @@ DT.overview=d=>{
   <div class="card" style="border-top:4px solid var(--gold)"><div class="tiny" style="color:var(--gold);font-weight:600">① المعيار: تعريف المجال في وثيقة NDMO</div><p>${NDMO_INFO.defs[d.code]||d.ndiDef}</p><p class="small muted" style="margin:0">${NW((NDMO.doms[d.code]||[]).length,"ضوابط","ضابطًا","ضوابط")} و${NW(d.counts.specs,"مواصفات","مواصفة","مواصفة")} إلزامية: أولوية 1: ${PRI_DET[d.code][1]} · أولوية 2: ${PRI_DET[d.code][2]} · أولوية 3: ${PRI_DET[d.code][3]}. <a href="#${d.id}/specs">اقرأ الضوابط بنصها ←</a></p></div>
   <div class="card" style="border-top:4px solid var(--c)"><div class="tiny" style="color:var(--c);font-weight:600">③ القياس: كيف يقرأ نضيء هذا المجال</div><p class="small">${d.thesis}</p><div class="callout info small" style="margin-bottom:0">${NW(d.qs.length,"أسئلة","سؤالًا","أسئلة")} نضج و${NW(stat(d).n,"أدلة","دليلًا","دليلًا")}، منها ${stat(d).C} دليل امتثال (C) تثبت مواصفات NDMO و${stat(d).M} دليل نضج فقط (M). <a href="#bridge">كيف يتم الربط ←</a></div></div>
  </div>
+ ${LAB[d.id]?`<div class="callout info"><b>التطبيق العملي:</b> <a href="${LAB[d.id][0]}">${LAB[d.id][1]}</a>، ${LAB[d.id][2]}.</div>`:""}
  ${ndiPos(d)}
  <div class="stats">
   <div class="stat"><b>${d.qs.length}</b><span>أسئلة نضج</span></div><div class="stat"><b>${s.n}</b><span>دليلًا</span></div><div class="stat"><b>${s.C}</b><span>امتثال C</span></div><div class="stat"><b>${s.M}</b><span>نضج M</span></div><div class="stat"><b>${d.counts.controls}/${d.counts.specs}</b><span>ضوابط / مواصفات</span></div><div class="stat"><b>${s.up}</b><span>أدلة حُسّنت معاييرها</span></div>

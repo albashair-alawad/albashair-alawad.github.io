@@ -1,0 +1,8 @@
+rule  gx_checked gx_failed gx_success sql_checked sql_failed  same
+R01          597       104      False         597        104  yes
+R02          735        56      False         735         56  yes
+R04          625        27      False         625         27  yes
+R05          514        29      False         514         29  yes
+R06          756         0       True         756          0  yes
+R07          839        86      False         839         86  yes
+R08          679        54      False         679         54  yes

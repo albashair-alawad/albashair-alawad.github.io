@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التنميط: ماذا في الأعمدة قبل أن تكتب قاعدة · معمل جودة البيانات | المكتبة المعرفية — البشير العوض</title>
+<meta name="description" content="تطبيق عملي لتنميط البيانات (Data Profiling) على PostgreSQL: الاكتمال الظاهر والفعلي، والقيم الوهمية، والأنماط والأطوال، والتواريخ المتجمعة، مع البيانات والاستعلامات للتنزيل.">
+<link rel="canonical" href="https://albashairalawad.com/library/dq/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Albashair Alawad Mohammed Ahmed">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="التنميط: ماذا في الأعمدة قبل أن تكتب قاعدة · معمل جودة البيانات | المكتبة المعرفية — البشير العوض">
+<meta property="og:description" content="تطبيق عملي لتنميط البيانات (Data Profiling) على PostgreSQL: الاكتمال الظاهر والفعلي، والقيم الوهمية، والأنماط والأطوال، والتواريخ المتجمعة، مع البيانات والاستعلامات للتنزيل.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://albashairalawad.com/library/dq/">
+<meta property="og:image" content="https://albashairalawad.com/assets/og/library.png">
+<meta property="og:site_name" content="البشير العوض | Albashair Alawad">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/library.css?v=ed081b7b10">
+<link rel="stylesheet" href="/assets/style.css?v=f0e71ba74b">
+<link rel="stylesheet" href="/assets/pages.css?v=8057e28474">
+<style>.ndi figure.code{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(3,14,28,.55);max-width:100%}
+.ndi figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);font-family:var(--mono)}
+.ndi .copy-code{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.ndi .copy-code:hover{border-color:var(--accent)}
+.ndi figure.code pre{margin:0;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.75;text-align:left;tab-size:2}
+.ndi figure.code pre code{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;font-size:inherit;unicode-bidi:normal;background:none;padding:0}
+.ndi figure.code .ln{display:block;white-space:pre;min-height:1.75em}
+.ndi table.map{min-width:980px}
+.ndi .content ol{max-width:72ch}.ndi .content ol>li{margin:8px 0}
+.ndi .callout figure.code{margin-bottom:4px}
+@media (pointer:coarse){.ndi .copy-code{min-height:40px}}
+@media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
+.ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
+.ndi table.map th:first-child{z-index:4}
+@media (max-width:980px){.ndi .rail{padding-top:86px}}
+.ndi figure.chart{margin:16px 0}.ndi figure.chart svg{width:100%;height:auto;display:block}
+.ndi figure.chart figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+.ndi .chart-box{overflow-x:auto}.ndi .chart-box svg{min-width:620px}
+</style>
+  <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "التنميط: ماذا في الأعمدة قبل أن تكتب قاعدة", "description": "تطبيق عملي لتنميط البيانات (Data Profiling) على PostgreSQL: الاكتمال الظاهر والفعلي، والقيم الوهمية، والأنماط والأطوال، والتواريخ المتجمعة، مع البيانات والاستعلامات للتنزيل.", "url": "https://albashairalawad.com/library/dq/", "inLanguage": "ar", "position": 1, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل جودة البيانات", "item": "https://albashairalawad.com/library/dq/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#view">تخطَّ إلى المحتوى</a>
+<section class="pghero"><div class="wrap">
+  <div class="sec-eyebrow"><a href="/library/">المكتبة المعرفية</a> › <a href="/library/governance/">إدارة وحوكمة البيانات</a></div>
+  <p class="hero-title">معمل جودة البيانات</p>
+  <p class="sec-sub">الجزء العملي من جودة البيانات: تنميط، وقواعد تُقاس، ومراقبة تكشف السبب، وتصحيح يمنع التكرار، على بيانات يمكنك تنزيلها واستعلامات يمكنك تشغيلها.
+  البيانات مولّدة ولا تصف جهة أو منشأة أو شخصًا حقيقيًا. المحتوى اجتهاد شخصي تعليمي، ولا يمثل أي جهة رسمية أو استشارية أو خاصة.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:0">
+<div class="ndi">
+<div class="app">
+  <aside class="rail" id="rail" aria-label="قائمة القسم">
+    <div class="brand"><div class="mark">ج</div><div><b>معمل جودة البيانات</b><span>من فحص الأعمدة إلى منع العيب</span></div></div>
+    <nav class="nav" id="ndiNav" aria-label="صفحات المعمل"><p class="nav-h">الخطوات</p><a href="/library/dq/" class="active" aria-current="page"><i aria-hidden="true" style="background:var(--dq)"></i>التنميط<small>1</small></a><a href="/library/dq/rules/"><i aria-hidden="true" style="background:var(--dq)"></i>القواعد والقياس<small>2</small></a><a href="/library/dq/monitoring/"><i aria-hidden="true" style="background:var(--dq)"></i>المراقبة والسبب الجذري<small>3</small></a><a href="/library/dq/fix/"><i aria-hidden="true" style="background:var(--dq)"></i>المعالجة والمنع<small>4</small></a><p class="nav-h">الملفات</p><a href="/library/dq/files/dq-lab.zip" download><i aria-hidden="true" style="background:var(--gold)"></i>المعمل كاملًا (ZIP)</a><a href="/library/dq/files/dq-register.xlsx" download><i aria-hidden="true" style="background:var(--gold)"></i>سجل القواعد والمشكلات (Excel)</a><p class="nav-h">في المكتبة</p><a href="/library/governance/#dq"><i aria-hidden="true" style="background:var(--ink-3)"></i>مجال جودة البيانات</a><a href="/library/mdm/"><i aria-hidden="true" style="background:var(--ink-3)"></i>معمل البيانات الرئيسية</a><a href="/library/stats/quality-control/"><i aria-hidden="true" style="background:var(--ink-3)"></i>محطة ضبط الجودة الإحصائي</a></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar"><button class="icon-btn" id="menuBtn" type="button" aria-label="قائمة الصفحات" aria-expanded="false" aria-controls="rail">☰</button><b id="topTitle">التنميط: ماذا في الأعمدة قبل أن تكتب قاعدة</b></div>
+    <main class="content" id="view" tabindex="-1" data-d="dq"><nav class="crumbs" aria-label="مسار التنقل"><a href="/library/dq/">معمل جودة البيانات</a> › التنميط</nav>
+ <div class="page-head"><div class="badge" aria-hidden="true">1</div><div><h1>التنميط: ماذا في الأعمدة قبل أن تكتب قاعدة</h1><p>الفحص الأول لا يسأل هل البيانات جيدة، بل ماذا يوجد فيها فعلًا. هذه الصفحة تنمّط 839 سجل مورد من ثلاثة أنظمة، وتحوّل كل ملاحظة إلى سؤال له صاحب.</p></div></div>
+<div class="learn"><b>ما الذي ستنفّذه</b><ul>
+<li>تنميط كل عمود في كل نظام باستعلام واحد.</li>
+<li>كشف القيم الوهمية التي تجعل الحقل يبدو مكتملًا.</li>
+<li>تحويل كل ملاحظة إلى سؤال يجيب عنه شخص مسمّى، لا إلى حكم.</li></ul></div>
+
+<h2 class="h2">الحالة</h2>
+<p>البيانات هي سجلات الموردين نفسها في <a href="/library/mdm/">معمل البيانات الرئيسية</a>: 325 سجلًا في نظام المستفيدين <code>CRM</code>، و272 في المالية <code>FIN</code>، و242 في بوابة الموردين <code>PRT</code>، ومعها 1500 فاتورة مستحقة. وأُضيف إليها ملف وارد يومي بطلبات تسجيل الموردين نستخدمه في <a href="/library/dq/monitoring/">صفحة المراقبة</a>. الموردون بيانات رئيسية، وهي الأولوية الأولى التي تشترطها الضوابط الوطنية كحد أدنى عند ترتيب بيانات الجهة للتجويد <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DQ.1.1)</span>.</p>
+<p>كل السجلات مولّدة، وأعطالها مزروعة ومكتوبة في ملف التوليد. لذلك نعرف الحقيقة ونستطيع عدّ ما تلتقطه القواعد وما يفوتها، وهذا لا يتاح في بيانات حقيقية. والنسب هنا تخص هذه البيانات ولا تصلح توقعًا لبيانات جهتك <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/generate_feed.py">ملفا التوليد</a>)</span>.</p>
+
+<div class="callout info"><b>الملفات</b>
+<p><a href="files/dq-lab.zip" download>حمّل المعمل كاملًا (ZIP)</a>، و<a href="files/dq-register.xlsx" download>سجل القواعد والمشكلات (Excel)</a> بقواعد المعمل الإحدى عشرة ونسخة فارغة لجهتك. يحتاج التشغيل إلى PostgreSQL 16 وPython 3، وهذا الأمر يعيد نتائج الصفحات الأربع. التشغيل 12 وحده يحتاج إلى السطر الأول:</p>
+<figure class="code"><figcaption><span dir="ltr">bash</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">pip install great_expectations==1.25.0 psycopg2-binary pandas</span><span class="ln">createdb dqlab</span><span class="ln">export DATABASE_URL=postgresql://USER@localhost/dqlab</span><span class="ln">bash reproduce.sh</span></code></pre></figure></div>
+
+<h2 class="h2">1. صف لكل عمود في كل نظام</h2>
+<p>التنميط فحص إحصائي للأعمدة والجداول والأنظمة، وهو أول قدرة تطلبها الضوابط الوطنية من أدوات الجودة <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DQ.2.5)</span>. لا يحتاج إلى أداة ليبدأ: هذا الاستعلام يعطي لكل عمود عدد المملوء، والقيم المختلفة، وأقصر طول وأطوله، وعدد الأشكال بعد أن يصير كل رقم <code>9</code> وكل حرف <code>ع</code> <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/sql/02_profile.sql">ملف التنميط</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/02_profile.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE TABLE dq.profile AS</span><span class="ln">SELECT src, col, count(*) AS n, count(val) AS filled,</span><span class="ln">       round(100.0*count(val)/count(*),1) AS filled_pct,</span><span class="ln">       count(DISTINCT val) AS distinct_vals,</span><span class="ln">       min(length(val)) AS min_len, max(length(val)) AS max_len,</span><span class="ln">       mode() WITHIN GROUP (ORDER BY dq.shape(val)) AS common_shape,</span><span class="ln">       count(DISTINCT dq.shape(val)) AS shapes</span><span class="ln">FROM dq.long GROUP BY src, col;</span></code></pre></figure>
+<p>والنتيجة 27 صفًا. هذه أربعة منها تستحق التوقف <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/1_profile.txt">التشغيل 1</a>)</span>:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>النظام والعمود</th><th class="c">السجلات</th><th class="c">المملوء</th><th class="c">قيم مختلفة</th><th>الطول</th><th>السؤال الذي يفتحه</th></tr></thead><tbody>
+<tr><td><code>CRM cr_no</code></td><td class="c">325</td><td class="c">281</td><td class="c"><b>217</b></td><td>10</td><td>معرّف يفترض ألا يتكرر، فلماذا تنقص قيمه 64 عن سجلاته؟</td></tr>
+<tr><td><code>FIN vat_no</code></td><td class="c">272</td><td class="c">272</td><td class="c"><b>229</b></td><td>15</td><td>حقل مملوء كله. هل كل ما فيه أرقام ضريبية؟</td></tr>
+<tr><td><code>CRM vat_no</code></td><td class="c">325</td><td class="c">111</td><td class="c">108</td><td><b>14 إلى 15</b></td><td>من أين جاءت خمسة أرقام من 14 خانة؟</td></tr>
+<tr><td><code>CRM name_ar</code></td><td class="c">325</td><td class="c">323</td><td class="c">320</td><td><b>1 إلى 39</b></td><td>ما الاسم الذي طوله حرف واحد؟</td></tr></tbody></table></div>
+
+<h2 class="h2">2. الاكتمال الظاهر والاكتمال الفعلي</h2>
+<p>حين يتكرر معرّف مرات كثيرة فهو في الغالب ليس معرّفًا. هذا الاستعلام يعرض ما تكرر خمس مرات فأكثر، فخرجت ثلاث قيم فقط: <code>0000000000</code> في 30 سجلًا، و<code>1111111111</code> في 26، و<code>300000000000003</code> في 22 <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/1_profile.txt">التشغيل 1</a>)</span>.</p>
+<figure class="code"><figcaption><span dir="ltr">sql/02_profile.sql</span><button type="button" class="copy-code">انسخ</button></figcaption><pre dir="ltr" tabindex="0"><code><span class="ln">CREATE TABLE dq.repeated AS</span><span class="ln">SELECT src, col, val, count(*) AS times</span><span class="ln">FROM dq.long WHERE val IS NOT NULL AND col IN ('unified_no','cr_no','vat_no','iban','phone')</span><span class="ln">GROUP BY src, col, val HAVING count(*) &gt;= 5;</span></code></pre></figure>
+<p>القيمة الناقصة التي كُتبت مكانها قيمة تبدو سليمة لها اسم في الأدبيات: البيانات المفقودة المقنّعة. ومن أمثلتها المعروفة اختيار الأول من يناير تاريخ ميلاد لأنه أول القائمة <span class="ref">(<a class="ref-a" href="#r-hua">هوا وبي، 2007</a>، القسمان 1 و2)</span>. وأثرها هنا مباشر: عمود السجل التجاري في <code>CRM</code> مملوء بنسبة 86.5%، والقيم التي يمكن أن تكون أرقامًا فعلية 69.2% فقط <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/1_profile.txt">التشغيل 1</a>)</span>.</p>
+<div class="callout"><b>لا تبدأ بعدّ الفراغ.</b> عدّ الفراغ يقيس ما تركه المستخدم فارغًا، لا ما ينقص البيانات. ابدأ بالقيم الأكثر تكرارًا، ثم عدّ الفراغ بعد استبعادها. واحفظ القيم الوهمية في جدول له مالك، لأن القائمة تكبر كلما أُغلق مخرج أمام المستخدم <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/sql/03_rules.sql">جدول القيم الوهمية</a>)</span>.</div>
+
+<h2 class="h2">3. تاريخ لا يعني ما تظنه</h2>
+<p>توزيع التواريخ يكشف ما لا يكشفه الحد الأدنى والأقصى. في <code>CRM</code> عُدّل 163 سجلًا، أي نصف النظام، في يوم واحد هو 1 يونيو 2026، والمعدِّل <code>batch</code> <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/1_profile.txt">التشغيل 1</a>)</span>. مهمة دفعية لمست السجلات ولم يتحقق أحد من محتواها. فإن بُنيت قاعدة الجدة، أي حداثة البيانات، على عمود «آخر تعديل» ستنجح بسجلات قديمة، وسنقيس هذا في <a href="/library/dq/rules/">الصفحة التالية</a>.</p>
+
+<h2 class="h2">4. من الملاحظة إلى السؤال</h2>
+<p>التنميط يصف ولا يحكم. الرقم المكون من 14 خانة قد يكون خطأ نسخ، وقد يكون نظامًا آخر يكتبه هكذا، ولا يعرف ذلك إلا من يستخدمه. لذلك تضع الضوابط الوطنية جمع متطلبات الأعمال ووضع القواعد قبل الفحص، وتجعل للفحص مخرجًا هو إبلاغ الإدارة المعنية وخطة إصلاح <span class="ref">(<a class="ref-a" href="#r-ndmo">ضوابط إدارة البيانات الوطنية</a>، المواصفة DQ.1.3)</span>. والتنميط يسبق ذلك ويغذّيه. ما ينتهي إليه هذا القسم جدول أسئلة لا جدول أخطاء:</p>
+<div class="tbl-wrap" tabindex="0"><table><thead><tr><th>الملاحظة</th><th>السؤال</th><th>لمن</th><th>ما يترتب على الإجابة</th></tr></thead><tbody>
+<tr><td>56 سجلًا بسجل تجاري وهمي في <code>CRM</code></td><td>ماذا يكتب الموظف حين لا يملك المورد رقمًا؟</td><td>إدارة الموردين</td><td>قاعدة قيم وهمية، ومخرج في النموذج</td></tr>
+<tr><td>22 رقمًا ضريبيًا افتراضيًا في <code>FIN</code></td><td>هل هؤلاء غير مسجلين في الضريبة أم لم يُسألوا؟</td><td>المالية</td><td>حقل للحالة الضريبية، لا رقم مكان الفراغ</td></tr>
+<tr><td>هاتف <code>FIN</code> مملوء بنسبة 69.9%</td><td>هل يحتاجه أحد في المالية؟</td><td>المالية</td><td>قد يُلغى الحقل بدل إلزام الناس بملئه</td></tr>
+<tr><td>أربعة سجلات اسمها فارغ أو شرطة أو <code>test</code></td><td>هل بيئة الاختبار متصلة بالإنتاج؟</td><td>تقنية المعلومات</td><td>حذف السجلات، وفصل البيئتين</td></tr></tbody></table></div>
+<p>وما لم تجده يُكتب أيضًا: كل الفواتير الـ1500 لها مورد معروف، والرموز البريدية كلها من خمس خانات <span class="ref">(<a class="ref-a" href="/library/dq/files/lab/results/1_profile.txt">التشغيل 1</a>)</span>. تسجيل النتيجة السليمة يمنع إعادة الفحص نفسه بعد شهر، ويعطي خط أساس للمقارنة إذا تغيّرت.</p>
+
+<h2 class="h2">قبل أن تنتقل</h2>
+<ul class="checklist">
+<li>هل فحصت القيم الأكثر تكرارًا قبل أن تعلن نسبة الاكتمال؟</li>
+<li>هل تعرف لكل عمود تاريخ من يغيّره ومتى؟</li>
+<li>هل لكل ملاحظة سؤال واسم شخص يجيب عنه؟</li>
+<li>هل كتبت ما فحصته ووجدته سليمًا؟</li></ul>
+
+<div class="srcs"><b>مراجع هذه الصفحة</b><ul>
+<li id="r-ndmo">مكتب إدارة البيانات الوطنية، سدايا. ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، مجال جودة البيانات. <a href="https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx" target="_blank" rel="noopener">فتح المصدر</a></li>
+<li id="r-hua">هوا، مينغ، وبي، جيان (2007). <i lang="en" dir="ltr">Cleaning Disguised Missing Data: A Heuristic Approach</i>. KDD ’07، سان خوسيه. ويعزو المصطلح إلى بيرسون (2006). <a href="https://www2.cs.sfu.ca/~jpei/publications/dmv-kdd07.pdf" target="_blank" rel="noopener">فتح المصدر</a></li>
+</ul><p class="tiny muted">فُتحت الروابط وقُرئت في 24 ديسمبر 2026، عدا روابط سدايا فآخر فتح لها 16 ديسمبر 2026. «التشغيل» يحيل إلى مخرجات المعمل كما خرجت.</p></div>
+<nav class="start-next" aria-label="مسار القراءة"><a href="/library/dq/">معمل جودة البيانات: 1 من 4</a><a class="btn-start" href="/library/dq/rules/">التالي: القواعد: ما تقيسه الدرجة وما لا تقيسه</a></nav><p class="tiny muted page-updated">آخر مراجعة لهذه الصفحة: 24 ديسمبر 2026</p></main>
+  </div>
+</div>
+</div></section>
+
+<script src="/assets/app.js?v=49bf20acbe"></script>
+<script>Site.init({ base: "/" });document.body.prepend(document.querySelector(".skip-link"));</script>
+<script>(function(){var r=document.getElementById("rail"),b=document.getElementById("menuBtn"),s=null;
+function close(f){if(!r.classList.contains("open"))return;r.classList.remove("open");b.setAttribute("aria-expanded","false");if(s){s.remove();s=null;}if(f)b.focus();}
+b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.classList.add("open");b.setAttribute("aria-expanded","true");s=document.createElement("div");s.className="scrim";s.onclick=function(){close(true);};document.body.appendChild(s);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
+</script>
+</body>
+</html>
