@@ -37,6 +37,9 @@
 @media (pointer:coarse){.ndi .copy-code{min-height:40px}}
 @media print{.ndi .copy-code{display:none}.ndi figure.code{background:none}.ndi figure.code .ln{white-space:pre-wrap}}
 .ndi figure.code .cm{color:var(--ink-3)}
+.ndi .tbl-wrap{max-height:none}
+.ndi .scroll-hint{font-size:13.5px;color:var(--ink-2);margin:10px 0 6px}
+.ndi table.map th:first-child,.ndi table.map td:first-child{position:sticky;inset-inline-start:0;background:#0b2f57;z-index:1;min-width:104px}
 </style>
   <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "إعداد الأداة: من ورقة القرارات إلى الشاشة", "description": "إعداد أدوات إدارة البيانات الرئيسية عمليًا: ورقة إعداد جاهزة، ومقابلة إعدادات Informatica وReltio وSAP وSemarchy من وثائقها، وتناقص الثقة بالأرقام، وتشغيل Splink، وثمانية اختبارات قبول.", "url": "https://albashairalawad.com/library/mdm/tool-setup/", "inLanguage": "ar", "position": 4, "isAccessibleForFree": true, "author": {"@type": "Person", "name": "البشير العوض", "alternateName": "Albashair Alawad", "url": "https://albashairalawad.com/"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}, {"@type": "ListItem", "position": 4, "name": "معمل البيانات الرئيسية", "item": "https://albashairalawad.com/library/mdm/"}, {"@type": "ListItem", "position": 5, "name": "إعداد الأداة: من ورقة القرارات إلى الشاشة", "item": "https://albashairalawad.com/library/mdm/tool-setup/"}]}]}</script>
@@ -72,6 +75,7 @@
 
 <h2 class="h2">القرار الواحد بأربعة أسماء</h2>
 <p>الجدول مأخوذ من الوثائق الرسمية المنشورة، والمراجع أسفله. هذه الأدوات التجارية لم تُشغَّل في هذا المعمل لأنها تحتاج إلى تراخيص، وأسماء الإعدادات تتغير بين الإصدارات، فراجع وثيقة إصدارك. وعبارة «لم يرد» تعني أن المقابل لم يظهر في الصفحات التي قُرئت، لا أن الأداة تخلو منه.</p>
+<p class="scroll-hint">الجدول أعرض من الصفحة: مرّره أفقيًا لترى الأدوات الأربع.</p>
 <div class="tbl-wrap" tabindex="0"><table class="map"><thead><tr><th>القرار</th><th>في المعمل</th><th><bdi>Informatica Multidomain MDM</bdi></th><th><bdi>Reltio</bdi></th><th><bdi>SAP MDG</bdi></th><th><bdi>Semarchy xDM</bdi></th></tr></thead><tbody>
 <tr><td>أي مصدر يُصدَّق</td><td><code>source_rank</code></td><td>درجة <code>Trust</code> من 0 إلى 100 لكل عمود ومصدر</td><td>استراتيجية <code>SRC_SYS</code></td><td><bdi>Source system reliability</bdi></td><td><code>Preferred Publisher</code></td></tr>
 <tr><td>أثر القِدم</td><td><code>confirmed_at</code></td><td><code>Maximum Trust</code> و<code>Minimum Trust</code> و<code>Decay</code> و<code>Graph Type</code></td><td>استراتيجية <code>LUD</code></td><td><bdi>Recency</bdi></td><td><code>Custom Ranking</code></td></tr>
