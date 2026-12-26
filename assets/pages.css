@@ -318,7 +318,7 @@ a.svc-link:hover h3{color:var(--accent)}
 .cform input,.cform select,.cform textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .cform textarea{min-height:130px;resize:vertical}
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--accent);border-color:transparent}
-.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cform-ok{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-weight:500}
 @media(max-width:640px){.cform{grid-template-columns:1fr}}
 /* language switch */
