@@ -624,3 +624,6 @@ body:not(:has(> header)) > .pghero:first-of-type{margin-top:70px}
 .ndi .resume p{margin:0 0 4px}
 @media (pointer:coarse){.ndi .copy-link,.ndi .btn-prev{min-height:44px;display:inline-flex;align-items:center}}
 @media print{.ndi .page-tools,.ndi .prev-st,.ndi .resume,.ndi .kbd-help{display:none!important}.ndi .content ul.checklist>li{background:none}}
+/* Keep hidden chart tables and long next-page buttons inside the phone screen */
+.ndi table.sr{width:1px;min-width:0;table-layout:fixed;white-space:normal}
+@media(max-width:640px){.ndi .btn-start{white-space:normal;max-width:100%;text-align:center}.ndi .tool .row label{grid-template-columns:minmax(0,1fr)}.ndi .tool .row input{min-width:0;max-width:100%}}
