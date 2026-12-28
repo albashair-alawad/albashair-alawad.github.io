@@ -69,7 +69,7 @@ function gather(anim){pts=[...spc.querySelectorAll('.pt')];pts.forEach(e=>{e.sty
  if(RM)return;if(!anim){if(!gRaf&&started)home=1;place();return}
  home=0;g0=0;cancelAnimationFrame(gRaf);const run=ts=>{g0=g0||ts;home=Math.max(0,Math.min(1,(ts-g0-450)/1500));place();gRaf=home<1?requestAnimationFrame(run):0};place();gRaf=requestAnimationFrame(run)}
 let pRaf=0;if(!RM)addEventListener('scroll',()=>{if(!pRaf&&pts.length&&!gRaf)pRaf=requestAnimationFrame(()=>{pRaf=0;place()})},{passive:true});
-const roSPC=new ResizeObserver(()=>{const k=spc.clientWidth+'x'+spc.clientHeight;if(k===drawn)return;drawSPC(!started&&!RM)});roSPC.observe(box);
+const roSPC=new ResizeObserver(()=>{const k=spc.clientWidth+'x'+spc.clientHeight;if(k===drawn)return;/* fonts can resize the hero while the opening plays: play it again, do not jump to its end */drawSPC(!RM&&(!started||(!!gRaf&&home<.5)))});roSPC.observe(box);
 box.addEventListener('pointermove',e=>{if(!pos.length)return;const r=box.getBoundingClientRect(),x=e.clientX-r.left;let k=0,d=1e9;pos.forEach((p,i)=>{const dd=Math.abs(p[0]-x);if(dd<d){d=dd;k=i}});
  const c=$('cx');c.style.display='';c.setAttribute('x1',pos[k][0]);c.setAttribute('x2',pos[k][0])});
 box.addEventListener('pointerleave',()=>{const c=$('cx');if(c)c.style.display='none'});
