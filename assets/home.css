@@ -294,6 +294,7 @@ nav.compact .burger{display:grid}
 /* opacity, not a see-through colour: joined Arabic letters would show their seams */
 .wrow span{color:#8fd3ff;opacity:.16;transition:opacity .5s,color .5s}
 .wrow span.on{color:#fff;opacity:1}
+html[dir=ltr] .wrow{font-size:clamp(24px,4.4vw,70px)}
 .wrow i{flex:none;width:.15em;height:.15em;border-radius:50%;background:var(--pink);opacity:.35}
 .pbox{grid-column:1/-1;perspective:1300px}
 .pbox .card.wide{height:100%}
