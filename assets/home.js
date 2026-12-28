@@ -33,8 +33,8 @@ lineEnds();addEventListener('resize',lineEnds);if(document.fonts)document.fonts.
 /* SPC hero chart (simulated) */
 const N=52,mu=50,sd=4;const vals=Array.from({length:N},(_,i)=>mu+gauss()*sd*.85+(i>38?(i-38)*.3:0));
 const FL=46;vals[FL]=mu+3.5*sd;const ucl=mu+3*sd,lcl=mu-3*sd;
-const spc=$('spc'),box=$('spcbox');let pos=[];
-function drawSPC(anim){const W=spc.clientWidth,H=spc.clientHeight;if(!W||!H)return;const pad=W<600?12:40,T=30,B=W<600?20:96;
+const spc=$('spc'),box=$('spcbox');let pos=[],drawn='';
+function drawSPC(anim){const W=spc.clientWidth,H=spc.clientHeight;if(!W||!H)return;drawn=W+'x'+H;const pad=W<600?12:40,T=30,B=W<600?20:96;
  const X=i=>pad+i*(W-2*pad)/(N-1),Y=v=>T+(1-(v-(mu-4.2*sd))/(8.4*sd))*(H-T-B);
  pos=vals.map((v,i)=>[X(i),Y(v)]);
  const path=pos.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
@@ -46,20 +46,36 @@ function drawSPC(anim){const W=spc.clientWidth,H=spc.clientHeight;if(!W||!H)retu
  <line x1="${pad}" x2="${W-pad}" y1="${Y(ucl)}" y2="${Y(ucl)}" stroke="#ff5c8a" stroke-opacity=".55" stroke-dasharray="6 6"/>${lbl(Y(ucl),'UCL','#ff5c8a')}
  <line x1="${pad}" x2="${W-pad}" y1="${Y(mu)}" y2="${Y(mu)}" stroke="#8fd3ff" stroke-opacity=".35"/>${lbl(Y(mu),'mean','#8fd3ff')}
  <line x1="${pad}" x2="${W-pad}" y1="${Y(lcl)}" y2="${Y(lcl)}" stroke="#ff5c8a" stroke-opacity=".55" stroke-dasharray="6 6"/>${lbl(Y(lcl),'LCL','#ff5c8a')}
- <path d="${area}" fill="url(#ga)" id="sa" style="opacity:${anim?0:1};transition:opacity 1.2s 1.4s"/>
- <path d="${path}" fill="none" stroke="#8fd3ff" stroke-width="2.4" stroke-linejoin="round" id="sl" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${anim?1:0};transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)"/>
- ${pos.map((p,i)=>i===FL?'':`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${W<600?2:3}" fill="#0a2540" stroke="#8fd3ff" stroke-width="1.5"/>`).join('')}
- <g id="flag" style="opacity:${anim?0:1};transition:opacity .6s 2.1s">
+ <path d="${area}" fill="url(#ga)" id="sa" style="opacity:${anim?0:1};transition:opacity 1.2s 2.6s"/>
+ <path d="${path}" fill="none" stroke="#8fd3ff" stroke-width="2.4" stroke-linejoin="round" id="sl" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${anim?1:0};transition:stroke-dashoffset 1.7s 1.5s cubic-bezier(.4,0,.2,1)"/>
+ ${pos.map((p,i)=>i===FL?'':`<circle class="pt" data-k="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${W<600?2:3}" fill="#0a2540" stroke="#8fd3ff" stroke-width="1.5"/>`).join('')}
+ <g id="flag" style="opacity:${anim?0:1};transition:opacity .6s 3s">
   <circle cx="${fx}" cy="${fy}" r="14" fill="#ff5c8a" fill-opacity=".2"><animate attributeName="r" values="9;22;9" dur="2.4s" repeatCount="indefinite"/></circle>
   <circle cx="${fx}" cy="${fy}" r="6" fill="#ff5c8a"/></g>
  <line id="cx" y1="${T}" y2="${H-B}" stroke="#fff" stroke-opacity=".25" style="display:none"/>`;
- if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('sl').style.strokeDashoffset=0;$('sa').style.opacity=1;$('flag').style.opacity=1}))}
-const roSPC=new ResizeObserver(()=>drawSPC(!started&&!RM));roSPC.observe(box);
+ if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('sl').style.strokeDashoffset=0;$('sa').style.opacity=1;$('flag').style.opacity=1}));
+ gather(anim)}
+/* where each point waits before it joins the line: anywhere in the hero, not only in the chart's own box */
+const far=Array.from({length:N},()=>[rnd(),rnd(),rnd()]);let pts=[],home=0,g0=0,gRaf=0;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function place(){const W=spc.clientWidth,H=spc.clientHeight,up=box.offsetTop;
+ const b=box.getBoundingClientRect().bottom,away=Math.max(0,Math.min(1,(innerHeight*.9-b)/(innerHeight*.62)));
+ pts.forEach(e=>{const i=+e.dataset.k,[fx,fy,fs]=far[i],t=Math.max(0,Math.min(1,home*1.35-fs*.35)),q=1-ease(t)*(1-ease(away));
+  const x=fx*W-pos[i][0],y=-up+30+fy*(up+H-60)-pos[i][1];
+  e.style.transform=q<.001?'':`translate(${(x*q).toFixed(1)}px,${(y*q).toFixed(1)}px) scale(${(1+q*(1.2+fs*2.6)).toFixed(2)})`;
+  e.style.fill=q>.02?'#8fd3ff':'#0a2540';e.style.opacity=(1-q*.45).toFixed(2)});
+ ['sl','sa','flag'].forEach(id=>{const e=$(id);if(e)e.style.visibility=away>.16?'hidden':''});const l=$('sl');if(l)l.style.opacity=(1-Math.min(1,away*6.5)).toFixed(2)}
+function gather(anim){pts=[...spc.querySelectorAll('.pt')];pts.forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 50%'});
+ if(RM)return;if(!anim){if(!gRaf&&started)home=1;place();return}
+ home=0;g0=0;cancelAnimationFrame(gRaf);const run=ts=>{g0=g0||ts;home=Math.max(0,Math.min(1,(ts-g0-450)/1500));place();gRaf=home<1?requestAnimationFrame(run):0};place();gRaf=requestAnimationFrame(run)}
+let pRaf=0;if(!RM)addEventListener('scroll',()=>{if(!pRaf&&pts.length&&!gRaf)pRaf=requestAnimationFrame(()=>{pRaf=0;place()})},{passive:true});
+const roSPC=new ResizeObserver(()=>{const k=spc.clientWidth+'x'+spc.clientHeight;if(k===drawn)return;drawSPC(!started&&!RM)});roSPC.observe(box);
 box.addEventListener('pointermove',e=>{if(!pos.length)return;const r=box.getBoundingClientRect(),x=e.clientX-r.left;let k=0,d=1e9;pos.forEach((p,i)=>{const dd=Math.abs(p[0]-x);if(dd<d){d=dd;k=i}});
  const c=$('cx');c.style.display='';c.setAttribute('x1',pos[k][0]);c.setAttribute('x2',pos[k][0])});
 box.addEventListener('pointerleave',()=>{const c=$('cx');if(c)c.style.display='none'});
 
-function start(){if(started)return;started=true;drawSPC(!RM);
+function start(){if(started)return;started=true;
+ if(RM||!box.clientHeight)drawSPC(!RM);else{drawSPC(true);const see=new IntersectionObserver(es=>{if(es[0].isIntersecting){see.disconnect();if(box.getBoundingClientRect().top>60&&seenLate)drawSPC(true)}},{threshold:.35});const seenLate=box.getBoundingClientRect().top>innerHeight*.75;if(seenLate)see.observe(box)}
  document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;if(RM){el.textContent=n;return}let s=null;const st=ts=>{s??=ts;const p=Math.min((ts-s)/1100,1);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 
 /* story: 64 dots morph through 4 states (simulated) */
@@ -99,4 +115,47 @@ document.querySelectorAll('.rv').forEach(el=>ioR.observe(el));
 
 let seen=false;try{seen=sessionStorage.getItem('boot')==='1';sessionStorage.setItem('boot','1')}catch(e){}
 if(RM||seen||!boot)finish();else tick();
+}
+
+/* home motions (28 Dec 2026). All off with reduced motion: the page then shows its final state. */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=t=>1-(1-t)**3,io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const words=document.querySelector('.words'),rows=words?[...words.querySelectorAll('.wrow')]:[];
+const grid=document.querySelector('#browse .cards');
+/* each row rests with its own phrase in the middle */
+let mid=[];
+const measure=()=>{const c=words.getBoundingClientRect();mid=rows.map(r=>{r.style.transform='none';const b=r.querySelector('[data-m]').getBoundingClientRect();return c.left+c.width/2-(b.left+b.width/2)})};
+const moveWords=()=>{const c=words.getBoundingClientRect(),vh=innerHeight;if(!RM&&(c.bottom<-80||c.top>vh+80))return;
+ rows.forEach((r,i)=>{const h=c.height/rows.length,y=c.top+h*(i+.5),t=RM?0:cl((y-vh*.5)/(vh*.55),-1.2,1.2),dir=i%2?1:-1;
+  const k=Math.sign(t)*Math.max(0,Math.abs(t)-.12);r.style.transform=`translate3d(${(mid[i]+dir*k*innerWidth*.62).toFixed(1)}px,0,0)`;
+  r.querySelector('[data-m]').classList.toggle('on',RM||Math.abs(t)<.55)})};
+/* cards: a stacked deck that is dealt into its places */
+let wide=null,small=[],spot=[],one=false;
+const tag=c=>{let n=0;c.querySelectorAll('svg path,svg line,svg polyline,svg rect,svg circle').forEach(e=>{const s=e.closest('[stroke]'),f=(e.closest('[fill]')||e).getAttribute('fill');
+ if(e.tagName==='circle'){e.classList.add('pp');e.style.setProperty('--n',n++)}
+ else if(e.hasAttribute('transform'))e.classList.add('op');
+ else if(s&&s.getAttribute('stroke')!=='none'){e.setAttribute('pathLength','1');e.classList.add('dl')}
+ else if(f){e.classList.add('up');e.style.setProperty('--n',n++)}})};
+if(grid&&!RM){grid.classList.add('mo');wide=grid.querySelector('.card.wide');small=[...grid.querySelectorAll('.card:not(.wide)')];
+ [wide,...small].forEach(c=>c.classList.remove('rv'));small.forEach(tag)}
+const lay=()=>{if(!small.length)return;
+ /* offset* ignore transforms, so the resting places stay right while cards move */
+ const o=small.map(c=>({x:c.offsetLeft+c.offsetWidth/2,y:c.offsetTop+c.offsetHeight/2,t:c.offsetTop}));
+ one=small.length>1&&o[1].t>o[0].t+20;
+ const cx=(Math.min(...o.map(p=>p.x))+Math.max(...o.map(p=>p.x)))/2,y0=Math.min(...o.map(p=>p.t)),cy=(y0+Math.max(...small.map((c,i)=>o[i].t+c.offsetHeight)))/2;
+ const par=small[0].offsetParent;spot=o.map(p=>({dx:cx-p.x,dy:cy-p.y,t:p.t,y0,par}))};
+const moveCards=()=>{if(!small.length)return;const vh=innerHeight,base=spot[0].par.getBoundingClientRect().top;
+ const w=wide.parentElement.getBoundingClientRect();if(w.bottom>-60&&w.top<vh+60)wide.style.setProperty('--p',out(cl((vh*.96-w.top)/(vh*.6))).toFixed(4));else if(w.top<0)wide.style.setProperty('--p','1');
+ small.forEach((c,i)=>{const s=spot[i],top=base+(one?s.t:s.y0);
+  if(top>vh+400){c.style.opacity=0;return}
+  const raw=cl(one?(vh*.98-top)/(vh*.36):(vh*.92-top)/(vh*.66)-i*.04),p=one?out(raw):io(raw),q=1-p,sg=i%2?1:-1;
+  c.classList.toggle('fly',p<1);c.classList.toggle('drawn',p>.82);c.style.zIndex=p<1?10-i:'';
+  c.style.opacity=cl(raw*6);
+  c.style.translate=p===1?'':one?`${(sg*q*46).toFixed(1)}px ${(q*60).toFixed(1)}px`:`${(s.dx*q*.94).toFixed(1)}px ${(s.dy*q*.94+q*30).toFixed(1)}px`;
+  c.style.rotate=p===1?'':((one?sg*4:(i-2)*7)*q).toFixed(2)+'deg';c.style.scale=p===1?'':(1-q*.1).toFixed(3)})};
+let raf=0;const draw=()=>{raf=0;if(words)moveWords();moveCards()};
+const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+const all=()=>{if(words)measure();lay();draw()};
+if(words||small.length){addEventListener('scroll',ask,{passive:true});addEventListener('resize',all);addEventListener('load',all);if(document.fonts)document.fonts.ready.then(all);all()}
 }
