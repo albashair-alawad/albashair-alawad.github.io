@@ -122,7 +122,7 @@ html.lb-open{overflow:hidden}
 #lbResume a{display:block;padding:14px 18px;border-radius:12px;background:#123c63;color:#fff;text-decoration:none;border:1px solid transparent}
 #lbResume a:hover{border-color:#8fd3ff}
 #lbResume b{display:block;font-size:16px;line-height:1.6}#lbResume small{display:block;font-size:13.5px;color:#a3bfd8}
-.lh-order{margin:0 0 20px;font-size:16px;color:#d6e4f0;max-width:90ch;text-wrap:balance}
+.lh-order{margin:0 0 32px;font-size:16px;color:#d6e4f0;max-width:90ch;text-wrap:balance}
 /* لون كل قسم وعلامته، في المدخل وفي شريط الموضع */
 .s-gov{--sc:#ff8fab;--sb:#ff5c8a}.s-stats{--sc:#8fd3ff;--sb:#8fd3ff}.s-bi{--sc:#ffcf70;--sb:#ffc24d}
 .lb-path svg,.lh-mark svg{fill:none;stroke:var(--sc,#8fd3ff);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
