@@ -125,10 +125,11 @@ const words=document.querySelector('.words'),rows=words?[...words.querySelectorA
 const grid=document.querySelector('#browse .cards');
 /* each row rests with its own phrase in the middle */
 let mid=[];
-const measure=()=>{const c=words.getBoundingClientRect();mid=rows.map(r=>{r.style.transform='none';const b=r.querySelector('[data-m]').getBoundingClientRect();return c.left+c.width/2-(b.left+b.width/2)})};
+let travel=0;
+const measure=()=>{/* never slide so far that a row's end shows */travel=Math.max(0,Math.min(innerWidth*.34,(Math.min(...rows.map(r=>r.offsetWidth))-innerWidth)/2-40));const c=words.getBoundingClientRect();mid=rows.map(r=>{r.style.transform='none';const b=r.querySelector('[data-m]').getBoundingClientRect();return c.left+c.width/2-(b.left+b.width/2)})};
 const moveWords=()=>{const c=words.getBoundingClientRect(),vh=innerHeight;if(!RM&&(c.bottom<-80||c.top>vh+80))return;
  rows.forEach((r,i)=>{const h=c.height/rows.length,y=c.top+h*(i+.5),t=RM?0:cl((y-vh*.5)/(vh*.55),-1.2,1.2),dir=i%2?1:-1;
-  const k=Math.sign(t)*Math.max(0,Math.abs(t)-.12);r.style.transform=`translate3d(${(mid[i]+dir*k*innerWidth*.62).toFixed(1)}px,0,0)`;
+  const k=Math.sign(t)*Math.max(0,Math.abs(t)-.12);r.style.transform=`translate3d(${(mid[i]+dir*k*travel).toFixed(1)}px,0,0)`;
   r.querySelector('[data-m]').classList.toggle('on',RM||Math.abs(t)<.55)})};
 /* cards: a stacked deck that is dealt into its places */
 let wide=null,small=[],spot=[],one=false;
