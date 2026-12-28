@@ -507,8 +507,10 @@ html[data-theme="dark"] .ndi{
 <link rel="stylesheet" href="../../assets/pages.css?v=f7f4f84bf1">
   <script data-goatcounter="https://albashair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://albashairalawad.com/"}, {"@type": "ListItem", "position": 2, "name": "المكتبة المعرفية", "item": "https://albashairalawad.com/library/"}, {"@type": "ListItem", "position": 3, "name": "إدارة وحوكمة البيانات", "item": "https://albashairalawad.com/library/governance/"}]}</script>
+<!--lb--><link rel="stylesheet" href="/assets/lib.css?v=b81e10ae75"><script>(function(){var h=location.hash.slice(1).split("/")[0];if(h&&h!=="home")document.documentElement.classList.add("lb-inner");})();</script><!--/lb-->
 </head>
 <body>
+<!--lb--><div id="lb" dir="rtl" lang="ar"><div class="lb-in"><button class="lb-menu" type="button" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>المحتويات</span></button><nav class="lb-path" aria-label="موضعك في المكتبة"><a class="lb-l" href="/library/">المكتبة</a><i aria-hidden="true">›</i><b aria-current="page">إدارة وحوكمة البيانات</b></nav><button class="lb-find" type="button" aria-haspopup="dialog" aria-label="ابحث في المكتبة أو انتقل إلى صفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ابحث أو انتقل</span></button></div></div><div class="lb-flow"><!--/lb-->
 <section class="pghero"><div class="wrap">
   <div class="sec-eyebrow"><a href="../">المكتبة المعرفية</a> › إدارة وحوكمة البيانات</div>
   <h1>دليل نضيء وNDMO التفاعلي</h1>
@@ -520,7 +522,7 @@ html[data-theme="dark"] .ndi{
 <section class="wrap" style="padding-bottom:0">
 <div class="ndi">
 <div class="app">
-  <aside class="rail" id="rail">
+  <aside class="rail" id="rail"><!--lb--><a class="lb-up" href="/library/">المكتبة المعرفية: كل الأقسام</a><!--/lb-->
     <div class="brand"><div class="mark">ن</div><div><b>دليل نضيء التفاعلي</b><span>NDMO ← الجسر ← نضيء</span></div></div>
     <nav class="nav" id="ndiNav"></nav>
   </aside>
@@ -2816,29 +2818,46 @@ function stat(d){
 const TOT=(()=>{let n=0,M=0,C=0,s=0,c=0,q=0;ORDER.forEach(k=>{const t=stat(D[k]);n+=t.n;M+=t.M;C+=t.C;s+=D[k].counts.specs;c+=D[k].counts.controls;q+=D[k].qs.length;});return {n,M,C,s,c,q};})();
 
 /* ============ nav ============ */
+/* القائمة بترتيب مسار القراءة، والمجموعات الطويلة مطوية حتى تُطلب (28 ديسمبر 2026) */
 const NAV=[
  {h:"ابدأ هنا"},
  {r:"start",t:"ابدأ هنا: مسار القراءة",c:"var(--accent)"},
  {r:"home",t:"الصفحة الرئيسية",c:"var(--accent)"},
- {r:"gloss",t:"المصطلحات والاختصارات",c:"var(--ink-3)"},
- {r:"walk",t:"مثال واحد عبر المجالات",c:"var(--accent)"},
  {h:"الأساس المعرفي"},
- {r:"dm",t:"DAMA-DMBOK: الخلفية المعرفية",c:"var(--ink-3)"},
+ {r:"dm",n:1,t:"DAMA-DMBOK: الخلفية المعرفية"},
+ {r:"gloss",n:2,t:"المصطلحات والاختصارات"},
+ {r:"walk",n:3,t:"مثال واحد عبر المجالات"},
  {h:"① المعيار — NDMO"},
- {r:"ndmo",t:"وثيقة الضوابط والمواصفات",c:"var(--gold)",k:"NDMO"},
- {r:"catalog",t:"مستكشف المواصفات الـ191",c:"var(--gold)"},
+ {r:"ndmo",n:4,t:"وثيقة الضوابط والمواصفات",k:"NDMO"},
+ {r:"catalog",sub:1,t:"مستكشف المواصفات الـ191"},
  {h:"② الجسر"},
- {r:"bridge",t:"من المواصفة إلى الدرجة",c:"var(--accent)"},
+ {r:"bridge",n:5,t:"من المواصفة إلى الدرجة"},
  {h:"③ القياس — نضيء"},
- {r:"ndi",t:"بنية المؤشر ومنطقه",c:"var(--accent)",k:"NDI"},
- {r:"v2",t:"ما الجديد في نضيء 2.0",c:"var(--bad)"},
+ {r:"ndi",n:6,t:"بنية المؤشر ومنطقه",k:"NDI"},
+ {r:"v2",sub:1,t:"ما الجديد في نضيء 2.0"},
+ {h:"طبّق واختبر"},
+ {r:"quizzes",n:7,t:"اختبر فهمك: بنك الأسئلة"},
+ {g:"المجالات الأربعة عشر",k:"14"},
  ...GROUPS.flatMap(g=>[{h:"نضيء · "+g[0]},...g[1].map(k=>({r:k,t:D[k].name,c:COLOR[k],k:D[k].code}))]),
+ {g:"المعامل التطبيقية",k:"4"},
+ {u:"../dq/",t:"معمل جودة البيانات",c:"var(--dq)"},
+ {u:"../mdm/",t:"معمل البيانات الرئيسية",c:"var(--rmd)"},
+ {u:"../mcm/",t:"معمل البيانات الوصفية",c:"var(--mcm)"},
+ {u:"../pdp/",t:"معمل التصنيف وحماية البيانات",c:"var(--pdp)"},
+ {r:"mdmskills",t:"مهارات البيانات الرئيسية ونضيء",c:"var(--rmd)"},
+ {g:"أدوات العمل",k:"5"},
+ {r:"impl",t:"خطة التطبيق بالأولوية",c:"var(--accent)"},
+ {u:"../templates/",t:"قوالب قابلة للتنزيل",c:"var(--gold)"},
+ {u:"../playbook/",t:"دليل تشغيل مكتب البيانات",c:"var(--dg)"},
+ {r:"self",t:"التقييم الذاتي بالأدلة",c:"var(--accent)"},
+ {u:"../interviews/",t:"بنك المقابلات والمحاكي",c:"var(--oe)"},
+ {g:"الأطر والوثائق التنظيمية",k:"12"},
  {h:"طبقات عابرة"},
  {r:"oe",t:"التميز التشغيلي",c:"var(--oe)",k:"OE"},
  {r:"regs",t:"الإطار التنظيمي",c:"var(--pdp)"},
  {r:"links",t:"الترابطات وخارطة التنفيذ",c:"var(--accent)"},
  {h:"الوثائق التنظيمية"},
- {r:"prio",t:"أولويات المواصفات",c:"var(--bad)",k:"1"},
+ {r:"prio",t:"أولويات المواصفات",c:"var(--bad)"},
  {r:"frame15",t:"المجالات الخمسة عشر",c:"var(--accent)"},
  {r:"dmo",t:"مكتب البيانات",c:"var(--dg)"},
  {r:"dpo",t:"مسؤول حماية البيانات",c:"var(--pdp)"},
@@ -2847,23 +2866,11 @@ const NAV=[
  {r:"classif",t:"سياسة تصنيف البيانات",c:"var(--dc)"},
  {r:"foiod",t:"سياستا حرية المعلومات والبيانات المفتوحة",c:"var(--od)"},
  {r:"ai",t:"تبني الذكاء الاصطناعي",c:"var(--oe)"},
- {h:"طبّق واختبر"},
- {r:"mdmskills",t:"مهارات البيانات الرئيسية ونضيء",c:"var(--rmd)"},
- {u:"../mdm/",t:"معمل البيانات الرئيسية",c:"var(--rmd)",k:"جديد"},
- {u:"../dq/",t:"معمل جودة البيانات",c:"var(--dq)",k:"جديد"},
- {u:"../pdp/",t:"معمل التصنيف وحماية البيانات",c:"var(--pdp)",k:"جديد"},
- {u:"../mcm/",t:"معمل البيانات الوصفية",c:"var(--mcm)",k:"جديد"},
- {r:"impl",t:"خطة التطبيق بالأولوية",c:"var(--accent)",k:"جديد"},
- {u:"../templates/",t:"قوالب قابلة للتنزيل",c:"var(--gold)"},
- {u:"../playbook/",t:"دليل تشغيل مكتب البيانات",c:"var(--dg)"},
- {u:"../interviews/",t:"بنك المقابلات والمحاكي",c:"var(--oe)"},
- {r:"self",t:"التقييم الذاتي بالأدلة",c:"var(--accent)"},
- {r:"quizzes",t:"اختبر فهمك: بنك الأسئلة",c:"var(--gold)",k:"Q"},
- {h:"عن المكتبة"},
+ {g:"عن المكتبة",k:"2"},
  {r:"refs",t:"المراجع",c:"var(--ink-3)"},
  {r:"limits",t:"حدود هذا العمل",c:"var(--warn)",k:"!"}
 ];
-$("#ndiNav").innerHTML=NAV.map(n=>n.h?`<h6>${n.h}</h6>`:`<a href="${n.u||"#"+n.r}" ${n.u?"":`data-r="${n.r}"`}><i style="background:${n.c}"></i>${n.t}${n.k?`<small>${n.k}</small>`:""}</a>`).join("");
+{let gOpen=false;$("#ndiNav").innerHTML=NAV.map(n=>n.g?`${gOpen?"</details>":(gOpen=true,"")}<details class="ng"><summary>${n.g}<small>${n.k}</small></summary>`:n.h?`<h6>${n.h}</h6>`:`<a href="${n.u||"#"+n.r}" ${n.u?"":`data-r="${n.r}"`}${n.sub?' class="sub"':""}${n.n?` data-n="${n.n}"`:""}><i ${n.n?`data-n="${n.n}"`:`style="background:${n.c||"var(--ink-3)"}"`}></i>${n.t}${n.k?`<small>${n.k}</small>`:""}</a>`).join("")+(gOpen?"</details>":"");}
 
 /* ============ pages ============ */
 function head(o){
@@ -4655,8 +4662,9 @@ route();
 v2After();
 
 </script>
-
+<!--lb--></div><!--/lb-->
 <script src="../../assets/app.js?v=6ac4c9c36a"></script>
 <script>Site.init({ base: "../../" });</script>
+<!--lb--><script src="/assets/lib.js?v=0274f3751e"></script><!--/lb-->
 </body>
 </html>
