@@ -243,3 +243,18 @@
   }, { passive: true });
   document.addEventListener("pointerleave", () => { if (cur) reset(cur); cur = null; });
 })();
+
+/* reading progress bar for library pages: follows the article itself, not the footer */
+(function () {
+  const v = document.querySelector(".ndi .content"); if (!v) return;
+  const b = document.createElement("div"); b.className = "readbar"; b.setAttribute("aria-hidden", "true"); document.body.appendChild(b);
+  let raf = 0;
+  const draw = () => {
+    raf = 0; const r = v.getBoundingClientRect(), top = r.top + scrollY, run = top + r.height - innerHeight;
+    b.style.transform = "scaleX(" + (r.height < innerHeight * 1.5 ? 0 : Math.max(0, Math.min(1, scrollY / run))).toFixed(4) + ")";
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+  if (window.ResizeObserver) new ResizeObserver(ask).observe(v);
+  ask();
+})();

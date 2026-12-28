@@ -348,3 +348,19 @@ a.svc-link:hover h3{color:var(--accent)}
 @media(max-width:600px){.case dl{grid-template-columns:1fr}.case dt{margin-top:6px}}
 .cform.inline{max-width:820px}
 @media print{#site-header,header.site,footer,.svccta,.svcrel,.langsw,.theme-toggle,nav{display:none!important}body{background:#fff;color:#000}.reveal{opacity:1!important;transform:none!important}a{color:#000}details{display:block}details>*{display:block}}
+
+/* تراكم الطبقات الأربع مع التمرير: شاشات الكمبيوتر فقط، ويتوقف مع تقليل الحركة */
+@media screen and (min-width:981px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+  .svstack::after{content:"";display:block;height:26vh}
+  .svstack .svcl{--i:0;position:sticky;top:calc(82px + var(--i)*48px);min-height:404px;display:flex;flex-direction:column;
+    margin-bottom:30px;padding:12px 28px 28px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
+    background:linear-gradient(180deg,#123c68,#0b2c50);box-shadow:0 -14px 34px -18px rgba(0,0,0,.65),0 24px 50px -30px rgba(0,0,0,.6);
+    opacity:1;transform:none;transition:none}
+  .svstack .svcl:nth-child(2){--i:1}.svstack .svcl:nth-child(3){--i:2}.svstack .svcl:nth-child(4){--i:3}
+  .svstack .svcl:focus-within{z-index:2}
+  .svstack .svcs{flex:1;grid-auto-rows:1fr}.svstack .svcs.s1{grid-template-columns:minmax(0,1fr)}
+  .svstack .svc{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;align-items:center;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .svstack .svc .ci{margin:0}.svstack .svc h3{margin:0}.svstack .svc p{grid-column:1/-1;align-self:start;margin-top:12px}
+}
+@media screen and (min-width:981px) and (max-width:1200px){.svstack .svcl{min-height:470px}}

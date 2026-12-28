@@ -624,3 +624,9 @@ header.compact .navlinks.open{display:flex}
 header.compact .navlinks a{padding:13px}
 header.compact .navlinks a[href$="contact/"]{margin:6px 0 0}
 header.compact #burger{display:grid}
+
+/* شريط تقدم القراءة في صفحات المكتبة */
+.readbar{position:fixed;inset:0 0 auto 0;height:3px;z-index:101;pointer-events:none;transform:scaleX(0);transform-origin:right center;
+  background:linear-gradient(to left,#8fd3ff,#ff5c8a)}
+html[dir="ltr"] .readbar{transform-origin:left center;background:linear-gradient(to right,#8fd3ff,#ff5c8a)}
+@media print{.readbar{display:none}}
