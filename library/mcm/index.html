@@ -146,6 +146,6 @@ b.onclick=function(){if(r.classList.contains("open")){close(true);return;}r.clas
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
 document.querySelectorAll(".copy-code").forEach(function(c){c.onclick=function(){var t=Array.prototype.map.call(c.closest("figure").querySelectorAll(".ln"),function(l){return l.textContent;}).join("\n");navigator.clipboard.writeText(t).then(function(){c.textContent="نُسخ";setTimeout(function(){c.textContent="انسخ";},1500);});};});})();
 </script>
-<!--lb--><script src="/assets/lib.js?v=63fae24fb1"></script><!--/lb-->
+<!--lb--><script src="/assets/lib.js?v=12b385c191"></script><!--/lb-->
 </body>
 </html>

@@ -127,8 +127,8 @@ function find(v) {
   out.className = "lb-res";
   if (!IDX) { n.textContent = "يُحمَّل الفهرس…"; load().then(() => find($("input", dlg).value), () => { n.textContent = "تعذر تحميل الفهرس. جرّب خانة «ابحث في القسم»."; }); return; }
   const ws = q.split(/\s+/), hit = [];
-  const st = ws.map(stem);
-  IDX.forEach((x, i) => { const full = ws.every(w => x.q.includes(w)); if (!full && !st.every(w => x.q.includes(w))) return; hit.push([(full ? 0 : 250) + x.k * 100 - (x.q.startsWith(q) ? 60 : x.q.includes(" " + q) ? 30 : x.q.includes(q) ? 15 : 0) + Math.min(x.t.length, 90) / 10, i, x]); });
+  const st = ws.map(w => new RegExp("(^|[^\u0621-\u064Aa-z])[وفبكل]?(ال|لل)?" + stem(w).replace(/[^\u0621-\u064Aa-z0-9 ]/g, "\\$&")));
+  IDX.forEach((x, i) => { const full = ws.every(w => x.q.includes(w)); if (!full && !st.every(w => w.test(x.q))) return; hit.push([(full ? 0 : 250) + x.k * 100 - (x.q.startsWith(q) ? 60 : x.q.includes(" " + q) ? 30 : x.q.includes(q) ? 15 : 0) + Math.min(x.t.length, 90) / 10, i, x]); });
   hit.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   n.textContent = hit.length ? count(hit.length) + (hit.length > 40 ? "، المعروض منها أقربها" : "") : `لا نتيجة لـ«${v.trim()}» في العناوين والمصطلحات والرموز. جرّب كلمة أقصر، أو خانة «ابحث في القسم» للبحث داخل النصوص.`;
   out.innerHTML = hit.slice(0, 40).map(h => row(h[2])).join("");
