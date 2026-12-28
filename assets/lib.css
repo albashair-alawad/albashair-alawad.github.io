@@ -129,10 +129,10 @@ html.lb-open{overflow:hidden}
 .lb-path svg{width:18px;height:18px;margin-inline-end:7px;vertical-align:-4px}
 .lb-in[class*=" s-"] .lb-steps i.c{background:var(--sb)}
 #lb:has(.s-gov){border-bottom-color:rgba(255,92,138,.6)}#lb:has(.s-stats){border-bottom-color:rgba(143,211,255,.6)}#lb:has(.s-bi){border-bottom-color:rgba(255,194,77,.6)}
-.lh-mark{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:rgba(7,27,48,.72);border:1px solid var(--sc)}
-.lh-mark svg{width:32px;height:32px}
+.lh-mark{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--sb);border:0}
+.lh-mark svg{width:34px;height:34px;stroke:#0a1f38;stroke-width:2}
 /* المسارات الثلاثة في صدر الصفحة */
-.lh-jump{display:grid;gap:10px}
+.lh-jump{display:grid;gap:10px;height:auto;padding:0;margin:0}
 .lh-jump a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:10px 12px;border-radius:14px;background:#0d2e50;border:1px solid rgba(143,211,255,.2);color:#fff;text-decoration:none}
 .lh-jump a:hover{border-color:var(--sc)}
 .lh-jump .lh-mark{width:44px;height:44px;border-radius:12px;grid-row:1/3}.lh-jump .lh-mark svg{width:24px;height:24px}
@@ -140,15 +140,15 @@ html.lb-open{overflow:hidden}
 .lh-jump+div{margin-top:10px}
 /* لوحة لكل مسار */
 .lh .lh-sec{padding:0;scroll-margin-top:76px}
-.lh .lh-path{margin:0 0 44px;border-radius:22px;overflow:hidden;background:#0d2e50;border:1px solid color-mix(in srgb,var(--sb) 42%,transparent);box-shadow:0 26px 50px -34px rgba(0,8,20,.9)}
-.lh-band{position:relative;display:flex;align-items:center;gap:20px;padding:22px 30px;background:color-mix(in srgb,var(--sb) 15%,#0b2745);border-bottom:1px solid color-mix(in srgb,var(--sb) 34%,transparent)}
+.lh .lh-path{margin:0 0 44px;border-radius:22px;overflow:hidden;background:#0d2e50;border:1px solid color-mix(in srgb,var(--sb) 55%,transparent);box-shadow:0 26px 50px -34px rgba(0,8,20,.9)}
+.lh-band{position:relative;display:flex;align-items:center;gap:20px;padding:22px 30px;background:#123d68;border-bottom:1px solid color-mix(in srgb,var(--sb) 55%,transparent)}
 .lh-band .lh-ask{color:var(--sc);font-size:15.5px;font-weight:600;margin:0 0 2px;line-height:1.6}
 .lh-sec h2{font-size:clamp(23px,2.5vw,31px);line-height:1.4;margin:0}
 .lh-sec h2 a{color:#fff;text-decoration:none}.lh-sec h2 a:hover{color:var(--sc)}
 .lh-tag{font-size:14px;color:#d6e4f0;margin:2px 0 0;line-height:1.6}
 .lh-art{margin-inline-start:auto;flex:0 1 330px;align-self:stretch;margin-block:-6px;display:flex;align-items:center}
 .lh-art svg{width:100%;height:108px;fill:none;stroke:var(--sc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.lh-art .n circle{fill:#0b2745}.lh-art .f{fill:var(--sb);fill-opacity:.2;stroke:none}.lh-art .d{stroke-dasharray:3 5}
+.lh-art .n circle{fill:#123d68}.lh-art .f{fill:var(--sb);fill-opacity:.2;stroke:none}.lh-art .d{stroke-dasharray:3 5}
 .lh-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
 .lh-body .lh-info{padding:26px 30px 30px}
 .lh-body .lh-fold{padding:26px 30px 30px;background:rgba(7,27,48,.5);border-inline-start:1px solid rgba(143,211,255,.12)}
