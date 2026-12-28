@@ -59,16 +59,13 @@ function drawSPC(anim){const W=spc.clientWidth,H=spc.clientHeight;if(!W||!H)retu
 const far=Array.from({length:N},()=>[rnd(),rnd(),rnd()]);let pts=[],home=0,g0=0,gRaf=0;
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 function place(){const W=spc.clientWidth,H=spc.clientHeight,up=box.offsetTop;
- const b=box.getBoundingClientRect().bottom,away=Math.max(0,Math.min(1,(innerHeight*.9-b)/(innerHeight*.62)));
- pts.forEach(e=>{const i=+e.dataset.k,[fx,fy,fs]=far[i],t=Math.max(0,Math.min(1,home*1.35-fs*.35)),q=1-ease(t)*(1-ease(away));
+ pts.forEach(e=>{const i=+e.dataset.k,[fx,fy,fs]=far[i],t=Math.max(0,Math.min(1,home*1.35-fs*.35)),q=1-ease(t);
   const x=fx*W-pos[i][0],y=-up+30+fy*(up+H-60)-pos[i][1];
   e.style.transform=q<.001?'':`translate(${(x*q).toFixed(1)}px,${(y*q).toFixed(1)}px) scale(${(1+q*(1.2+fs*2.6)).toFixed(2)})`;
-  e.style.fill=q>.02?'#8fd3ff':'#0a2540';e.style.opacity=(1-q*.45).toFixed(2)});
- ['sl','sa','flag'].forEach(id=>{const e=$(id);if(e)e.style.visibility=away>.16?'hidden':''});const l=$('sl');if(l)l.style.opacity=(1-Math.min(1,away*6.5)).toFixed(2)}
+  e.style.fill=q>.02?'#8fd3ff':'#0a2540';e.style.opacity=(1-q*.45).toFixed(2)})}
 function gather(anim){pts=[...spc.querySelectorAll('.pt')];pts.forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 50%'});
  if(RM)return;if(!anim){if(!gRaf&&started)home=1;place();return}
  home=0;g0=0;cancelAnimationFrame(gRaf);const run=ts=>{g0=g0||ts;home=Math.max(0,Math.min(1,(ts-g0-450)/1500));place();gRaf=home<1?requestAnimationFrame(run):0};place();gRaf=requestAnimationFrame(run)}
-let pRaf=0;if(!RM)addEventListener('scroll',()=>{if(!pRaf&&pts.length&&!gRaf)pRaf=requestAnimationFrame(()=>{pRaf=0;place()})},{passive:true});
 const roSPC=new ResizeObserver(()=>{const k=spc.clientWidth+'x'+spc.clientHeight;if(k===drawn)return;/* fonts can resize the hero while the opening plays: play it again, do not jump to its end */drawSPC(!RM&&(!started||(!!gRaf&&home<.5)))});roSPC.observe(box);
 box.addEventListener('pointermove',e=>{if(!pos.length)return;const r=box.getBoundingClientRect(),x=e.clientX-r.left;let k=0,d=1e9;pos.forEach((p,i)=>{const dd=Math.abs(p[0]-x);if(dd<d){d=dd;k=i}});
  const c=$('cx');c.style.display='';c.setAttribute('x1',pos[k][0]);c.setAttribute('x2',pos[k][0])});
@@ -106,8 +103,11 @@ function setState(s,instant){stage.dataset.s=s;if(!L)return;
   if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.transition=''))})}
 const roSt=new ResizeObserver(drawStory);roSt.observe(stage);
 const steps=[...document.querySelectorAll('.step')];
-const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.toggle('on',s===e.target));setState(+e.target.dataset.i)}}),{rootMargin:innerWidth<980?'-62% 0px -28% 0px':'-45% 0px -45% 0px'});
-steps.forEach(s=>ioS.observe(s));
+/* each question waits in the same place as its dots (sticky, see .pin): text and dots change in the same moment, only when the next question has arrived */
+stage.parentElement.classList.add('pin');let cur=0,sRaf=0;
+const pick=()=>{sRaf=0;const y=getComputedStyle(steps[0]).position==='sticky'?stage.getBoundingClientRect().top+8:innerHeight*.55;let k=0;
+ steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});if(k===cur)return;cur=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k));setState(+steps[k].dataset.i)};
+const askS=()=>{if(!sRaf)sRaf=requestAnimationFrame(pick)};addEventListener('scroll',askS,{passive:true});addEventListener('resize',askS);pick();
 
 /* reveal */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.12});
@@ -120,43 +120,22 @@ if(RM||seen||!boot)finish();else tick();
 /* home motions (28 Dec 2026). All off with reduced motion: the page then shows its final state. */
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=t=>1-(1-t)**3,io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 const words=document.querySelector('.words'),rows=words?[...words.querySelectorAll('.wrow')]:[];
 const grid=document.querySelector('#browse .cards');
-/* each row rests with its own phrase in the middle */
-let mid=[];
-let travel=0;
-const measure=()=>{/* never slide so far that a row's end shows */travel=Math.max(0,Math.min(innerWidth*.34,(Math.min(...rows.map(r=>r.offsetWidth))-innerWidth)/2-40));const c=words.getBoundingClientRect();mid=rows.map(r=>{r.style.transform='none';const b=r.querySelector('[data-m]').getBoundingClientRect();return c.left+c.width/2-(b.left+b.width/2)})};
-const moveWords=()=>{const c=words.getBoundingClientRect(),vh=innerHeight;if(!RM&&(c.bottom<-80||c.top>vh+80))return;
- rows.forEach((r,i)=>{const h=c.height/rows.length,y=c.top+h*(i+.5),t=RM?0:cl((y-vh*.5)/(vh*.55),-1.2,1.2),dir=i%2?1:-1;
-  const k=Math.sign(t)*Math.max(0,Math.abs(t)-.12);r.style.transform=`translate3d(${(mid[i]+dir*k*travel).toFixed(1)}px,0,0)`;
-  r.querySelector('[data-m]').classList.toggle('on',RM||Math.abs(t)<.55)})};
-/* cards: a stacked deck that is dealt into its places */
-let wide=null,small=[],spot=[],one=false;
-const tag=c=>{let n=0;c.querySelectorAll('svg path,svg line,svg polyline,svg rect,svg circle').forEach(e=>{const s=e.closest('[stroke]'),f=(e.closest('[fill]')||e).getAttribute('fill');
- if(e.tagName==='circle'){e.classList.add('pp');e.style.setProperty('--n',n++)}
- else if(e.hasAttribute('transform'))e.classList.add('op');
- else if(s&&s.getAttribute('stroke')!=='none'){e.setAttribute('pathLength','1');e.classList.add('dl')}
- else if(f){e.classList.add('up');e.style.setProperty('--n',n++)}})};
-if(grid&&!RM){grid.classList.add('mo');wide=grid.querySelector('.card.wide');small=[...grid.querySelectorAll('.card:not(.wide)')];
- [wide,...small].forEach(c=>c.classList.remove('rv'));small.forEach(tag)}
-const lay=()=>{if(!small.length)return;
- /* offset* ignore transforms, so the resting places stay right while cards move */
- const o=small.map(c=>({x:c.offsetLeft+c.offsetWidth/2,y:c.offsetTop+c.offsetHeight/2,t:c.offsetTop}));
- one=small.length>1&&o[1].t>o[0].t+20;
- const cx=(Math.min(...o.map(p=>p.x))+Math.max(...o.map(p=>p.x)))/2,y0=Math.min(...o.map(p=>p.t)),cy=(y0+Math.max(...small.map((c,i)=>o[i].t+c.offsetHeight)))/2;
- const par=small[0].offsetParent;spot=o.map(p=>({dx:cx-p.x,dy:cy-p.y,t:p.t,y0,par}))};
-const moveCards=()=>{if(!small.length)return;const vh=innerHeight,base=spot[0].par.getBoundingClientRect().top;
- const w=wide.parentElement.getBoundingClientRect();if(w.bottom>-60&&w.top<vh+60)wide.style.setProperty('--p',out(cl((vh*.96-w.top)/(vh*.6))).toFixed(4));else if(w.top<0)wide.style.setProperty('--p','1');
- small.forEach((c,i)=>{const s=spot[i],top=base+(one?s.t:s.y0);
-  if(top>vh+400){c.style.opacity=0;return}
-  const raw=cl(one?(vh*.98-top)/(vh*.36):(vh*.92-top)/(vh*.66)-i*.04),p=one?out(raw):io(raw),q=1-p,sg=i%2?1:-1;
-  c.classList.toggle('fly',p<1);c.classList.toggle('drawn',p>.82);c.style.zIndex=p<1?10-i:'';
-  c.style.opacity=cl(raw*6);
-  c.style.translate=p===1?'':one?`${(sg*q*46).toFixed(1)}px ${(q*60).toFixed(1)}px`:`${(s.dx*q*.94).toFixed(1)}px ${(s.dy*q*.94+q*30).toFixed(1)}px`;
-  c.style.rotate=p===1?'':((one?sg*4:(i-2)*7)*q).toFixed(2)+'deg';c.style.scale=p===1?'':(1-q*.1).toFixed(3)})};
-let raf=0;const draw=()=>{raf=0;if(words)moveWords();moveCards()};
-const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-const all=()=>{if(words)measure();lay();draw()};
-if(words||small.length){addEventListener('scroll',ask,{passive:true});addEventListener('resize',all);addEventListener('load',all);if(document.fonts)document.fonts.ready.then(all);all()}
+/* the three phrases stand under each other in the middle of the band and do not slide */
+const centre=()=>{const c=words.getBoundingClientRect(),rtl=getComputedStyle(words).direction==='rtl';
+ rows.forEach(r=>{const w=r.getBoundingClientRect(),b=r.querySelector('[data-m]').getBoundingClientRect(),rest=rtl?c.right-w.width:c.left;
+  r.style.transform=`translateX(${Math.round(c.left+c.width/2-(rest+b.left-w.left+b.width/2))}px)`})};
+if(words){centre();addEventListener('resize',centre);addEventListener('load',centre);if(document.fonts)document.fonts.ready.then(centre);
+ if(RM)words.classList.add('in');else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){words.classList.add('in');io.disconnect()}},{threshold:.6});io.observe(words)}}
+/* cards rise into place in reading order, once; their drawings follow */
+if(grid&&!RM){grid.classList.add('mo');const cards=[...grid.querySelectorAll('.card')];
+ cards.forEach(c=>{c.classList.remove('rv');if(c.classList.contains('wide'))return;let n=0;
+  c.querySelectorAll('svg path,svg line,svg polyline,svg rect,svg circle').forEach(e=>{const s=e.closest('[stroke]'),f=(e.closest('[fill]')||e).getAttribute('fill');
+   if(e.tagName==='circle'){e.classList.add('pp');e.style.setProperty('--n',n++)}
+   else if(e.hasAttribute('transform'))e.classList.add('op');
+   else if(s&&s.getAttribute('stroke')!=='none'){e.setAttribute('pathLength','1');e.classList.add('dl')}
+   else if(f){e.classList.add('up');e.style.setProperty('--n',n++)}})});
+ const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).forEach(e=>{e.target.style.setProperty('--d',(k++*.09).toFixed(2)+'s');e.target.classList.add('in');io.unobserve(e.target)})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ cards.forEach(c=>io.observe(c))}
 }
