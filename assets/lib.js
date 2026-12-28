@@ -81,6 +81,9 @@ function chain(r) {
   }
 }
 
+/* المحطة الحالية ظاهرة في القائمة الجانبية */
+function align() { const a = $("#ndiNav a.active"); if (rail && a && matchMedia("(min-width:981px)").matches) rail.scrollTop = Math.max(0, a.getBoundingClientRect().top - rail.getBoundingClientRect().top + rail.scrollTop - 120); }
+
 function sync() {
   if (mo) mo.disconnect();
   const r = record();
@@ -92,7 +95,7 @@ function sync() {
   toc(r); chain(r);
   if (rail) {
     const a = $("#ndiNav a.active"), g = a && a.closest("details"); if (g) g.open = true;
-    if (a && matchMedia("(min-width:981px)").matches) rail.scrollTop = Math.max(0, a.getBoundingClientRect().top - rail.getBoundingClientRect().top + rail.scrollTop - 120);
+    align();
   }
   if (r && r.n) store.set("lib-last", { u: here() + (here() === GOV ? "#" + r.id : ""), t: r.t, p: `${D.sec[r.s].t} · ${r.lab ? r.lab[0] + " · " : ""}${r.w} ${r.n}` });
   if (mo) mo.observe(view, { childList: true });
@@ -152,6 +155,6 @@ const nl = $('header .navlinks a[href$="library/"]'); if (nl) nl.classList.add("
 if (view) mo = new MutationObserver(sync);
 sync(); resume();
 addEventListener("hashchange", () => { if (here() === GOV) sync(); });
-addEventListener("load", () => { const h = location.hash.slice(1); if (/^[st]\d+$/.test(h) && here() !== GOV) setTimeout(() => show(h), 60); });
+addEventListener("load", () => { if (rail && !rail.scrollTop) align(); const h = location.hash.slice(1); if (/^[st]\d+$/.test(h) && here() !== GOV) setTimeout(() => show(h), 60); });
 if (view && here() !== GOV) new MutationObserver(() => { const h = location.hash.slice(1); if (/^[st]\d+$/.test(h)) setTimeout(() => show(h), 30); }).observe(view, { childList: true });
 })(typeof window !== "undefined" ? window : globalThis);

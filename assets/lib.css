@@ -37,6 +37,7 @@ html.lb-inner .lb-flow>.pghero .sec-sub{font-size:14.5px;max-width:88ch}
 html.lb-inner .lb-flow>.pghero+section{padding-top:22px}
 .lb-flow .ndi .crumbs{display:none}
 .lb-flow .ndi .page-head{justify-content:flex-start}
+.lb-flow .ndi .page-head .badge{margin:0}
 .lb-flow .ndi .content{padding-top:8px}
 
 /* القائمة الجانبية */
@@ -118,9 +119,9 @@ html.lb-open{overflow:hidden}
 #lbResume a{display:block;padding:14px 18px;border-radius:12px;background:#123c63;color:#fff;text-decoration:none;border:1px solid transparent}
 #lbResume a:hover{border-color:#8fd3ff}
 #lbResume b{display:block;font-size:16px;line-height:1.6}#lbResume small{display:block;font-size:13.5px;color:#a3bfd8}
-.lh-order{margin:0 0 20px;font-size:16px;color:#d6e4f0;max-width:80ch}
+.lh-order{margin:0 0 20px;font-size:16px;color:#d6e4f0;max-width:90ch;text-wrap:balance}
 .lh-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 44px;padding:30px 0 34px;border-top:1px solid rgba(143,211,255,.26)}
-.lh-ask{color:#ff8fab;font-size:15.5px;font-weight:600;margin:0 0 4px}
+.lh .lh-info .lh-ask{color:#ff8fab;font-size:15.5px;font-weight:600;margin:0 0 4px}
 .lh-sec h2{font-size:clamp(23px,2.4vw,29px);line-height:1.45;margin:0 0 8px}
 .lh-sec h2 a{color:#fff;text-decoration:none}.lh-sec h2 a:hover{color:#8fd3ff}
 .lh-info .lh-tag{font-size:14px;color:#8fd3ff;margin:0 0 8px}
