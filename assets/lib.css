@@ -161,3 +161,4 @@ html.lb-open{overflow:hidden}
 @media(max-width:620px){.lh-map{grid-template-columns:minmax(0,1fr)}}
 @media print{#lb,.lb-in-page,.lb-dlg,.lb-up{display:none!important}}
 @media(forced-colors:active){#lb,.lb-dlg,.lb-in-page{border:1px solid CanvasText}.lb-steps i.c{background:Highlight}}
+@media(max-width:400px){.lb-in{padding:0 10px;gap:8px}.lb-menu{padding:0 10px;gap:6px;font-size:13.5px}.lb-find{padding:0 12px}.lb-path{gap:6px;font-size:14px}}
