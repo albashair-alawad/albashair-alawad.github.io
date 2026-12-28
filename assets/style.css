@@ -105,6 +105,7 @@ html[lang="en"] body{font-family:var(--fe)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .num{font-family:var(--fe);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+td.num,th.num{display:table-cell}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .wrap-wide{max-width:1440px;margin:0 auto;padding:0 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
