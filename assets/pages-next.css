@@ -349,14 +349,16 @@ a.svc-link:hover h3{color:var(--accent)}
 .cform.inline{max-width:820px}
 @media print{#site-header,header.site,footer,.svccta,.svcrel,.langsw,.theme-toggle,nav{display:none!important}body{background:#fff;color:#000}.reveal{opacity:1!important;transform:none!important}a{color:#000}details{display:block}details>*{display:block}}
 
-/* تراكم الطبقات الأربع مع التمرير: شاشات الكمبيوتر فقط، ويتوقف مع تقليل الحركة */
+/* تراكم الطبقات الخمس مع التمرير: شاشات الكمبيوتر فقط، ويتوقف مع تقليل الحركة */
 @media screen and (min-width:981px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
   .svstack::after{content:"";display:block;height:26vh}
-  .svstack .svcl{--i:0;position:sticky;top:calc(82px + var(--i)*48px);min-height:404px;display:flex;flex-direction:column;
-    margin-bottom:30px;padding:12px 28px 28px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
+  .svstack .svcl{--i:0;--st:48px;position:sticky;top:calc(82px + var(--i)*var(--st));min-height:404px;display:flex;flex-direction:column;
+    /* the lower margins make all five reach the end of the stack at once, so they leave as one block */
+    margin:calc((var(--i) - 5)*var(--st)) 0 calc(30px + (4 - var(--i))*var(--st));padding:12px 28px 28px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
     background:linear-gradient(180deg,#123c68,#0b2c50);box-shadow:0 -14px 34px -18px rgba(0,0,0,.65),0 24px 50px -30px rgba(0,0,0,.6);
     opacity:1;transform:none;transition:none}
   .svstack .svcl:nth-child(2){--i:1}.svstack .svcl:nth-child(3){--i:2}.svstack .svcl:nth-child(4){--i:3}.svstack .svcl:nth-child(5){--i:4}
+  .svstack .svcl:first-child{margin-top:0}
   .svstack .svcl:focus-within{z-index:2}
   .svstack .svcs{flex:1;grid-auto-rows:1fr}.svstack .svcs.s1{grid-template-columns:minmax(0,1fr)}
   .svstack .svc{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;align-items:center;
@@ -364,12 +366,12 @@ a.svc-link:hover h3{color:var(--accent)}
   .svstack .svc .ci{margin:0}.svstack .svc h3{margin:0}.svstack .svc p{grid-column:1/-1;align-self:start;margin-top:12px}
 }
 @media screen and (min-width:981px) and (max-width:1200px){.svstack .svcl{min-height:470px}}
-/* five layers on a low laptop screen: closer steps, so the fifth is whole while it is on top */
-@media screen and (min-width:981px) and (max-height:760px){.svstack .svcl{top:calc(76px + var(--i)*40px)}}
+/* a low laptop screen: closer steps, so the fifth layer is whole while it is on top */
+@media screen and (min-width:981px) and (max-height:760px){.svstack .svcl{--st:42px;top:calc(76px + var(--i)*var(--st));padding-top:7px}}
 
 /* الطبقات على الجوال والأجهزة اللوحية: كل طبقة تُقرأ كاملة ثم تغطيها التالية (assets/stack.js يحسب المواضع) */
 .svstack.mob::after{content:"";display:block;height:var(--end,0px)}
-.svstack.mob .svcl{position:sticky;top:var(--t,0px);margin:0 -8px 16px;padding:12px 14px 16px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
+.svstack.mob .svcl{position:sticky;top:var(--t,0px);margin:var(--mt,0px) -8px var(--mb,16px);padding:12px 14px 16px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
   background:linear-gradient(180deg,#123c68,#0b2c50);box-shadow:0 -14px 30px -14px rgba(0,0,0,.7);opacity:1;transform:none;transition:none}
 .svstack.mob .svclh{min-height:28px}
 .svstack.mob .svcl.under{clip-path:inset(0 0 calc(100% - var(--pk,0px) - 26px) 0 round var(--r-l) var(--r-l) 0 0)}
