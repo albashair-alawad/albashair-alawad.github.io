@@ -92,14 +92,14 @@ function layout(){const SW=ss.clientWidth,SH=ss.clientHeight;if(!SW||!SH)return 
 /* the drawing is a continuous morph: q runs 0..2 with the page, so every turn of the wheel moves the dots and the text together */
 const steps=[...document.querySelectorAll('.step')],box3=stage.parentElement;box3.classList.add('pin');
 const inD=p=>p[0]>L.P&&p[0]<L.P+L.gw,lag=Array.from({length:M},()=>rnd()*.22);
-let dots=[],lays=[],q=0,qT=0,qRaf=0,qLast=0,pinned=false,shown=-1;
+let textH=220,dots=[],lays=[],q=0,qT=0,qRaf=0,qLast=0,pinned=false,shown=-1;
 function drawStory(){L=layout();if(!L)return;const {P,T,B,iw,ih,g,SH}=L;const ty=SH-B-4.4*g;
  ss.innerHTML=`<g class="lay">${Array.from({length:8},(_,k)=>`<line x1="${P}" x2="${P+iw}" y1="${T+k*ih/7}" y2="${T+k*ih/7}" stroke="rgba(143,211,255,.12)"/>`).join('')}</g>
  <g class="lay"><line x1="${P}" x2="${P+iw}" y1="${ty}" y2="${ty}" stroke="#fff" stroke-dasharray="6 5" stroke-opacity=".7"/></g>
  ${Array.from({length:M},()=>`<circle r="${L.r}" cx="0" cy="0"/>`).join('')}`;
  dots=[...ss.querySelectorAll('circle')];lays=[...ss.querySelectorAll('.lay')];
  L.look=dots.map((_,i)=>{const b=bad.has(i);return[[b?1:0,b?1:.5],[b?1:0,b?0:.9],[b||inD(L.s[3][i])?1:0,b?0:.9]]});
- aim();q=qT;paint()}
+ textH=Math.max(...steps.map(s=>s.lastElementChild.offsetTop+s.lastElementChild.offsetHeight-s.firstElementChild.offsetTop));aim();q=qT;paint()}
 const c01=x=>Math.max(0,Math.min(1,x)),soft=t=>t*t*(3-2*t);
 function paint(){if(!L)return;q=Math.max(0,Math.min(2,q));const k=Math.min(1,Math.floor(q)),f=q-k,A=L.s[k],Z=L.s[k?3:1];
  dots.forEach((c,i)=>{const t=soft(c01((f-lag[i]*.7)/(1-.154))),a=A[i],z=Z[i],u=L.look[i][k],v=L.look[i][k+1],m=u[0]+(v[0]-u[0])*t;
@@ -107,13 +107,16 @@ function paint(){if(!L)return;q=Math.max(0,Math.min(2,q));const k=Math.min(1,Mat
   c.style.fill=`rgb(${Math.round(143+112*m)},${Math.round(211-119*m)},${Math.round(255-117*m)})`;c.style.opacity=(u[1]+(v[1]-u[1])*t).toFixed(3)});
  lays[0].style.opacity=c01(1-Math.abs(q-1)*1.7).toFixed(3);lays[1].style.opacity=c01((q-1.45)*2).toFixed(3);
  const n=Math.round(q);if(n!==shown){shown=n;steps.forEach((s,i)=>s.classList.toggle('on',i===n))}
- steps.forEach((s,i)=>{const d=i-q;s.style.opacity=pinned?c01(1.12-Math.abs(d)*2.3).toFixed(3):'';s.style.transform=pinned&&Math.abs(d)<1?`translateY(${(d*34).toFixed(1)}px)`:''})}
+ /* the questions roll up like one strip: while one leaves, the next is already coming in, so the box is never empty */
+ const one=innerWidth<=980;steps.forEach((s,i)=>{const d=i-q,m=Math.abs(d);
+  s.style.opacity=pinned?c01(one&&d<0?1-m*2.1:1.3-m*1.55).toFixed(3):'';
+  s.style.transform=pinned&&m<1?`translateY(${(d*(one?(d<0?70:textH+20):textH+34)).toFixed(1)}px)`:''})}
 /* q is read from the page and followed with a short glide, so separate wheel turns run into one another */
 function aim(){pinned=getComputedStyle(steps[0]).position==='sticky';
  if(pinned){const cs=getComputedStyle(box3),gap=parseFloat(cs.getPropertyValue('--gap')),top=parseFloat(getComputedStyle(stage).top);
   qT=Math.max(0,Math.min(2,(top+110-steps[0].parentElement.getBoundingClientRect().top)/gap));if(RM)qT=Math.round(qT)}
  else{let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.55)k=i});qT=k}}
-function glide(ts){const dt=Math.max(8,Math.min(50,ts-qLast));qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/120));if(Math.abs(qT-q)<.0015)q=qT;paint();
+function glide(ts){const dt=Math.max(8,Math.min(50,ts-qLast));qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/150));if(Math.abs(qT-q)<.0015)q=qT;paint();
  qRaf=q!==qT?requestAnimationFrame(glide):0}
 const askS=()=>{if(!qRaf){qLast=performance.now()-16;qRaf=requestAnimationFrame(glide)}};
 addEventListener('scroll',askS,{passive:true});addEventListener('resize',askS);
@@ -194,7 +197,7 @@ size();show(last(plan),true);
 const io=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===seen)return;seen=v;clearTimeout(tm);if(v){left=plan.length*2;tm=setTimeout(next,700)}else show(last(plan),true)},{threshold:.5});io.observe(x);
 x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;clearTimeout(tm)}});x.addEventListener('pointerleave',()=>{if(hold){hold=false;tm=setTimeout(next,900)}});
 let vw=0;const re=()=>{if(vw===innerWidth)return;vw=innerWidth;size();show(Math.max(0,n),true)};addEventListener('resize',re);if(document.fonts)document.fonts.ready.then(()=>{vw=0;re()});addEventListener('load',()=>{vw=0;re()});
-window.__band=()=>{left=plan.length*2;next()}}
+window.__scene=i=>{hold=true;clearTimeout(tm);show(i,true)}}
 }
 if(location.search.includes('probe'))addEventListener('load',()=>setTimeout(async()=>{
 const S=ms=>new Promise(r=>setTimeout(r,ms)),st=document.getElementById('stage'),D=[...st.querySelectorAll('circle')],P=[...document.querySelectorAll('.step')];
@@ -203,7 +206,10 @@ const up=location.search.includes('up'),dir=up?-1:1;document.documentElement.sty
 const t0=document.querySelector('.steps').getBoundingClientRect().top+scrollY;scrollTo(0,t0-(up?-900:430));await S(900);
 const out=[];for(let n=1;n<=15;n++){const a=pos();let prev=a,mx=0,mv=0,fr=0,go=true;const y0=scrollY;
  const run=()=>{const p=pos();let d=0;p.forEach((q,i)=>d=Math.max(d,Math.hypot(q[0]-prev[i][0],q[1]-prev[i][1])));if(d>.05)fr++;mx=Math.max(mx,d);prev=p;if(go)requestAnimationFrame(run)};requestAnimationFrame(run);
- scrollBy({top:100*dir,behavior:'smooth'});await S(420);go=false;const b=pos();mv=b.reduce((s,q,i)=>s+Math.hypot(q[0]-a[i][0],q[1]-a[i][1]),0)/b.length;
+ scrollBy({top:100*dir,behavior:'smooth'});await S(400);go=false;const b=pos();mv=b.reduce((s,q,i)=>s+Math.hypot(q[0]-a[i][0],q[1]-a[i][1]),0)/b.length;
  const T=st.getBoundingClientRect().top,sr=P.map(s=>(+getComputedStyle(s).opacity).toFixed(2));out.push([n,Math.round(scrollY-y0),Math.round(T),mv.toFixed(0),fr,mx.toFixed(0),sr.join(' ')])}
 const d=document.createElement('pre');d.dir='ltr';d.style.cssText='position:fixed;left:8px;top:80px;z-index:99;background:#fff;color:#000;font:14px/1.45 monospace;padding:10px;margin:0';
 d.textContent='turn  page  stageTop  dotsAvgPx frames maxStep  text1 2 3\n'+out.map(r=>r.map((v,i)=>String(v).padStart([4,6,9,10,7,8,18][i])).join('')).join('\n');document.body.append(d)},700));
+
+{const m=/stop=(\d+)/.exec(location.search);if(m)addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.steps').getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.getElementById('stage')).top)+110)+ +m[1])},600))}
+{const m=/scene=(\d)/.exec(location.search);if(m)addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.words').getBoundingClientRect().top+scrollY-250);__scene(+m[1])},900))}
