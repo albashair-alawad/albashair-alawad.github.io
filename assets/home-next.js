@@ -136,7 +136,7 @@ const go=to=>{stop();const from=scrollY,D=to-from,ms=Math.min(900,430+Math.abs(D
 const push=(d,far)=>{if(getComputedStyle(scene).position!=='sticky')return false;const y=scrollY,S=stops(),Z=S[S.length-1];
  if(d>0){const n=S.find(v=>v>y+3);if(n===undefined)return false;
   /* on short windows the rest of the opening screen is shown first */
-  if(n===S[1]&&n+navH-innerHeight-y>innerHeight*.25)return false;go(n);return true}
+  if(n===S[1]&&n+navH-innerHeight-y>innerHeight*.4)return false;go(n);return true}
  if(y>Z+3){if(y-far<Z){go(Z);return true}return false}
  const n=[...S].reverse().find(v=>v<y-3);if(n===undefined)return false;go(n);return true};
 const wheel=e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;const now=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1),m=Math.abs(d);
@@ -232,7 +232,7 @@ x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;clea
 let vw=0;const re=()=>{if(vw===innerWidth)return;vw=innerWidth;size();show(Math.max(0,n),true)};addEventListener('resize',re);if(document.fonts)document.fonts.ready.then(()=>{vw=0;re()});addEventListener('load',()=>{vw=0;re()});}
 }
 {const Q=new URLSearchParams(location.search);
-if(Q.has('p'))document.querySelectorAll('nav,header,footer,section,.words,.how-after').forEach(s=>s.setAttribute('aria-hidden','true'));
+if(Q.has('p')||Q.has('t'))document.querySelectorAll('nav,header,footer,section,.words,.how-after').forEach(s=>s.setAttribute('aria-hidden','true'));
 const S=ms=>new Promise(r=>setTimeout(r,ms)),st=document.getElementById('stage'),P=[...document.querySelectorAll('.step')],H=document.getElementById('how');
 /* one wheel notch: the event is synthetic; when the page does not take it, scroll 100px smoothly as the browser would */
 const notch=(dir,m=100)=>{const e=new WheelEvent('wheel',{deltaY:m*dir,bubbles:true,cancelable:true,clientX:innerWidth/2,clientY:innerHeight/2});(document.elementFromPoint(innerWidth/2,innerHeight/2)||document.body).dispatchEvent(e);if(!e.defaultPrevented)scrollBy({top:m*dir,behavior:'smooth'});return e.defaultPrevented};
@@ -246,4 +246,12 @@ if(Q.has('p'))addEventListener('load',()=>setTimeout(async()=>{const out=[];cons
  scrollTo({top:0,behavior:'instant'});await S(900);document.querySelector('a[href="#how"]').click();await log('button',1500);
  const d=document.createElement('pre');d.dir='ltr';d.style.cssText='position:fixed;left:4px;top:4px;z-index:99;background:#fff;color:#000;font:12px/1.5 monospace;padding:8px;margin:0;white-space:pre-wrap;max-width:98vw';d.textContent='RESULT\n'+out.join('\n');document.body.append(d)},900));
 function stopAll(){}
-if(Q.has('at'))addEventListener('load',()=>setTimeout(async()=>{for(let i=0;i<+Q.get('at');i++){notch(1);await S(1000)}},1500));}
+if(Q.has('at'))addEventListener('load',()=>setTimeout(async()=>{for(let i=0;i<+Q.get('at');i++){notch(1);await S(1000)}},1500));
+/* touch: synthetic touchstart, then a free scroll that stops between two questions */
+if(Q.has('t'))addEventListener('load',()=>setTimeout(async()=>{const out=[];const tch=async(n,y)=>{dispatchEvent(new Event('touchstart'));scrollTo({top:y,behavior:'smooth'});await S(2600);out.push(n+' to '+y+' -> '+fit())};
+ document.querySelector('a[href="#how"]').click();await S(1800);const b=Math.round(scrollY);await tch('down half',b+150);await tch('down little',b+320);await tch('up half',b+150);await tch('up to hero',b-200);
+ const d=document.createElement('pre');d.dir='ltr';d.style.cssText='position:fixed;left:4px;top:4px;z-index:99;background:#fff;color:#000;font:12px/1.5 monospace;padding:8px;margin:0;white-space:pre-wrap;max-width:98vw';d.textContent='RESULT base '+b+'\n'+out.join('\n');document.body.append(d)},900));
+/* a still of one part of the page */
+if(Q.has('see'))addEventListener('load',()=>setTimeout(()=>document.querySelector(Q.get('see')).scrollIntoView({block:Q.get('b')||'center',behavior:'instant'}),1200));
+if(Q.has('see')||Q.has('k'))document.querySelectorAll('nav,header,footer,section,.words,.how-after').forEach(s=>s.setAttribute('aria-hidden','true'));
+}
