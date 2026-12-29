@@ -364,3 +364,14 @@ a.svc-link:hover h3{color:var(--accent)}
   .svstack .svc .ci{margin:0}.svstack .svc h3{margin:0}.svstack .svc p{grid-column:1/-1;align-self:start;margin-top:12px}
 }
 @media screen and (min-width:981px) and (max-width:1200px){.svstack .svcl{min-height:470px}}
+
+/* الطبقات على الجوال والأجهزة اللوحية: كل طبقة تُقرأ كاملة ثم تغطيها التالية (assets/stack.js يحسب المواضع) */
+.svstack.mob::after{content:"";display:block;height:var(--end,0px)}
+.svstack.mob .svcl{position:sticky;top:var(--t,0px);margin:0 -8px 16px;padding:12px 14px 16px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
+  background:linear-gradient(180deg,#123c68,#0b2c50);box-shadow:0 -14px 30px -14px rgba(0,0,0,.7);opacity:1;transform:none;transition:none}
+.svstack.mob .svclh{min-height:28px}
+.svstack.mob .svcl.under{clip-path:inset(0 0 calc(100% - var(--pk,0px) - 26px) 0 round var(--r-l) var(--r-l) 0 0)}
+.svstack.mob .svcl.under:focus-within{clip-path:none;z-index:2}
+.svstack.mob .svcs.s1{grid-template-columns:minmax(0,1fr)}
+.svstack.mob .svc{-webkit-backdrop-filter:none;backdrop-filter:none;padding:18px;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:center}
+.svstack.mob .svc .ci{margin:0;width:42px;height:42px}.svstack.mob .svc h3{margin:0}.svstack.mob .svc p{grid-column:1/-1;margin:10px 0 0}
