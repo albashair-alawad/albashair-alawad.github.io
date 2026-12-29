@@ -243,13 +243,13 @@ if(Q.has('p'))addEventListener('load',()=>setTimeout(async()=>{const out=[];cons
  for(let i=1;i<=6;i++){const v=notch(-1);await log('up '+i+(v?' *':''))}
  stopAll();for(let i=0;i<4;i++){notch(1);await S(60)}await log('4 fast down');
  scrollTo({top:0,behavior:'instant'});await S(900);for(let i=0,m=120;m>1;m*=.86,i++){notch(1,m);await S(16)}await log('touchpad push',1300);
- scrollTo({top:0,behavior:'instant'});await S(900);document.querySelector('a[href="#how"]').click();await log('button',1500);
+ scrollTo({top:0,behavior:'instant'});await S(900);location.hash='how';await log('#how',1500);
  const d=document.createElement('pre');d.dir='ltr';d.style.cssText='position:fixed;left:4px;top:4px;z-index:99;background:#fff;color:#000;font:12px/1.5 monospace;padding:8px;margin:0;white-space:pre-wrap;max-width:98vw';d.textContent='RESULT\n'+out.join('\n');document.body.append(d)},900));
 function stopAll(){}
 if(Q.has('at'))addEventListener('load',()=>setTimeout(async()=>{for(let i=0;i<+Q.get('at');i++){notch(1);await S(1000)}},1500));
 /* touch: synthetic touchstart, then a free scroll that stops between two questions */
 if(Q.has('t'))addEventListener('load',()=>setTimeout(async()=>{const out=[];const tch=async(n,y)=>{dispatchEvent(new Event('touchstart'));scrollTo({top:y,behavior:'smooth'});await S(2600);out.push(n+' to '+y+' -> '+fit())};
- document.querySelector('a[href="#how"]').click();await S(1800);const b=Math.round(scrollY);await tch('down half',b+150);await tch('down little',b+320);await tch('up half',b+150);await tch('up to hero',b-200);
+ location.hash='how';await S(1800);const b=Math.round(scrollY);await tch('down half',b+150);await tch('down little',b+320);await tch('up half',b+150);await tch('up to hero',b-200);
  const d=document.createElement('pre');d.dir='ltr';d.style.cssText='position:fixed;left:4px;top:4px;z-index:99;background:#fff;color:#000;font:12px/1.5 monospace;padding:8px;margin:0;white-space:pre-wrap;max-width:98vw';d.textContent='RESULT base '+b+'\n'+out.join('\n');document.body.append(d)},900));
 /* a still of one part of the page */
 if(Q.has('see'))addEventListener('load',()=>setTimeout(()=>document.querySelector(Q.get('see')).scrollIntoView({block:Q.get('b')||'center',behavior:'instant'}),1200));
