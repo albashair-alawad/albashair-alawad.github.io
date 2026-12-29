@@ -312,8 +312,6 @@ html[dir=ltr] .mo{--dx:-1}
    --nav, --top are set by home.js; --gap is the scroll distance from one question to the next */
 .how-intro .sub{margin-bottom:clamp(20px,3vw,40px)!important}
 .stage circle,.stage .lay{transition:none}
-.how-after{background:rgba(12,43,74,.55);border-bottom:1px solid var(--line);padding:clamp(36px,5vw,76px) max(5vw,18px)}
-.how-after .how-lead{max-width:46em;margin:0}
 @media(min-height:480px){
  #how.sc{--gap:300;padding-block:0;scroll-margin-top:calc(var(--nav,72px) - 72px)}
  .sc::after{content:"";display:block;height:calc(var(--gap)*2px + 20px)}
