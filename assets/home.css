@@ -301,29 +301,38 @@ html[dir=ltr] .wrow{font-size:clamp(19px,2.1vw,36px)}
 .wrow i{flex:none;width:.15em;height:.15em;border-radius:50%;background:var(--pink);opacity:.35}
 .pbox{grid-column:1/-1}
 .pbox .card.wide{height:100%}
+@media(min-width:601px) and (max-width:980px){.cards>.card:last-child{grid-column:1/-1}}
 .mo .card{opacity:0;translate:0 40px;transition:opacity .7s var(--ez) var(--d,0s),translate .8s var(--ez) var(--d,0s),border-color .2s,transform .2s}
 .mo .card.in{opacity:1;translate:0 0}
 .mo .shots img{--k:0;translate:calc(var(--k)*30.6%*var(--dx,1)) calc(var(--k)*-21.8%);transition:translate .9s var(--ez) .3s,transform .3s}
 .mo .in .shots img{translate:0 0}
 .mo .shots img:nth-child(2){--k:1}.mo .shots img:nth-child(3){--k:2}
 html[dir=ltr] .mo{--dx:-1}
-/* the three questions: all three share one box beside the dots; the page's position moves text and dots together (home.js, q) */
+/* the three questions are one screen: heading, question and dots are held together while the page moves the dots and text (home.js, q).
+   --nav, --top are set by home.js; --gap is the scroll distance from one question to the next */
 .how-intro .sub{margin-bottom:clamp(20px,3vw,40px)!important}
 .stage circle,.stage .lay{transition:none}
-@media(min-height:500px){
- .pin{--pt:max(90px,calc(50vh - 260px));--ph:min(520px,70vh);--gap:320;--hold:20px}
- .pin .stage{top:var(--pt);height:var(--ph)}
- .pin .steps{height:calc(var(--ph) + var(--gap)*2px - 110px + var(--hold))}
- .pin .step{position:sticky;top:var(--pt);height:var(--ph);min-height:0;box-sizing:border-box;opacity:0;transition:none;will-change:opacity,transform}
- .pin .step+.step{margin-top:calc(var(--ph)*-1)!important}
- .pin .step.on{opacity:1;z-index:1}
+.how-after{background:rgba(12,43,74,.55);border-bottom:1px solid var(--line);padding:clamp(36px,5vw,76px) max(5vw,18px)}
+.how-after .how-lead{max-width:46em;margin:0}
+@media(min-height:480px){
+ #how.sc{--gap:300;padding-block:0;scroll-margin-top:calc(var(--nav,72px) - 72px)}
+ .sc::after{content:"";display:block;height:calc(var(--gap)*2px + 20px)}
+ .sc .scene{position:sticky;top:var(--top,72px);box-sizing:border-box;height:calc(100vh - var(--nav,72px));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(12px,2.6vh,30px)}
+ .sc .how-intro,.sc .sgrid{width:100%}
+ .sc .how-intro{flex:none}.sc .how-intro .sub{margin-bottom:clamp(14px,2.6vh,30px)!important}
+ .sc .sgrid{flex:0 1 560px;min-height:0;align-items:stretch}
+ .sc .stage{position:relative;top:auto;height:auto;min-height:0}
+ .sc .steps{display:grid;align-content:center;min-height:0}
+ .sc .step{grid-area:1/1;min-height:0;padding:0;margin:0!important;justify-content:center;opacity:0;transition:none;will-change:opacity,transform}
+ .sc .step.on{opacity:1;z-index:1}
 }
-@media(min-height:500px) and (max-width:980px){
- .pin{--sh:34vh;--pt:76px;--ph:calc(var(--sh) + 290px);--gap:300;display:grid}
- .pin>*{grid-area:1/1}
- .pin .stage{height:var(--sh);margin-bottom:290px}
- .pin .step{justify-content:flex-start;padding:calc(var(--sh) + 18px) 0 0}
- @supports(height:1svh){.pin{--sh:34svh}}
+@media(min-height:480px) and (max-width:980px){
+ .sc .scene{height:auto;min-height:calc(100vh - var(--nav,62px));padding-block:14px 18px;justify-content:flex-start}
+ @supports(height:1svh){.sc .scene{min-height:calc(100svh - var(--nav,62px))}}
+ .sc .sgrid{flex:1 1 auto;gap:0;justify-content:flex-end}
+ .sc .stage{flex:1 1 190px;min-height:190px;max-height:340px;width:100%}
+ .sc .steps{flex:none;align-content:start;padding-top:18px}
+ .sc .step{justify-content:flex-start}
 }
 @property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
 @supports(mask-composite:exclude){@media(prefers-reduced-motion:no-preference){

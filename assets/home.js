@@ -90,7 +90,11 @@ function layout(){const SW=ss.clientWidth,SH=ss.clientHeight;if(!SW||!SH)return 
  good.forEach(i=>{while(cnt[c]>=goal[c])c++;const k=cnt[c]++;s3[i]=[P+iw-(c+.5)*gw+((k%3)-1)*g,SH-B-(Math.floor(k/3)+.5)*g]});bad.forEach(i=>s3[i]=[s0[i][0],SH+40]);
  return{s:[s0,s1,s2,s3],P,T,B,iw,ih,gw,r,g,SW,SH}}
 /* the drawing is a continuous morph: q runs 0..2 with the page, so every turn of the wheel moves the dots and the text together */
-const steps=[...document.querySelectorAll('.step')],box3=stage.parentElement;box3.classList.add('pin');
+const steps=[...document.querySelectorAll('.step')],how=document.getElementById('how'),scene=how.querySelector('.scene');how.classList.add('sc');
+/* the scene is held under the menu; where it is taller than the screen it is first read to its end */
+let navH=72,GAP=300;
+function hold(){navH=nav.offsetHeight;how.style.setProperty('--nav',navH+'px');how.style.setProperty('--top',Math.min(navH,innerHeight-scene.offsetHeight)+'px');GAP=parseFloat(getComputedStyle(how).getPropertyValue('--gap'))||300}
+hold();
 const inD=p=>p[0]>L.P&&p[0]<L.P+L.gw,lag=Array.from({length:M},()=>rnd()*.22);
 let textH=220,dots=[],lays=[],q=0,qT=0,qRaf=0,qLast=0,pinned=false,shown=-1;
 function drawStory(){L=layout();if(!L)return;const {P,T,B,iw,ih,g,SH}=L;const ty=SH-B-4.4*g;
@@ -112,15 +116,44 @@ function paint(){if(!L)return;q=Math.max(0,Math.min(2,q));const k=Math.min(1,Mat
   s.style.opacity=pinned?c01(one&&d<0?1-m*2.1:1.3-m*1.55).toFixed(3):'';
   s.style.transform=pinned&&m<1?`translateY(${(d*(one?(d<0?70:textH+20):textH+34)).toFixed(1)}px)`:''})}
 /* q is read from the page and followed with a short glide, so separate wheel turns run into one another */
-function aim(){pinned=getComputedStyle(steps[0]).position==='sticky';
- if(pinned){const cs=getComputedStyle(box3),gap=parseFloat(cs.getPropertyValue('--gap')),top=parseFloat(getComputedStyle(stage).top);
-  qT=Math.max(0,Math.min(2,(top+110-steps[0].parentElement.getBoundingClientRect().top)/gap));if(RM)qT=Math.round(qT)}
+function aim(){const cs=getComputedStyle(scene);pinned=cs.position==='sticky';
+ if(pinned){qT=Math.max(0,Math.min(2,(parseFloat(cs.top)-how.getBoundingClientRect().top)/GAP));if(RM)qT=Math.round(qT)}
  else{let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.55)k=i});qT=k}}
-function glide(ts){const dt=Math.max(8,Math.min(50,ts-qLast));qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/150));if(Math.abs(qT-q)<.0015)q=qT;paint();
+function glide(ts){const dt=Math.max(8,Math.min(50,ts-qLast));qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/110));if(Math.abs(qT-q)<.0015)q=qT;paint();
  qRaf=q!==qT?requestAnimationFrame(glide):0}
 const askS=()=>{if(!qRaf){qLast=performance.now()-16;qRaf=requestAnimationFrame(glide)}};
-addEventListener('scroll',askS,{passive:true});addEventListener('resize',askS);
-const roSt=new ResizeObserver(drawStory);roSt.observe(stage);
+addEventListener('scroll',askS,{passive:true});addEventListener('resize',()=>{hold();askS()});
+const roSt=new ResizeObserver(drawStory);roSt.observe(stage);new ResizeObserver(()=>{hold();askS()}).observe(scene);new ResizeObserver(hold).observe(nav);
+/* one push of the wheel moves one scene: opening screen, question 1, 2, 3; after that the page scrolls as usual.
+   Touch scrolls freely and comes to rest on a whole question. Nothing of this runs where the device asks for less motion */
+if(!RM){
+let fly=0,end=0,lt=0,ld=0,touch=false,py=scrollY,down=true;const doc=document.documentElement;
+const first=()=>how.getBoundingClientRect().top+scrollY-navH,stops=()=>{const t=Math.round(first()),p=Math.round(first()+navH-parseFloat(getComputedStyle(scene).top));return p>t+4?[0,t,p,p+GAP,p+2*GAP]:[0,t,t+GAP,t+2*GAP]};
+const stop=()=>{if(fly){cancelAnimationFrame(fly);fly=0;doc.style.scrollBehavior=''}};
+const go=to=>{stop();const from=scrollY,D=to-from,ms=Math.min(900,430+Math.abs(D)*.5),t0=performance.now();doc.style.scrollBehavior='auto';
+ const run=ts=>{const p=c01((ts-t0)/ms),e=(soft(p)+1-(1-p)**3)/2;scrollTo(0,from+D*e);if(p<1)fly=requestAnimationFrame(run);else{fly=0;end=performance.now();doc.style.scrollBehavior=''}};fly=requestAnimationFrame(run)};
+/* returns true when this push was turned into a move to the next scene */
+const push=(d,far)=>{if(getComputedStyle(scene).position!=='sticky')return false;const y=scrollY,S=stops(),Z=S[S.length-1];
+ if(d>0){const n=S.find(v=>v>y+3);if(n===undefined)return false;
+  /* on short windows the rest of the opening screen is shown first */
+  if(n===S[1]&&n+navH-innerHeight-y>innerHeight*.4)return false;go(n);return true}
+ if(y>Z+3){if(y-far<Z){go(Z);return true}return false}
+ const n=[...S].reverse().find(v=>v<y-3);if(n===undefined)return false;go(n);return true};
+const wheel=e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;const now=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1),m=Math.abs(d);
+ /* the tail of the push that started the move: a mouse repeats the same step, a touchpad fades out */
+ const same=(d>0)===down&&now-lt<100&&m<=ld+1&&now-end<(m===ld?120:900);touch=false;
+ if(fly||same){e.preventDefault();lt=now;ld=m;return}
+ lt=now;ld=m;down=d>0;if(push(d,m))e.preventDefault()};
+let on=false;const near=new Map(),io=new IntersectionObserver(es=>{es.forEach(x=>near.set(x.target,x.isIntersecting));const v=[...near.values()].some(Boolean);if(v===on)return;on=v;
+ if(v)addEventListener('wheel',wheel,{passive:false});else removeEventListener('wheel',wheel,{passive:false})},{rootMargin:'150px'});io.observe(how);io.observe(document.querySelector('.hero'));
+addEventListener('keydown',e=>{const k=e.key,dn=k==='PageDown'||(k===' '&&!e.shiftKey),up=k==='PageUp'||(k===' '&&e.shiftKey);touch=false;
+ if((!dn&&!up)||e.ctrlKey||e.altKey||e.metaKey||e.defaultPrevented||(k===' '&&e.target.closest('button,input,textarea,select,a,[contenteditable]'))){stop();return}
+ if(fly||push(dn?1:-1,innerHeight*.87))e.preventDefault()});
+addEventListener('pointerdown',stop,{passive:true});addEventListener('touchstart',()=>{touch=true;stop()},{passive:true});
+addEventListener('scroll',()=>{if(!fly&&touch&&scrollY!==py)down=scrollY>py;py=scrollY},{passive:true});
+addEventListener('scrollend',()=>{if(!touch||fly||!pinned)return;const S=stops().slice(-3),y=scrollY;if(y<=S[0]+3||y>=S[2]-3)return;
+ const i=y>=S[1]?1:0,f=(y-S[i])/GAP;if(f*GAP<4)return;go(S[f>(down?.3:.7)?i+1:i])});
+}
 
 /* reveal */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.12});
