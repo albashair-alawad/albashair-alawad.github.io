@@ -114,8 +114,8 @@ td.y{font-family:"Hanken Grotesk","IBM Plex Sans Arabic";white-space:nowrap;text
 
 /* end */
 .end{text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#164a7a,var(--bg) 65%)}
-.end h2{font-size:clamp(36px,5.6vw,76px);line-height:1.1}
-.end .sub{margin-inline:auto}.end .btns{justify-content:center}
+.end{padding-block:clamp(38px,4.6vw,68px)}.end h2{font-size:clamp(26px,3vw,38px);line-height:1.25;margin-bottom:12px}
+.end .sub{margin:0 auto}
 .visits{margin-top:34px;display:inline-flex;gap:10px;align-items:baseline;border:1px solid var(--line);border-radius:30px;padding:8px 18px;font-size:14px;color:var(--mute)}
 .visits .num{color:#fff;font-size:18px}
 footer{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
