@@ -101,7 +101,7 @@ function drawStory(){L=layout();if(!L)return;const {P,T,B,iw,ih,g,SH}=L;const ty
  L.look=dots.map((_,i)=>{const b=bad.has(i);return[[b?1:0,b?1:.5],[b?1:0,b?0:.9],[b||inD(L.s[3][i])?1:0,b?0:.9]]});
  aim();q=qT;paint()}
 const c01=x=>Math.max(0,Math.min(1,x)),soft=t=>t*t*(3-2*t);
-function paint(){if(!L)return;const k=Math.min(1,Math.floor(q)),f=q-k,A=L.s[k],Z=L.s[k?3:1];
+function paint(){if(!L)return;q=Math.max(0,Math.min(2,q));const k=Math.min(1,Math.floor(q)),f=q-k,A=L.s[k],Z=L.s[k?3:1];
  dots.forEach((c,i)=>{const t=soft(c01((f-lag[i]*.7)/(1-.154))),a=A[i],z=Z[i],u=L.look[i][k],v=L.look[i][k+1],m=u[0]+(v[0]-u[0])*t;
   c.style.transform=`translate(${(a[0]+(z[0]-a[0])*t).toFixed(1)}px,${(a[1]+(z[1]-a[1])*t).toFixed(1)}px)`;
   c.style.fill=`rgb(${Math.round(143+112*m)},${Math.round(211-119*m)},${Math.round(255-117*m)})`;c.style.opacity=(u[1]+(v[1]-u[1])*t).toFixed(3)});
@@ -113,7 +113,7 @@ function aim(){pinned=getComputedStyle(steps[0]).position==='sticky';
  if(pinned){const cs=getComputedStyle(box3),gap=parseFloat(cs.getPropertyValue('--gap')),top=parseFloat(getComputedStyle(stage).top);
   qT=Math.max(0,Math.min(2,(top+110-steps[0].parentElement.getBoundingClientRect().top)/gap));if(RM)qT=Math.round(qT)}
  else{let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.55)k=i});qT=k}}
-function glide(ts){const dt=Math.min(50,ts-qLast||16);qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/120));if(Math.abs(qT-q)<.0015)q=qT;paint();
+function glide(ts){const dt=Math.max(8,Math.min(50,ts-qLast));qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/120));if(Math.abs(qT-q)<.0015)q=qT;paint();
  qRaf=q!==qT?requestAnimationFrame(glide):0}
 const askS=()=>{if(!qRaf){qLast=performance.now()-16;qRaf=requestAnimationFrame(glide)}};
 addEventListener('scroll',askS,{passive:true});addEventListener('resize',askS);
