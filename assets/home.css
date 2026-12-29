@@ -307,22 +307,22 @@ html[dir=ltr] .wrow{font-size:clamp(19px,2.1vw,36px)}
 .mo .in .shots img{translate:0 0}
 .mo .shots img:nth-child(2){--k:1}.mo .shots img:nth-child(3){--k:2}
 html[dir=ltr] .mo{--dx:-1}
-/* the three questions: question and dots share one box, hold still, and change together */
+/* the three questions: all three share one box beside the dots; the page's position moves text and dots together (home.js, q) */
 .how-intro .sub{margin-bottom:clamp(20px,3vw,40px)!important}
-.stage circle{transition:transform .9s cubic-bezier(.35,0,.15,1),opacity .6s,fill .6s}
+.stage circle,.stage .lay{transition:none}
 @media(min-height:500px){
- .pin{--pt:max(90px,calc(50vh - 260px));--ph:min(520px,70vh)}
+ .pin{--pt:max(90px,calc(50vh - 260px));--ph:min(520px,70vh);--gap:320;--hold:20px}
  .pin .stage{top:var(--pt);height:var(--ph)}
- .pin .step{position:sticky;top:var(--pt);height:var(--ph);min-height:0;box-sizing:border-box;opacity:0;transition:opacity .16s}
- .pin .step.on{opacity:1;transition:opacity .5s .14s}
- .pin .steps::after{content:"";display:block;height:38vh}
+ .pin .steps{height:calc(var(--ph) + var(--gap)*2px - 110px + var(--hold))}
+ .pin .step{position:sticky;top:var(--pt);height:var(--ph);min-height:0;box-sizing:border-box;opacity:0;transition:none;will-change:opacity,transform}
+ .pin .step+.step{margin-top:calc(var(--ph)*-1)!important}
+ .pin .step.on{opacity:1;z-index:1}
 }
 @media(min-height:500px) and (max-width:980px){
- .pin{--sh:34vh;--pt:76px;--ph:calc(var(--sh) + 290px);display:grid}
+ .pin{--sh:34vh;--pt:76px;--ph:calc(var(--sh) + 290px);--gap:300;display:grid}
  .pin>*{grid-area:1/1}
  .pin .stage{height:var(--sh);margin-bottom:290px}
  .pin .step{justify-content:flex-start;padding:calc(var(--sh) + 18px) 0 0}
- .pin .steps::after{height:30vh}
  @supports(height:1svh){.pin{--sh:34svh}}
 }
 @property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}

@@ -170,7 +170,7 @@ const TALL=[
  [[.5,.5,'col',{a:1,A:.68}],[.16,.08,'row',{b:.5},.3],[.84,.92,'row',{c:.5},.3]],
  [[.5,.5,'row',{b:.86,B:.6}],[.22,.16,'row',{a:.6},.3],[.78,.84,'row',{c:.6},.3]],
  [[.36,.3,'row',{c:.7}],[.5,.6,'row',{C:.92}]],
- [[.3,.2,'row',{d:.66,e:.66}],[.54,.52,'row',{f:1}],[.5,.84,'row',{g:.6}]],
+ [[.24,.2,'row',{d:.62}],[.72,.24,'row',{e:.76}],[.54,.52,'row',{f:1}],[.5,.84,'row',{g:.6}]],
  [[.5,.17,'row',{a:.64,A:.64}],[.5,.5,'row',{b:.64,B:.64}],[.5,.83,'row',{c:.64,C:.64}]]];
 w.classList.add('kb');const x=document.createElement('div');x.className='kbx';w.append(x);const el={},W={};
 Object.entries(T).forEach(([k,t])=>{const s=document.createElement('span');s.textContent=t;s.className=k===k.toLowerCase()&&k!=='g'?'k':'s';x.append(s);el[k]=s});
@@ -178,7 +178,7 @@ let U=48,B=[],plan=[],n=-1,seen=false,tm=0,left=0,hold=false;
 const size=()=>{const cw=x.clientWidth,tall=innerWidth<760;U=tall?Math.min(40,cw*.105):Math.max(34,Math.min(48,innerWidth*.026))*(en?.84:1);
  w.style.setProperty('--kh',Math.round(tall?U*5.4:U*3.9)+'px');x.style.fontSize=U+'px';const H=x.clientHeight;Object.keys(el).forEach(k=>W[k]=el[k].offsetWidth);
  plan=(tall?TALL:WIDE).map(sc=>{const out={};sc.forEach(([gx,gy,dir,ws,op=1])=>{const ks=Object.keys(ws),gap=U*.26;
-  let gw=dir==='row'?ks.reduce((t,k)=>t+W[k]*ws[k],0)+gap*(ks.length-1):Math.max(...ks.map(k=>W[k]*ws[k]));const z=Math.min(1,cw/gw);
+  let gw=dir==='row'?ks.reduce((t,k)=>t+W[k]*ws[k],0)+gap*(ks.length-1):Math.max(...ks.map(k=>W[k]*ws[k]));const z=Math.min(1,cw*.97/gw);
   const gh=dir==='row'?Math.max(...ks.map(k=>ws[k]))*U*1.5*z:ks.reduce((t,k)=>t+ws[k]*U*1.42*z,0);gw*=z;
   /* keep the group inside the box */
   const cx=Math.max(gw/2,Math.min(cw-gw/2,cw*gx)),cy=Math.max(gh/2,Math.min(H-gh/2,H*gy)),big=Math.max(...ks.map(k=>ws[k]));let px=cx-gw/2,py=cy-gh/2;
@@ -196,8 +196,7 @@ const next=()=>{clearTimeout(tm);if(!seen||hold)return;if(left<=0)return;left--;
 size();show(last(plan),true);
 const io=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===seen)return;seen=v;clearTimeout(tm);if(v){left=plan.length*2;tm=setTimeout(next,700)}else show(last(plan),true)},{threshold:.5});io.observe(x);
 x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;clearTimeout(tm)}});x.addEventListener('pointerleave',()=>{if(hold){hold=false;tm=setTimeout(next,900)}});
-let vw=0;const re=()=>{if(vw===innerWidth)return;vw=innerWidth;size();show(Math.max(0,n),true)};addEventListener('resize',re);window.__scene=i=>{hold=true;clearTimeout(tm);show(i,true)};if(document.fonts)document.fonts.ready.then(()=>{vw=0;re()});addEventListener('load',()=>{vw=0;re()});
-}
+let vw=0;const re=()=>{if(vw===innerWidth)return;vw=innerWidth;size();show(Math.max(0,n),true)};addEventListener("resize",re);window.__scene=i=>{hold=true;clearTimeout(tm);show(i,true)};if(document.fonts)document.fonts.ready.then(()=>{vw=0;re()});addEventListener('load',()=>{vw=0;re()});}
 }
 if(location.search.includes('probe'))addEventListener('load',()=>setTimeout(async()=>{
 const S=ms=>new Promise(r=>setTimeout(r,ms)),st=document.getElementById('stage'),D=[...st.querySelectorAll('circle')],P=[...document.querySelectorAll('.step')];
@@ -213,5 +212,5 @@ d.textContent='turn  page  stageTop  dotsAvgPx frames maxStep  text1 2 3\n'+out.
 
 {const m=/stop=(\d+)/.exec(location.search);if(m)addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.steps').getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.getElementById('stage')).top)+110)+ +m[1])},600))}
 {const m=/scene=(\d)/.exec(location.search);if(m)addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.words').getBoundingClientRect().top+scrollY-250);__scene(+m[1])},900))}
-if(location.search.includes('sheet'))addEventListener('load',()=>setTimeout(()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:#082440;overflow:hidden';const x=document.querySelector('.kbx');for(let i=0;i<5;i++){__scene(i);const c=x.cloneNode(true),h=x.clientHeight;c.style.height=h+'px';c.style.outline='1px solid #345';o.append(c)}document.body.append(o);document.body.classList.add('kb0')},900));
-if(/sheet|probe/.test(location.search))document.querySelectorAll('nav,header,footer,section').forEach(s=>s.setAttribute('aria-hidden','true'));
+if(location.search.includes('sheet='))addEventListener('load',()=>setTimeout(()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:#082440;overflow:hidden';const x=document.querySelector('.kbx');for(let i=0;i<5;i++){__scene(i);const c=x.cloneNode(true),h=x.clientHeight;c.style.height=h+'px';c.style.outline='1px solid #345';o.append(c)}document.body.append(o);document.body.classList.add('kb0')},900));
+if(/sheet|probe|still/.test(location.search))document.querySelectorAll('nav,header,footer,section').forEach(s=>s.setAttribute('aria-hidden','true'));

@@ -89,25 +89,38 @@ function layout(){const SW=ss.clientWidth,SH=ss.clientHeight;if(!SW||!SH)return 
  const gw=iw/4,r=Math.max(4,Math.min(12,gw/9)),g=r*2.6,s3=[];const cnt=[0,0,0,0];let c=0;
  good.forEach(i=>{while(cnt[c]>=goal[c])c++;const k=cnt[c]++;s3[i]=[P+iw-(c+.5)*gw+((k%3)-1)*g,SH-B-(Math.floor(k/3)+.5)*g]});bad.forEach(i=>s3[i]=[s0[i][0],SH+40]);
  return{s:[s0,s1,s2,s3],P,T,B,iw,ih,gw,r,g,SW,SH}}
-function drawStory(){L=layout();if(!L)return;const {P,T,B,iw,ih,gw,g,SW,SH}=L;const ty=SH-B-4.4*g;
- ss.innerHTML=`<g class="lay l1">${Array.from({length:8},(_,k)=>`<line x1="${P}" x2="${P+iw}" y1="${T+k*ih/7}" y2="${T+k*ih/7}" stroke="rgba(143,211,255,.12)"/>`).join('')}</g>
- <g class="lay l2"><line x1="${P}" y1="${T+(1-.12)*ih}" x2="${P+iw}" y2="${T+(1-.84)*ih}" stroke="#ff5c8a" stroke-width="3" stroke-linecap="round"/></g>
- <g class="lay l3"><line x1="${P}" x2="${P+iw}" y1="${ty}" y2="${ty}" stroke="#fff" stroke-dasharray="6 5" stroke-opacity=".7"/></g>
+/* the drawing is a continuous morph: q runs 0..2 with the page, so every turn of the wheel moves the dots and the text together */
+const steps=[...document.querySelectorAll('.step')],box3=stage.parentElement;box3.classList.add('pin');
+const inD=p=>p[0]>L.P&&p[0]<L.P+L.gw,lag=Array.from({length:M},()=>rnd()*.22);
+let textH=220,dots=[],lays=[],q=0,qT=0,qRaf=0,qLast=0,pinned=false,shown=-1;
+function drawStory(){L=layout();if(!L)return;const {P,T,B,iw,ih,g,SH}=L;const ty=SH-B-4.4*g;
+ ss.innerHTML=`<g class="lay">${Array.from({length:8},(_,k)=>`<line x1="${P}" x2="${P+iw}" y1="${T+k*ih/7}" y2="${T+k*ih/7}" stroke="rgba(143,211,255,.12)"/>`).join('')}</g>
+ <g class="lay"><line x1="${P}" x2="${P+iw}" y1="${ty}" y2="${ty}" stroke="#fff" stroke-dasharray="6 5" stroke-opacity=".7"/></g>
  ${Array.from({length:M},()=>`<circle r="${L.r}" cx="0" cy="0"/>`).join('')}`;
- setState(+stage.dataset.s,true)}
-function setState(s,instant){stage.dataset.s=s;if(!L)return;
- const gi=[...Array(M).keys()].filter(i=>!bad.has(i));
- ss.querySelectorAll('circle').forEach((c,i)=>{const p=L.s[s][i];if(instant)c.style.transition='none';c.style.transform=`translate(${p[0]}px,${p[1]}px)`;
-  const isBad=bad.has(i),inD=s===3&&p[0]>L.P+L.iw-L.gw*4&&p[0]<L.P+L.iw-L.gw*3;
-  c.style.fill=(s===0&&isBad)||inD?'#ff5c8a':'#8fd3ff';c.style.opacity=s>0&&isBad?0:s===0?(isBad?1:.5):.9;
-  if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.transition=''))})}
+ dots=[...ss.querySelectorAll('circle')];lays=[...ss.querySelectorAll('.lay')];
+ L.look=dots.map((_,i)=>{const b=bad.has(i);return[[b?1:0,b?1:.5],[b?1:0,b?0:.9],[b||inD(L.s[3][i])?1:0,b?0:.9]]});
+ textH=Math.max(...steps.map(s=>s.lastElementChild.offsetTop+s.lastElementChild.offsetHeight-s.firstElementChild.offsetTop));aim();q=qT;paint()}
+const c01=x=>Math.max(0,Math.min(1,x)),soft=t=>t*t*(3-2*t);
+function paint(){if(!L)return;q=Math.max(0,Math.min(2,q));const k=Math.min(1,Math.floor(q)),f=q-k,A=L.s[k],Z=L.s[k?3:1];
+ dots.forEach((c,i)=>{const t=soft(c01((f-lag[i]*.7)/(1-.154))),a=A[i],z=Z[i],u=L.look[i][k],v=L.look[i][k+1],m=u[0]+(v[0]-u[0])*t;
+  c.style.transform=`translate(${(a[0]+(z[0]-a[0])*t).toFixed(1)}px,${(a[1]+(z[1]-a[1])*t).toFixed(1)}px)`;
+  c.style.fill=`rgb(${Math.round(143+112*m)},${Math.round(211-119*m)},${Math.round(255-117*m)})`;c.style.opacity=(u[1]+(v[1]-u[1])*t).toFixed(3)});
+ lays[0].style.opacity=c01(1-Math.abs(q-1)*1.7).toFixed(3);lays[1].style.opacity=c01((q-1.45)*2).toFixed(3);
+ const n=Math.round(q);if(n!==shown){shown=n;steps.forEach((s,i)=>s.classList.toggle('on',i===n))}
+ /* the questions roll up like one strip: while one leaves, the next is already coming in, so the box is never empty */
+ const one=innerWidth<=980;steps.forEach((s,i)=>{const d=i-q,m=Math.abs(d);
+  s.style.opacity=pinned?c01(one&&d<0?1-m*2.1:1.3-m*1.55).toFixed(3):'';
+  s.style.transform=pinned&&m<1?`translateY(${(d*(one?(d<0?70:textH+20):textH+34)).toFixed(1)}px)`:''})}
+/* q is read from the page and followed with a short glide, so separate wheel turns run into one another */
+function aim(){pinned=getComputedStyle(steps[0]).position==='sticky';
+ if(pinned){const cs=getComputedStyle(box3),gap=parseFloat(cs.getPropertyValue('--gap')),top=parseFloat(getComputedStyle(stage).top);
+  qT=Math.max(0,Math.min(2,(top+110-steps[0].parentElement.getBoundingClientRect().top)/gap));if(RM)qT=Math.round(qT)}
+ else{let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.55)k=i});qT=k}}
+function glide(ts){const dt=Math.max(8,Math.min(50,ts-qLast));qLast=ts;aim();q=RM?qT:q+(qT-q)*(1-Math.exp(-dt/150));if(Math.abs(qT-q)<.0015)q=qT;paint();
+ qRaf=q!==qT?requestAnimationFrame(glide):0}
+const askS=()=>{if(!qRaf){qLast=performance.now()-16;qRaf=requestAnimationFrame(glide)}};
+addEventListener('scroll',askS,{passive:true});addEventListener('resize',askS);
 const roSt=new ResizeObserver(drawStory);roSt.observe(stage);
-const steps=[...document.querySelectorAll('.step')];
-/* each question waits in the same place as its dots (sticky, see .pin): text and dots change in the same moment, only when the next question has arrived */
-stage.parentElement.classList.add('pin');let cur=0,sRaf=0;
-const pick=()=>{sRaf=0;const y=getComputedStyle(steps[0]).position==='sticky'?stage.getBoundingClientRect().top+8:innerHeight*.55;let k=0;
- steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});if(k===cur)return;cur=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k));setState(+steps[k].dataset.i)};
-const askS=()=>{if(!sRaf)sRaf=requestAnimationFrame(pick)};addEventListener('scroll',askS,{passive:true});addEventListener('resize',askS);pick();
 
 /* reveal */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.12});

@@ -311,7 +311,7 @@ html[dir=ltr] .mo{--dx:-1}
 .how-intro .sub{margin-bottom:clamp(20px,3vw,40px)!important}
 .stage circle,.stage .lay{transition:none}
 @media(min-height:500px){
- .pin{--pt:max(90px,calc(50vh - 260px));--ph:min(520px,70vh);--gap:320;--hold:70px}
+ .pin{--pt:max(90px,calc(50vh - 260px));--ph:min(520px,70vh);--gap:320;--hold:20px}
  .pin .stage{top:var(--pt);height:var(--ph)}
  .pin .steps{height:calc(var(--ph) + var(--gap)*2px - 110px + var(--hold))}
  .pin .step{position:sticky;top:var(--pt);height:var(--ph);min-height:0;box-sizing:border-box;opacity:0;transition:none;will-change:opacity,transform}
