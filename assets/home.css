@@ -340,3 +340,11 @@ html[dir=ltr] .mo{--dx:-1}
  .mo svg .op{opacity:0;transition:opacity .5s .7s}
  .mo .card.in svg .dl{stroke-dashoffset:0;fill-opacity:1}.mo .card.in svg .pp,.mo .card.in svg .up{scale:1}.mo .card.in svg .op{opacity:1}
 }
+
+/* changing words band: words, size and extent change by time inside a box of fixed height, so the page around it never moves */
+.words.kb{padding:clamp(24px,2.6vw,40px) 0}
+.kb .wrow{display:none}
+.kbx{position:relative;height:var(--kh,220px);width:min(1180px,calc(100% - 36px));margin:auto;font-weight:700;line-height:1.5}
+.kbx span{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;color:#fff;opacity:0;will-change:transform,opacity;
+ transition:transform 1.15s cubic-bezier(.6,0,.15,1),opacity .8s cubic-bezier(.4,0,.2,1),color .8s}
+.kbx span.k{color:#fff}.kbx span.s{color:#8fd3ff}

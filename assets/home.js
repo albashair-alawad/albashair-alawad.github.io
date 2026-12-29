@@ -152,3 +152,49 @@ if(grid&&!RM){grid.classList.add('mo');const cards=[...grid.querySelectorAll('.c
  const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).forEach(e=>{e.target.style.setProperty('--d',(k++*.09).toFixed(2)+'s');e.target.classList.add('in');io.unobserve(e.target)})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
  cards.forEach(c=>io.observe(c))}
 }
+
+/* changing words band. Words come from the #how paragraph. Five scenes, two rounds, then it rests on the full statement. */
+{
+const w=document.querySelector('.words');
+if(w&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const en=document.documentElement.lang==='en',T=en?{a:'Measurement',A:'that shows where the fault is',b:'Governance',B:'that establishes who owns it',c:'Evidence',C:'that holds up under assessment',d:'a scope',e:'a schedule',f:'and deliverables',g:'agreed before kickoff'}
+:{a:'قياس',A:'يُظهر أين الخلل',b:'حوكمة',B:'تحدّد من يملكه',c:'أدلة',C:'تصمد أمام التقييم',d:'نطاق',e:'وجدول',f:'ومخرجات',g:'متفق عليها قبل البدء'};
+/* group: [x, y (centre, share of the box), 'row'|'col', {word:size}, opacity] ; x runs with the reading direction */
+const WIDE=[
+ [[.5,.5,'row',{a:1,A:.6}],[.1,.24,'row',{b:.42},.3],[.9,.76,'row',{c:.42},.3]],
+ [[.5,.5,'col',{b:1,B:.66}],[.14,.5,'row',{a:.5},.3],[.86,.5,'row',{c:.5},.3]],
+ [[.42,.3,'row',{c:.62}],[.58,.68,'row',{C:1}],[.08,.72,'row',{a:.42},.3],[.93,.26,'row',{b:.42},.3]],
+ [[.2,.5,'row',{d:.6}],[.4,.5,'row',{e:.78}],[.7,.5,'col',{f:1,g:.5}]],
+ [[.165,.5,'col',{a:.86,A:.52}],[.5,.5,'col',{b:.86,B:.52}],[.835,.5,'col',{c:.86,C:.52}]]];
+const TALL=[
+ [[.5,.5,'col',{a:1,A:.68}],[.16,.08,'row',{b:.5},.3],[.84,.92,'row',{c:.5},.3]],
+ [[.5,.5,'row',{b:.86,B:.6}],[.22,.16,'row',{a:.6},.3],[.78,.84,'row',{c:.6},.3]],
+ [[.36,.3,'row',{c:.7}],[.5,.6,'row',{C:.92}]],
+ [[.24,.2,'row',{d:.62}],[.72,.24,'row',{e:.76}],[.54,.52,'row',{f:1}],[.5,.84,'row',{g:.6}]],
+ [[.5,.17,'row',{a:.64,A:.64}],[.5,.5,'row',{b:.64,B:.64}],[.5,.83,'row',{c:.64,C:.64}]]];
+w.classList.add('kb');const x=document.createElement('div');x.className='kbx';w.append(x);const el={},W={};
+Object.entries(T).forEach(([k,t])=>{const s=document.createElement('span');s.textContent=t;s.className=k===k.toLowerCase()&&k!=='g'?'k':'s';x.append(s);el[k]=s});
+let U=48,B=[],plan=[],n=-1,seen=false,tm=0,left=0,hold=false;
+const size=()=>{const cw=x.clientWidth,tall=innerWidth<760;U=tall?Math.min(40,cw*.105):Math.max(34,Math.min(48,innerWidth*.026))*(en?.84:1);
+ w.style.setProperty('--kh',Math.round(tall?U*5.4:U*3.9)+'px');x.style.fontSize=U+'px';const H=x.clientHeight;Object.keys(el).forEach(k=>W[k]=el[k].offsetWidth);
+ plan=(tall?TALL:WIDE).map(sc=>{const out={};sc.forEach(([gx,gy,dir,ws,op=1])=>{const ks=Object.keys(ws),gap=U*.26;
+  let gw=dir==='row'?ks.reduce((t,k)=>t+W[k]*ws[k],0)+gap*(ks.length-1):Math.max(...ks.map(k=>W[k]*ws[k]));const z=Math.min(1,cw*.97/gw);
+  const gh=dir==='row'?Math.max(...ks.map(k=>ws[k]))*U*1.5*z:ks.reduce((t,k)=>t+ws[k]*U*1.42*z,0);gw*=z;
+  /* keep the group inside the box */
+  const cx=Math.max(gw/2,Math.min(cw-gw/2,cw*gx)),cy=Math.max(gh/2,Math.min(H-gh/2,H*gy)),big=Math.max(...ks.map(k=>ws[k]));let px=cx-gw/2,py=cy-gh/2;
+  ks.forEach(k=>{const s=ws[k]*z,ww=W[k]*s,hh=U*1.5*s;let X,Y;
+   if(dir==='row'){X=px;px+=ww+gap*z;Y=cy-gh/2+(big*z-s)*U*1.03}else{X=cx-ww/2;Y=py;py+=ws[k]*U*1.42*z}
+   out[k]={x:en?X:cw-X-ww,y:Y,s,o:op}})});return out})};
+const put=(k,p)=>{el[k].style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.s.toFixed(3)})`};
+const show=(i,cut)=>{const was=n<0?{}:plan[n],now=plan[i];n=i;if(cut)x.querySelectorAll('span').forEach(s=>s.style.transition='none');
+ Object.keys(el).forEach(k=>{const p=now[k],e=el[k];
+  if(p){if(!was[k]&&!cut){/* a new word starts small, on its own place */e.style.transition='none';put(k,{x:p.x+W[k]*p.s*.12,y:p.y+U*p.s*.3,s:p.s*.76});e.offsetWidth;e.style.transition=''}put(k,p);e.style.opacity=p.o}
+  else{e.style.opacity=0;if(was[k]&&!cut){const o=was[k];put(k,{x:o.x+W[k]*o.s*.12,y:o.y+U*o.s*.1,s:o.s*.76})}}});
+ if(cut){x.offsetWidth;x.querySelectorAll('span').forEach(s=>s.style.transition='')}};
+const last=plan=>plan.length-1;
+const next=()=>{clearTimeout(tm);if(!seen||hold)return;if(left<=0)return;left--;show((n+1)%plan.length);tm=setTimeout(next,n===last(plan)?3600:2700)};
+size();show(last(plan),true);
+const io=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===seen)return;seen=v;clearTimeout(tm);if(v){left=plan.length*2;tm=setTimeout(next,700)}else show(last(plan),true)},{threshold:.5});io.observe(x);
+x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;clearTimeout(tm)}});x.addEventListener('pointerleave',()=>{if(hold){hold=false;tm=setTimeout(next,900)}});
+let vw=0;const re=()=>{if(vw===innerWidth)return;vw=innerWidth;size();show(Math.max(0,n),true)};addEventListener('resize',re);if(document.fonts)document.fonts.ready.then(()=>{vw=0;re()});addEventListener('load',()=>{vw=0;re()});}
+}
