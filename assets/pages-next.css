@@ -353,8 +353,8 @@ a.svc-link:hover h3{color:var(--accent)}
 @media screen and (min-width:981px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
   .svstack::after{content:"";display:block;height:26vh}
   .svstack .svcl{--i:0;--st:48px;position:sticky;top:calc(82px + var(--i)*var(--st));min-height:404px;display:flex;flex-direction:column;
-    /* the lower margins make all five reach the end of the stack at once, so they leave as one block */
-    margin:calc((var(--i) - 5)*var(--st)) 0 calc(30px + (4 - var(--i))*var(--st));padding:12px 28px 28px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
+    /* the lower margins make all five reach the end of the stack at once, so they leave as one block (stack.js refines them when a layer is taller) */
+    margin:var(--mt,calc((var(--i) - 5)*var(--st))) 0 var(--mb,calc(30px + (4 - var(--i))*var(--st)));padding:12px 28px 28px;border-radius:var(--r-l);border:1px solid rgba(143,211,255,.24);
     background:linear-gradient(180deg,#123c68,#0b2c50);box-shadow:0 -14px 34px -18px rgba(0,0,0,.65),0 24px 50px -30px rgba(0,0,0,.6);
     opacity:1;transform:none;transition:none}
   .svstack .svcl:nth-child(2){--i:1}.svstack .svcl:nth-child(3){--i:2}.svstack .svcl:nth-child(4){--i:3}.svstack .svcl:nth-child(5){--i:4}
