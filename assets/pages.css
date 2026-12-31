@@ -274,7 +274,7 @@
 .svc .ci svg{width:23px;height:23px}
 .svc p{font-size:14px;color:var(--muted)}
 .contact{background:linear-gradient(150deg,var(--surface),var(--surface-2));border:1px solid var(--line);
-  border-radius:var(--r-l);padding:44px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
+  border-radius:var(--r-l);padding:44px;box-shadow:var(--shadow-m);position:relative;overflow:hidden;overflow:clip}
 .contact .glow{width:300px;height:300px;background:var(--accent);inset-inline-end:-80px;bottom:-140px;opacity:.14}
 .cgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
 .clist{display:grid;gap:11px}
