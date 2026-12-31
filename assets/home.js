@@ -231,3 +231,15 @@ const io=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if
 x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;clearTimeout(tm)}});x.addEventListener('pointerleave',()=>{if(hold){hold=false;tm=setTimeout(next,900)}});
 let vw=0;const re=()=>{if(vw===innerWidth)return;vw=innerWidth;size();show(Math.max(0,n),true)};addEventListener('resize',re);if(document.fonts)document.fonts.ready.then(()=>{vw=0;re()});addEventListener('load',()=>{vw=0;re()});}
 }
+/* light touches (31 Dec 2026) */
+{
+const b=document.body,S=['.hero','#how','.words','#browse','.end'].map(q=>document.querySelector(q)),sky=document.createElement('div');
+sky.className='sky';sky.setAttribute('aria-hidden','true');sky.innerHTML=S.map((_,i)=>`<i class="k${i}${i?'':' on'}"></i>`).join('');b.prepend(sky);const L=[...sky.children];let cur=0;
+/* the light belongs to the part that holds the middle of the screen; it changes by time, never with the wheel */
+const pick=()=>{const m=innerHeight*.56;let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=m)k=i});
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)k=S.length-1;if(k===cur)return;cur=k;L.forEach((l,i)=>l.classList.toggle('on',i===k))};
+let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;pick()})},{passive:true});addEventListener('resize',pick);pick();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+['#browse .kick','#browse h2','#browse .sub','.end h2','.end .sub'].forEach((q,i)=>{const e=document.querySelector(q);if(!e)return;e.classList.add('fo');e.style.setProperty('--fd',[0,.08,.2,0,.14][i]+'s');io.observe(e)});
+const inst=document.querySelector('.inst');if(inst){const o=new IntersectionObserver(es=>{const v=es[0];inst.classList.toggle('on',v.isIntersecting);if(v.intersectionRatio>=.3)inst.classList.add('in')},{threshold:[0,.3],rootMargin:'200px 0px 0px'});o.observe(S[4])}
+}

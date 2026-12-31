@@ -355,3 +355,55 @@ html[dir=ltr] .mo{--dx:-1}
 .kbx span{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;color:#fff;opacity:0;will-change:transform,opacity;
  transition:transform 1.15s cubic-bezier(.6,0,.15,1),opacity .8s cubic-bezier(.4,0,.2,1),color .8s}
 .kbx span.k{color:#fff}.kbx span.s{color:#8fd3ff}
+/* light touches (31 Dec 2026). body.lt = light moves with the page, body.lt = each card has its own light and grain, body.lt = the instrument */
+.sky{display:none}
+.lt .sky{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:#061a2f;overflow:hidden}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1.5s cubic-bezier(.4,0,.2,1)}
+.sky i.on{opacity:1}
+.sky::after{content:"";position:absolute;inset:0;background:url(grain.png?v=ef8a65c68a);opacity:.42}
+.sky .k0{background:radial-gradient(ellipse 34% 26% at 50% 106%,rgba(255,168,186,.46),rgba(255,150,170,0) 100%),radial-gradient(ellipse 82% 74% at 50% 112%,rgba(150,214,255,.62),rgba(48,124,186,.5) 42%,rgba(22,74,122,.32) 66%,rgba(22,74,122,.1) 84%,rgba(22,74,122,0) 100%),linear-gradient(#04121f,#08213b 55%,#0b2f52)}
+.sky .k1{background:radial-gradient(ellipse 52% 74% at 20% 60%,rgba(60,150,214,0.46),rgba(60,150,214,0.239) 38%,rgba(60,150,214,0.092) 66%,rgba(60,150,214,0) 100%),radial-gradient(ellipse 40% 50% at 96% 4%,rgba(124,140,255,0.2),rgba(124,140,255,0.104) 38%,rgba(124,140,255,0.04) 66%,rgba(124,140,255,0) 100%),linear-gradient(#0a2a49,#092541)}
+.sky .k2{background:radial-gradient(ellipse 62% 78% at 50% 46%,rgba(124,140,255,0.3),rgba(124,140,255,0.156) 38%,rgba(124,140,255,0.06) 66%,rgba(124,140,255,0) 100%),linear-gradient(#0a2745,#0b2c4e)}
+.sky .k3{background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(110,196,240,0.22),rgba(110,196,240,0.11) 38%,rgba(110,196,240,0.042) 66%,rgba(110,196,240,0) 100%),radial-gradient(ellipse 60% 60% at 0% 100%,rgba(79,209,197,0.26),rgba(79,209,197,0.135) 38%,rgba(79,209,197,0.052) 66%,rgba(79,209,197,0) 100%),linear-gradient(#0e3c65,#0c3359)}
+.sky .k4{background:radial-gradient(ellipse 34% 26% at 50% 98%,rgba(255,196,130,.42),rgba(255,196,130,.2) 38%,rgba(255,196,130,.07) 66%,rgba(255,196,130,0) 100%),radial-gradient(ellipse 76% 62% at 50% 100%,rgba(255,110,150,.42),rgba(130,92,190,.27) 44%,rgba(110,92,190,.1) 74%,rgba(110,92,190,0) 100%),linear-gradient(#0a2c4e,#0c2647)}
+/* the first light rises once, when the page opens */
+.lt .sky .k0{animation:dawn 2.6s cubic-bezier(.2,.6,.2,1) .2s backwards}
+@keyframes dawn{from{opacity:0;transform:translateY(34%)}}
+.lt .hero,.lt .story,.lt .end{background:none;border-color:transparent}
+.lt .words{border-color:transparent}
+.lt footer{position:relative;background:rgba(6,24,43,.82);border-color:rgba(255,190,160,.35)}
+.lt::before{display:none}
+.lt .kick,.lt .go{color:#ff9db9}
+.lt .sub,.lt .step p,.lt .card p{color:#bcd3e8}
+/* headings come into focus once, as the headline does */
+.lt .end .sub{color:#e6f1fb}
+.lt .fo{opacity:0;filter:blur(12px);transition:opacity .9s var(--ez) var(--fd,0s),filter 1s var(--ez) var(--fd,0s)}
+.lt .fo.in{opacity:1;filter:none}
+
+.lt .cards .card{--c:143,211,255;isolation:isolate;border-color:rgba(var(--c),.3);background-color:rgba(9,36,64,.72)}
+.lt .cards .card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:url(grain.png?v=ef8a65c68a),radial-gradient(ellipse 78% 88% at var(--lx,0%) var(--ly,0%),rgba(var(--c),.62),rgba(var(--c),.27) 40%,rgba(var(--c),.09) 70%,rgba(var(--c),0) 100%);transition:opacity .5s;opacity:.86}
+.lt .cards .card{position:relative}
+.lt .cards .card:hover{border-color:rgba(var(--c),.8)}.lt .cards .card:hover::after{opacity:1}
+.lt .pbox .card{--c:112,136,255;--lx:6%;--ly:104%}
+.lt .cards>.card:nth-of-type(1){--c:255,184,92}
+.lt .cards>.card:nth-of-type(2){--c:79,209,197}
+.lt .cards>.card:nth-of-type(3){--c:255,92,138}
+/* the light slides across its card on hover */
+@property --lx{syntax:"<percentage>";inherits:true;initial-value:0%}
+@property --ly{syntax:"<percentage>";inherits:true;initial-value:0%}
+.lt .cards .card::after{transition:opacity .5s,--lx .9s cubic-bezier(.2,.7,.2,1),--ly .9s cubic-bezier(.2,.7,.2,1)}
+.lt .cards>.card:hover::after{--lx:42%;--ly:8%}.lt .pbox .card:hover::after{--lx:30%;--ly:88%}
+
+.inst{display:none}
+.lt .end{overflow:visible;overflow-x:clip;background:none}
+.lt .inst{display:block;position:absolute;z-index:-1;left:50%;top:calc(100% - 520px);width:1120px;height:520px;margin-left:-560px;opacity:.62;overflow:hidden}
+.inst g{transform-origin:560px 560px}
+.lt .inst .i1{animation:tn 220s linear infinite}.lt .inst .i2{animation:tn 160s linear infinite reverse}.lt .inst .i3{animation:tn 300s linear infinite}
+@keyframes tn{to{transform:rotate(360deg)}}
+.lt .ih{animation:ih 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes ih{50%{transform:scale(1.5);opacity:.5}}
+/* it rises once from under the edge when it is reached */
+.lt .inst{transition:opacity 1.4s}.lt .inst>g{translate:0 90px;transition:translate 1.8s cubic-bezier(.2,.7,.2,1)}.lt .inst:not(.in){opacity:0}.lt .inst.in>g{translate:0 0}
+.lt .inst:not(.on) *{animation-play-state:paused!important}
+@media(max-width:760px){.lt .inst{width:820px;height:381px;margin-left:-410px;top:-142px;opacity:.5;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}}
+@media(prefers-reduced-motion:reduce){.lt .fo{opacity:1;filter:none}.lt .inst,.lt .inst:not(.in){opacity:.5}.lt .inst>g{translate:none}}
