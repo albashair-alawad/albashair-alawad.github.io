@@ -668,6 +668,7 @@ footer{background:rgba(6,24,43,.82);border-color:rgba(255,190,160,.35);-webkit-b
   .sec-head.reveal{filter:blur(8px);transition:opacity .9s ease,filter 1s ease,transform .35s cubic-bezier(.22,1,.36,1)}
   .sec-head.reveal.in{filter:none}
 }
+@keyframes instin{from{opacity:0}}
 @keyframes focusin{from{opacity:0;filter:blur(12px)}}
 
 /* each card has its own light and grain; the light slides across it on hover */
@@ -698,10 +699,10 @@ html .lh-jump a{background:url(grain.png?v=70fd519f63),radial-gradient(ellipse 6
 /* the measuring instrument at the opening of a page, in the empty side beside the title (wide screens only) */
 @media screen and (min-width:1340px){
   body>.pghero{overflow:visible}
-  body>.pghero::after{content:"";position:absolute;z-index:-1;inset-inline-end:0;top:-70px;width:min(38vw,560px);height:430px;opacity:.44;pointer-events:none;
+  body>.pghero.fit::after{content:"";position:absolute;z-index:-1;inset-inline-end:0;top:-70px;animation:instin 1.6s ease backwards;width:min(38vw,560px);height:430px;opacity:.44;pointer-events:none;
     background:url(inst.svg?v=e7d970846f) 0% 0%/760px 760px no-repeat;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-  html[dir="rtl"] body>.pghero::after{background-position:left -350px top -170px}
-  html[dir="ltr"] body>.pghero::after{background-position:right -350px top -170px}
+  html[dir="rtl"] body>.pghero.fit::after{background-position:left -350px top -170px}
+  html[dir="ltr"] body>.pghero.fit::after{background-position:right -350px top -170px}
 }
 @media print{.sky,.pghero::after{display:none!important}}
 /*/light-site*/

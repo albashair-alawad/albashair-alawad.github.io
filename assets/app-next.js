@@ -266,6 +266,13 @@
   const sky = document.createElement("div"); sky.className = "sky" + (quiet ? " q" : ""); sky.setAttribute("aria-hidden", "true");
   const n = quiet ? 3 : 5; sky.innerHTML = Array.from({ length: n }, (_, i) => '<i class="k' + i + '"></i>').join("");
   if (quiet) D.style.setProperty("--sky", document.querySelector(".lb-in.s-gov") ? "255,110,150" : document.querySelector(".lb-in.s-bi") ? "255,194,77" : "110,190,240");
+  /* the drawing beside a page title shows only where the title leaves it room */
+  const hero = document.querySelector("body>.pghero"), h1 = hero && hero.querySelector("h1");
+  if (h1) {
+    const fit = () => { const r = document.createRange(); r.selectNodeContents(h1); const t = r.getBoundingClientRect(), w = D.clientWidth;
+      hero.classList.toggle("fit", (D.dir === "rtl" ? t.left : w - t.right) > 372); };
+    fit(); addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
   b.appendChild(sky); const L = [...sky.children]; let cur = -1, raf = 0;
   const set = k => { if (k === cur) return; cur = k; L.forEach((l, i) => l.classList.toggle("on", i === k)); };
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { set(1); return; } /* one still light */
