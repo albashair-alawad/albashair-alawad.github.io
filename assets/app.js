@@ -258,3 +258,31 @@
   if (window.ResizeObserver) new ResizeObserver(ask).observe(v);
   ask();
 })();
+/*light-site*/
+/* one light for the whole site (31 Dec 2026): the background light changes with the part being read, by time and never with the wheel */
+(function () {
+  const b = document.body, D = document.documentElement; if (b.classList.contains("lt")) return; /* the home page has its own */
+  const lib = /^\/library\//.test(location.pathname), quiet = lib || !!document.querySelector(".db-body");
+  const sky = document.createElement("div"); sky.className = "sky" + (quiet ? " q" : ""); sky.setAttribute("aria-hidden", "true");
+  const n = quiet ? 3 : 5; sky.innerHTML = Array.from({ length: n }, (_, i) => '<i class="k' + i + '"></i>').join("");
+  if (quiet) D.style.setProperty("--sky", document.querySelector(".lb-in.s-gov") ? "255,110,150" : document.querySelector(".lb-in.s-bi") ? "255,194,77" : "110,190,240");
+  /* the drawing beside a page title shows only where the title leaves it room */
+  const hero = document.querySelector("body>.pghero"), h1 = hero && hero.querySelector("h1");
+  if (h1) {
+    const fit = () => { const r = document.createRange(); r.selectNodeContents(h1); const t = r.getBoundingClientRect(), w = D.clientWidth;
+      hero.classList.toggle("fit", (D.dir === "rtl" ? t.left : w - t.right) > 372); };
+    fit(); addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+  b.appendChild(sky); const L = [...sky.children]; let cur = -1, raf = 0;
+  const set = k => { if (k === cur) return; cur = k; L.forEach((l, i) => l.classList.toggle("on", i === k)); };
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { set(1); return; } /* one still light */
+  const pick = () => {
+    raf = 0; const v = innerHeight, y = scrollY, max = D.scrollHeight - v;
+    if (y < v * .35) return set(0);
+    if (max > v * .5 && y > max - Math.min(v * .35, 260)) return set(n - 1);
+    set(quiet ? 1 : 1 + Math.floor((y - v * .35) / (v * 1.1)) % 3);
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(pick); };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); pick();
+})();
+/*/light-site*/
